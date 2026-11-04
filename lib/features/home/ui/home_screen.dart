@@ -111,6 +111,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            ElevatedButton(
+              onPressed: () => Navigator.pushNamed(context, '/food-log'),
+              child: const Text('Food log'),
+            ),
             const SizedBox(height: 40),
             // ElevatedButton(
             //   onPressed: () => Navigator.pushNamed(context, '/balenvorale'),
