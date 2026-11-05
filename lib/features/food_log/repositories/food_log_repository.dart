@@ -6,6 +6,10 @@ class FoodLogRepository {
 
   FoodLogRepository(this._client);
 
+  Future<List<FoodLog>> getAll(String profileId) {
+    return _client.getAll(profileId);
+  }
+
   Future<List<FoodLog>> getToday(String profileId) {
     return _client.getToday(profileId);
   }

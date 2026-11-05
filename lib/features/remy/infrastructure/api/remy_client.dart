@@ -7,10 +7,13 @@ class RemyClient {
 
   RemyClient(this._http);
 
-  Future<String> process(String text) async {
+  Future<String> process(String text, {String? profileId}) async {
     final response = await _http.post(
       '/remy/process',
-      body: {'text': text},
+      body: {
+        'text': text,
+        if (profileId != null) 'profileId': profileId,
+      },
     );
 
     final body = response.body != null ? jsonDecode(response.body!) : {};

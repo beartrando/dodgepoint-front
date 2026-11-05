@@ -8,7 +8,7 @@ class FoodLogClient {
 
   FoodLogClient(this._http);
 
-  Future<List<FoodLog>> getToday(String profileId) async {
+  Future<List<FoodLog>> getAll(String profileId) async {
     final response = await _http.get(
       '/gusteau/foodLogs',
       query: {'profileId': profileId},
@@ -17,9 +17,15 @@ class FoodLogClient {
     final body = response.body != null ? jsonDecode(response.body!) : {};
     final foodLogs = body['foodLogs']?['foodLog'] as List<dynamic>? ?? [];
 
-    final today = DateTime.now();
     return foodLogs
         .map((e) => FoodLog.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<List<FoodLog>> getToday(String profileId) async {
+    final all = await getAll(profileId);
+    final today = DateTime.now();
+    return all
         .where((log) =>
             log.date.year == today.year &&
             log.date.month == today.month &&
