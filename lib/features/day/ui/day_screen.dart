@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/features/food_log/providers/food_log_provider.dart';
 import 'package:front/features/food_log/repositories/food_log_repository_provider.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
-import 'package:front/features/remy/infrastructure/api/remy_client_provider.dart';
 import 'package:front/infrastructure/auth/auth_service_provider.dart';
 import 'package:front/infrastructure/voice/voice_service.dart';
 import 'package:front/infrastructure/websocket/config/streaming_config.dart';
@@ -34,19 +33,7 @@ class _DayScreenState extends ConsumerState<DayScreen> {
       setState(() => _isRecording = false);
       if (text == null || text.trim().isEmpty) return;
       setState(() => _voiceResult = text);
-      final remyClient = ref.read(remyClientProvider);
-      final profile = await ref.read(myProfileProvider.future);
-      try {
-        final response = await remyClient.process(text, profileId: profile.id.value);
-        if (mounted) setState(() => _voiceResult = response);
-        ref.invalidate(foodLogProvider);
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Remy error: $e')),
-          );
-        }
-      }
+      ref.invalidate(foodLogProvider);
     } else {
       final authService = ref.read(authServiceProvider);
       final token = await authService.ensureAccessToken();

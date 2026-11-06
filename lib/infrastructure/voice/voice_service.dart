@@ -47,9 +47,13 @@ class VoiceService {
       (message) {
         try {
           final decoded = jsonDecode(message as String) as Map<String, dynamic>;
+          final remyResult = decoded['remyResult'] as Map<String, dynamic>?;
+          if (remyResult != null) {
+            _completer?.complete(remyResult['text'] as String?);
+          }
           final transcription = decoded['transcription'] as Map<String, dynamic>?;
-          if (transcription != null) {
-            _completer?.complete(transcription['text'] as String?);
+          if (transcription != null && _completer != null && !_completer!.isCompleted) {
+            // Keep transcription for display; final result comes from remyResult.
           }
           final error = decoded['error'] as Map<String, dynamic>?;
           if (error != null) {
