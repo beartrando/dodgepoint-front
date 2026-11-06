@@ -40,13 +40,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aiWillConnectIn": m0,
-    "appTitle": MessageLookupByLibrary.simpleMessage("Tic Tac Toe"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Lenvora"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Back to menu"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Battle cancelled"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Battle ready, wait a sec.",
     ),
-    "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Tic Tac Toe"),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Lenvora"),
     "cancelAiConnection": MessageLookupByLibrary.simpleMessage(
       "Cancel REMY connection",
     ),

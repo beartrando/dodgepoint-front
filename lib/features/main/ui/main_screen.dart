@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/features/day/ui/day_screen.dart';
-import 'package:front/features/history/ui/history_screen.dart';
 import 'package:front/features/products/ui/products_screen.dart';
 import 'package:front/features/setting/ui/settings_screen.dart';
 
@@ -18,7 +17,6 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   final _pages = const [
     DayScreen(),
     ProductsScreen(),
-    HistoryScreen(),
     SettingsScreen(),
   ];
 
@@ -34,12 +32,9 @@ class _MainScreenState extends ConsumerState<MainScreen> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.today), label: 'День'),
           BottomNavigationBarItem(icon: Icon(Icons.restaurant_menu), label: 'Продукты'),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'История'),
           BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Настройки'),
         ],
       ),
     );
   }
 }
-
-

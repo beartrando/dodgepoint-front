@@ -98,7 +98,7 @@ class HttpClient {
   HttpResponse _buildResponse(http.Response response) {
     return HttpResponse(
       statusCode: response.statusCode,
-      body: response.body,
+      body: utf8.decode(response.bodyBytes),
       headers: response.headers,
     );
   }

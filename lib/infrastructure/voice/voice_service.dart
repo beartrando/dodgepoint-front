@@ -45,26 +45,35 @@ class VoiceService {
 
     _channel!.stream.listen(
       (message) {
+        if (_completer == null || _completer!.isCompleted) {
+          return;
+        }
         try {
           final decoded = jsonDecode(message as String) as Map<String, dynamic>;
           final remyResult = decoded['remyResult'] as Map<String, dynamic>?;
           if (remyResult != null) {
-            _completer?.complete(remyResult['text'] as String?);
-          }
-          final transcription = decoded['transcription'] as Map<String, dynamic>?;
-          if (transcription != null && _completer != null && !_completer!.isCompleted) {
-            // Keep transcription for display; final result comes from remyResult.
+            _completer!.complete(remyResult['text'] as String?);
+            return;
           }
           final error = decoded['error'] as Map<String, dynamic>?;
           if (error != null) {
-            _completer?.completeError(Exception(error['details']));
+            _completer!.completeError(Exception(error['details']));
+            return;
+          }
+          final transcription = decoded['transcription'] as Map<String, dynamic>?;
+          if (transcription != null) {
+            // Intermediate transcription; final result arrives as remyResult.
           }
         } catch (e) {
-          _completer?.completeError(e);
+          if (_completer != null && !_completer!.isCompleted) {
+            _completer!.completeError(e);
+          }
         }
       },
       onError: (error) {
-        _completer?.completeError(error);
+        if (_completer != null && !_completer!.isCompleted) {
+          _completer!.completeError(error);
+        }
       },
     );
 
@@ -77,6 +86,8 @@ class VoiceService {
         },
       }),
     );
+
+    await Future.delayed(const Duration(milliseconds: 300));
 
     await _recorder.start(_config, path: 'recording.wav');
     _isRecording = true;

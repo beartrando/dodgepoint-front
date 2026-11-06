@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Tic Tac Toe",
+  "appTitle": "Lenvora",
   "play": "Play",
   "settings": "Settings",
   "sound": "Sound",
@@ -21,7 +21,7 @@
   "error": "Error: {error}",
   "@error": { "placeholders": { "error": {} } },
   "connectionLost": "Connection to the server was lost",
-  "battleTitle": "Battle: Tic Tac Toe",
+  "battleTitle": "Battle: Lenvora",
   "matchFinished": "Match finished",
   "cancelled": "Cancelled",
   "draw": "Draw",

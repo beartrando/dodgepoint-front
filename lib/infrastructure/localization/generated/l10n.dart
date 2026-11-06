@@ -55,9 +55,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Tic Tac Toe`
+  /// `Lenvora`
   String get appTitle {
-    return Intl.message('Tic Tac Toe', name: 'appTitle', desc: '', args: []);
+    return Intl.message('Lenvora', name: 'appTitle', desc: '', args: []);
   }
 
   /// `Play`
@@ -160,10 +160,10 @@ class S {
     );
   }
 
-  /// `Battle: Tic Tac Toe`
+  /// `Battle: Lenvora`
   String get battleTitle {
     return Intl.message(
-      'Battle: Tic Tac Toe',
+      'Battle: Lenvora',
       name: 'battleTitle',
       desc: '',
       args: [],
