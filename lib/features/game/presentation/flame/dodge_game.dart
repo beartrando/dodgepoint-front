@@ -3,56 +3,23 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:flutter/foundation.dart';
-import 'package:front/features/game/domain/game_session.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/offscreen_target_indicator.dart';
-import 'package:front/features/game/presentation/game_controls.dart';
 
-@immutable
-class GameHudState {
-  final int level;
-  final int lives;
-  final bool isGameOver;
-
-  const GameHudState({
-    required this.level,
-    required this.lives,
-    required this.isGameOver,
-  });
-
-  @override
-  bool operator ==(Object other) =>
-      other is GameHudState &&
-      other.level == level &&
-      other.lives == lives &&
-      other.isGameOver == isGameOver;
-
-  @override
-  int get hashCode => Object.hash(level, lives, isGameOver);
-}
-
-/// Flame host for [GameSession]: runs the loop, keeps the camera on the
-/// player and renders the session state.
+/// Flame-хост арены: рисует последний снимок битвы, камера следует за игроком.
+/// Мир не симулирует — только отображает состояние от сервера.
 class DodgeGame extends FlameGame {
-  final GameSession session;
-  final GameControls controls;
-  late final ValueNotifier<GameHudState> hud;
+  final BattleView view;
 
-  /// Largest simulated step; protects against huge jumps after a stall.
-  static const double _maxStep = 1 / 20;
+  /// Сколько мировых единиц помещается по короткой стороне экрана.
+  static const double visibleWorldSize = 800;
 
   late final PositionComponent _cameraAnchor;
 
-  DodgeGame({required this.session, required this.controls}) {
-    // Start before the widget mounts: onLoad runs during build, where
-    // notifying HUD listeners is not allowed.
-    controls.reset();
-    session.start();
-    hud = ValueNotifier(_hudState());
-  }
+  DodgeGame({required this.view});
 
   @override
   Color backgroundColor() => GamePalette.background;
@@ -61,20 +28,19 @@ class DodgeGame extends FlameGame {
   Future<void> onLoad() async {
     _cameraAnchor = PositionComponent();
     world.addAll([
-      ArenaComponent(arenaSize: session.config.arenaSize),
-      EntitiesComponent(session),
+      ArenaComponent(view: view),
+      EntitiesComponent(view),
       _cameraAnchor,
     ]);
     camera.viewfinder.anchor = Anchor.center;
     camera.follow(_cameraAnchor, snap: true);
     camera.viewport.add(
       OffscreenTargetIndicator(
-        session: session,
+        view: view,
         zoom: () => camera.viewfinder.zoom,
         viewportSize: () => camera.viewport.virtualSize,
       ),
     );
-    _syncCameraAnchor();
   }
 
   @override
@@ -82,37 +48,17 @@ class DodgeGame extends FlameGame {
     super.onGameResize(size);
     final shortest = math.min(size.x, size.y);
     if (shortest > 0) {
-      camera.viewfinder.zoom = shortest / session.config.visibleWorldSize;
+      camera.viewfinder.zoom = shortest / visibleWorldSize;
     }
   }
 
   @override
   void update(double dt) {
-    final step = dt.clamp(0.0, _maxStep);
-    controls.flushCommands(session);
-    session.update(step, controls.input);
-    _syncCameraAnchor();
+    final me = view.me;
+    if (me != null) {
+      final p = view.extrapolate(me.position, me.velocity, DateTime.now());
+      _cameraAnchor.position.setValues(p.x, p.y);
+    }
     super.update(dt);
-    _publishHud();
   }
-
-  void restart() {
-    controls.reset();
-    session.start();
-    _syncCameraAnchor();
-    _publishHud();
-  }
-
-  void _syncCameraAnchor() {
-    final p = session.player.position;
-    _cameraAnchor.position.setValues(p.x, p.y);
-  }
-
-  GameHudState _hudState() => GameHudState(
-    level: session.level,
-    lives: session.lives,
-    isGameOver: session.isGameOver,
-  );
-
-  void _publishHud() => hud.value = _hudState();
 }

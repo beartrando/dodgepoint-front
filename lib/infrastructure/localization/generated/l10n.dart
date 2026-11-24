@@ -324,13 +324,13 @@ class S {
     );
   }
 
-  /// `Level {level}`
-  String gameLevel(Object level) {
+  /// `Players: {count}`
+  String gamePlayers(Object count) {
     return Intl.message(
-      'Level $level',
-      name: 'gameLevel',
+      'Players: $count',
+      name: 'gamePlayers',
       desc: '',
-      args: [level],
+      args: [count],
     );
   }
 
@@ -339,13 +339,13 @@ class S {
     return Intl.message('Game over', name: 'gameOver', desc: '', args: []);
   }
 
-  /// `Reached level: {level}`
-  String gameReachedLevel(Object level) {
+  /// `You are out`
+  String get gameEliminated {
     return Intl.message(
-      'Reached level: $level',
-      name: 'gameReachedLevel',
+      'You are out',
+      name: 'gameEliminated',
       desc: '',
-      args: [level],
+      args: [],
     );
   }
 

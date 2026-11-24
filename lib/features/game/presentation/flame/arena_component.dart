@@ -1,15 +1,15 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
-/// Static arena: floor, grid and walls. Drawn in world coordinates.
+/// Пол, сетка и стены арены в мировых координатах; размер — из снимка битвы.
 class ArenaComponent extends Component {
-  final double arenaSize;
+  final BattleView view;
   final double gridStep;
 
-  ArenaComponent({required this.arenaSize, this.gridStep = 100})
-    : super(priority: 0);
+  ArenaComponent({required this.view, this.gridStep = 100}) : super(priority: 0);
 
   final _floorPaint = Paint()..color = GamePalette.floor;
   final _gridPaint = Paint()
@@ -22,11 +22,18 @@ class ArenaComponent extends Component {
 
   @override
   void render(Canvas canvas) {
-    final rect = Rect.fromLTWH(0, 0, arenaSize, arenaSize);
+    final state = view.value;
+    if (state == null || state.mapWidth <= 0 || state.mapHeight <= 0) return;
+
+    final w = state.mapWidth;
+    final h = state.mapHeight;
+    final rect = Rect.fromLTWH(0, 0, w, h);
     canvas.drawRect(rect, _floorPaint);
-    for (double v = gridStep; v < arenaSize; v += gridStep) {
-      canvas.drawLine(Offset(v, 0), Offset(v, arenaSize), _gridPaint);
-      canvas.drawLine(Offset(0, v), Offset(arenaSize, v), _gridPaint);
+    for (double v = gridStep; v < w; v += gridStep) {
+      canvas.drawLine(Offset(v, 0), Offset(v, h), _gridPaint);
+    }
+    for (double v = gridStep; v < h; v += gridStep) {
+      canvas.drawLine(Offset(0, v), Offset(w, v), _gridPaint);
     }
     canvas.drawRect(rect, _wallPaint);
   }

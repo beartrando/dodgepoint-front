@@ -45,10 +45,10 @@
   "secondsRemaining": "({seconds} s)",
   "@secondsRemaining": { "placeholders": { "seconds": {} } },
   "localeLoadingError": "Failed to load locale. Please try again later.",
-  "gameLevel": "Level {level}",
+  "gamePlayers": "Players: {count}",
   "@gameLevel": { "placeholders": { "level": {} } },
   "gameOver": "Game over",
-  "gameReachedLevel": "Reached level: {level}",
+  "gameEliminated": "You are out",
   "@gameReachedLevel": { "placeholders": { "level": {} } },
   "gameRestart": "Play again",
   "gameBackToLobby": "Back to lobby"

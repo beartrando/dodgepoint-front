@@ -2,27 +2,32 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:front/features/game/domain/entities.dart';
-import 'package:front/features/game/domain/game_session.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
-/// Draws every dynamic object of the [GameSession] in world coordinates.
+/// Рисует объекты последнего снимка битвы: участников, снаряды, бонусы,
+/// выбранную цель и точку прицеливания.
 class EntitiesComponent extends Component {
-  final GameSession session;
+  final BattleView view;
+
+  /// Боковой сдвиг точки прицеливания при aim = ±1 (параметр оружия на сервере).
+  final double aimMaxOffset;
+
   double _time = 0;
 
-  EntitiesComponent(this.session) : super(priority: 1);
+  EntitiesComponent(this.view, {this.aimMaxOffset = 160}) : super(priority: 1);
 
-  final _player = Paint()..color = GamePalette.player;
+  final _me = Paint()..color = GamePalette.player;
   final _heading = Paint()
     ..color = GamePalette.playerHeading
     ..strokeWidth = 4
     ..strokeCap = StrokeCap.round;
   final _enemy = Paint()..color = GamePalette.enemy;
-  final _playerShot = Paint()..color = GamePalette.playerShot;
+  final _disconnected = Paint()..color = GamePalette.enemy.withValues(alpha: 0.45);
+  final _myShot = Paint()..color = GamePalette.playerShot;
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
   final _pickup = Paint()..color = GamePalette.pickup;
   final _pickupCross = Paint()
@@ -43,63 +48,76 @@ class EntitiesComponent extends Component {
 
   @override
   void render(Canvas canvas) {
-    final c = session.config;
+    final state = view.value;
+    if (state == null) return;
+    final now = DateTime.now();
 
-    final pickup = session.pickup;
-    if (pickup != null) {
+    for (final pickup in state.pickups) {
       final p = _o(pickup.position);
-      final pulse = 1 + 0.12 * math.sin(_time * 5);
-      final r = c.pickupRadius * pulse;
+      final r = pickup.radius * (1 + 0.12 * math.sin(_time * 5));
       canvas.drawCircle(p, r, _pickup);
       final arm = r * 0.55;
       canvas.drawLine(p.translate(-arm, 0), p.translate(arm, 0), _pickupCross);
       canvas.drawLine(p.translate(0, -arm), p.translate(0, arm), _pickupCross);
     }
 
-    for (final e in session.enemies) {
-      canvas.drawCircle(_o(e.position), c.enemyRadius, _enemy);
-    }
-
-    final target = session.target;
-    if (target != null) {
-      final center = _o(target.position);
-      final spin = _time * 2;
-      final r = c.enemyRadius + 9;
-      // Four rotating arcs around the selected enemy.
-      for (var i = 0; i < 4; i++) {
-        canvas.drawArc(
-          Rect.fromCircle(center: center, radius: r),
-          spin + i * math.pi / 2,
-          math.pi / 4,
-          false,
-          _targetRing,
-        );
-      }
-      if (session.aimX.abs() > 0.05) {
-        final aim = _o(session.aimPointFor(target));
-        canvas.drawLine(center, aim, _aimLine);
-        canvas.drawCircle(aim, 5, _aimDot);
-      }
-    }
-
-    for (final p in session.projectiles) {
+    for (final p in state.participants) {
+      if (!p.isActive || p.profileId == view.myId) continue;
+      if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
       canvas.drawCircle(
-        _o(p.position),
-        c.projectileRadius,
-        p.owner == ProjectileOwner.player ? _playerShot : _enemyShot,
+        _o(view.extrapolate(p.position, p.velocity, now)),
+        p.radius,
+        p.connected ? _enemy : _disconnected,
       );
     }
 
-    _renderPlayer(canvas);
+    _renderTarget(canvas, now);
+
+    for (final p in state.projectiles) {
+      canvas.drawCircle(
+        _o(view.extrapolate(p.position, p.velocity, now)),
+        p.radius,
+        p.ownerId == view.myId ? _myShot : _enemyShot,
+      );
+    }
+
+    _renderMe(canvas, now);
   }
 
-  void _renderPlayer(Canvas canvas) {
-    // Blink while invulnerable.
-    if (session.isInvulnerable && (_time * 12).floor().isEven) return;
-    final c = session.config;
-    final p = _o(session.player.position);
-    canvas.drawCircle(p, c.playerRadius, _player);
-    final h = session.player.heading;
-    canvas.drawLine(p, p + Offset(h.x, h.y) * (c.playerRadius * 0.9), _heading);
+  void _renderTarget(Canvas canvas, DateTime now) {
+    final target = view.target;
+    final me = view.me;
+    if (target == null || me == null || !target.isActive) return;
+
+    final center = _o(view.extrapolate(target.position, target.velocity, now));
+    final r = target.radius + 9;
+    for (var i = 0; i < 4; i++) {
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: r),
+        _time * 2 + i * math.pi / 2,
+        math.pi / 4,
+        false,
+        _targetRing,
+      );
+    }
+
+    if (me.aim.x.abs() > 0.05) {
+      final aim = center + Offset(me.aim.x * aimMaxOffset, 0);
+      canvas.drawLine(center, aim, _aimLine);
+      canvas.drawCircle(aim, 5, _aimDot);
+    }
+  }
+
+  void _renderMe(Canvas canvas, DateTime now) {
+    final me = view.me;
+    if (me == null || !me.isActive) return;
+    // Мигание во время неуязвимости.
+    if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
+
+    final p = _o(view.extrapolate(me.position, me.velocity, now));
+    canvas.drawCircle(p, me.radius, _me);
+
+    final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
+    canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
   }
 }

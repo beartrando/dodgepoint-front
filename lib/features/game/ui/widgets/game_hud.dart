@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
+/// Верхняя панель: назад, число игроков на арене, жизни.
 class GameHud extends StatelessWidget {
-  final int level;
+  final int players;
   final int lives;
   final VoidCallback onBack;
 
   const GameHud({
     super.key,
-    required this.level,
+    required this.players,
     required this.lives,
     required this.onBack,
   });
@@ -34,7 +35,7 @@ class GameHud extends StatelessWidget {
                 onPressed: onBack,
               ),
               const SizedBox(width: 8),
-              Text(S.of(context).gameLevel(level), style: style),
+              Text(S.of(context).gamePlayers(players), style: style),
               const Spacer(),
               const Icon(Icons.favorite, color: GamePalette.pickup),
               const SizedBox(width: 6),

@@ -1,72 +1,177 @@
+import 'dart:async';
+
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:front/features/game/domain/game_session.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/infrastructure/battle_channel.dart';
+import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
+import 'package:front/features/game/presentation/intent_sender.dart';
 import 'package:front/features/game/ui/widgets/aim_slider.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/touch_button.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
+import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
-import 'package:front/infrastructure/feedback/events/feedback_event.dart';
 import 'package:front/infrastructure/feedback/events/lose_event.dart';
 import 'package:front/infrastructure/feedback/events/reject_move_event.dart';
-import 'package:front/infrastructure/feedback/events/win_event.dart';
+import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Local single-player game screen. All gameplay runs on the client.
-class GameScreen extends ConsumerStatefulWidget {
+/// Экран сетевой битвы. Подключается к streaming, подбирает битву через matchmaking,
+/// отображает снимки арены от сервера и отправляет намерения. Мир считается на сервере.
+class GameScreen extends ConsumerWidget {
   const GameScreen({super.key});
 
   @override
-  ConsumerState<GameScreen> createState() => _GameScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final channel = ref.watch(battleChannelProvider);
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: channel.when(
+        data: (channel) => _BattleArena(channel: channel),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(S.of(context).error(error), style: const TextStyle(color: Colors.white)),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).maybePop(),
+                child: Text(S.of(context).gameBackToLobby),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _GameScreenState extends ConsumerState<GameScreen> {
+class _BattleArena extends ConsumerStatefulWidget {
+  final BattleChannel channel;
+
+  const _BattleArena({required this.channel});
+
+  @override
+  ConsumerState<_BattleArena> createState() => _BattleArenaState();
+}
+
+class _BattleArenaState extends ConsumerState<_BattleArena> {
+  late final BattleView _view;
   late final GameControls _controls;
-  late final GameSession _session;
+  late final IntentSender _sender;
   late final DodgeGame _game;
   late final MusicController _music;
   final FocusNode _focusNode = FocusNode();
+  StreamSubscription<BattleState>? _subscription;
+
+  /// Битвы, снимки которых больше не показываются (после «Заново» сокет
+  /// может ещё получать прежнюю битву).
+  final Set<String> _abandoned = {};
+
+  int? _lastLives;
+
+  BattleChannel get _channel => widget.channel;
 
   @override
   void initState() {
     super.initState();
+    _view = BattleView(_channel.profileId);
     _controls = GameControls();
-    _session = GameSession()..onEvent = _onGameEvent;
-    _game = DodgeGame(session: _session, controls: _controls);
-    _music = ref.read(musicControllerProvider);
-    _music.play();
+    _sender = IntentSender(
+      controls: _controls,
+      canSend: () => _view.value?.isStarted == true && _view.me?.isActive == true,
+      send: (intent) {
+        final battle = _view.value;
+        if (battle != null) _channel.move(battle.id, intent);
+      },
+    )..start();
+    _game = DodgeGame(view: _view);
+    _music = ref.read(musicControllerProvider)..play();
+
+    _subscription = _channel.messages.listen(_onBattle);
+    _channel.onConnectionLost = _onConnectionLost;
+    _channel.init();
   }
 
   @override
   void dispose() {
-    _session.onEvent = null;
+    _leaveCurrent();
+    _sender.stop();
+    _subscription?.cancel();
+    _channel.onConnectionLost = null;
     _music.stop();
-    _game.hud.dispose();
+    _view.dispose();
     _focusNode.dispose();
     super.dispose();
   }
 
-  void _onGameEvent(GameEvent event) {
-    final FeedbackEvent? feedback = switch (event) {
-      GameEvent.playerHit => const RejectMoveEvent(),
-      GameEvent.levelStarted when _session.level > 1 => const WinEvent(),
-      GameEvent.gameOver => const LoseEvent(),
-      _ => null,
-    };
-    if (feedback != null) {
-      ref.read(eventFeedbackServiceProvider).execute(feedback);
+  void _onBattle(BattleState battle) {
+    if (_abandoned.contains(battle.id)) return;
+
+    final current = _view.value;
+    if (current != null && current.id != battle.id && current.isStarted && !current.isTerminal) {
+      // Пришла другая битва, пока идёт текущая — показываем текущую.
+      if (_view.me?.isActive == true) return;
+    }
+
+    _view.value = battle;
+    _feedback(battle);
+  }
+
+  void _feedback(BattleState battle) {
+    final me = battle.participant(_channel.profileId);
+    final lives = me?.lives;
+    final feedback = ref.read(eventFeedbackServiceProvider);
+
+    if (lives != null && _lastLives != null && lives < _lastLives!) {
+      feedback.execute(me!.isActive ? const RejectMoveEvent() : const LoseEvent());
+    }
+    _lastLives = lives;
+  }
+
+  void _onConnectionLost() {
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final text = S.of(context).connectionLost;
+    Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// Явный выход из идущей битвы: место освобождается для добора.
+  void _leaveCurrent() {
+    final battle = _view.value;
+    if (battle != null && !battle.isTerminal && _view.me?.isActive != false) {
+      _channel.leave(battle.id);
     }
   }
 
-  // Keyboard is a convenience for desktop browsers:
-  // WASD — move, ↑/↓ — switch target, ←/→ — shot offset, Space — fire.
+  void _restart() {
+    final battle = _view.value;
+    if (battle != null) {
+      _leaveCurrent();
+      _abandoned.add(battle.id);
+    }
+    _controls.reset();
+    _lastLives = null;
+    _view.value = null;
+    _channel.init();
+    _focusNode.requestFocus();
+  }
+
+  void _exit() => Navigator.of(context).maybePop();
+
+  // Клавиатура для десктопа: WASD — движение, ↑/↓ — смена цели, ←/→ — смещение выстрела, Space — выстрел.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
     double axis(LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
@@ -76,10 +181,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       axis(LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD),
       axis(LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyS),
     ).clampLength(1);
-    _controls.keyboardAim = axis(
-      LogicalKeyboardKey.arrowLeft,
-      LogicalKeyboardKey.arrowRight,
-    );
+    _controls.keyboardAim = axis(LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight);
 
     if (event is KeyDownEvent) {
       if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
@@ -93,48 +195,56 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     return KeyEventResult.handled;
   }
 
-  void _restart() {
-    _game.restart();
-    _focusNode.requestFocus();
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: Focus(
-        focusNode: _focusNode,
-        autofocus: true,
-        onKeyEvent: _onKey,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            GameWidget(game: _game),
-            ValueListenableBuilder<GameHudState>(
-              valueListenable: _game.hud,
-              builder: (context, hud, _) {
-                if (hud.isGameOver) {
-                  return GameOverPanel(
-                    level: hud.level,
-                    onRestart: _restart,
-                    onExit: () => Navigator.of(context).maybePop(),
-                  );
-                }
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    _buildControls(),
-                    GameHud(
-                      level: hud.level,
-                      lives: hud.lives,
-                      onBack: () => Navigator.of(context).maybePop(),
-                    ),
-                  ],
+    final s = S.of(context);
+
+    return Focus(
+      focusNode: _focusNode,
+      autofocus: true,
+      onKeyEvent: _onKey,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          GameWidget(game: _game),
+          ValueListenableBuilder<BattleState?>(
+            valueListenable: _view,
+            builder: (context, battle, _) {
+              if (battle == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (battle.status == BattleStatus.cancelled || battle.status == BattleStatus.timeout) {
+                return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);
+              }
+
+              if (!battle.isStarted && !battle.isTerminal) {
+                return WaitingPanel(
+                  key: ValueKey(battle.id),
+                  onConnectBot: () => _channel.connectBot(battle.id),
+                  onExit: _exit,
                 );
-              },
-            ),
-          ],
-        ),
+              }
+
+              final me = _view.me;
+              if (battle.isTerminal || me == null || !me.isActive) {
+                return GameOverPanel(
+                  title: me?.state == ParticipantState.eliminated ? s.gameEliminated : s.gameOver,
+                  onRestart: _restart,
+                  onExit: _exit,
+                );
+              }
+
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  _buildControls(),
+                  GameHud(players: battle.activeCount, lives: me.lives, onBack: _exit),
+                ],
+              );
+            },
+          ),
+        ],
       ),
     );
   }
@@ -144,10 +254,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final zoneHeight = constraints.maxHeight * 0.55;
-          final sliderWidth = (constraints.maxWidth / 2 - 32).clamp(
-            120.0,
-            280.0,
-          );
+          final sliderWidth = (constraints.maxWidth / 2 - 32).clamp(120.0, 280.0);
           return Stack(
             children: [
               Positioned(
@@ -155,11 +262,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 bottom: 0,
                 width: constraints.maxWidth / 2,
                 height: zoneHeight,
-                child: VirtualJoystick(
-                  onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy),
-                ),
+                child: VirtualJoystick(onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy)),
               ),
-              // Right side: shot-offset slider, target switch ↑/↓, fire.
+              // Справа: ползунок смещения выстрела, смена цели ↑/↓, выстрел.
               Positioned(
                 right: 16,
                 bottom: 16,

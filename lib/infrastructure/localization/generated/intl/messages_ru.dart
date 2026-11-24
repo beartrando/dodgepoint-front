@@ -24,21 +24,19 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(error) => "Ошибка: ${error}";
 
-  static String m2(level) => "Уровень ${level}";
+  static String m2(count) => "Игроков: ${count}";
 
-  static String m3(level) => "Достигнутый уровень: ${level}";
+  static String m3(experience) => "Опыт: ${experience}";
 
-  static String m4(experience) => "Опыт: ${experience}";
+  static String m4(id) => "ID: ${id}";
 
-  static String m5(id) => "ID: ${id}";
+  static String m5(level) => "Уровень: ${level}";
 
-  static String m6(level) => "Уровень: ${level}";
+  static String m6(nickname) => "Никнейм: ${nickname}";
 
-  static String m7(nickname) => "Никнейм: ${nickname}";
+  static String m7(rating) => "Рейтинг: ${rating}";
 
-  static String m8(rating) => "Рейтинг: ${rating}";
-
-  static String m9(seconds) => "(${seconds} с)";
+  static String m8(seconds) => "(${seconds} с)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -67,9 +65,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("Эффекты"),
     "error": m1,
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("В лобби"),
-    "gameLevel": m2,
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("Вы выбыли"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
-    "gameReachedLevel": m3,
+    "gamePlayers": m2,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Заново"),
     "loading": MessageLookupByLibrary.simpleMessage("Загрузка..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
@@ -81,12 +79,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m4,
-    "profileId": m5,
-    "profileLevel": m6,
-    "profileNickname": m7,
-    "profileRating": m8,
-    "secondsRemaining": m9,
+    "profileExperience": m3,
+    "profileId": m4,
+    "profileLevel": m5,
+    "profileNickname": m6,
+    "profileRating": m7,
+    "secondsRemaining": m8,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "versus": MessageLookupByLibrary.simpleMessage("против"),

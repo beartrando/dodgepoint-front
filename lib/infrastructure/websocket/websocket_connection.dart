@@ -181,18 +181,26 @@ abstract class WebsocketConnection<T> {
     }
   }
 
+  /// Завершается, когда рукопожатие WebSocket прошло (или с ошибкой подключения).
+  late final Future<void> ready;
+
   WebsocketConnection(this.config, this.accessToken) {
-    connect();
+    ready = connect();
+    // Ошибка подключения обрабатывается тем, кто ждёт [ready]; здесь — только
+    // чтобы она не считалась необработанной.
+    ready.catchError((Object _) {});
   }
 
   Stream<T> get messages => _controller.stream;
 
-  void send(T message) {
+  /// Отправить бинарное сообщение. Возвращает false, если соединения нет.
+  bool sendBytes(List<int> bytes) {
     if (!_connected || _closing) {
-      throw StateError('Cannot send: WebSocket is not connected');
+      return false;
     }
 
-    _channel!.sink.add(message);
+    _channel!.sink.add(bytes);
+    return true;
   }
 
   void ping() {

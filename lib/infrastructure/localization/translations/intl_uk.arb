@@ -3,9 +3,9 @@
   "appTitle": "Хрестики-нулики", "play": "Грати", "settings": "Налаштування", "sound": "Звук", "effects": "Ефекти", "vibration": "Вібрація", "profile": "Профіль",
   "profileId": "ID: {id}", "profileNickname": "Нікнейм: {nickname}", "profileLevel": "Рівень: {level}", "profileRating": "Рейтинг: {rating}", "profileExperience": "Досвід: {experience}",
   "loading": "Завантаження...", "error": "Помилка: {error}", "connectionLost": "З'єднання із сервером втрачено", "battleTitle": "Матч: Хрестики-нулики", "matchFinished": "Матч завершено", "cancelled": "Скасовано", "draw": "Нічия", "youWon": "Ви перемогли!", "youLost": "Ви програли!", "playAgain": "Зіграти ще", "backToMenu": "Вийти в меню", "close": "Закрити", "waitingForRival": "Очікування суперника...", "aiWillConnectIn": "ШІ підключиться через {seconds} с", "connectAiNow": "Підключити ШІ зараз", "cancelAiConnection": "Скасувати підключення ШІ", "playWithAi": "Грати з ШІ", "versus": "проти", "winner": "Переможець:", "battleCancelled": "Матч скасовано", "battleReadyWait": "Матч готовий, зачекайте мить.", "yourTurn": "Ваш хід", "notYourTurn": "Хід суперника", "secondsRemaining": "({seconds} с)", "localeLoadingError": "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
-  "gameLevel": "Рівень {level}",
+  "gamePlayers": "Гравців: {count}",
   "gameOver": "Гру закінчено",
-  "gameReachedLevel": "Досягнутий рівень: {level}",
+  "gameEliminated": "Ви вибули",
   "gameRestart": "Знову",
   "gameBackToLobby": "До лобі"
 }

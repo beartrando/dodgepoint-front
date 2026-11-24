@@ -1,8 +1,9 @@
-import 'package:front/features/game/domain/game_session.dart';
+import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Mutable input state written by the on-screen controls (and keyboard) and
-/// read by the game loop every frame.
+/// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
+/// Непрерывная часть (движение, прицел) берётся как есть, дискретные действия
+/// (смена цели, выстрел) копятся и уходят по одному на намерение.
 class GameControls {
   Vec2 _leftStick = Vec2.zero;
   double _aimSlider = 0;
@@ -12,39 +13,49 @@ class GameControls {
   int _pendingTargetSteps = 0;
   int _pendingFire = 0;
 
+  /// Вызывается при дискретном действии — чтобы отправить его без ожидания тика.
+  void Function()? onAction;
+
   set leftStick(Vec2 v) => _leftStick = v;
 
-  /// Lateral shot offset from the on-screen slider, -1..1.
+  /// Боковое смещение выстрела с экранного ползунка, -1..1.
   set aimSlider(double v) => _aimSlider = v;
 
   set keyboardMove(Vec2 v) => _keyboardMove = v;
 
   set keyboardAim(double v) => _keyboardAim = v;
 
-  /// +1 — next, farther target; -1 — previous, nearer target.
-  void requestTargetStep(int direction) => _pendingTargetSteps += direction;
-
-  void requestFire() => _pendingFire++;
-
-  GameInput get input {
-    final aim = _aimSlider != 0 ? _aimSlider : _keyboardAim;
-    return GameInput(
-      move: (_leftStick + _keyboardMove).clampLength(1),
-      aimX: aim,
-    );
+  /// +1 — следующая, более дальняя цель; -1 — предыдущая, более близкая.
+  void requestTargetStep(int direction) {
+    _pendingTargetSteps += direction;
+    onAction?.call();
   }
 
-  /// Applies queued discrete commands to [session].
-  void flushCommands(GameSession session) {
-    while (_pendingTargetSteps != 0) {
-      final step = _pendingTargetSteps.sign;
-      session.switchTarget(step);
-      _pendingTargetSteps -= step;
+  void requestFire() {
+    _pendingFire++;
+    onAction?.call();
+  }
+
+  /// Намерение на ближайший срок; забирает одно накопленное дискретное действие.
+  BattleIntent takeIntent() {
+    var switchTarget = TargetSwitch.none;
+    if (_pendingTargetSteps > 0) {
+      switchTarget = TargetSwitch.next;
+      _pendingTargetSteps--;
+    } else if (_pendingTargetSteps < 0) {
+      switchTarget = TargetSwitch.prev;
+      _pendingTargetSteps++;
     }
-    while (_pendingFire > 0) {
-      session.fireButton();
-      _pendingFire--;
-    }
+
+    final fire = _pendingFire > 0;
+    if (fire) _pendingFire--;
+
+    return BattleIntent(
+      move: (_leftStick + _keyboardMove).clampLength(1),
+      aimX: _aimSlider != 0 ? _aimSlider : _keyboardAim,
+      switchTarget: switchTarget,
+      fire: fire,
+    );
   }
 
   void reset() {

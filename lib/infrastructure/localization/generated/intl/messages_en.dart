@@ -24,21 +24,19 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(error) => "Error: ${error}";
 
-  static String m2(level) => "Level ${level}";
+  static String m2(count) => "Players: ${count}";
 
-  static String m3(level) => "Reached level: ${level}";
+  static String m3(experience) => "Experience: ${experience}";
 
-  static String m4(experience) => "Experience: ${experience}";
+  static String m4(id) => "ID: ${id}";
 
-  static String m5(id) => "ID: ${id}";
+  static String m5(level) => "Level: ${level}";
 
-  static String m6(level) => "Level: ${level}";
+  static String m6(nickname) => "Nickname: ${nickname}";
 
-  static String m7(nickname) => "Nickname: ${nickname}";
+  static String m7(rating) => "Rating: ${rating}";
 
-  static String m8(rating) => "Rating: ${rating}";
-
-  static String m9(seconds) => "(${seconds} s)";
+  static String m8(seconds) => "(${seconds} s)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -63,9 +61,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("Effects"),
     "error": m1,
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Back to lobby"),
-    "gameLevel": m2,
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("You are out"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
-    "gameReachedLevel": m3,
+    "gamePlayers": m2,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
@@ -77,12 +75,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
-    "profileExperience": m4,
-    "profileId": m5,
-    "profileLevel": m6,
-    "profileNickname": m7,
-    "profileRating": m8,
-    "secondsRemaining": m9,
+    "profileExperience": m3,
+    "profileId": m4,
+    "profileLevel": m5,
+    "profileNickname": m6,
+    "profileRating": m7,
+    "secondsRemaining": m8,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
