@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="org.beartrando.tictactoe">
+          package="org.beartrando.dodgepoint">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-            android:label="Tic-tac-toe"
+            android:label="Dodgepoint"
             android:name="${applicationName}"
             android:icon="@mipmap/ic_launcher">
         <activity

@@ -22,23 +22,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(seconds) => "ИИ подключится через ${seconds} с";
 
-  static String m1(error) =>
-      "Произошла ошибка. Перезапустите приложение и попробуйте ещё раз.";
+  static String m1(error) => "Ошибка: ${error}";
 
-  static String m2(experience) => "Опыт: ${experience}";
+  static String m2(level) => "Уровень ${level}";
 
-  static String m3(id) => "ID: ${id}";
+  static String m3(level) => "Достигнутый уровень: ${level}";
 
-  static String m4(level) => "Уровень: ${level}";
+  static String m4(experience) => "Опыт: ${experience}";
 
-  static String m5(nickname) => "Никнейм: ${nickname}";
+  static String m5(id) => "ID: ${id}";
 
-  static String m6(rating) => "Рейтинг: ${rating}";
+  static String m6(level) => "Уровень: ${level}";
 
-  static String m7(seconds) => "(${seconds} с)";
+  static String m7(nickname) => "Никнейм: ${nickname}";
+
+  static String m8(rating) => "Рейтинг: ${rating}";
+
+  static String m9(seconds) => "(${seconds} с)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aiWillConnectIn": m0,
     "appTitle": MessageLookupByLibrary.simpleMessage("Крестики-нолики"),
@@ -64,6 +66,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "draw": MessageLookupByLibrary.simpleMessage("Ничья"),
     "effects": MessageLookupByLibrary.simpleMessage("Эффекты"),
     "error": m1,
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("В лобби"),
+    "gameLevel": m2,
+    "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
+    "gameReachedLevel": m3,
+    "gameRestart": MessageLookupByLibrary.simpleMessage("Заново"),
     "loading": MessageLookupByLibrary.simpleMessage("Загрузка..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
@@ -74,12 +81,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m2,
-    "profileId": m3,
-    "profileLevel": m4,
-    "profileNickname": m5,
-    "profileRating": m6,
-    "secondsRemaining": m7,
+    "profileExperience": m4,
+    "profileId": m5,
+    "profileLevel": m6,
+    "profileNickname": m7,
+    "profileRating": m8,
+    "secondsRemaining": m9,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "versus": MessageLookupByLibrary.simpleMessage("против"),

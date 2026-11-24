@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -324,6 +323,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Level {level}`
+  String gameLevel(Object level) {
+    return Intl.message(
+      'Level $level',
+      name: 'gameLevel',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `Game over`
+  String get gameOver {
+    return Intl.message('Game over', name: 'gameOver', desc: '', args: []);
+  }
+
+  /// `Reached level: {level}`
+  String gameReachedLevel(Object level) {
+    return Intl.message(
+      'Reached level: $level',
+      name: 'gameReachedLevel',
+      desc: '',
+      args: [level],
+    );
+  }
+
+  /// `Play again`
+  String get gameRestart {
+    return Intl.message('Play again', name: 'gameRestart', desc: '', args: []);
+  }
+
+  /// `Back to lobby`
+  String get gameBackToLobby {
+    return Intl.message(
+      'Back to lobby',
+      name: 'gameBackToLobby',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -339,10 +378,8 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
 
   @override
   bool isSupported(Locale locale) => _isSupported(locale);
-
   @override
   Future<S> load(Locale locale) => S.load(locale);
-
   @override
   bool shouldReload(AppLocalizationDelegate old) => false;
 

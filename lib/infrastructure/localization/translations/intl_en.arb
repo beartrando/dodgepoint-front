@@ -44,5 +44,12 @@
   "notYourTurn": "Not your turn",
   "secondsRemaining": "({seconds} s)",
   "@secondsRemaining": { "placeholders": { "seconds": {} } },
-  "localeLoadingError": "Failed to load locale. Please try again later."
+  "localeLoadingError": "Failed to load locale. Please try again later.",
+  "gameLevel": "Level {level}",
+  "@gameLevel": { "placeholders": { "level": {} } },
+  "gameOver": "Game over",
+  "gameReachedLevel": "Reached level: {level}",
+  "@gameReachedLevel": { "placeholders": { "level": {} } },
+  "gameRestart": "Play again",
+  "gameBackToLobby": "Back to lobby"
 }

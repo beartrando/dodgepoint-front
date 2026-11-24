@@ -2,5 +2,10 @@
   "@@locale": "ru",
   "appTitle": "Крестики-нолики", "play": "Играть", "settings": "Настройки", "sound": "Звук", "effects": "Эффекты", "vibration": "Вибрация", "profile": "Профиль",
   "profileId": "ID: {id}", "profileNickname": "Никнейм: {nickname}", "profileLevel": "Уровень: {level}", "profileRating": "Рейтинг: {rating}", "profileExperience": "Опыт: {experience}",
-  "loading": "Загрузка...", "error": "Ошибка: {error}", "connectionLost": "Соединение с сервером потеряно", "battleTitle": "Матч: Крестики-нолики", "matchFinished": "Матч завершён", "cancelled": "Отменено", "draw": "Ничья", "youWon": "Вы победили!", "youLost": "Вы проиграли!", "playAgain": "Играть ещё", "backToMenu": "Выйти в меню", "close": "Закрыть", "waitingForRival": "Ожидание соперника...", "aiWillConnectIn": "ИИ подключится через {seconds} с", "connectAiNow": "Подключить ИИ сейчас", "cancelAiConnection": "Отменить подключение ИИ", "playWithAi": "Играть с ИИ", "versus": "против", "winner": "Победитель:", "battleCancelled": "Матч отменён", "battleReadyWait": "Матч готов, подождите секунду.", "yourTurn": "Ваш ход", "notYourTurn": "Ход соперника", "secondsRemaining": "({seconds} с)", "localeLoadingError": "Не удалось загрузить язык. Попробуйте ещё раз позже."
+  "loading": "Загрузка...", "error": "Ошибка: {error}", "connectionLost": "Соединение с сервером потеряно", "battleTitle": "Матч: Крестики-нолики", "matchFinished": "Матч завершён", "cancelled": "Отменено", "draw": "Ничья", "youWon": "Вы победили!", "youLost": "Вы проиграли!", "playAgain": "Играть ещё", "backToMenu": "Выйти в меню", "close": "Закрыть", "waitingForRival": "Ожидание соперника...", "aiWillConnectIn": "ИИ подключится через {seconds} с", "connectAiNow": "Подключить ИИ сейчас", "cancelAiConnection": "Отменить подключение ИИ", "playWithAi": "Играть с ИИ", "versus": "против", "winner": "Победитель:", "battleCancelled": "Матч отменён", "battleReadyWait": "Матч готов, подождите секунду.", "yourTurn": "Ваш ход", "notYourTurn": "Ход соперника", "secondsRemaining": "({seconds} с)", "localeLoadingError": "Не удалось загрузить язык. Попробуйте ещё раз позже.",
+  "gameLevel": "Уровень {level}",
+  "gameOver": "Игра окончена",
+  "gameReachedLevel": "Достигнутый уровень: {level}",
+  "gameRestart": "Заново",
+  "gameBackToLobby": "В лобби"
 }

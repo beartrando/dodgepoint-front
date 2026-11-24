@@ -19,7 +19,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "org.beartrando.tictactoe"
+    namespace = "org.beartrando.dodgepoint"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.beartrando.tictactoe"
+        applicationId = "org.beartrando.dodgepoint"
 
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

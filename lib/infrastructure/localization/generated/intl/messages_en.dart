@@ -22,23 +22,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(seconds) => "AI will connect in ${seconds} s";
 
-  static String m1(error) =>
-      "An error occurred. Restart the app and try again.";
+  static String m1(error) => "Error: ${error}";
 
-  static String m2(experience) => "Experience: ${experience}";
+  static String m2(level) => "Level ${level}";
 
-  static String m3(id) => "ID: ${id}";
+  static String m3(level) => "Reached level: ${level}";
 
-  static String m4(level) => "Level: ${level}";
+  static String m4(experience) => "Experience: ${experience}";
 
-  static String m5(nickname) => "Nickname: ${nickname}";
+  static String m5(id) => "ID: ${id}";
 
-  static String m6(rating) => "Rating: ${rating}";
+  static String m6(level) => "Level: ${level}";
 
-  static String m7(seconds) => "(${seconds} s)";
+  static String m7(nickname) => "Nickname: ${nickname}";
+
+  static String m8(rating) => "Rating: ${rating}";
+
+  static String m9(seconds) => "(${seconds} s)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
-
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aiWillConnectIn": m0,
     "appTitle": MessageLookupByLibrary.simpleMessage("Tic Tac Toe"),
@@ -60,6 +62,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "draw": MessageLookupByLibrary.simpleMessage("Draw"),
     "effects": MessageLookupByLibrary.simpleMessage("Effects"),
     "error": m1,
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Back to lobby"),
+    "gameLevel": m2,
+    "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
+    "gameReachedLevel": m3,
+    "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Failed to load locale. Please try again later.",
@@ -70,12 +77,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
-    "profileExperience": m2,
-    "profileId": m3,
-    "profileLevel": m4,
-    "profileNickname": m5,
-    "profileRating": m6,
-    "secondsRemaining": m7,
+    "profileExperience": m4,
+    "profileId": m5,
+    "profileLevel": m6,
+    "profileNickname": m7,
+    "profileRating": m8,
+    "secondsRemaining": m9,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),

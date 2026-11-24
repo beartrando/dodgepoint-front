@@ -162,7 +162,7 @@ jobs:
       - name: Checkout proto repository
         uses: actions/checkout@v4
         with:
-          repository: beartrando/tic-tac-toe-proto
+          repository: beartrando/dodgepoint-proto
           ref: ${{ github.ref_name }}
           path: infra/proto
           token: ${{ secrets.GH_PAT }}
@@ -198,7 +198,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: google-play.json
-          packageName: org.beartrando.tictactoe
+          packageName: org.beartrando.dodgepoint
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: internal
           whatsNewDirectory: ./release-notes
@@ -208,7 +208,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-          packageName: org.beartrando.tictactoe
+          packageName: org.beartrando.dodgepoint
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: production
           whatsNewDirectory: ./release-notes
