@@ -65,6 +65,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
     "gamePlayers": m2,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
+    "gameViewNorthUp": MessageLookupByLibrary.simpleMessage("View: north up"),
+    "gameViewRotating": MessageLookupByLibrary.simpleMessage("View: target up"),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Failed to load locale. Please try again later.",

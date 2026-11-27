@@ -102,7 +102,11 @@ class EntitiesComponent extends Component {
     }
 
     if (me.aim.x.abs() > 0.05) {
-      final aim = center + Offset(me.aim.x * aimMaxOffset, 0);
+      // Сдвиг прицела — перпендикулярно линии «я → цель» (так считает сервер);
+      // при цели вверху экрана это «влево/вправо».
+      final dir = (target.position - me.position).normalized();
+      final right = dir == Vec2.zero ? const Vec2(1, 0) : Vec2(-dir.y, dir.x);
+      final aim = center + _o(right * (me.aim.x * aimMaxOffset));
       canvas.drawLine(center, aim, _aimLine);
       canvas.drawCircle(aim, 5, _aimDot);
     }

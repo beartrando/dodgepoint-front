@@ -1,10 +1,15 @@
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/presentation/camera_rotation.dart';
 
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 /// Непрерывная часть (движение, прицел) берётся как есть, дискретные действия
 /// (смена цели, выстрел) копятся и уходят по одному на намерение.
+/// Движение задаётся относительно экрана и переводится в мировое по углу камеры.
 class GameControls {
+  /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
+  double Function() cameraAngle = () => 0;
+
   Vec2 _leftStick = Vec2.zero;
   double _aimSlider = 0;
   Vec2 _keyboardMove = Vec2.zero;
@@ -51,7 +56,7 @@ class GameControls {
     if (fire) _pendingFire--;
 
     return BattleIntent(
-      move: (_leftStick + _keyboardMove).clampLength(1),
+      move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
       aimX: _aimSlider != 0 ? _aimSlider : _keyboardAim,
       switchTarget: switchTarget,
       fire: fire,

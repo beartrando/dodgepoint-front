@@ -48,7 +48,7 @@
   "gamePlayers": "Players: {count}",
   "@gameLevel": { "placeholders": { "level": {} } },
   "gameOver": "Game over",
-  "gameEliminated": "You are out",
+  "gameEliminated": "You are out", "gameViewNorthUp": "View: north up", "gameViewRotating": "View: target up",
   "@gameReachedLevel": { "placeholders": { "level": {} } },
   "gameRestart": "Play again",
   "gameBackToLobby": "Back to lobby"

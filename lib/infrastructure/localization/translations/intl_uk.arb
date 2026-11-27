@@ -5,7 +5,7 @@
   "loading": "Завантаження...", "error": "Помилка: {error}", "connectionLost": "З'єднання із сервером втрачено", "battleTitle": "Матч: Хрестики-нулики", "matchFinished": "Матч завершено", "cancelled": "Скасовано", "draw": "Нічия", "youWon": "Ви перемогли!", "youLost": "Ви програли!", "playAgain": "Зіграти ще", "backToMenu": "Вийти в меню", "close": "Закрити", "waitingForRival": "Очікування суперника...", "aiWillConnectIn": "ШІ підключиться через {seconds} с", "connectAiNow": "Підключити ШІ зараз", "cancelAiConnection": "Скасувати підключення ШІ", "playWithAi": "Грати з ШІ", "versus": "проти", "winner": "Переможець:", "battleCancelled": "Матч скасовано", "battleReadyWait": "Матч готовий, зачекайте мить.", "yourTurn": "Ваш хід", "notYourTurn": "Хід суперника", "secondsRemaining": "({seconds} с)", "localeLoadingError": "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
   "gamePlayers": "Гравців: {count}",
   "gameOver": "Гру закінчено",
-  "gameEliminated": "Ви вибули",
+  "gameEliminated": "Ви вибули", "gameViewNorthUp": "Вигляд: північ угорі", "gameViewRotating": "Вигляд: ціль угорі",
   "gameRestart": "Знову",
   "gameBackToLobby": "До лобі"
 }

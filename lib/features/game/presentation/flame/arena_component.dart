@@ -1,10 +1,12 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
-/// Пол, сетка и стены арены в мировых координатах; размер — из снимка битвы.
+/// Пол, сетка и стена круглой арены в мировых координатах. Арена — круг,
+/// вписанный в mapWidth × mapHeight из снимка (так её считает сервер).
 class ArenaComponent extends Component {
   final BattleView view;
   final double gridStep;
@@ -27,14 +29,23 @@ class ArenaComponent extends Component {
 
     final w = state.mapWidth;
     final h = state.mapHeight;
-    final rect = Rect.fromLTWH(0, 0, w, h);
-    canvas.drawRect(rect, _floorPaint);
+    final center = Offset(w / 2, h / 2);
+    final radius = math.min(w, h) / 2;
+    final circle = Rect.fromCircle(center: center, radius: radius);
+
+    canvas.drawCircle(center, radius, _floorPaint);
+
+    // Сетка — только внутри круга: по ней видно движение и поворот мира.
+    canvas.save();
+    canvas.clipPath(Path()..addOval(circle));
     for (double v = gridStep; v < w; v += gridStep) {
       canvas.drawLine(Offset(v, 0), Offset(v, h), _gridPaint);
     }
     for (double v = gridStep; v < h; v += gridStep) {
       canvas.drawLine(Offset(0, v), Offset(w, v), _gridPaint);
     }
-    canvas.drawRect(rect, _wallPaint);
+    canvas.restore();
+
+    canvas.drawCircle(center, radius, _wallPaint);
   }
 }

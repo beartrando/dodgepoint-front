@@ -3,12 +3,16 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
+import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
 /// Стрелка у края экрана в сторону выбранной цели, когда она вне видимой области.
+/// Учитывает поворот камеры и то, что игрок стоит не в центре экрана.
 class OffscreenTargetIndicator extends Component {
   final BattleView view;
   final double Function() zoom;
+  final double Function() angle;
+  final Anchor Function() anchor;
   final Vector2 Function() viewportSize;
 
   static const double _edgeInset = 28;
@@ -17,6 +21,8 @@ class OffscreenTargetIndicator extends Component {
   OffscreenTargetIndicator({
     required this.view,
     required this.zoom,
+    required this.angle,
+    required this.anchor,
     required this.viewportSize,
   });
 
@@ -28,23 +34,29 @@ class OffscreenTargetIndicator extends Component {
     final me = view.me;
     if (target == null || me == null || !target.isActive) return;
 
+    final now = DateTime.now();
     final size = viewportSize();
-    final half = Offset(size.x / 2, size.y / 2);
-    final rel = target.position - me.position;
-    final screen = half + Offset(rel.x, rel.y) * zoom();
+    final origin = Offset(size.x * anchor().x, size.y * anchor().y);
+    final rel = CameraRotation.worldToScreen(
+      view.extrapolate(target.position, target.velocity, now) - view.extrapolate(me.position, me.velocity, now),
+      angle(),
+    );
+    final dir = Offset(rel.x, rel.y) * zoom();
+    final screen = origin + dir;
     final r = target.radius * zoom();
 
     final visible = screen.dx >= -r && screen.dy >= -r && screen.dx <= size.x + r && screen.dy <= size.y + r;
-    if (visible) return;
+    if (visible || dir.distanceSquared < 1e-9) return;
 
-    final dir = screen - half;
-    final hx = half.dx - _edgeInset;
-    final hy = half.dy - _edgeInset;
-    final scale = math.min(
-      dir.dx.abs() < 1e-6 ? double.infinity : hx / dir.dx.abs(),
-      dir.dy.abs() < 1e-6 ? double.infinity : hy / dir.dy.abs(),
-    );
-    final pos = half + dir * scale;
+    // Луч от игрока до пересечения с рамкой, отступающей от краёв на _edgeInset.
+    double limit(double from, double d, double max) {
+      if (d.abs() < 1e-6) return double.infinity;
+      final edge = d > 0 ? max - _edgeInset : _edgeInset;
+      return math.max(0, (edge - from) / d);
+    }
+
+    final scale = math.min(limit(origin.dx, dir.dx, size.x), limit(origin.dy, dir.dy, size.y));
+    final pos = origin + dir * scale;
 
     canvas.save();
     canvas.translate(pos.dx, pos.dy);

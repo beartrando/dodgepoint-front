@@ -1,5 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
 
 class AppMusicController implements MusicController {
   final AudioPlayer _player;
@@ -20,9 +23,15 @@ class AppMusicController implements MusicController {
   Future<void> play() async {
     if (!_enabled) return;
 
-    await _player.setReleaseMode(_loop ? ReleaseMode.loop : ReleaseMode.stop);
+    try {
+      await _player.setReleaseMode(_loop ? ReleaseMode.loop : ReleaseMode.stop);
 
-    await _player.play(AssetSource(_asset), volume: 1.0);
+      await _player.play(AssetSource(_asset), volume: 1.0);
+    } catch (error) {
+      // В браузере play() отменяется (AbortError), если stop вызван до старта
+      // воспроизведения — например, экран закрыли сразу после открытия.
+      _logger.d('Music playback interrupted: $_asset', error: error);
+    }
   }
 
   Future<void> stop() => _player.stop();

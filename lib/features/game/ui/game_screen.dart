@@ -18,6 +18,7 @@ import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/touch_button.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
+import 'package:front/features/setting/application/setting_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
@@ -96,7 +97,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
         if (battle != null) _channel.move(battle.id, intent);
       },
     )..start();
-    _game = DodgeGame(view: _view);
+    _game = DodgeGame(view: _view, rotating: ref.read(settingProvider).rotatingView.value);
+    _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
     _subscription = _channel.messages.listen(_onBattle);
@@ -201,6 +203,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
 
   @override
   Widget build(BuildContext context) {
+    final rotatingView = ref.watch(settingProvider.select((s) => s.rotatingView.value));
+    _game.rotating = rotatingView;
     final s = S.of(context);
 
     return Focus(
@@ -243,7 +247,13 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
                 fit: StackFit.expand,
                 children: [
                   _buildControls(),
-                  GameHud(players: battle.activeCount, lives: me.lives, onBack: _exit),
+                  GameHud(
+                    players: battle.activeCount,
+                    lives: me.lives,
+                    onBack: _exit,
+                    rotatingView: rotatingView,
+                    onToggleView: () => ref.read(settingProvider.notifier).setRotatingView(!rotatingView),
+                  ),
                 ],
               );
             },
