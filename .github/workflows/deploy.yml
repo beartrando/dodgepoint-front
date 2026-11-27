@@ -184,6 +184,32 @@ jobs:
           ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
           EOF
 
+      # r0adkll/upload-google-play читает только файлы whatsnew-<LOCALE>
+      # непосредственно в whatsNewDirectory — готовим их из release-notes/<locale>/default.txt
+      - name: Prepare release notes
+        run: |
+          mkdir -p whatsnew
+          for dir in release-notes/*/; do
+            locale=$(basename "$dir")
+            cp "$dir/default.txt" "whatsnew/whatsnew-$locale"
+          done
+          ls -la whatsnew
+
+      - name: Checkout play-publish (verify-CLI Google Play)
+        uses: actions/checkout@v4
+        with:
+          repository: beartrando/dodgepoint-infra
+          ref: ${{ github.ref_name }}
+          path: play-publish-src
+          sparse-checkout: tools/play-publish
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Build play-publish
+        working-directory: play-publish-src/tools/play-publish
+        run: |
+          npm install
+          npm run build
+
       - name: Build appbundle
         run: |
           flutter build appbundle \
@@ -201,14 +227,28 @@ jobs:
           packageName: org.beartrando.dodgepoint
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: internal
-          whatsNewDirectory: ./release-notes
+          whatsNewDirectory: ./whatsnew
+
+      - name: Verify release accepted (internal)
+        if: github.ref_name != 'prod'
+        working-directory: play-publish-src/tools/play-publish
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+        run: node dist/index.js release-wait --track internal --timeout 600 --interval 20
 
       - name: Upload to Google Play (production)
         if: github.ref_name == 'prod'
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJson: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          serviceAccountJson: google-play.json
           packageName: org.beartrando.dodgepoint
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: production
-          whatsNewDirectory: ./release-notes
+          whatsNewDirectory: ./whatsnew
+
+      - name: Verify release accepted (production)
+        if: github.ref_name == 'prod'
+        working-directory: play-publish-src/tools/play-publish
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+        run: node dist/index.js release-wait --track production --timeout 600 --interval 20

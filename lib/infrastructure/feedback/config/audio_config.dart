@@ -1,5 +1,5 @@
 class AudioConfig {
-  static const String backgroundMusicDefault = 'audio/music/background.mp3';
+  static const String backgroundMusicDefault = 'audio/music/battle.mp3';
   static const String moveDefault = 'audio/effects/move.wav';
   static const String winDefault = 'audio/effects/win.wav';
   static const String loseDefault = 'audio/effects/lose.wav';

@@ -160,6 +160,7 @@ abstract class WebsocketConnection<T> {
           );
 
           if (!_closing) {
+            connectionLost();
             onConnectionLost?.call();
           }
         },
@@ -206,6 +207,9 @@ abstract class WebsocketConnection<T> {
   void ping() {
     // Keep the existing protocol-specific ping implementation here.
   }
+
+  /// Соединение оборвалось не по нашей инициативе (до [onConnectionLost]).
+  void connectionLost() {}
 
   Future<void> close() {
     return _closeFuture ??= _close();

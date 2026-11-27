@@ -52,7 +52,7 @@ flutter:
   uses-material-design: true
   assets:
     - .env
-    - assets/audio/music/background.mp3
+    - assets/audio/music/battle.mp3
     - assets/audio/effects/win.wav
     - assets/audio/effects/lose.wav
     - assets/audio/effects/move.wav

@@ -120,6 +120,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     if (_abandoned.contains(battle.id)) return;
 
     final current = _view.value;
+    // Запоздалый снимок matchmaking (MATCHED) не должен откатывать идущую битву.
+    if (current != null && current.id == battle.id && current.isStarted && !battle.isStarted && !battle.isTerminal) {
+      return;
+    }
     if (current != null && current.id != battle.id && current.isStarted && !current.isTerminal) {
       // Пришла другая битва, пока идёт текущая — показываем текущую.
       if (_view.me?.isActive == true) return;

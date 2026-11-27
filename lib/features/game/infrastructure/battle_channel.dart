@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
 
@@ -11,7 +14,24 @@ import 'package:front/infrastructure/websocket/websocket_connection.dart';
 class BattleChannel extends WebsocketConnection<BattleState> {
   final String profileId;
 
-  BattleChannel(super.config, this.profileId, super.accessToken);
+  /// Как часто отправлять отчёт сетевой телеметрии.
+  static const Duration telemetryInterval = Duration(seconds: 10);
+
+  final NetworkTelemetry telemetry;
+
+  Timer? _telemetryTimer;
+
+  /// Номер последнего управляющего пакета в рамках соединения (BattleMove.seq).
+  int _moveSeq = 0;
+
+  BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry})
+      : telemetry = telemetry ?? NetworkTelemetry.instance {
+    _telemetryTimer = Timer.periodic(telemetryInterval, (_) => _sendTelemetry());
+  }
+
+  /// ping раз в секунду: по pong считается RTT.
+  @override
+  int get heartbeatTimer => 1;
 
   @override
   String get pathname => 'battle';
@@ -28,7 +48,10 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     try {
       final response = streaming_proto.BattleResponse.fromBuffer(message);
 
-      if (response.hasBattle()) {
+      if (response.hasPong()) {
+        telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
+      } else if (response.hasBattle()) {
+        telemetry.snapshot(response.battle.id, response.battle.tick);
         safeAdd(BattleConverter.fromProto(response.battle));
       } else if (response.hasError()) {
         logger.w('Battle error: ${response.error.code} ${response.error.details}');
@@ -51,10 +74,17 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод.
   void move(String battleId, BattleIntent intent) {
+    if (!isConnected) {
+      telemetry.moveDropped();
+      return;
+    }
+
     _send(streaming_proto.BattleRequest()
       ..move = (streaming_proto.BattleMove()
         ..battleId = battleId
-        ..intent = BattleConverter.intentToProto(intent)));
+        ..intent = BattleConverter.intentToProto(intent)
+        ..seq = ++_moveSeq));
+    telemetry.moveSent();
   }
 
   void leave(String battleId) {
@@ -70,6 +100,29 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   void ping() {
     _send(streaming_proto.BattleRequest()
       ..ping = (Ping()..timestamp = const TimestampConverter().to(DateTime.now())));
+    telemetry.pingSent();
+  }
+
+  @override
+  void connectionLost() => telemetry.connectionLost();
+
+  @override
+  Future<void> close() {
+    if (_telemetryTimer != null) {
+      _telemetryTimer!.cancel();
+      _telemetryTimer = null;
+      // Последний отчёт: короткая сессия иначе не попадёт в метрики.
+      _sendTelemetry();
+    }
+
+    return super.close();
+  }
+
+  void _sendTelemetry() {
+    // Без соединения отчёт не собирается: накопленное уйдёт со следующим.
+    if (!isConnected) return;
+
+    _send(streaming_proto.BattleRequest()..telemetry = telemetry.takeReport());
   }
 
   void _send(streaming_proto.BattleRequest request) {
