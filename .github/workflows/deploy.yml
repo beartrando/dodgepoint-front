@@ -112,9 +112,6 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          # версия закреплена под проект (Gradle 8.14 / AGP 8.11.1); channel: stable
-          # сама подняла 3.50, который требует Gradle >= 9.3.1 и AGP >= 9.1.1
-          flutter-version: '3.35.4'
           channel: stable
           cache: true
 

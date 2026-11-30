@@ -13,6 +13,13 @@ analyzer:
   exclude:
     - lib/contracts/proto/**
     - lib/infrastructure/localization/generated/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the
