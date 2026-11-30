@@ -115,6 +115,13 @@ jobs:
           channel: stable
           cache: true
 
+      # JDK раннера (25) несовместим с Gradle 8.14 из wrapper'а — фиксируем 17
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Generate environment files
         run: dart run env/generate.dart
 
