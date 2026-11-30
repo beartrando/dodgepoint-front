@@ -23,6 +23,17 @@ jobs:
       version: ${{ steps.bump_version.outputs.version }}
 
     steps:
+
+      - name: Checkout dodgepoint-infra
+        uses: actions/checkout@v4
+        with:
+          repository: beartrando/dodgepoint-infra
+          ref: uat
+          token: ${{ secrets.GH_PAT }}
+          path: play-publish-src
+          sparse-checkout: tools/play-publish
+
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
