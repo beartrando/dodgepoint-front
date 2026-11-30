@@ -1,48 +1,136 @@
 # Google Play — создание и публикация dodgepoint (чеклист)
 
-Чеклист первоначального настройки приложения в Play Console и подключения CD.
-Автоматизированные шаги выполняются CLI `tools/play-publish` (см.
-`infra/tools/play-publish/README.md`); всё, что помечено 🖱, — ручные шаги.
 
-Почему ручные: Google Play Developer API v3 **не умеет создавать приложение** —
-API работает только с уже существующим package (verified: в API нет метода
-create application). Также API не закрывает формы App content (content rating,
-target audience и подобные).
+создадим keystore
 
-## 0. Предпосылки
+rm keys/googlePlay/game-key.jks
 
-- 🖱 Аккаунт разработчика Google Play (play.google.com/console), оплачен ($25
-  разово), с верифицированным аккаунтом.
-- ⚠️ **Тип аккаунта**: для *personal* аккаунта новые приложения обязаны пройти
-  closed testing (12 тестеров × 14 дней) перед выходом в production. Для
-  *organization* аккаунта это требование не действует. Стратегия треков проекта:
-  `internal → closed testing → production`.
-- Ключ service account уже существует:
-  `secret/keys/googlePlay/google-play-key.json`
-  (service account `tictactoy-deploy@project-fa6c9779-dcad-4e55-a85.iam.gserviceaccount.com` —
-  старое имя из проекта tic-tac-toe, менять не обязательно).
+keytool -genkeypair -v \
+-keystore keys/googlePlay/game-key.jks \
+-keyalg RSA \
+-keysize 2048 \
+-validity 10000 \
+-alias game-key
+
+keytool -list -v \
+-keystore keys/googlePlay/game-key.jks \
+-alias game-key
+
+
+
+
+
+1. Открой Firebase Console
+   Firebase Console
+https://console.firebase.google.com/?utm_source=chatgpt.com
+1. Выбери Firebase-проект Dodgepoint.
+2. Открой Project settings → General.
+3. В разделе Your apps найди Android-приложение.
+4. Если его ещё нет — нажми Add app → Android.
+
+
+
+
+
+
+
+
+
+
+создаем проект на гуглклауд
+https://console.cloud.google.com/projectcreate?utm_source=chatgpt.com
+на организацию 994561308649
+(todo автоматизировать на терраформ)
+
+создаем сервис аккаунт на гуглклауд
+https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=dodgepoint&supportedpurview=project
+
+
+
+
+
+
+
 
 ## 1. 🖱 Создание приложения
 
 1. Play Console → **Create app**:
-   - App name: `Dodgepoint` (или актуальное название);
-   - Package: **`org.beartrando.dodgepoint`** (зафиксирован в
-     `android/app/build.gradle.kts`, в CI deploy.yml и firebase_options — не
-     меняется);
-   - Free / Paid: **Free**;
-   - Default language: `en-US`.
+    - App name: `Dodgepoint` (или актуальное название);
+    - Package: **`org.beartrando.dodgepoint`** (зафиксирован в `android/app/build.gradle.kts`, в CI deploy.yml и firebase_options — не меняется);
+    - Free / Paid: **Free**;
+    - Default language: `en-US`.
 2. Поставить галочки утверждений (контент для детей, соответствие законам и т.п.).
 
-## 2. 🖱 Доступ service account
+## 2. 🧪 Internal testing (внутреннее тестирование)
 
-Play Console → **Users and permissions → Invite user**:
+1. Play Console → Dodgepoint → **Test and release → Testing → Internal testing**.
+2. Создать тестовый трек **Internal testing**, если он ещё не создан.
+3. Создать список тестеров (email list) либо использовать существующий.
+4. Добавить существующую группу тестеров:
+    - выбрать существующий список тестеров;
+    - убедиться, что все необходимые email добавлены в группу.
+5. Создать релиз Internal testing.
+6. Загрузить первый `.aab` (можно будет сделать через CI).
+7. Сохранить релиз и запустить rollout на Internal testing.
+8. Скопировать ссылку для тестирования и проверить доступ тестеров к приложению.
 
-- email: `tictactoy-deploy@project-fa6c9779-dcad-4e55-a85.iam.gserviceaccount.com`
-- роль: **Release manager** (выпуск на все треки), при желании — View app
-  information.
 
-Без этого шага все API-вызовы будут отдавать `404 Package not found`
-(API не различает «нет приложения» и «нет доступа»).
+
+
+Google Play — создание Service Account для CI/CD Dodgepoint
+
+1. Создание Service Account в Google Cloud
+
+Открыть Google Cloud Service Accounts.
+
+
+делаем json ключ
+
+https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.com
+Убедись, что выбран проект Dodgepoint.
+
+Найди dodgepoint-ci и нажми на него.
+2. Создай ключ
+1. Перейди во вкладку Keys.
+2. Нажми Add key.
+3. Выбери Create new key.
+4. Выбери формат JSON.
+5. Нажми Create.
+
+
+3. Сохрани файл
+   Google автоматически скачает JSON-файл.
+
+Важно:
+- Не переименовывай и не редактируй его.
+- Не добавляй в Git.
+- Не отправляй его в открытые чаты.
+  Он понадобится для GitHub Secret:
+
+GOOGLE_PLAY_SERVICE_ACCOUNT
+
+положить  содержимое сюда secret/keys/googlePlay/google-play-key.json
+
+Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Dodgepoint.
+1. Открой управление пользователями
+   Google Play Console → Users and permissions
+   https://play.google.com/console/?utm_source=chatgpt.com
+
+3. Настрой доступ
+   В разделе App permissions выбери приложение Dodgepoint.
+
+Выдай разрешение:
+- Release apps to testing tracks — для Internal и Closed testing.
+- Release to production — если CI будет публиковать Production.
+  Сохрани приглашение.
+
+
+
+
+
+
+
+
 
 ## 3. Store listing
 
