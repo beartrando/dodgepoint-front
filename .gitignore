@@ -85,3 +85,6 @@ Thumbs.db
 
 cmdline-tools.zip
 *.zip
+
+# Kotlin compiler session files
+android/.kotlin/
