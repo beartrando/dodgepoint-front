@@ -13,6 +13,25 @@ battle_proto.Vec2 _v(double x, double y) => battle_proto.Vec2()
 
 void main() {
   group('BattleConverter', () {
+    test('invulnerability is counted from the receive time, not the device clock', () {
+      // Часы устройства отстают от серверных на час: остаток неуязвимости (5 с)
+      // всё равно отсчитывается от момента получения снимка.
+      final serverNow = DateTime.utc(2026, 1, 1, 12);
+      final received = DateTime.utc(2026, 1, 1, 11);
+      final proto = battle_proto.BattleObject()
+        ..id = 'b1'
+        ..updatedAt = Timestamp.fromDateTime(serverNow)
+        ..participants.add(battle_proto.BattleParticipant()
+          ..profileId = 'me'
+          ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+          ..invulnerableUntil = Timestamp.fromDateTime(serverNow.add(const Duration(seconds: 5))));
+
+      final me = BattleConverter.fromProto(proto, receivedAt: received).participant('me')!;
+
+      expect(me.isInvulnerable(received.add(const Duration(milliseconds: 4999))), isTrue);
+      expect(me.isInvulnerable(received.add(const Duration(seconds: 5))), isFalse);
+    });
+
     test('maps a server snapshot to the client model', () {
       final proto = battle_proto.BattleObject()
         ..id = 'b1'

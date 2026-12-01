@@ -11,6 +11,9 @@ class BattleConverter {
   static const _timestamp = TimestampConverter();
 
   static BattleState fromProto(battle_proto.BattleObject battle, {DateTime? receivedAt}) {
+    final received = receivedAt ?? DateTime.now();
+    final serverNow = battle.hasUpdatedAt() ? _timestamp.from(battle.updatedAt) : null;
+
     return BattleState(
       id: battle.id,
       status: _status(battle.status),
@@ -26,7 +29,9 @@ class BattleConverter {
             velocity: _vec(p.velocity),
             radius: p.radius,
             lives: p.lives,
-            invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
+            invulnerableUntil: p.hasInvulnerableUntil()
+                ? _toLocal(_timestamp.from(p.invulnerableUntil), serverNow, received)
+                : null,
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
           ),
@@ -45,8 +50,16 @@ class BattleConverter {
         for (final p in battle.pickups)
           BattlePickup(id: p.id, position: _vec(p.position), radius: p.radius),
       ],
-      receivedAt: receivedAt ?? DateTime.now(),
+      receivedAt: received,
     );
+  }
+
+  /// Момент по часам сервера → момент по часам клиента. Часы устройства могут расходиться
+  /// с серверными, поэтому берётся только остаток относительно времени снимка (updated_at),
+  /// отсчитываемый от момента получения.
+  static DateTime _toLocal(DateTime serverTime, DateTime? serverNow, DateTime received) {
+    if (serverNow == null) return serverTime;
+    return received.add(serverTime.difference(serverNow));
   }
 
   static battle_proto.BattleIntent intentToProto(BattleIntent intent) {
