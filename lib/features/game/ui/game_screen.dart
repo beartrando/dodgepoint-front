@@ -227,6 +227,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
               }
 
               if (!battle.isStarted && !battle.isTerminal) {
+                // Вход в идущую битву: matchmaking отвечает MATCHED, STARTED придёт от engine —
+                // без экрана ожидания и без вызова бота.
+                if (!battle.isWaitingForRival) {
+                  return const Center(child: CircularProgressIndicator());
+                }
                 return WaitingPanel(
                   key: ValueKey(battle.id),
                   onConnectBot: () => _channel.connectBot(battle.id),

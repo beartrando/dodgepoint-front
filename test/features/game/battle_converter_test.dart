@@ -32,6 +32,19 @@ void main() {
       expect(me.isInvulnerable(received.add(const Duration(seconds: 5))), isFalse);
     });
 
+    test('waits for a rival only while the battle is being created', () {
+      bool waiting(battle_proto.BattleStatus status) =>
+          BattleConverter.fromProto(battle_proto.BattleObject()
+                ..id = 'b1'
+                ..status = status)
+              .isWaitingForRival;
+
+      expect(waiting(battle_proto.BattleStatus.CREATED), isTrue);
+      // Вход в идущую битву: matchmaking отвечает MATCHED — ожидания и бота нет.
+      expect(waiting(battle_proto.BattleStatus.MATCHED), isFalse);
+      expect(waiting(battle_proto.BattleStatus.STARTED), isFalse);
+    });
+
     test('maps a server snapshot to the client model', () {
       final proto = battle_proto.BattleObject()
         ..id = 'b1'
