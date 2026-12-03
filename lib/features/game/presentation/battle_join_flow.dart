@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:front/contracts/proto/common/error.pb.dart' as error_proto;
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:logger/logger.dart';
@@ -33,7 +34,9 @@ typedef JoinScheduler = Timer Function(Duration delay, void Function() callback)
 ///  2. битва сформирована — свойства битвы опрашиваются раз в [interval]
 ///     (и до конца боя); как только известна карта, по streaming уходит BattleStart;
 ///  3. отказ engine — повтор через [interval]; после [maxStartRejections]
-///     отказов подряд — снова initBattle.
+///     отказов подряд — снова initBattle;
+///  4. initBattle с id ответил NOT_FOUND (битва истекла, отменена) — id
+///     забывается, следующий initBattle идёт без него (новая битва).
 class BattleJoinFlow {
   final Future<BattleProperties?> Function(String? battleId) init;
   final Future<BattleProperties?> Function(String battleId) getProperties;
@@ -78,12 +81,20 @@ class BattleJoinFlow {
   void begin() {
     _stopAll();
     _generation++;
+    _forgetBattle();
+    _pollInit(_generation);
+  }
+
+  void _forgetBattle() {
+    _propertiesTimer?.cancel();
+    _startTimer?.cancel();
+    _propertiesTimer = null;
+    _startTimer = null;
     _battleId = null;
     _properties = null;
     _rejections = 0;
     _starting = false;
     stage.value = BattleJoinStage.searching;
-    _pollInit(_generation);
   }
 
   /// Ответ streaming на BattleStart.
@@ -118,14 +129,24 @@ class BattleJoinFlow {
   Future<void> _pollInit(int generation) async {
     _initTimer = null;
     BattleProperties? properties;
+    var notFound = false;
 
     try {
       properties = await init(_battleId);
+    } on error_proto.ErrorObject catch (error) {
+      _logger.w('initBattle failed: $error');
+      notFound = error.code == error_proto.ErrorCode.NOT_FOUND;
     } catch (error) {
       _logger.w('initBattle failed: $error');
     }
 
     if (_disposed || generation != _generation) return;
+
+    // Битвы с этим id больше нет (истекла в очереди, отменена): ищем новую.
+    // Прочие ошибки (сеть, 5xx) — повтор с тем же id.
+    if (notFound && _battleId != null) {
+      _forgetBattle();
+    }
 
     if (properties == null) {
       _initTimer = _schedule(interval, () => _pollInit(generation));

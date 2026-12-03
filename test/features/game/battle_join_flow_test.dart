@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:front/contracts/proto/common/error.pb.dart' as error_proto;
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_channel.dart';
@@ -14,6 +15,8 @@ BattleProperties _props(BattleStatus status, {String id = 'b1', bool map = false
       mapWidth: map ? 2000 : 0,
       mapHeight: map ? 2000 : 0,
     );
+
+error_proto.ErrorObject _notFound() => error_proto.ErrorObject(code: error_proto.ErrorCode.NOT_FOUND);
 
 /// Ручной таймер: срабатывает по [_Harness.tick].
 class _ManualTimer implements Timer {
@@ -33,20 +36,23 @@ class _ManualTimer implements Timer {
 }
 
 class _Harness {
-  final Queue<BattleProperties?> initResponses;
+  /// Ответы initBattle: свойства, null или исключение (бросается).
+  final Queue<Object?> initResponses;
   final Queue<BattleProperties?> propertiesResponses;
   final List<String?> initCalls = [];
   final List<String> starts = [];
   final List<_ManualTimer> timers = [];
   late final BattleJoinFlow flow;
 
-  _Harness({List<BattleProperties?> init = const [], List<BattleProperties?> properties = const []})
+  _Harness({List<Object?> init = const [], List<BattleProperties?> properties = const []})
       : initResponses = Queue.of(init),
         propertiesResponses = Queue.of(properties) {
     flow = BattleJoinFlow(
       init: (battleId) async {
         initCalls.add(battleId);
-        return initResponses.isEmpty ? null : initResponses.removeFirst();
+        final response = initResponses.isEmpty ? null : initResponses.removeFirst();
+        if (response is BattleProperties?) return response;
+        throw response;
       },
       getProperties: (battleId) async => propertiesResponses.isEmpty ? null : propertiesResponses.removeFirst(),
       sendStart: starts.add,
@@ -154,6 +160,62 @@ void main() {
 
       expect(h.initCalls, [null, null]);
       expect(h.flow.battleId, 'b2');
+    });
+    test('battle not found while queued: next initBattle goes without the id', () async {
+      final h = _Harness(init: [
+        _props(BattleStatus.created),
+        _notFound(),
+        _props(BattleStatus.created, id: 'b2'),
+      ]);
+
+      await h.begin();
+      await h.tick();
+      expect(h.flow.battleId, isNull);
+      expect(h.flow.stage.value, BattleJoinStage.searching);
+
+      await h.tick();
+      expect(h.initCalls, [null, 'b1', null]);
+      expect(h.flow.battleId, 'b2');
+      expect(h.flow.stage.value, BattleJoinStage.queued);
+    });
+
+    test('other errors: initBattle repeats with the same id', () async {
+      final h = _Harness(init: [
+        _props(BattleStatus.created),
+        error_proto.ErrorObject(code: error_proto.ErrorCode.SERVICE_UNAVAILABLE),
+        Exception('network'),
+        _props(BattleStatus.created),
+      ]);
+
+      await h.begin();
+      await h.tick();
+      await h.tick();
+      await h.tick();
+
+      expect(h.initCalls, [null, 'b1', 'b1', 'b1']);
+      expect(h.flow.battleId, 'b1');
+      expect(h.flow.stage.value, BattleJoinStage.queued);
+    });
+
+    test('battle not found on re-init after start rejections: looks for a new battle', () async {
+      final h = _Harness(init: [
+        _props(BattleStatus.started, map: true),
+        _notFound(),
+        _props(BattleStatus.created, id: 'b2'),
+      ]);
+
+      await h.begin();
+      for (var i = 0; i < 3; i++) {
+        h.flow.onStartResult(const BattleStartResult('b1', false));
+        await h.tick();
+      }
+      expect(h.initCalls, [null, 'b1']);
+      expect(h.flow.stage.value, BattleJoinStage.searching);
+
+      await h.tick();
+      expect(h.initCalls, [null, 'b1', null]);
+      expect(h.flow.battleId, 'b2');
+      expect(h.flow.stage.value, BattleJoinStage.queued);
     });
   });
 }
