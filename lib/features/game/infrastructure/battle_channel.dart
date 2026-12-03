@@ -3,14 +3,24 @@ import 'dart:async';
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
+import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
 
-/// WebSocket-канал битвы со streaming: получает снимки битвы, отправляет
-/// подбор битвы, намерения, выход и запрос бота.
+/// Ответ streaming на BattleStart: принят — пойдут снимки битвы; нет — engine
+/// игрока ещё не принял, start повторяется.
+class BattleStartResult {
+  final String battleId;
+  final bool accepted;
+
+  const BattleStartResult(this.battleId, this.accepted);
+}
+
+/// WebSocket-канал битвы со streaming: подключение к сформированной битве
+/// (BattleStart), снимки арены, намерения и выход. Вход в бой и очередь — по HTTP.
 class BattleChannel extends WebsocketConnection<BattleState> {
   final String profileId;
 
@@ -23,6 +33,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   /// Номер последнего управляющего пакета в рамках соединения (BattleMove.seq).
   int _moveSeq = 0;
+
+  final StreamController<BattleStartResult> _startResults = StreamController<BattleStartResult>.broadcast();
+
+  /// Свойства битв (карта): в снимках арены их нет.
+  final Map<String, BattleProperties> properties = {};
+
+  Stream<BattleStartResult> get startResults => _startResults.stream;
 
   BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry})
       : telemetry = telemetry ?? NetworkTelemetry.instance {
@@ -52,7 +69,11 @@ class BattleChannel extends WebsocketConnection<BattleState> {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
         telemetry.snapshot(response.battle.id, response.battle.tick);
-        safeAdd(BattleConverter.fromProto(response.battle));
+        safeAdd(BattleConverter.fromProto(response.battle, properties: properties[response.battle.id]));
+      } else if (response.hasStart()) {
+        if (!_startResults.isClosed) {
+          _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));
+        }
       } else if (response.hasError()) {
         logger.w('Battle error: ${response.error.code} ${response.error.details}');
       }
@@ -61,15 +82,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     }
   }
 
-  /// Подобрать битву: matchmaking посадит в неполную битву или создаст новую.
-  void init([String? battleId]) {
-    final request = streaming_proto.BattleInit();
-
-    if (battleId != null) {
-      request.battleId = battleId;
-    }
-
-    _send(streaming_proto.BattleRequest()..init = request);
+  /// Подключиться к сформированной битве. Ответ — в [startResults].
+  void start(String battleId) {
+    _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()..battleId = battleId));
   }
 
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод.
@@ -91,11 +106,6 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     _send(streaming_proto.BattleRequest()..leave = (streaming_proto.BattleLeave()..battleId = battleId));
   }
 
-  void connectBot(String battleId) {
-    _send(streaming_proto.BattleRequest()
-      ..connectBot = (streaming_proto.BattleJoinBot()..battleId = battleId));
-  }
-
   @override
   void ping() {
     _send(streaming_proto.BattleRequest()
@@ -108,6 +118,8 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   @override
   Future<void> close() {
+    _startResults.close();
+
     if (_telemetryTimer != null) {
       _telemetryTimer!.cancel();
       _telemetryTimer = null;

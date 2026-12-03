@@ -92,11 +92,6 @@ class BattleState {
 
   bool get isStarted => status == BattleStatus.started;
 
-  /// Битва набирается и ждёт второго участника: только тогда показывается ожидание
-  /// и подключается бот. MATCHED/READY — соперник уже есть (или игрок вошёл в идущую
-  /// битву), снимок STARTED от engine вот-вот придёт.
-  bool get isWaitingForRival => status == BattleStatus.created;
-
   bool get isTerminal =>
       status == BattleStatus.finished ||
       status == BattleStatus.cancelled ||

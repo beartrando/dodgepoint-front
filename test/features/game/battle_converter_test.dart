@@ -2,8 +2,10 @@ import 'package:fixnum/fixnum.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
+import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:protobuf/well_known_types/google/protobuf/timestamp.pb.dart';
 
@@ -13,45 +15,44 @@ battle_proto.Vec2 _v(double x, double y) => battle_proto.Vec2()
 
 void main() {
   group('BattleConverter', () {
-    test('invulnerability is counted from the receive time, not the device clock', () {
-      // Часы устройства отстают от серверных на час: остаток неуязвимости (5 с)
-      // всё равно отсчитывается от момента получения снимка.
-      final serverNow = DateTime.utc(2026, 1, 1, 12);
-      final received = DateTime.utc(2026, 1, 1, 11);
-      final proto = battle_proto.BattleObject()
+    test('properties carry the map; queued and formed battles', () {
+      final properties = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()
         ..id = 'b1'
-        ..updatedAt = Timestamp.fromDateTime(serverNow)
-        ..participants.add(battle_proto.BattleParticipant()
-          ..profileId = 'me'
-          ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-          ..invulnerableUntil = Timestamp.fromDateTime(serverNow.add(const Duration(seconds: 5))));
+        ..status = battle_proto.BattleStatus.MATCHED
+        ..playerIds.addAll(['me', 'enemy'])
+        ..map = (battle_proto.BattleMap()
+          ..width = 2000
+          ..height = 1500));
 
-      final me = BattleConverter.fromProto(proto, receivedAt: received).participant('me')!;
+      expect(properties.hasMap, isTrue);
+      expect(properties.isFormed, isTrue);
+      expect(properties.isQueued, isFalse);
+      expect(properties.playerIds, ['me', 'enemy']);
 
-      expect(me.isInvulnerable(received.add(const Duration(milliseconds: 4999))), isTrue);
-      expect(me.isInvulnerable(received.add(const Duration(seconds: 5))), isFalse);
+      final queued = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()
+        ..id = 'b2'
+        ..status = battle_proto.BattleStatus.CREATED);
+
+      expect(queued.isQueued, isTrue);
+      expect(queued.hasMap, isFalse);
     });
 
-    test('waits for a rival only while the battle is being created', () {
-      bool waiting(battle_proto.BattleStatus status) =>
-          BattleConverter.fromProto(battle_proto.BattleObject()
-                ..id = 'b1'
-                ..status = status)
-              .isWaitingForRival;
+    test('parses the gateway JSON of BattlePropertiesResponse', () {
+      final properties = BattleClient.parseProperties(
+        '{"properties":{"id":"b1","status":4,"playerIds":["me"],"botIds":[],'
+        '"map":{"width":2000,"height":2000},"createdAt":"2026-12-03T10:00:00.000Z"}}',
+      )!;
 
-      expect(waiting(battle_proto.BattleStatus.CREATED), isTrue);
-      // Вход в идущую битву: matchmaking отвечает MATCHED — ожидания и бота нет.
-      expect(waiting(battle_proto.BattleStatus.MATCHED), isFalse);
-      expect(waiting(battle_proto.BattleStatus.STARTED), isFalse);
+      expect(properties.id, 'b1');
+      expect(properties.status, BattleStatus.started);
+      expect(properties.mapWidth, 2000);
+      expect(BattleClient.parseProperties('{}'), isNull);
     });
 
     test('maps a server snapshot to the client model', () {
       final proto = battle_proto.BattleObject()
         ..id = 'b1'
         ..status = battle_proto.BattleStatus.STARTED
-        ..map = (battle_proto.BattleMap()
-          ..width = 2000
-          ..height = 1500)
         ..participants.add(battle_proto.BattleParticipant()
           ..profileId = 'me'
           ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
@@ -72,7 +73,16 @@ void main() {
           ..velocity = _v(0, -620)
           ..radius = 5);
 
-      final state = BattleConverter.fromProto(proto);
+      final state = BattleConverter.fromProto(
+        proto,
+        properties: const BattleProperties(
+          id: 'b1',
+          status: BattleStatus.started,
+          playerIds: ['me', 'enemy'],
+          mapWidth: 2000,
+          mapHeight: 1500,
+        ),
+      );
 
       expect(state.status, BattleStatus.started);
       expect(state.mapWidth, 2000);

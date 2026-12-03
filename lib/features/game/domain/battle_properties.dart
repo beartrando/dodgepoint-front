@@ -1,0 +1,33 @@
+import 'package:front/features/game/domain/battle_state.dart';
+
+/// Свойства битвы (gateway): состав, статус, карта. Меняются редко, в отличие от
+/// снимков арены (BattleObject), которые идут по streaming.
+class BattleProperties {
+  final String id;
+  final BattleStatus status;
+  final List<String> playerIds;
+
+  /// 0 — карты ещё нет: битва не дошла до engine.
+  final double mapWidth;
+  final double mapHeight;
+
+  const BattleProperties({
+    required this.id,
+    required this.status,
+    required this.playerIds,
+    required this.mapWidth,
+    required this.mapHeight,
+  });
+
+  bool get hasMap => mapWidth > 0 && mapHeight > 0;
+
+  /// Битва в очереди: ждёт соперников, можно позвать бота.
+  bool get isQueued => status == BattleStatus.created;
+
+  /// Битва сформирована — к ней можно подключаться по streaming (BattleStart).
+  bool get isFormed =>
+      status == BattleStatus.matched || status == BattleStatus.ready || status == BattleStatus.started;
+
+  bool get isTerminal =>
+      status == BattleStatus.finished || status == BattleStatus.cancelled || status == BattleStatus.timeout;
+}

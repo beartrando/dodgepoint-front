@@ -6,8 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/infrastructure/api/battle_client.dart';
+import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
+import 'package:front/features/game/presentation/battle_join_flow.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
@@ -26,8 +29,9 @@ import 'package:front/infrastructure/feedback/events/lose_event.dart';
 import 'package:front/infrastructure/feedback/events/reject_move_event.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Экран сетевой битвы. Подключается к streaming, подбирает битву через matchmaking,
-/// отображает снимки арены от сервера и отправляет намерения. Мир считается на сервере.
+/// Экран сетевой битвы. Входит в бой по HTTP (initBattle, свойства битвы), подключается
+/// к сформированной битве по streaming, отображает снимки арены и отправляет намерения.
+/// Мир считается на сервере.
 class GameScreen extends ConsumerWidget {
   const GameScreen({super.key});
 
@@ -75,6 +79,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
   late final MusicController _music;
   final FocusNode _focusNode = FocusNode();
   StreamSubscription<BattleState>? _subscription;
+  StreamSubscription<BattleStartResult>? _startSubscription;
+  late final BattleClient _client;
+  late final BattleJoinFlow _join;
 
   /// Битвы, снимки которых больше не показываются (после «Заново» сокет
   /// может ещё получать прежнюю битву).
@@ -101,9 +108,18 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
+    _client = ref.read(battleClientProvider);
+    _join = BattleJoinFlow(
+      init: _client.init,
+      getProperties: _client.getProperties,
+      sendStart: _channel.start,
+      onProperties: (properties) => _channel.properties[properties.id] = properties,
+    );
+
     _subscription = _channel.messages.listen(_onBattle);
+    _startSubscription = _channel.startResults.listen(_join.onStartResult);
     _channel.onConnectionLost = _onConnectionLost;
-    _channel.init();
+    _join.begin();
   }
 
   @override
@@ -111,6 +127,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     _leaveCurrent();
     _sender.stop();
     _subscription?.cancel();
+    _startSubscription?.cancel();
+    _join.dispose();
     _channel.onConnectionLost = null;
     _music.stop();
     _view.dispose();
@@ -119,17 +137,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
   }
 
   void _onBattle(BattleState battle) {
-    if (_abandoned.contains(battle.id)) return;
-
-    final current = _view.value;
-    // Запоздалый снимок matchmaking (MATCHED) не должен откатывать идущую битву.
-    if (current != null && current.id == battle.id && current.isStarted && !battle.isStarted && !battle.isTerminal) {
-      return;
-    }
-    if (current != null && current.id != battle.id && current.isStarted && !current.isTerminal) {
-      // Пришла другая битва, пока идёт текущая — показываем текущую.
-      if (_view.me?.isActive == true) return;
-    }
+    // После «Заново» сокет может ещё получать прежнюю битву.
+    if (_abandoned.contains(battle.id) || battle.id != _join.battleId) return;
 
     _view.value = battle;
     _feedback(battle);
@@ -154,24 +163,32 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Явный выход из идущей битвы: место освобождается для добора.
+  /// Явный выход: из идущей битвы — по streaming (место освобождается для добора),
+  /// из очереди или битвы, куда игрок принят, но не подключился, — по HTTP.
   void _leaveCurrent() {
+    final battleId = _join.battleId;
+    if (battleId == null) return;
+
     final battle = _view.value;
-    if (battle != null && !battle.isTerminal && _view.me?.isActive != false) {
-      _channel.leave(battle.id);
+    if (battle != null && battle.id == battleId) {
+      if (!battle.isTerminal && _view.me?.isActive == true) _channel.leave(battleId);
+      return;
+    }
+
+    final stage = _join.stage.value;
+    if (stage == BattleJoinStage.queued || stage == BattleJoinStage.connecting) {
+      unawaited(_client.leave(battleId).catchError((Object _) {}));
     }
   }
 
   void _restart() {
-    final battle = _view.value;
-    if (battle != null) {
-      _leaveCurrent();
-      _abandoned.add(battle.id);
-    }
+    final battleId = _join.battleId;
+    _leaveCurrent();
+    if (battleId != null) _abandoned.add(battleId);
     _controls.reset();
     _lastLives = null;
     _view.value = null;
-    _channel.init();
+    _join.begin();
     _focusNode.requestFocus();
   }
 
@@ -219,7 +236,23 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
             valueListenable: _view,
             builder: (context, battle, _) {
               if (battle == null) {
-                return const Center(child: CircularProgressIndicator());
+                return ValueListenableBuilder<BattleJoinStage>(
+                  valueListenable: _join.stage,
+                  builder: (context, stage, _) {
+                    final battleId = _join.battleId;
+                    if (stage == BattleJoinStage.queued && battleId != null) {
+                      return WaitingPanel(
+                        key: ValueKey(battleId),
+                        onConnectBot: () => unawaited(_client.connectBot(battleId).catchError((Object _) {})),
+                        onExit: _exit,
+                      );
+                    }
+                    if (stage == BattleJoinStage.cancelled) {
+                      return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);
+                    }
+                    return const Center(child: CircularProgressIndicator());
+                  },
+                );
               }
 
               if (battle.status == BattleStatus.cancelled || battle.status == BattleStatus.timeout) {
@@ -227,16 +260,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
               }
 
               if (!battle.isStarted && !battle.isTerminal) {
-                // Вход в идущую битву: matchmaking отвечает MATCHED, STARTED придёт от engine —
-                // без экрана ожидания и без вызова бота.
-                if (!battle.isWaitingForRival) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return WaitingPanel(
-                  key: ValueKey(battle.id),
-                  onConnectBot: () => _channel.connectBot(battle.id),
-                  onExit: _exit,
-                );
+                return const Center(child: CircularProgressIndicator());
               }
 
               final me = _view.me;

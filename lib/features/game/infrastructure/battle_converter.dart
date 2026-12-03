@@ -1,5 +1,6 @@
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
+import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
@@ -10,15 +11,19 @@ class BattleConverter {
 
   static const _timestamp = TimestampConverter();
 
-  static BattleState fromProto(battle_proto.BattleObject battle, {DateTime? receivedAt}) {
+  /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
+  static BattleState fromProto(
+    battle_proto.BattleObject battle, {
+    BattleProperties? properties,
+    DateTime? receivedAt,
+  }) {
     final received = receivedAt ?? DateTime.now();
-    final serverNow = battle.hasUpdatedAt() ? _timestamp.from(battle.updatedAt) : null;
 
     return BattleState(
       id: battle.id,
       status: _status(battle.status),
-      mapWidth: battle.hasMap() ? battle.map.width : 0,
-      mapHeight: battle.hasMap() ? battle.map.height : 0,
+      mapWidth: properties?.mapWidth ?? 0,
+      mapHeight: properties?.mapHeight ?? 0,
       participants: [
         for (final p in battle.participants)
           BattleParticipant(
@@ -29,9 +34,7 @@ class BattleConverter {
             velocity: _vec(p.velocity),
             radius: p.radius,
             lives: p.lives,
-            invulnerableUntil: p.hasInvulnerableUntil()
-                ? _toLocal(_timestamp.from(p.invulnerableUntil), serverNow, received)
-                : null,
+            invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
           ),
@@ -54,12 +57,14 @@ class BattleConverter {
     );
   }
 
-  /// Момент по часам сервера → момент по часам клиента. Часы устройства могут расходиться
-  /// с серверными, поэтому берётся только остаток относительно времени снимка (updated_at),
-  /// отсчитываемый от момента получения.
-  static DateTime _toLocal(DateTime serverTime, DateTime? serverNow, DateTime received) {
-    if (serverNow == null) return serverTime;
-    return received.add(serverTime.difference(serverNow));
+  static BattleProperties propertiesFromProto(battle_proto.BattleProperties properties) {
+    return BattleProperties(
+      id: properties.id,
+      status: _status(properties.status),
+      playerIds: List.unmodifiable(properties.playerIds),
+      mapWidth: properties.hasMap() ? properties.map.width : 0,
+      mapHeight: properties.hasMap() ? properties.map.height : 0,
+    );
   }
 
   static battle_proto.BattleIntent intentToProto(BattleIntent intent) {
