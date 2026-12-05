@@ -1,5 +1,6 @@
 import 'package:front/contracts/proto/profile.pb.dart';
 import 'package:front/domain/profile/entities/profile.dart';
+import 'package:front/domain/profile/value_objects/profile_avatar.dart';
 import 'package:front/domain/profile/value_objects/profile_experience.dart';
 import 'package:front/domain/profile/value_objects/profile_id.dart';
 import 'package:front/domain/profile/value_objects/profile_level.dart';
@@ -14,6 +15,16 @@ class ProfileConverter {
       level: ProfileLevel(profile.level),
       rating: ProfileRating(profile.rating),
       experience: ProfileExperience(profile.experience.toInt()),
+      avatar: _avatar(profile.avatar),
     );
+  }
+
+  /// Неизвестный формат аватарки не должен ломать отображение профиля.
+  static ProfileAvatar _avatar(String value) {
+    try {
+      return ProfileAvatar(value);
+    } on ArgumentError {
+      return ProfileAvatar.none();
+    }
   }
 }

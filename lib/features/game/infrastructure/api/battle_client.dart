@@ -29,10 +29,6 @@ class BattleClient {
     return _properties(response);
   }
 
-  Future<void> connectBot(String battleId) async {
-    await authorizedHttpClient.post('/battle/connectBot', body: {'battleId': battleId});
-  }
-
   /// Выход из очереди или из битвы, куда игрок принят, но ещё не подключился.
   Future<void> leave(String battleId) async {
     await authorizedHttpClient.post('/battle/leave', body: {'battleId': battleId});

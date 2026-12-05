@@ -20,28 +20,28 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ru';
 
-  static String m0(seconds) => "ИИ подключится через ${seconds} с";
+  static String m0(error) => "Ошибка: ${error}";
 
-  static String m1(error) => "Ошибка: ${error}";
+  static String m1(count) => "Игроков: ${count}";
 
-  static String m2(count) => "Игроков: ${count}";
+  static String m2(experience) => "Опыт: ${experience}";
 
-  static String m3(experience) => "Опыт: ${experience}";
+  static String m3(id) => "ID: ${id}";
 
-  static String m4(id) => "ID: ${id}";
+  static String m4(level) => "Уровень: ${level}";
 
-  static String m5(level) => "Уровень: ${level}";
+  static String m5(nickname) => "Никнейм: ${nickname}";
 
-  static String m6(nickname) => "Никнейм: ${nickname}";
+  static String m6(rating) => "Рейтинг: ${rating}";
 
-  static String m7(rating) => "Рейтинг: ${rating}";
-
-  static String m8(seconds) => "(${seconds} с)";
+  static String m7(seconds) => "(${seconds} с)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aiWillConnectIn": m0,
     "appTitle": MessageLookupByLibrary.simpleMessage("Крестики-нолики"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("Нет"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Выйти в меню"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч отменён"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
@@ -50,24 +50,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage(
       "Матч: Крестики-нолики",
     ),
-    "cancelAiConnection": MessageLookupByLibrary.simpleMessage(
-      "Отменить подключение ИИ",
-    ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Отменено"),
     "close": MessageLookupByLibrary.simpleMessage("Закрыть"),
-    "connectAiNow": MessageLookupByLibrary.simpleMessage(
-      "Подключить ИИ сейчас",
-    ),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Соединение с сервером потеряно",
     ),
     "draw": MessageLookupByLibrary.simpleMessage("Ничья"),
+    "editProfile": MessageLookupByLibrary.simpleMessage(
+      "Редактировать профиль",
+    ),
     "effects": MessageLookupByLibrary.simpleMessage("Эффекты"),
-    "error": m1,
+    "emailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Введите корректный email",
+    ),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
+    "error": m0,
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("В лобби"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Вы выбыли"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
-    "gamePlayers": m2,
+    "gamePlayers": m1,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Заново"),
     "gameViewNorthUp": MessageLookupByLibrary.simpleMessage(
       "Вид: север вверху",
@@ -80,24 +81,30 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Матч завершён"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 символов: латиница, цифры, _ и -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "Никнейм: 3–16 символов, латиница, цифры, _ и -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Никнейм"),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Ход соперника"),
     "play": MessageLookupByLibrary.simpleMessage("Играть"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m3,
-    "profileId": m4,
-    "profileLevel": m5,
-    "profileNickname": m6,
-    "profileRating": m7,
-    "secondsRemaining": m8,
+    "profileExperience": m2,
+    "profileId": m3,
+    "profileLevel": m4,
+    "profileNickname": m5,
+    "profileRating": m6,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("Профиль сохранён"),
+    "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
+    "secondsRemaining": m7,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
-    "waitingForRival": MessageLookupByLibrary.simpleMessage(
-      "Ожидание соперника...",
-    ),
     "winner": MessageLookupByLibrary.simpleMessage("Победитель:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Вы проиграли!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Вы победили!"),

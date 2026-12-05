@@ -214,46 +214,6 @@ class S {
     return Intl.message('Close', name: 'close', desc: '', args: []);
   }
 
-  /// `Waiting for rival...`
-  String get waitingForRival {
-    return Intl.message(
-      'Waiting for rival...',
-      name: 'waitingForRival',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `AI will connect in {seconds} s`
-  String aiWillConnectIn(Object seconds) {
-    return Intl.message(
-      'AI will connect in $seconds s',
-      name: 'aiWillConnectIn',
-      desc: '',
-      args: [seconds],
-    );
-  }
-
-  /// `Connect AI now`
-  String get connectAiNow {
-    return Intl.message(
-      'Connect AI now',
-      name: 'connectAiNow',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Cancel AI connection`
-  String get cancelAiConnection {
-    return Intl.message(
-      'Cancel AI connection',
-      name: 'cancelAiConnection',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Play with AI`
   String get playWithAi {
     return Intl.message('Play with AI', name: 'playWithAi', desc: '', args: []);
@@ -379,6 +339,91 @@ class S {
     return Intl.message(
       'Back to lobby',
       name: 'gameBackToLobby',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit profile`
+  String get editProfile {
+    return Intl.message(
+      'Edit profile',
+      name: 'editProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nickname`
+  String get nicknameLabel {
+    return Intl.message('Nickname', name: 'nicknameLabel', desc: '', args: []);
+  }
+
+  /// `3–16 characters: letters, digits, _ and -`
+  String get nicknameHint {
+    return Intl.message(
+      '3–16 characters: letters, digits, _ and -',
+      name: 'nicknameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nickname must be 3–16 characters: letters, digits, _ and -`
+  String get nicknameInvalid {
+    return Intl.message(
+      'Nickname must be 3–16 characters: letters, digits, _ and -',
+      name: 'nicknameInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Avatar`
+  String get avatarLabel {
+    return Intl.message('Avatar', name: 'avatarLabel', desc: '', args: []);
+  }
+
+  /// `None`
+  String get avatarNone {
+    return Intl.message('None', name: 'avatarNone', desc: '', args: []);
+  }
+
+  /// `Gravatar`
+  String get avatarGravatar {
+    return Intl.message('Gravatar', name: 'avatarGravatar', desc: '', args: []);
+  }
+
+  /// `Email for Gravatar`
+  String get emailLabel {
+    return Intl.message(
+      'Email for Gravatar',
+      name: 'emailLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid email`
+  String get emailInvalid {
+    return Intl.message(
+      'Enter a valid email',
+      name: 'emailInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save {
+    return Intl.message('Save', name: 'save', desc: '', args: []);
+  }
+
+  /// `Profile saved`
+  String get profileSaved {
+    return Intl.message(
+      'Profile saved',
+      name: 'profileSaved',
       desc: '',
       args: [],
     );

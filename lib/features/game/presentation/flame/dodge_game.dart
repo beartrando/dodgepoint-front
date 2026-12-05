@@ -9,6 +9,7 @@ import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/offscreen_target_indicator.dart';
+import 'package:front/features/game/presentation/participant_avatars.dart';
 
 /// Flame-хост арены: рисует последний снимок битвы. Камера следует за игроком.
 /// Два вида: вращающийся мир (выбранная цель вверху экрана, игрок сдвинут вниз
@@ -16,6 +17,9 @@ import 'package:front/features/game/presentation/flame/offscreen_target_indicato
 /// Мир не симулирует — только отображает состояние от сервера.
 class DodgeGame extends FlameGame {
   final BattleView view;
+
+  /// Аватарки участников, которые рисуются на их кружках.
+  final ParticipantAvatars avatars;
 
   /// Сколько мировых единиц помещается по короткой стороне экрана.
   static const double visibleWorldSize = 800;
@@ -38,7 +42,7 @@ class DodgeGame extends FlameGame {
   /// Вид: true — мир вращается (цель вверху), false — север вверху.
   bool rotating;
 
-  DodgeGame({required this.view, this.rotating = true}) : _anchorY = rotating ? rotatingAnchorY : northUpAnchorY;
+  DodgeGame({required this.view, required this.avatars, this.rotating = true}) : _anchorY = rotating ? rotatingAnchorY : northUpAnchorY;
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;
@@ -51,7 +55,7 @@ class DodgeGame extends FlameGame {
     _cameraAnchor = PositionComponent();
     world.addAll([
       ArenaComponent(view: view),
-      EntitiesComponent(view),
+      EntitiesComponent(view, avatars: avatars, cameraAngle: () => _angle),
       _cameraAnchor,
     ]);
     camera.viewfinder.anchor = Anchor(0.5, _anchorY);

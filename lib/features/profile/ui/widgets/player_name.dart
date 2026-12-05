@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/domain/profile/value_objects/profile_id.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/features/profile/ui/profile_details_screen.dart';
+import 'package:front/features/profile/ui/widgets/profile_avatar_view.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 class PlayerName extends ConsumerWidget {
@@ -25,13 +26,20 @@ class PlayerName extends ConsumerWidget {
               ),
             );
           },
-          child: Text(
-            profile.nickname.value,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Colors.blue, // выделим кликабельность
-              decoration: TextDecoration.underline,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ProfileAvatarView(avatar: profile.avatar, size: 24),
+              const SizedBox(width: 6),
+              Text(
+                profile.nickname.value,
+                style: const TextStyle(
+                  fontSize: 16,
+                  color: Colors.blue, // выделим кликабельность
+                  decoration: TextDecoration.underline,
+                ),
+              ),
+            ],
           ),
         );
       },

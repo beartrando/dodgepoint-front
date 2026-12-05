@@ -20,50 +20,49 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(seconds) => "AI will connect in ${seconds} s";
+  static String m0(error) => "Error: ${error}";
 
-  static String m1(error) => "Error: ${error}";
+  static String m1(count) => "Players: ${count}";
 
-  static String m2(count) => "Players: ${count}";
+  static String m2(experience) => "Experience: ${experience}";
 
-  static String m3(experience) => "Experience: ${experience}";
+  static String m3(id) => "ID: ${id}";
 
-  static String m4(id) => "ID: ${id}";
+  static String m4(level) => "Level: ${level}";
 
-  static String m5(level) => "Level: ${level}";
+  static String m5(nickname) => "Nickname: ${nickname}";
 
-  static String m6(nickname) => "Nickname: ${nickname}";
+  static String m6(rating) => "Rating: ${rating}";
 
-  static String m7(rating) => "Rating: ${rating}";
-
-  static String m8(seconds) => "(${seconds} s)";
+  static String m7(seconds) => "(${seconds} s)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aiWillConnectIn": m0,
     "appTitle": MessageLookupByLibrary.simpleMessage("Tic Tac Toe"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("None"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Back to menu"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Battle cancelled"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Battle ready, wait a sec.",
     ),
     "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Tic Tac Toe"),
-    "cancelAiConnection": MessageLookupByLibrary.simpleMessage(
-      "Cancel AI connection",
-    ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
-    "connectAiNow": MessageLookupByLibrary.simpleMessage("Connect AI now"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Connection to the server was lost",
     ),
     "draw": MessageLookupByLibrary.simpleMessage("Draw"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Edit profile"),
     "effects": MessageLookupByLibrary.simpleMessage("Effects"),
-    "error": m1,
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("Enter a valid email"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Email for Gravatar"),
+    "error": m0,
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Back to lobby"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("You are out"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
-    "gamePlayers": m2,
+    "gamePlayers": m1,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
     "gameViewNorthUp": MessageLookupByLibrary.simpleMessage("View: north up"),
     "gameViewRotating": MessageLookupByLibrary.simpleMessage("View: target up"),
@@ -72,24 +71,30 @@ class MessageLookup extends MessageLookupByLibrary {
       "Failed to load locale. Please try again later.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Match finished"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 characters: letters, digits, _ and -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "Nickname must be 3–16 characters: letters, digits, _ and -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nickname"),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Not your turn"),
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
-    "profileExperience": m3,
-    "profileId": m4,
-    "profileLevel": m5,
-    "profileNickname": m6,
-    "profileRating": m7,
-    "secondsRemaining": m8,
+    "profileExperience": m2,
+    "profileId": m3,
+    "profileLevel": m4,
+    "profileNickname": m5,
+    "profileRating": m6,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("Profile saved"),
+    "save": MessageLookupByLibrary.simpleMessage("Save"),
+    "secondsRemaining": m7,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
-    "waitingForRival": MessageLookupByLibrary.simpleMessage(
-      "Waiting for rival...",
-    ),
     "winner": MessageLookupByLibrary.simpleMessage("Winner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("You lost!"),
     "youWon": MessageLookupByLibrary.simpleMessage("You won!"),

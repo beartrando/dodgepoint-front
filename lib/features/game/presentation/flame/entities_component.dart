@@ -3,22 +3,43 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
+import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
+import 'package:front/features/game/presentation/participant_avatars.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
 /// Рисует объекты последнего снимка битвы: участников, снаряды, бонусы,
-/// выбранную цель и точку прицеливания.
+/// выбранную цель и точку прицеливания. Если у участника есть аватарка,
+/// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю.
 class EntitiesComponent extends Component {
   final BattleView view;
+
+  /// Аватарки участников по profileId.
+  final ParticipantAvatars avatars;
+
+  /// Текущий угол камеры: аватарки поворачиваются на него, чтобы стоять ровно.
+  final double Function() cameraAngle;
+
+  /// Толщина цветного кольца вокруг аватарки — доля радиуса.
+  static const double avatarRingWidth = 0.2;
 
   /// Боковой сдвиг точки прицеливания при aim = ±1 (параметр оружия на сервере).
   final double aimMaxOffset;
 
   double _time = 0;
 
-  EntitiesComponent(this.view, {this.aimMaxOffset = 160}) : super(priority: 1);
+  EntitiesComponent(
+    this.view, {
+    required this.avatars,
+    required this.cameraAngle,
+    this.aimMaxOffset = 160,
+  }) : super(priority: 1);
+
+  final _avatarPainter = AvatarPainter();
+  final _disconnectedShade = Paint()..color = GamePalette.background.withValues(alpha: 0.55);
 
   final _me = Paint()..color = GamePalette.player;
   final _heading = Paint()
@@ -64,10 +85,12 @@ class EntitiesComponent extends Component {
     for (final p in state.participants) {
       if (!p.isActive || p.profileId == view.myId) continue;
       if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
-      canvas.drawCircle(
+      _renderParticipant(
+        canvas,
+        p,
         _o(view.extrapolate(p.position, p.velocity, now)),
-        p.radius,
         p.connected ? _enemy : _disconnected,
+        shaded: !p.connected,
       );
     }
 
@@ -119,9 +142,30 @@ class EntitiesComponent extends Component {
     if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
 
     final p = _o(view.extrapolate(me.position, me.velocity, now));
-    canvas.drawCircle(p, me.radius, _me);
+    _renderParticipant(canvas, me, p, _me);
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
+  }
+
+  /// Кружок участника: цветной круг и аватарка поверх него (если она есть).
+  void _renderParticipant(
+    Canvas canvas,
+    BattleParticipant participant,
+    Offset center,
+    Paint color, {
+    bool shaded = false,
+  }) {
+    canvas.drawCircle(center, participant.radius, color);
+
+    final inner = participant.radius * (1 - avatarRingWidth);
+    final painted = _avatarPainter.paint(
+      canvas,
+      avatars.of(participant.profileId),
+      center,
+      inner,
+      cameraAngle(),
+    );
+    if (painted && shaded) canvas.drawCircle(center, inner, _disconnectedShade);
   }
 }

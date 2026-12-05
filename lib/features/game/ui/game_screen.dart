@@ -4,6 +4,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/domain/profile/value_objects/profile_id.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
@@ -15,12 +16,14 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
+import 'package:front/features/game/presentation/participant_avatars.dart';
 import 'package:front/features/game/ui/widgets/aim_slider.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/touch_button.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
+import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/features/setting/application/setting_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
@@ -73,6 +76,7 @@ class _BattleArena extends ConsumerStatefulWidget {
 
 class _BattleArenaState extends ConsumerState<_BattleArena> {
   late final BattleView _view;
+  final ParticipantAvatars _avatars = ParticipantAvatars();
   late final GameControls _controls;
   late final IntentSender _sender;
   late final DodgeGame _game;
@@ -104,7 +108,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
         if (battle != null) _channel.move(battle.id, intent);
       },
     )..start();
-    _game = DodgeGame(view: _view, rotating: ref.read(settingProvider).rotatingView.value);
+    _game = DodgeGame(view: _view, avatars: _avatars, rotating: ref.read(settingProvider).rotatingView.value);
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
@@ -141,7 +145,24 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     if (_abandoned.contains(battle.id) || battle.id != _join.battleId) return;
 
     _view.value = battle;
+    _loadAvatars(battle);
     _feedback(battle);
+  }
+
+  /// Подгружает профили новых участников, чтобы нарисовать их аватарки.
+  /// Ошибка загрузки не мешает игре: участник остаётся обычным кружком.
+  void _loadAvatars(BattleState battle) {
+    for (final participant in battle.participants) {
+      final profileId = participant.profileId;
+      if (!_avatars.markRequested(profileId)) continue;
+
+      unawaited(
+        ref
+            .read(profileProvider(ProfileId(profileId)).future)
+            .then((profile) => _avatars.set(profileId, profile.avatar))
+            .catchError((Object _) {}),
+      );
+    }
   }
 
   void _feedback(BattleState battle) {
@@ -241,11 +262,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
                   builder: (context, stage, _) {
                     final battleId = _join.battleId;
                     if (stage == BattleJoinStage.queued && battleId != null) {
-                      return WaitingPanel(
-                        key: ValueKey(battleId),
-                        onConnectBot: () => unawaited(_client.connectBot(battleId).catchError((Object _) {})),
-                        onExit: _exit,
-                      );
+                      return WaitingPanel(key: ValueKey(battleId), onExit: _exit);
                     }
                     if (stage == BattleJoinStage.cancelled) {
                       return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);

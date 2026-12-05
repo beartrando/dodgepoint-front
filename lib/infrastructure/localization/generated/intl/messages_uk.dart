@@ -20,28 +20,28 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'uk';
 
-  static String m0(seconds) => "ШІ підключиться через ${seconds} с";
+  static String m0(error) => "Помилка: ${error}";
 
-  static String m1(error) => "Помилка: ${error}";
+  static String m1(count) => "Гравців: ${count}";
 
-  static String m2(count) => "Гравців: ${count}";
+  static String m2(experience) => "Досвід: ${experience}";
 
-  static String m3(experience) => "Досвід: ${experience}";
+  static String m3(id) => "ID: ${id}";
 
-  static String m4(id) => "ID: ${id}";
+  static String m4(level) => "Рівень: ${level}";
 
-  static String m5(level) => "Рівень: ${level}";
+  static String m5(nickname) => "Нікнейм: ${nickname}";
 
-  static String m6(nickname) => "Нікнейм: ${nickname}";
+  static String m6(rating) => "Рейтинг: ${rating}";
 
-  static String m7(rating) => "Рейтинг: ${rating}";
-
-  static String m8(seconds) => "(${seconds} с)";
+  static String m7(seconds) => "(${seconds} с)";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "aiWillConnectIn": m0,
     "appTitle": MessageLookupByLibrary.simpleMessage("Хрестики-нулики"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("Немає"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Вийти в меню"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч скасовано"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
@@ -50,22 +50,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage(
       "Матч: Хрестики-нулики",
     ),
-    "cancelAiConnection": MessageLookupByLibrary.simpleMessage(
-      "Скасувати підключення ШІ",
-    ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
-    "connectAiNow": MessageLookupByLibrary.simpleMessage("Підключити ШІ зараз"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "З\'єднання із сервером втрачено",
     ),
     "draw": MessageLookupByLibrary.simpleMessage("Нічия"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Редагувати профіль"),
     "effects": MessageLookupByLibrary.simpleMessage("Ефекти"),
-    "error": m1,
+    "emailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Введіть коректний email",
+    ),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
+    "error": m0,
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("До лобі"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
-    "gamePlayers": m2,
+    "gamePlayers": m1,
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
     "gameViewNorthUp": MessageLookupByLibrary.simpleMessage(
       "Вигляд: північ угорі",
@@ -78,24 +79,30 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Матч завершено"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 символів: латиниця, цифри, _ і -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "Нікнейм: 3–16 символів, латиниця, цифри, _ і -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Нікнейм"),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Хід суперника"),
     "play": MessageLookupByLibrary.simpleMessage("Грати"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Зіграти ще"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Грати з ШІ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
-    "profileExperience": m3,
-    "profileId": m4,
-    "profileLevel": m5,
-    "profileNickname": m6,
-    "profileRating": m7,
-    "secondsRemaining": m8,
+    "profileExperience": m2,
+    "profileId": m3,
+    "profileLevel": m4,
+    "profileNickname": m5,
+    "profileRating": m6,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("Профіль збережено"),
+    "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
+    "secondsRemaining": m7,
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
-    "waitingForRival": MessageLookupByLibrary.simpleMessage(
-      "Очікування суперника...",
-    ),
     "winner": MessageLookupByLibrary.simpleMessage("Переможець:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Ви програли!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Ви перемогли!"),

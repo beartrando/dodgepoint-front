@@ -30,11 +30,6 @@
   "playAgain": "Play again",
   "backToMenu": "Back to menu",
   "close": "Close",
-  "waitingForRival": "Waiting for rival...",
-  "aiWillConnectIn": "AI will connect in {seconds} s",
-  "@aiWillConnectIn": { "placeholders": { "seconds": {} } },
-  "connectAiNow": "Connect AI now",
-  "cancelAiConnection": "Cancel AI connection",
   "playWithAi": "Play with AI",
   "versus": "vs",
   "winner": "Winner:",
@@ -51,5 +46,6 @@
   "gameEliminated": "You are out", "gameViewNorthUp": "View: north up", "gameViewRotating": "View: target up",
   "@gameReachedLevel": { "placeholders": { "level": {} } },
   "gameRestart": "Play again",
-  "gameBackToLobby": "Back to lobby"
+  "gameBackToLobby": "Back to lobby",
+  "editProfile": "Edit profile", "nicknameLabel": "Nickname", "nicknameHint": "3–16 characters: letters, digits, _ and -", "nicknameInvalid": "Nickname must be 3–16 characters: letters, digits, _ and -", "avatarLabel": "Avatar", "avatarNone": "None", "avatarGravatar": "Gravatar", "emailLabel": "Email for Gravatar", "emailInvalid": "Enter a valid email", "save": "Save", "profileSaved": "Profile saved"
 }
