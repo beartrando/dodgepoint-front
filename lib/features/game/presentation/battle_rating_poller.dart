@@ -16,12 +16,12 @@ class BattleRatingPoller {
 
   Timer? _timer;
   String? _battleId;
-  bool _inFlight = false;
 
-  BattleRatingPoller({
-    required this.getProperties,
-    this.interval = const Duration(seconds: 1),
-  });
+  /// Битва, по которой сейчас идёт запрос: ответ по старой битве не мешает
+  /// первому опросу новой.
+  String? _inFlightFor;
+
+  BattleRatingPoller({required this.getProperties, this.interval = const Duration(seconds: 1)});
 
   String? get battleId => _battleId;
 
@@ -38,9 +38,9 @@ class BattleRatingPoller {
 
   Future<void> refresh() async {
     final battleId = _battleId;
-    if (battleId == null || _inFlight) return;
+    if (battleId == null || _inFlightFor == battleId) return;
 
-    _inFlight = true;
+    _inFlightFor = battleId;
     try {
       final properties = await getProperties(battleId);
       if (battleId != _battleId || properties == null) return;
@@ -54,7 +54,7 @@ class BattleRatingPoller {
     } catch (_) {
       // Сеть или сервер: показываем прежний рейтинг до следующего опроса.
     } finally {
-      _inFlight = false;
+      if (_inFlightFor == battleId) _inFlightFor = null;
     }
   }
 

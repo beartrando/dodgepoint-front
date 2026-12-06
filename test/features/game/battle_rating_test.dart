@@ -20,7 +20,14 @@ void main() {
   const bot = 'bot-2222-3333';
 
   BattleProperties properties({List<BattleRatingRow> rating = const [], BattleStatus status = BattleStatus.started}) =>
-      BattleProperties(id: 'b1', status: status, playerIds: const [me, bot], mapWidth: 2000, mapHeight: 2000, rating: rating);
+      BattleProperties(
+        id: 'b1',
+        status: status,
+        playerIds: const [me, bot],
+        mapWidth: 2000,
+        mapHeight: 2000,
+        rating: rating,
+      );
 
   group('BattleRatingRow.sorted', () {
     test('по исходящим попаданиям, при равенстве — по выбиваниям, затем по входящим', () {
@@ -37,14 +44,18 @@ void main() {
 
   group('BattleConverter: рейтинг в свойствах', () {
     test('строки рейтинга из proto', () {
-      final converted = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()
-        ..id = 'b1'
-        ..status = battle_proto.BattleStatus.STARTED
-        ..rating.add(battle_proto.BattleRatingRow()
-          ..profileId = me
-          ..hitsDealt = 3
-          ..hitsTaken = 2
-          ..eliminations = 1));
+      final converted = BattleConverter.propertiesFromProto(
+        battle_proto.BattleProperties()
+          ..id = 'b1'
+          ..status = battle_proto.BattleStatus.STARTED
+          ..rating.add(
+            battle_proto.BattleRatingRow()
+              ..profileId = me
+              ..hitsDealt = 3
+              ..hitsTaken = 2
+              ..eliminations = 1,
+          ),
+      );
 
       final row = converted.rating.single;
       expect([row.profileId, row.hitsDealt, row.hitsTaken, row.eliminations], [me, 3, 2, 1]);
@@ -58,10 +69,12 @@ void main() {
   group('BattleRatingPoller', () {
     test('держит отсортированный рейтинг текущей битвы', () async {
       final poller = BattleRatingPoller(
-        getProperties: (_) async => properties(rating: const [
-          BattleRatingRow(profileId: me, hitsDealt: 1),
-          BattleRatingRow(profileId: bot, hitsDealt: 4),
-        ]),
+        getProperties: (_) async => properties(
+          rating: const [
+            BattleRatingRow(profileId: me, hitsDealt: 1),
+            BattleRatingRow(profileId: bot, hitsDealt: 4),
+          ],
+        ),
         interval: const Duration(hours: 1),
       );
 
@@ -109,6 +122,32 @@ void main() {
       poller.dispose();
     });
 
+    test('запрос по прежней битве ещё идёт — первый опрос новой не пропускается', () async {
+      final pending = Completer<BattleProperties?>();
+      final requested = <String>[];
+      final poller = BattleRatingPoller(
+        getProperties: (id) {
+          requested.add(id);
+          return id == 'b1'
+              ? pending.future
+              : Future.value(properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 4)]));
+        },
+        interval: const Duration(hours: 1),
+      );
+
+      poller.watch('b1');
+      poller.watch('b2');
+      await Future<void>.delayed(Duration.zero);
+
+      expect(requested, ['b1', 'b2']);
+      expect(poller.rating.value.single.hitsDealt, 4);
+
+      pending.complete(properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 9)]));
+      await Future<void>.delayed(Duration.zero);
+      expect(poller.rating.value.single.hitsDealt, 4);
+      poller.dispose();
+    });
+
     test('битва завершилась — последний рейтинг остаётся, опрос прекращается', () async {
       var calls = 0;
       final poller = BattleRatingPoller(
@@ -133,17 +172,21 @@ void main() {
 
   group('RatingTable', () {
     Future<void> pump(WidgetTester tester, List<BattleRatingRow> rows, ParticipantProfiles profiles) {
-      return tester.pumpWidget(MaterialApp(
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: S.delegate.supportedLocales,
-        locale: const Locale('ru'),
-        home: Scaffold(body: RatingTable(rows: rows, myId: me, profiles: profiles)),
-      ));
+      return tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          locale: const Locale('ru'),
+          home: Scaffold(
+            body: RatingTable(rows: rows, myId: me, profiles: profiles),
+          ),
+        ),
+      );
     }
 
     testWidgets('ник и счётчики; ник не загружен — короткий id', (tester) async {
@@ -158,7 +201,10 @@ void main() {
       expect(find.text('neo'), findsOneWidget);
       expect(find.text(RatingTable.shortId(bot)), findsOneWidget);
       expect(find.text('Попал'), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const ValueKey('ratingRow:$bot')), matching: find.text('4')), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(const ValueKey('ratingRow:$bot')), matching: find.text('4')),
+        findsOneWidget,
+      );
     });
 
     testWidgets('своя строка выделена', (tester) async {

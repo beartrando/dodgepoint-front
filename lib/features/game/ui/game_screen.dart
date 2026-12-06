@@ -181,7 +181,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
         ref
             .read(profileProvider(ProfileId(profileId)).future)
             .then((profile) => _profiles.set(profileId, avatar: profile.avatar, nickname: profile.nickname.value))
-            .catchError((Object _) {}),
+            // Не загрузился — запросим снова не раньше чем через retryAfter.
+            .catchError((Object _) => _profiles.markFailed(profileId)),
       );
     }
   }
@@ -228,6 +229,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _leaveCurrent();
     if (battleId != null) _abandoned.add(battleId);
     _controls.reset();
+    _showRating = false;
     _lastLives = null;
     _view.value = null;
     _join.begin();

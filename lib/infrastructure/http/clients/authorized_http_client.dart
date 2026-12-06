@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/cupertino.dart';
 import 'package:front/infrastructure/auth/auth_service.dart';
 import 'package:front/infrastructure/http/clients/http_client.dart';
 import 'package:front/infrastructure/http/models/http_response.dart';

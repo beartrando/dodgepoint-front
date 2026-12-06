@@ -45,5 +45,22 @@ void main() {
       expect(profiles.avatarOf('p1'), ProfileAvatar.preset(2));
       expect(profiles.nicknameOf('p1'), 'bot_07');
     });
+
+    test('не загрузился — повторный запрос не раньше чем через retryAfter', () {
+      var now = DateTime(2026, 12, 6, 12);
+      final profiles = ParticipantProfiles(now: () => now);
+
+      expect(profiles.markRequested('p1'), isTrue);
+      profiles.markFailed('p1');
+      expect(profiles.markRequested('p1'), isFalse);
+
+      now = now.add(ParticipantProfiles.retryAfter);
+      expect(profiles.markRequested('p1'), isTrue);
+      expect(profiles.markRequested('p1'), isFalse);
+
+      profiles.set('p1', avatar: ProfileAvatar.preset(1), nickname: 'neo');
+      now = now.add(const Duration(hours: 1));
+      expect(profiles.markRequested('p1'), isFalse);
+    });
   });
 }
