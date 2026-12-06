@@ -16,6 +16,7 @@ class GameControls {
   double _keyboardAim = 0;
 
   int _pendingTargetSteps = 0;
+  bool _pendingNearest = false;
   int _pendingFire = 0;
 
   /// Вызывается при дискретном действии — чтобы отправить его без ожидания тика.
@@ -30,9 +31,17 @@ class GameControls {
 
   set keyboardAim(double v) => _keyboardAim = v;
 
-  /// +1 — следующая, более дальняя цель; -1 — предыдущая, более близкая.
-  void requestTargetStep(int direction) {
-    _pendingTargetSteps += direction;
+  /// Следующая, более дальняя цель. Шаги копятся: каждое нажатие — отдельный шаг.
+  void requestNextTarget() {
+    _pendingTargetSteps++;
+    onAction?.call();
+  }
+
+  /// Ближайшая цель. Несколько нажатий подряд — одно действие; шаги «дальше»,
+  /// накопленные до нажатия, отменяются (ближайшая перекрывает их).
+  void requestNearestTarget() {
+    _pendingTargetSteps = 0;
+    _pendingNearest = true;
     onAction?.call();
   }
 
@@ -44,12 +53,12 @@ class GameControls {
   /// Намерение на ближайший срок; забирает одно накопленное дискретное действие.
   BattleIntent takeIntent() {
     var switchTarget = TargetSwitch.none;
-    if (_pendingTargetSteps > 0) {
+    if (_pendingNearest) {
+      switchTarget = TargetSwitch.nearest;
+      _pendingNearest = false;
+    } else if (_pendingTargetSteps > 0) {
       switchTarget = TargetSwitch.next;
       _pendingTargetSteps--;
-    } else if (_pendingTargetSteps < 0) {
-      switchTarget = TargetSwitch.prev;
-      _pendingTargetSteps++;
     }
 
     final fire = _pendingFire > 0;
@@ -69,6 +78,7 @@ class GameControls {
     _keyboardMove = Vec2.zero;
     _keyboardAim = 0;
     _pendingTargetSteps = 0;
+    _pendingNearest = false;
     _pendingFire = 0;
   }
 }

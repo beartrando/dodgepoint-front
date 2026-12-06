@@ -16,7 +16,10 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
-import 'package:front/features/game/presentation/participant_avatars.dart';
+import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/battle_rating_poller.dart';
+import 'package:front/features/game/ui/widgets/rating_table.dart';
+import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/aim_slider.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
@@ -76,7 +79,7 @@ class _BattleArena extends ConsumerStatefulWidget {
 
 class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingObserver {
   late final BattleView _view;
-  final ParticipantAvatars _avatars = ParticipantAvatars();
+  final ParticipantProfiles _profiles = ParticipantProfiles();
   late final GameControls _controls;
   late final IntentSender _sender;
   late final DodgeGame _game;
@@ -86,6 +89,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   StreamSubscription<BattleStartResult>? _startSubscription;
   late final BattleClient _client;
   late final BattleJoinFlow _join;
+  late final BattleRatingPoller _rating;
+
+  /// Таблица рейтинга поверх арены открыта.
+  bool _showRating = false;
 
   /// Битвы, снимки которых больше не показываются (после «Заново» сокет
   /// может ещё получать прежнюю битву).
@@ -109,11 +116,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       },
       acknowledgedSeq: () => _view.me?.lastIntentSeq ?? 0,
     )..start();
-    _game = DodgeGame(view: _view, avatars: _avatars, rotating: ref.read(settingProvider).rotatingView.value);
+    _game = DodgeGame(view: _view, profiles: _profiles, rotating: ref.read(settingProvider).rotatingView.value);
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
     _client = ref.read(battleClientProvider);
+    _rating = BattleRatingPoller(getProperties: _client.getProperties);
     _join = BattleJoinFlow(
       init: _client.init,
       getProperties: _client.getProperties,
@@ -142,6 +150,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _subscription?.cancel();
     _startSubscription?.cancel();
     _join.dispose();
+    _rating.dispose();
     _channel.onConnectionLost = null;
     _music.stop();
     _view.dispose();
@@ -154,21 +163,24 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     if (_abandoned.contains(battle.id) || battle.id != _join.battleId) return;
 
     _view.value = battle;
-    _loadAvatars(battle);
+    _rating.watch(battle.id);
+    _loadProfiles(battle);
     _feedback(battle);
   }
 
-  /// Подгружает профили новых участников, чтобы нарисовать их аватарки.
-  /// Ошибка загрузки не мешает игре: участник остаётся обычным кружком.
-  void _loadAvatars(BattleState battle) {
+  /// Подгружает профили новых участников, чтобы нарисовать их ник и аватарку.
+  /// Профили кэшируются на сессию приложения (profileProvider): боты пула и
+  /// знакомые игроки не запрашиваются повторно. Ошибка загрузки не мешает игре:
+  /// участник остаётся обычным кружком без подписи.
+  void _loadProfiles(BattleState battle) {
     for (final participant in battle.participants) {
       final profileId = participant.profileId;
-      if (!_avatars.markRequested(profileId)) continue;
+      if (!_profiles.markRequested(profileId)) continue;
 
       unawaited(
         ref
             .read(profileProvider(ProfileId(profileId)).future)
-            .then((profile) => _avatars.set(profileId, profile.avatar))
+            .then((profile) => _profiles.set(profileId, avatar: profile.avatar, nickname: profile.nickname.value))
             .catchError((Object _) {}),
       );
     }
@@ -224,7 +236,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   void _exit() => Navigator.of(context).maybePop();
 
-  // Клавиатура для десктопа: WASD — движение, ↑/↓ — смена цели, ←/→ — смещение выстрела, Space — выстрел.
+  // Клавиатура для десктопа: WASD — движение, ↑ — следующая цель, ↓ — ближайшая цель, ←/→ — смещение выстрела, Space — выстрел.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
     double axis(LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
@@ -238,9 +250,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     if (event is KeyDownEvent) {
       if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-        _controls.requestTargetStep(1);
+        _controls.requestNextTarget();
       } else if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
-        _controls.requestTargetStep(-1);
+        _controls.requestNearestTarget();
       } else if (event.logicalKey == LogicalKeyboardKey.space) {
         _controls.requestFire();
       }
@@ -295,6 +307,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   title: me?.state == ParticipantState.eliminated ? s.gameEliminated : s.gameOver,
                   onRestart: _restart,
                   onExit: _exit,
+                  rating: _ratingTable(),
                 );
               }
 
@@ -308,12 +321,55 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onBack: _exit,
                     rotatingView: rotatingView,
                     onToggleView: () => ref.read(settingProvider.notifier).setRotatingView(!rotatingView),
+                    onRating: () => setState(() => _showRating = !_showRating),
                   ),
+                  if (_showRating) _ratingOverlay(),
                 ],
               );
             },
           ),
         ],
+      ),
+    );
+  }
+
+  /// Таблица рейтинга текущей битвы; обновляется по опросу свойств.
+  Widget _ratingTable() {
+    return ValueListenableBuilder<List<BattleRatingRow>>(
+      valueListenable: _rating.rating,
+      builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles),
+    );
+  }
+
+  /// Рейтинг поверх арены во время боя: нажатие вне таблицы закрывает её.
+  Widget _ratingOverlay() {
+    return GestureDetector(
+      key: const ValueKey('ratingOverlay'),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => setState(() => _showRating = false),
+      child: ColoredBox(
+        color: Colors.black45,
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 440, maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+              child: Card(
+                margin: const EdgeInsets.all(16),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(S.of(context).gameRating, style: Theme.of(context).textTheme.titleLarge),
+                      const SizedBox(height: 8),
+                      Flexible(child: _ratingTable()),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -333,7 +389,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 height: zoneHeight,
                 child: VirtualJoystick(onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy)),
               ),
-              // Справа: ползунок смещения выстрела, смена цели ↑/↓, выстрел.
+              // Справа: ползунок смещения выстрела, следующая цель ▲ / ближайшая цель ◎, выстрел.
               Positioned(
                 right: 16,
                 bottom: 16,
@@ -362,14 +418,14 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                           key: const ValueKey('targetFarther'),
                           icon: Icons.keyboard_arrow_up,
                           color: Colors.amberAccent,
-                          onPressed: () => _controls.requestTargetStep(1),
+                          onPressed: _controls.requestNextTarget,
                         ),
                         const SizedBox(height: 8),
                         TouchButton(
-                          key: const ValueKey('targetNearer'),
-                          icon: Icons.keyboard_arrow_down,
+                          key: const ValueKey('targetNearest'),
+                          icon: Icons.my_location,
                           color: Colors.amberAccent,
-                          onPressed: () => _controls.requestTargetStep(-1),
+                          onPressed: _controls.requestNearestTarget,
                         ),
                       ],
                     ),

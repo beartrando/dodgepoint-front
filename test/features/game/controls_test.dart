@@ -29,8 +29,8 @@ void main() {
 
     test('discrete actions are delivered one per intent', () {
       final controls = GameControls()
-        ..requestTargetStep(1)
-        ..requestTargetStep(1)
+        ..requestNextTarget()
+        ..requestNextTarget()
         ..requestFire();
 
       final first = controls.takeIntent();
@@ -42,6 +42,35 @@ void main() {
       expect(second.switchTarget, TargetSwitch.next);
       expect(second.fire, isFalse);
       expect(third.isIdle, isTrue);
+    });
+
+    test('ближайшая цель: отдельное действие, повторные нажатия — одно (DODGEPOINT-26)', () {
+      final controls = GameControls()
+        ..requestNearestTarget()
+        ..requestNearestTarget();
+
+      expect(controls.takeIntent().switchTarget, TargetSwitch.nearest);
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
+
+    test('ближайшая цель отменяет накопленные шаги «дальше», следующие шаги — после неё', () {
+      final controls = GameControls()
+        ..requestNextTarget()
+        ..requestNextTarget()
+        ..requestNearestTarget()
+        ..requestNextTarget();
+
+      expect(controls.takeIntent().switchTarget, TargetSwitch.nearest);
+      expect(controls.takeIntent().switchTarget, TargetSwitch.next);
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
+
+    test('сброс управления снимает и ближайшую цель', () {
+      final controls = GameControls()..requestNearestTarget();
+
+      controls.reset();
+
+      expect(controls.takeIntent().isIdle, isTrue);
     });
   });
 }

@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/domain/profile/value_objects/profile_avatar.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
-import 'package:front/features/game/presentation/participant_avatars.dart';
+import 'package:front/features/game/presentation/participant_profiles.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,16 +32,18 @@ void main() {
     });
   });
 
-  group('ParticipantAvatars', () {
-    test('stores avatars and marks profiles requested once', () {
-      final avatars = ParticipantAvatars();
+  group('ParticipantProfiles', () {
+    test('хранит ник и аватарку, профиль запрашивается один раз', () {
+      final profiles = ParticipantProfiles();
 
-      expect(avatars.of('p1'), isNull);
-      expect(avatars.markRequested('p1'), isTrue);
-      expect(avatars.markRequested('p1'), isFalse);
+      expect(profiles.avatarOf('p1'), isNull);
+      expect(profiles.nicknameOf('p1'), isNull);
+      expect(profiles.markRequested('p1'), isTrue);
+      expect(profiles.markRequested('p1'), isFalse);
 
-      avatars.set('p1', ProfileAvatar.preset(2));
-      expect(avatars.of('p1'), ProfileAvatar.preset(2));
+      profiles.set('p1', avatar: ProfileAvatar.preset(2), nickname: 'bot_07');
+      expect(profiles.avatarOf('p1'), ProfileAvatar.preset(2));
+      expect(profiles.nicknameOf('p1'), 'bot_07');
     });
   });
 }

@@ -8,5 +8,5 @@
   "gameEliminated": "Ви вибули", "gameViewNorthUp": "Вигляд: північ угорі", "gameViewRotating": "Вигляд: ціль угорі",
   "gameRestart": "Знову",
   "gameBackToLobby": "До лобі",
-  "editProfile": "Редагувати профіль", "nicknameLabel": "Нікнейм", "nicknameHint": "3–16 символів: латиниця, цифри, _ і -", "nicknameInvalid": "Нікнейм: 3–16 символів, латиниця, цифри, _ і -", "avatarLabel": "Аватарка", "avatarNone": "Немає", "avatarGravatar": "Gravatar", "emailLabel": "Email для Gravatar", "emailInvalid": "Введіть коректний email", "save": "Зберегти", "profileSaved": "Профіль збережено"
+  "editProfile": "Редагувати профіль", "nicknameLabel": "Нікнейм", "nicknameHint": "3–16 символів: латиниця, цифри, _ і -", "nicknameInvalid": "Нікнейм: 3–16 символів, латиниця, цифри, _ і -", "avatarLabel": "Аватарка", "avatarNone": "Немає", "avatarGravatar": "Gravatar", "emailLabel": "Email для Gravatar", "emailInvalid": "Введіть коректний email", "save": "Зберегти", "profileSaved": "Профіль збережено", "gameRating": "Рейтинг", "ratingPlayer": "Гравець", "ratingHitsDealt": "Влучив", "ratingHitsTaken": "Отримав", "ratingEliminations": "Вибив", "ratingEmpty": "Поки немає даних"
 }

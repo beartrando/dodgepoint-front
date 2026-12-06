@@ -1,7 +1,7 @@
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Смена цели в намерении.
-enum TargetSwitch { none, next, prev }
+/// Смена цели в намерении: следующая (более дальняя) или ближайшая (DODGEPOINT-26).
+enum TargetSwitch { none, next, nearest }
 
 /// Управляющее намерение игрока на ближайший срок (сервер держит его 1 с).
 /// Передаёт намерение, а не результат: результат рассчитывает сервер.

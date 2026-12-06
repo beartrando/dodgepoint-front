@@ -113,6 +113,12 @@ void main() {
       expect(proto.fire, isTrue);
     });
 
+    test('ближайшая цель → TARGET_SWITCH_NEAREST', () {
+      final proto = BattleConverter.intentToProto(const BattleIntent(switchTarget: TargetSwitch.nearest));
+
+      expect(proto.switchTarget, battle_proto.TargetSwitch.TARGET_SWITCH_NEAREST);
+    });
+
     test('снимок: номер подтверждённого пакета участника, номер шага и время мира', () {
       final proto = battle_proto.BattleObject()
         ..id = 'b1'

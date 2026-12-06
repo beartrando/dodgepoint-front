@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Итог для игрока: выбыл или битва закончилась. «Заново» — подбор новой битвы.
+/// Итог для игрока: выбыл или битва закончилась, под заголовком — рейтинг битвы
+/// ([rating], если передан). «Заново» — подбор новой битвы.
 class GameOverPanel extends StatelessWidget {
   final String title;
   final VoidCallback onRestart;
   final VoidCallback onExit;
+
+  /// Таблица рейтинга битвы (DODGEPOINT-19); null — без неё.
+  final Widget? rating;
 
   const GameOverPanel({
     super.key,
     required this.title,
     required this.onRestart,
     required this.onExit,
+    this.rating,
   });
 
   @override
@@ -28,6 +33,16 @@ class GameOverPanel extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(title, style: Theme.of(context).textTheme.headlineMedium),
+                if (rating != null) ...[
+                  const SizedBox(height: 16),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: 420,
+                      maxHeight: MediaQuery.sizeOf(context).height * 0.5,
+                    ),
+                    child: rating,
+                  ),
+                ],
                 const SizedBox(height: 24),
                 Wrap(
                   spacing: 12,

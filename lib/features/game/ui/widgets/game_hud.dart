@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Верхняя панель: назад, число игроков на арене, переключатель вида, жизни.
+/// Верхняя панель: назад, число игроков на арене, рейтинг, переключатель вида, жизни.
 class GameHud extends StatelessWidget {
   final int players;
   final int lives;
@@ -12,6 +12,9 @@ class GameHud extends StatelessWidget {
   final bool rotatingView;
   final VoidCallback onToggleView;
 
+  /// Показать/скрыть таблицу рейтинга (DODGEPOINT-19).
+  final VoidCallback onRating;
+
   const GameHud({
     super.key,
     required this.players,
@@ -19,6 +22,7 @@ class GameHud extends StatelessWidget {
     required this.onBack,
     required this.rotatingView,
     required this.onToggleView,
+    required this.onRating,
   });
 
   @override
@@ -43,6 +47,12 @@ class GameHud extends StatelessWidget {
               const SizedBox(width: 8),
               Text(S.of(context).gamePlayers(players), style: style),
               const Spacer(),
+              IconButton(
+                key: const ValueKey('ratingButton'),
+                icon: const Icon(Icons.leaderboard, color: Colors.white),
+                tooltip: S.of(context).gameRating,
+                onPressed: onRating,
+              ),
               IconButton(
                 // Иконка показывает текущий вид; нажатие переключает на другой.
                 icon: Icon(rotatingView ? Icons.screen_rotation_alt : Icons.navigation, color: Colors.white),

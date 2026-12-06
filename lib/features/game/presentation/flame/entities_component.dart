@@ -7,21 +7,26 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
-import 'package:front/features/game/presentation/participant_avatars.dart';
+import 'package:front/features/game/presentation/flame/nickname_painter.dart';
+import 'package:front/features/game/presentation/participant_profiles.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
 /// Рисует объекты последнего снимка битвы: участников, снаряды, бонусы,
 /// выбранную цель и точку прицеливания. Если у участника есть аватарка,
-/// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю.
+/// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю;
+/// под кружком — ник (DODGEPOINT-20).
 class EntitiesComponent extends Component {
   final BattleView view;
 
-  /// Аватарки участников по profileId.
-  final ParticipantAvatars avatars;
+  /// Ник и аватарка участников по profileId.
+  final ParticipantProfiles profiles;
 
-  /// Текущий угол камеры: аватарки поворачиваются на него, чтобы стоять ровно.
+  /// Текущий угол камеры: аватарки и ники поворачиваются на него, чтобы стоять ровно.
   final double Function() cameraAngle;
+
+  /// Текущий зум камеры: ник рисуется постоянного размера на экране.
+  final double Function() zoom;
 
   /// Толщина цветного кольца вокруг аватарки — доля радиуса.
   static const double avatarRingWidth = 0.2;
@@ -33,12 +38,18 @@ class EntitiesComponent extends Component {
 
   EntitiesComponent(
     this.view, {
-    required this.avatars,
+    required this.profiles,
     required this.cameraAngle,
+    required this.zoom,
     this.aimMaxOffset = 160,
   }) : super(priority: 1);
 
   final _avatarPainter = AvatarPainter();
+  final _nicknamePainter = NicknamePainter();
+
+  static const _myNickname = GamePalette.playerHeading;
+  static const _nickname = Color(0xE6FFFFFF);
+  static const _disconnectedNickname = Color(0x73FFFFFF);
   final _disconnectedShade = Paint()..color = GamePalette.background.withValues(alpha: 0.55);
 
   final _me = Paint()..color = GamePalette.player;
@@ -91,6 +102,7 @@ class EntitiesComponent extends Component {
         _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId)),
         p.connected ? _enemy : _disconnected,
         shaded: !p.connected,
+        nicknameColor: p.connected ? _nickname : _disconnectedNickname,
       );
     }
 
@@ -142,18 +154,20 @@ class EntitiesComponent extends Component {
     if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
 
     final p = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
-    _renderParticipant(canvas, me, p, _me);
+    _renderParticipant(canvas, me, p, _me, nicknameColor: _myNickname);
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
   }
 
-  /// Кружок участника: цветной круг и аватарка поверх него (если она есть).
+  /// Кружок участника: цветной круг, аватарка поверх него и ник под ним
+  /// (если профиль уже загружен).
   void _renderParticipant(
     Canvas canvas,
     BattleParticipant participant,
     Offset center,
     Paint color, {
+    required Color nicknameColor,
     bool shaded = false,
   }) {
     canvas.drawCircle(center, participant.radius, color);
@@ -161,11 +175,21 @@ class EntitiesComponent extends Component {
     final inner = participant.radius * (1 - avatarRingWidth);
     final painted = _avatarPainter.paint(
       canvas,
-      avatars.of(participant.profileId),
+      profiles.avatarOf(participant.profileId),
       center,
       inner,
       cameraAngle(),
     );
     if (painted && shaded) canvas.drawCircle(center, inner, _disconnectedShade);
+
+    _nicknamePainter.paint(
+      canvas,
+      profiles.nicknameOf(participant.profileId),
+      center,
+      participant.radius,
+      cameraAngle(),
+      zoom(),
+      nicknameColor,
+    );
   }
 }

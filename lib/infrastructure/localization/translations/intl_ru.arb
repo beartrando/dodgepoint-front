@@ -8,5 +8,5 @@
   "gameEliminated": "Вы выбыли", "gameViewNorthUp": "Вид: север вверху", "gameViewRotating": "Вид: цель вверху",
   "gameRestart": "Заново",
   "gameBackToLobby": "В лобби",
-  "editProfile": "Редактировать профиль", "nicknameLabel": "Никнейм", "nicknameHint": "3–16 символов: латиница, цифры, _ и -", "nicknameInvalid": "Никнейм: 3–16 символов, латиница, цифры, _ и -", "avatarLabel": "Аватарка", "avatarNone": "Нет", "avatarGravatar": "Gravatar", "emailLabel": "Email для Gravatar", "emailInvalid": "Введите корректный email", "save": "Сохранить", "profileSaved": "Профиль сохранён"
+  "editProfile": "Редактировать профиль", "nicknameLabel": "Никнейм", "nicknameHint": "3–16 символов: латиница, цифры, _ и -", "nicknameInvalid": "Никнейм: 3–16 символов, латиница, цифры, _ и -", "avatarLabel": "Аватарка", "avatarNone": "Нет", "avatarGravatar": "Gravatar", "emailLabel": "Email для Gravatar", "emailInvalid": "Введите корректный email", "save": "Сохранить", "profileSaved": "Профиль сохранён", "gameRating": "Рейтинг", "ratingPlayer": "Игрок", "ratingHitsDealt": "Попал", "ratingHitsTaken": "Получил", "ratingEliminations": "Выбил", "ratingEmpty": "Пока нет данных"
 }

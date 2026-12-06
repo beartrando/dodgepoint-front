@@ -47,5 +47,5 @@
   "@gameReachedLevel": { "placeholders": { "level": {} } },
   "gameRestart": "Play again",
   "gameBackToLobby": "Back to lobby",
-  "editProfile": "Edit profile", "nicknameLabel": "Nickname", "nicknameHint": "3–16 characters: letters, digits, _ and -", "nicknameInvalid": "Nickname must be 3–16 characters: letters, digits, _ and -", "avatarLabel": "Avatar", "avatarNone": "None", "avatarGravatar": "Gravatar", "emailLabel": "Email for Gravatar", "emailInvalid": "Enter a valid email", "save": "Save", "profileSaved": "Profile saved"
+  "editProfile": "Edit profile", "nicknameLabel": "Nickname", "nicknameHint": "3–16 characters: letters, digits, _ and -", "nicknameInvalid": "Nickname must be 3–16 characters: letters, digits, _ and -", "avatarLabel": "Avatar", "avatarNone": "None", "avatarGravatar": "Gravatar", "emailLabel": "Email for Gravatar", "emailInvalid": "Enter a valid email", "save": "Save", "profileSaved": "Profile saved", "gameRating": "Rating", "ratingPlayer": "Player", "ratingHitsDealt": "Hits", "ratingHitsTaken": "Taken", "ratingEliminations": "Kills", "ratingEmpty": "No data yet"
 }

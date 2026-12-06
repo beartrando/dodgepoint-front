@@ -428,6 +428,41 @@ class S {
       args: [],
     );
   }
+
+  /// `Rating`
+  String get gameRating {
+    return Intl.message('Rating', name: 'gameRating', desc: '', args: []);
+  }
+
+  /// `Player`
+  String get ratingPlayer {
+    return Intl.message('Player', name: 'ratingPlayer', desc: '', args: []);
+  }
+
+  /// `Hits`
+  String get ratingHitsDealt {
+    return Intl.message('Hits', name: 'ratingHitsDealt', desc: '', args: []);
+  }
+
+  /// `Taken`
+  String get ratingHitsTaken {
+    return Intl.message('Taken', name: 'ratingHitsTaken', desc: '', args: []);
+  }
+
+  /// `Kills`
+  String get ratingEliminations {
+    return Intl.message(
+      'Kills',
+      name: 'ratingEliminations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No data yet`
+  String get ratingEmpty {
+    return Intl.message('No data yet', name: 'ratingEmpty', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

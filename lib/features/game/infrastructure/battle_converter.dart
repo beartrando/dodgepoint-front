@@ -3,6 +3,7 @@ import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 
 /// proto ↔ клиентская модель битвы.
@@ -67,6 +68,12 @@ class BattleConverter {
       playerIds: List.unmodifiable(properties.playerIds),
       mapWidth: properties.hasMap() ? properties.map.width : 0,
       mapHeight: properties.hasMap() ? properties.map.height : 0,
+      rating: List.unmodifiable(properties.rating.map((row) => BattleRatingRow(
+            profileId: row.profileId,
+            hitsDealt: row.hitsDealt,
+            hitsTaken: row.hitsTaken,
+            eliminations: row.eliminations,
+          ))),
     );
   }
 
@@ -80,7 +87,7 @@ class BattleConverter {
         ..y = 0)
       ..switchTarget = switch (intent.switchTarget) {
         TargetSwitch.next => battle_proto.TargetSwitch.TARGET_SWITCH_NEXT,
-        TargetSwitch.prev => battle_proto.TargetSwitch.TARGET_SWITCH_PREV,
+        TargetSwitch.nearest => battle_proto.TargetSwitch.TARGET_SWITCH_NEAREST,
         TargetSwitch.none => battle_proto.TargetSwitch.TARGET_SWITCH_NONE,
       }
       ..fire = intent.fire;
