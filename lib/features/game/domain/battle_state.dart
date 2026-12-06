@@ -20,6 +20,10 @@ class BattleParticipant {
   final String? targetId;
   final Vec2 aim;
 
+  /// Номер последнего принятого сервером управляющего пакета этого участника
+  /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
+  final int lastIntentSeq;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -31,6 +35,7 @@ class BattleParticipant {
     required this.invulnerableUntil,
     required this.targetId,
     required this.aim,
+    this.lastIntentSeq = 0,
   });
 
   bool get isActive => state == ParticipantState.active;
@@ -76,8 +81,14 @@ class BattleState {
   final List<BattleProjectile> projectiles;
   final List<BattlePickup> pickups;
 
-  /// Когда снимок получен — для визуальной экстраполяции между снимками.
+  /// Когда снимок получен — подстраивает часы воспроизведения (BattleView).
   final DateTime receivedAt;
+
+  /// Номер шага симуляции; 0 — снимок не с шага (ответ на команду).
+  final int tick;
+
+  /// Время мира на момент снимка, мс (сумма шагов на сервере); 0 — нет.
+  final int worldTimeMs;
 
   const BattleState({
     required this.id,
@@ -88,6 +99,8 @@ class BattleState {
     required this.projectiles,
     required this.pickups,
     required this.receivedAt,
+    this.tick = 0,
+    this.worldTimeMs = 0,
   });
 
   bool get isStarted => status == BattleStatus.started;

@@ -31,8 +31,10 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   Timer? _telemetryTimer;
 
-  /// Номер последнего управляющего пакета в рамках соединения (BattleMove.seq).
-  int _moveSeq = 0;
+  /// Номер последнего управляющего пакета по битве (BattleMove.seq): 1, 2, 3, …
+  /// в рамках битвы. engine возвращает номер последнего принятого в снимке
+  /// (last_intent_seq) — по нему подтверждается сигнал остановки.
+  final Map<String, int> _moveSeqs = {};
 
   final StreamController<BattleStartResult> _startResults = StreamController<BattleStartResult>.broadcast();
 
@@ -87,19 +89,25 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()..battleId = battleId));
   }
 
-  /// Управляющее намерение. Отправляется непрерывно, пока есть ввод.
-  void move(String battleId, BattleIntent intent) {
+  /// Управляющее намерение. Отправляется непрерывно, пока есть ввод; пустое —
+  /// сигнал остановки. Возвращает номер пакета; 0 — не отправлено (нет соединения).
+  int move(String battleId, BattleIntent intent) {
     if (!isConnected) {
       telemetry.moveDropped();
-      return;
+      return 0;
     }
+
+    final seq = (_moveSeqs[battleId] ?? 0) + 1;
+    _moveSeqs[battleId] = seq;
 
     _send(streaming_proto.BattleRequest()
       ..move = (streaming_proto.BattleMove()
         ..battleId = battleId
         ..intent = BattleConverter.intentToProto(intent)
-        ..seq = ++_moveSeq));
+        ..seq = seq));
     telemetry.moveSent();
+
+    return seq;
   }
 
   void leave(String battleId) {

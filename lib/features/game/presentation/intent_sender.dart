@@ -4,24 +4,60 @@ import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 
 /// Отправляет намерения непрерывным потоком: раз в [interval], пока есть ввод.
-/// Нет ввода — нет пакетов (на сервере это означает «нет воздействия»).
+///
+/// Сигнал остановки (DODGEPOINT-17): ввод прекратился — отправляется пустое
+/// намерение (engine гасит скорость). Сервер держит намерение 1 с, поэтому без
+/// сигнала игрок ехал бы после отпускания джойстика до 1 с. Сигнал повторяется
+/// каждые [interval] (каждый повтор — новый пакет со своим номером), пока сервер
+/// его не подтвердил: в снимке у своего участника номер последнего принятого
+/// пакета ([acknowledgedSeq], `last_intent_seq`) ≥ номера любого отправленного
+/// сигнала. Не больше [maxStopRepeats] пакетов: дальше подтверждения ждать
+/// бессмысленно (участник выбыл, битва закончилась), а намерение на сервере
+/// и так истечёт.
+///
+/// Появился ввод — повтор прекращается, идёт обычный поток.
 class IntentSender {
+  /// Сколько раз слать сигнал остановки без подтверждения: 10 × 100 мс = 1 с,
+  /// как срок намерения на сервере (BATTLE_INTENT_DURATION).
+  static const int maxStopRepeats = 10;
+
   final GameControls controls;
   final Duration interval;
 
   /// Можно ли сейчас управлять (битва идёт, игрок активен).
   final bool Function() canSend;
 
-  final void Function(BattleIntent intent) send;
+  /// Отправить намерение. Возвращает номер пакета (BattleMove.seq); 0 — не отправлено.
+  final int Function(BattleIntent intent) send;
+
+  /// Номер последнего принятого сервером пакета своего участника из последнего снимка.
+  final int Function() acknowledgedSeq;
 
   Timer? _timer;
+
+  /// Последний отправленный пакет был с вводом: при его прекращении нужен сигнал остановки.
+  bool _moving = false;
+
+  /// Сигнал остановки повторяется (ещё не подтверждён и предел не исчерпан).
+  bool _stopping = false;
+
+  /// Сколько пакетов сигнала остановки отправлено в текущем повторе.
+  int _stopRepeats = 0;
+
+  /// Наименьший номер отправленного сигнала остановки: подтверждён любой из них —
+  /// значит, подтверждён и этот (номера растут).
+  int _firstStopSeq = 0;
 
   IntentSender({
     required this.controls,
     required this.canSend,
     required this.send,
+    required this.acknowledgedSeq,
     this.interval = const Duration(milliseconds: 100),
   });
+
+  /// Сигнал остановки ещё повторяется.
+  bool get isStopping => _stopping;
 
   void start() {
     _timer ??= Timer.periodic(interval, (_) => flush());
@@ -35,9 +71,56 @@ class IntentSender {
   }
 
   void flush() {
-    if (!canSend()) return;
+    if (!canSend()) {
+      // Управление пропало во время ввода — один сигнал остановки (если соединение
+      // есть, сервер его примет или отклонит; намерение в любом случае истечёт).
+      if (_moving) {
+        _moving = false;
+        _stopping = false;
+        send(const BattleIntent());
+      }
+      return;
+    }
 
     final intent = controls.takeIntent();
-    if (!intent.isIdle) send(intent);
+
+    if (!intent.isIdle) {
+      _stopping = false;
+      _moving = true;
+      send(intent);
+      return;
+    }
+
+    if (_moving) {
+      _moving = false;
+      _stopping = true;
+      _stopRepeats = 0;
+      _firstStopSeq = 0;
+    }
+
+    if (_stopping) _repeatStop();
+  }
+
+  /// Остановиться сейчас (пауза приложения, выход): сбросить ввод и начать сигнал остановки.
+  void stopNow() {
+    controls.reset();
+    flush();
+  }
+
+  void _repeatStop() {
+    if (_firstStopSeq > 0 && acknowledgedSeq() >= _firstStopSeq) {
+      _stopping = false;
+      return;
+    }
+
+    if (_stopRepeats >= maxStopRepeats) {
+      _stopping = false;
+      return;
+    }
+
+    final seq = send(const BattleIntent());
+    _stopRepeats++;
+
+    if (_firstStopSeq == 0 && seq > 0) _firstStopSeq = seq;
   }
 }

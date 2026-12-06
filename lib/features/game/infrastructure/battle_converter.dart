@@ -37,6 +37,7 @@ class BattleConverter {
             invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
+            lastIntentSeq: p.lastIntentSeq,
           ),
       ],
       projectiles: [
@@ -54,6 +55,8 @@ class BattleConverter {
           BattlePickup(id: p.id, position: _vec(p.position), radius: p.radius),
       ],
       receivedAt: received,
+      tick: battle.tick,
+      worldTimeMs: battle.worldTimeMs,
     );
   }
 

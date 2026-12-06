@@ -38,7 +38,8 @@ class OffscreenTargetIndicator extends Component {
     final size = viewportSize();
     final origin = Offset(size.x * anchor().x, size.y * anchor().y);
     final rel = CameraRotation.worldToScreen(
-      view.extrapolate(target.position, target.velocity, now) - view.extrapolate(me.position, me.velocity, now),
+      view.extrapolate(target.position, target.velocity, now, key: target.profileId) -
+          view.extrapolate(me.position, me.velocity, now, key: me.profileId),
       angle(),
     );
     final dir = Offset(rel.x, rel.y) * zoom();

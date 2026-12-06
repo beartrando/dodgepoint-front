@@ -85,7 +85,7 @@ class DodgeGame extends FlameGame {
     final me = view.me;
     if (me != null) {
       final now = DateTime.now();
-      final p = view.extrapolate(me.position, me.velocity, now);
+      final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
       _cameraAnchor.position.setValues(p.x, p.y);
 
       final target = view.target;
@@ -93,7 +93,7 @@ class DodgeGame extends FlameGame {
           ? 0.0
           : target == null || !target.isActive
               ? null
-              : CameraRotation.targetUpAngle(p, view.extrapolate(target.position, target.velocity, now));
+              : CameraRotation.targetUpAngle(p, view.extrapolate(target.position, target.velocity, now, key: target.profileId));
 
       // Без цели угол сохраняется; первый угол ставится сразу, дальше — плавно.
       if (desired != null) {

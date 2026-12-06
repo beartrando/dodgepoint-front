@@ -112,5 +112,33 @@ void main() {
       expect(proto.switchTarget, battle_proto.TargetSwitch.TARGET_SWITCH_NEXT);
       expect(proto.fire, isTrue);
     });
+
+    test('снимок: номер подтверждённого пакета участника, номер шага и время мира', () {
+      final proto = battle_proto.BattleObject()
+        ..id = 'b1'
+        ..status = battle_proto.BattleStatus.STARTED
+        ..tick = 42
+        ..worldTimeMs = 2105
+        ..participants.add(battle_proto.BattleParticipant()
+          ..profileId = 'me'
+          ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+          ..lastIntentSeq = 17);
+
+      final state = BattleConverter.fromProto(proto);
+
+      expect(state.tick, 42);
+      expect(state.worldTimeMs, 2105);
+      expect(state.participant('me')!.lastIntentSeq, 17);
+    });
+
+    test('снимок старого engine без новых полей — нули', () {
+      final state = BattleConverter.fromProto(battle_proto.BattleObject()
+        ..id = 'b1'
+        ..participants.add(battle_proto.BattleParticipant()..profileId = 'me'));
+
+      expect(state.tick, 0);
+      expect(state.worldTimeMs, 0);
+      expect(state.participant('me')!.lastIntentSeq, 0);
+    });
   });
 }

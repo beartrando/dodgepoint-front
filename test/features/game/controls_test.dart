@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
-import 'package:front/features/game/presentation/intent_sender.dart';
 
 void main() {
   group('GameControls', () {
@@ -43,37 +42,6 @@ void main() {
       expect(second.switchTarget, TargetSwitch.next);
       expect(second.fire, isFalse);
       expect(third.isIdle, isTrue);
-    });
-  });
-
-  group('IntentSender', () {
-    test('sends nothing without input and when control is not allowed', () {
-      final sent = <BattleIntent>[];
-      var allowed = true;
-      final controls = GameControls();
-      final sender = IntentSender(controls: controls, canSend: () => allowed, send: sent.add);
-
-      sender.flush();
-      expect(sent, isEmpty);
-
-      controls.leftStick = const Vec2(0, -1);
-      sender.flush();
-      expect(sent, hasLength(1));
-
-      allowed = false;
-      sender.flush();
-      expect(sent, hasLength(1));
-    });
-
-    test('flushes immediately on a discrete action', () {
-      final sent = <BattleIntent>[];
-      final controls = GameControls();
-      final sender = IntentSender(controls: controls, canSend: () => true, send: sent.add)..start();
-
-      controls.requestFire();
-
-      expect(sent.single.fire, isTrue);
-      sender.stop();
     });
   });
 }

@@ -74,7 +74,7 @@ class _BattleArena extends ConsumerStatefulWidget {
   ConsumerState<_BattleArena> createState() => _BattleArenaState();
 }
 
-class _BattleArenaState extends ConsumerState<_BattleArena> {
+class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingObserver {
   late final BattleView _view;
   final ParticipantAvatars _avatars = ParticipantAvatars();
   late final GameControls _controls;
@@ -105,8 +105,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
       canSend: () => _view.value?.isStarted == true && _view.me?.isActive == true,
       send: (intent) {
         final battle = _view.value;
-        if (battle != null) _channel.move(battle.id, intent);
+        return battle == null ? 0 : _channel.move(battle.id, intent);
       },
+      acknowledgedSeq: () => _view.me?.lastIntentSeq ?? 0,
     )..start();
     _game = DodgeGame(view: _view, avatars: _avatars, rotating: ref.read(settingProvider).rotatingView.value);
     _controls.cameraAngle = () => _game.cameraAngle;
@@ -123,11 +124,19 @@ class _BattleArenaState extends ConsumerState<_BattleArena> {
     _subscription = _channel.messages.listen(_onBattle);
     _startSubscription = _channel.startResults.listen(_join.onStartResult);
     _channel.onConnectionLost = _onConnectionLost;
+    WidgetsBinding.instance.addObserver(this);
     _join.begin();
+  }
+
+  /// Приложение свернули — ввод сброшен, серверу уходит сигнал остановки.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _sender.stopNow();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _leaveCurrent();
     _sender.stop();
     _subscription?.cancel();

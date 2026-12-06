@@ -88,7 +88,7 @@ class EntitiesComponent extends Component {
       _renderParticipant(
         canvas,
         p,
-        _o(view.extrapolate(p.position, p.velocity, now)),
+        _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId)),
         p.connected ? _enemy : _disconnected,
         shaded: !p.connected,
       );
@@ -98,7 +98,7 @@ class EntitiesComponent extends Component {
 
     for (final p in state.projectiles) {
       canvas.drawCircle(
-        _o(view.extrapolate(p.position, p.velocity, now)),
+        _o(view.extrapolate(p.position, p.velocity, now, key: p.id)),
         p.radius,
         p.ownerId == view.myId ? _myShot : _enemyShot,
       );
@@ -112,7 +112,7 @@ class EntitiesComponent extends Component {
     final me = view.me;
     if (target == null || me == null || !target.isActive) return;
 
-    final center = _o(view.extrapolate(target.position, target.velocity, now));
+    final center = _o(view.extrapolate(target.position, target.velocity, now, key: target.profileId));
     final r = target.radius + 9;
     for (var i = 0; i < 4; i++) {
       canvas.drawArc(
@@ -141,7 +141,7 @@ class EntitiesComponent extends Component {
     // Мигание во время неуязвимости.
     if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
 
-    final p = _o(view.extrapolate(me.position, me.velocity, now));
+    final p = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
     _renderParticipant(canvas, me, p, _me);
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
