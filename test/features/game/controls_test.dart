@@ -27,6 +27,21 @@ void main() {
       expect(move.y, closeTo(0, 1e-9));
     });
 
+    test('фокус ушёл — движение и прицел с клавиатуры сброшены, джойстик и выстрел остаются', () {
+      final controls = GameControls()
+        ..keyboardMove = const Vec2(1, 0)
+        ..keyboardAim = 1
+        ..leftStick = const Vec2(0, 1);
+      controls.requestFire();
+
+      controls.releaseKeyboard();
+      final intent = controls.takeIntent();
+
+      expect([intent.move.x, intent.move.y], [0, 1]);
+      expect(intent.aimX, 0);
+      expect(intent.fire, isTrue);
+    });
+
     test('discrete actions are delivered one per intent', () {
       final controls = GameControls()
         ..requestNextTarget()

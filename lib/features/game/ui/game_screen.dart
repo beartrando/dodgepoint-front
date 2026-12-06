@@ -282,6 +282,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       focusNode: _focusNode,
       autofocus: true,
       onKeyEvent: _onKey,
+      onFocusChange: (focused) {
+        if (!focused) _controls.releaseKeyboard();
+      },
       child: Stack(
         fit: StackFit.expand,
         children: [
