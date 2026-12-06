@@ -1,9 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Поворот камеры «цель всегда вверху». Камера Flame отображает мир как
-/// `экран = R(−angle) · мир`, поэтому угол камеры = направление на цель + π/2.
+/// Поворот камеры «ближайший враг всегда вверху». Камера Flame отображает мир как
+/// `экран = R(−angle) · мир`, поэтому угол камеры = направление на врага + π/2.
 class CameraRotation {
   const CameraRotation._();
 
@@ -22,6 +23,38 @@ class CameraRotation {
     if (tau <= 0) return normalize(current + diff);
     final k = 1 - math.exp(-dt / tau);
     return normalize(current + diff * k);
+  }
+
+  /// Ближайший активный враг; null — врагов нет.
+  static BattleParticipant? nearestEnemy(Vec2 from, String myId, Iterable<BattleParticipant> participants) {
+    BattleParticipant? nearest;
+    var nearestD2 = double.infinity;
+    for (final p in participants) {
+      if (p.profileId == myId || !p.isActive) continue;
+      final d2 = (p.position - from).lengthSquared;
+      if (d2 < nearestD2) {
+        nearest = p;
+        nearestD2 = d2;
+      }
+    }
+    return nearest;
+  }
+
+  /// Враг, на которого ориентирована камера. Камера держит [currentId], пока
+  /// он активен (даже если подошёл кто-то ближе — переключение по кнопке
+  /// «ближайшая цель»); выбыл, вышел или его нет — берётся ближайший.
+  static BattleParticipant? focusEnemy(
+    Vec2 from,
+    String myId,
+    Iterable<BattleParticipant> participants, {
+    String? currentId,
+  }) {
+    if (currentId != null) {
+      for (final p in participants) {
+        if (p.profileId == currentId && p.profileId != myId && p.isActive) return p;
+      }
+    }
+    return nearestEnemy(from, myId, participants);
   }
 
   /// Угол в диапазоне (−π, π].

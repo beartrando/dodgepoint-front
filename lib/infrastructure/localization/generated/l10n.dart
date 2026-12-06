@@ -309,26 +309,6 @@ class S {
     );
   }
 
-  /// `View: north up`
-  String get gameViewNorthUp {
-    return Intl.message(
-      'View: north up',
-      name: 'gameViewNorthUp',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `View: target up`
-  String get gameViewRotating {
-    return Intl.message(
-      'View: target up',
-      name: 'gameViewRotating',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Play again`
   String get gameRestart {
     return Intl.message('Play again', name: 'gameRestart', desc: '', args: []);

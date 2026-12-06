@@ -16,6 +16,7 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
+import 'package:front/features/game/presentation/keyboard_bindings.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
@@ -27,7 +28,6 @@ import 'package:front/features/game/ui/widgets/touch_button.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
-import 'package:front/features/setting/application/setting_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
@@ -116,7 +116,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       },
       acknowledgedSeq: () => _view.me?.lastIntentSeq ?? 0,
     )..start();
-    _game = DodgeGame(view: _view, profiles: _profiles, rotating: ref.read(settingProvider).rotatingView.value);
+    _game = DodgeGame(view: _view, profiles: _profiles);
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
 
@@ -236,25 +236,37 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   void _exit() => Navigator.of(context).maybePop();
 
-  // Клавиатура для десктопа: WASD — движение, ↑ — следующая цель, ↓ — ближайшая цель, ←/→ — смещение выстрела, Space — выстрел.
+  /// Идёт бой и игрок в нём активен — работает управление.
+  bool get _playing {
+    final battle = _view.value;
+    final me = _view.me;
+    return battle != null && battle.isStarted && me != null && me.isActive;
+  }
+
+  /// «Ближайшая цель»: цель и камера переключаются на ближайшего врага.
+  void _nearestTarget() {
+    _controls.requestNearestTarget();
+    _game.refocusNearest();
+  }
+
+  // Клавиатура для десктопа и веба — раскладка в KeyboardBindings.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
-    double axis(LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
-        (keys.contains(pos) ? 1.0 : 0.0) - (keys.contains(neg) ? 1.0 : 0.0);
-
-    _controls.keyboardMove = Vec2(
-      axis(LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD),
-      axis(LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyS),
-    ).clampLength(1);
-    _controls.keyboardAim = axis(LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight);
+    _controls.keyboardMove = KeyboardBindings.move(keys);
+    _controls.keyboardAim = KeyboardBindings.aim(keys);
 
     if (event is KeyDownEvent) {
-      if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-        _controls.requestNextTarget();
-      } else if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
-        _controls.requestNearestTarget();
-      } else if (event.logicalKey == LogicalKeyboardKey.space) {
-        _controls.requestFire();
+      switch (KeyboardBindings.action(event.logicalKey)) {
+        case GameKeyAction.fire:
+          if (_playing) _controls.requestFire();
+        case GameKeyAction.nextTarget:
+          if (_playing) _controls.requestNextTarget();
+        case GameKeyAction.nearestTarget:
+          if (_playing) _nearestTarget();
+        case GameKeyAction.toggleRating:
+          if (_playing) setState(() => _showRating = !_showRating);
+        case null:
+          break;
       }
     }
     return KeyEventResult.handled;
@@ -262,8 +274,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   @override
   Widget build(BuildContext context) {
-    final rotatingView = ref.watch(settingProvider.select((s) => s.rotatingView.value));
-    _game.rotating = rotatingView;
     final s = S.of(context);
 
     return Focus(
@@ -319,8 +329,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     players: battle.activeCount,
                     lives: me.lives,
                     onBack: _exit,
-                    rotatingView: rotatingView,
-                    onToggleView: () => ref.read(settingProvider.notifier).setRotatingView(!rotatingView),
                     onRating: () => setState(() => _showRating = !_showRating),
                   ),
                   if (_showRating) _ratingOverlay(),
@@ -425,7 +433,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                           key: const ValueKey('targetNearest'),
                           icon: Icons.my_location,
                           color: Colors.amberAccent,
-                          onPressed: _controls.requestNearestTarget,
+                          onPressed: _nearestTarget,
                         ),
                       ],
                     ),

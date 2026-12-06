@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
 
@@ -42,6 +43,53 @@ void main() {
         a = CameraRotation.smooth(a, to, 1 / 60, 0.08);
       }
       expect(CameraRotation.normalize(a - to).abs(), lessThan(1e-3));
+    });
+  });
+
+  group('CameraRotation: враг камеры', () {
+    BattleParticipant p(String id, double x, double y, {ParticipantState state = ParticipantState.active}) =>
+        BattleParticipant(
+          profileId: id,
+          state: state,
+          connected: true,
+          position: Vec2(x, y),
+          velocity: Vec2.zero,
+          radius: 18,
+          lives: 3,
+          invulnerableUntil: null,
+          targetId: null,
+          aim: Vec2.zero,
+        );
+
+    const me = Vec2(0, 0);
+
+    test('ближайший активный враг; себя и выбывших не считает', () {
+      final all = [
+        p('me', 0, 0),
+        p('dead', 10, 0, state: ParticipantState.eliminated),
+        p('far', 300, 0),
+        p('near', 0, 100),
+      ];
+      expect(CameraRotation.nearestEnemy(me, 'me', all)?.profileId, 'near');
+      expect(CameraRotation.focusEnemy(me, 'me', all)?.profileId, 'near');
+    });
+
+    test('врагов нет — null', () {
+      expect(CameraRotation.focusEnemy(me, 'me', [p('me', 0, 0)]), isNull);
+    });
+
+    test('камера держит своего врага, даже если подошёл кто-то ближе', () {
+      final all = [p('cur', 300, 0), p('close', 0, 20)];
+      expect(CameraRotation.focusEnemy(me, 'me', all, currentId: 'cur')?.profileId, 'cur');
+    });
+
+    test('свой враг выбыл или вышел — ближайший', () {
+      for (final state in [ParticipantState.eliminated, ParticipantState.left]) {
+        final all = [p('cur', 50, 0, state: state), p('far', 0, 400), p('near', 0, 200)];
+        expect(CameraRotation.focusEnemy(me, 'me', all, currentId: 'cur')?.profileId, 'near', reason: '$state');
+      }
+      final gone = [p('near', 0, 200)];
+      expect(CameraRotation.focusEnemy(me, 'me', gone, currentId: 'cur')?.profileId, 'near');
     });
   });
 }

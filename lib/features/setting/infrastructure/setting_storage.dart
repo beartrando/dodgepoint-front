@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:front/domain/setting/value_objects/effects_sound_enabled.dart';
-import 'package:front/domain/setting/value_objects/rotating_view.dart';
 import 'package:front/domain/setting/value_objects/setting.dart';
 import 'package:front/domain/setting/value_objects/sound_enabled.dart';
 import 'package:front/domain/setting/value_objects/vibration_enabled.dart';
@@ -25,11 +24,8 @@ class SettingStorage {
 
     return Setting(
       soundEnabled: SoundEnabled(json['soundEnabled'] as bool),
-      effectsSoundEnabled: EffectsSoundEnabled(
-        json['effectsSoundEnabled'] as bool,
-      ),
+      effectsSoundEnabled: EffectsSoundEnabled(json['effectsSoundEnabled'] as bool),
       vibrationEnabled: VibrationEnabled(json['vibrationEnabled'] as bool),
-      rotatingView: RotatingView(json['rotatingView'] as bool? ?? true),
     );
   }
 
@@ -40,7 +36,6 @@ class SettingStorage {
         'soundEnabled': setting.soundEnabled.value,
         'effectsSoundEnabled': setting.effectsSoundEnabled.value,
         'vibrationEnabled': setting.vibrationEnabled.value,
-        'rotatingView': setting.rotatingView.value,
       }),
     );
   }

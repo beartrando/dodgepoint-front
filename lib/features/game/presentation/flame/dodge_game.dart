@@ -24,11 +24,8 @@ class DodgeGame extends FlameGame {
   /// Сколько мировых единиц помещается по короткой стороне экрана.
   static const double visibleWorldSize = 800;
 
-  /// Где на экране стоит игрок во вращающемся виде: на 20% ниже центра.
-  static const double rotatingAnchorY = 0.7;
-
-  /// Где на экране стоит игрок в виде «север вверху»: в центре.
-  static const double northUpAnchorY = 0.5;
+  /// Где на экране стоит игрок: на 20% ниже центра (ближайший враг — вверху).
+  static const double anchorY = 0.7;
 
   /// Постоянная времени поворота камеры, с (≈95% поворота за 3τ).
   static const double rotationTau = 0.08;
@@ -37,12 +34,14 @@ class DodgeGame extends FlameGame {
 
   double _angle = 0;
   bool _hasAngle = false;
-  double _anchorY;
 
-  /// Вид: true — мир вращается (цель вверху), false — север вверху.
-  bool rotating;
+  /// Враг, на которого сейчас ориентирована камера.
+  String? _focusId;
 
-  DodgeGame({required this.view, required this.profiles, this.rotating = true}) : _anchorY = rotating ? rotatingAnchorY : northUpAnchorY;
+  /// Кнопка «ближайшая цель»: камера переключается на ближайшего врага.
+  void refocusNearest() => _focusId = null;
+
+  DodgeGame({required this.view, required this.profiles});
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;
@@ -58,7 +57,7 @@ class DodgeGame extends FlameGame {
       EntitiesComponent(view, profiles: profiles, cameraAngle: () => _angle, zoom: () => camera.viewfinder.zoom),
       _cameraAnchor,
     ]);
-    camera.viewfinder.anchor = Anchor(0.5, _anchorY);
+    camera.viewfinder.anchor = const Anchor(0.5, anchorY);
     camera.follow(_cameraAnchor, snap: true);
     camera.viewport.add(
       OffscreenTargetIndicator(
@@ -88,24 +87,27 @@ class DodgeGame extends FlameGame {
       final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
       _cameraAnchor.position.setValues(p.x, p.y);
 
-      final target = view.target;
-      final desired = !rotating
-          ? 0.0
-          : target == null || !target.isActive
-              ? null
-              : CameraRotation.targetUpAngle(p, view.extrapolate(target.position, target.velocity, now, key: target.profileId));
+      // Камера держит своего врага (он вверху); выбыл — берётся ближайший.
+      final enemy = CameraRotation.focusEnemy(
+        me.position,
+        me.profileId,
+        view.value?.participants ?? const [],
+        currentId: _focusId,
+      );
+      _focusId = enemy?.profileId;
+      final desired = enemy == null
+          ? null
+          : CameraRotation.targetUpAngle(
+              p,
+              view.extrapolate(enemy.position, enemy.velocity, now, key: enemy.profileId),
+            );
 
-      // Без цели угол сохраняется; первый угол ставится сразу, дальше — плавно.
+      // Без врагов угол сохраняется; первый угол ставится сразу, дальше — плавно.
       if (desired != null) {
         _angle = _hasAngle ? CameraRotation.smooth(_angle, desired, dt, rotationTau) : desired;
         _hasAngle = true;
       }
 
-      final anchorY = rotating ? rotatingAnchorY : northUpAnchorY;
-      _anchorY += (anchorY - _anchorY) * (1 - math.exp(-dt / rotationTau));
-      if ((camera.viewfinder.anchor.y - _anchorY).abs() > 1e-4) {
-        camera.viewfinder.anchor = Anchor(0.5, _anchorY);
-      }
       camera.viewfinder.angle = _angle;
     }
     super.update(dt);

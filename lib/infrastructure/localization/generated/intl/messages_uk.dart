@@ -69,12 +69,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
-    "gameViewNorthUp": MessageLookupByLibrary.simpleMessage(
-      "Вигляд: північ угорі",
-    ),
-    "gameViewRotating": MessageLookupByLibrary.simpleMessage(
-      "Вигляд: ціль угорі",
-    ),
     "loading": MessageLookupByLibrary.simpleMessage("Завантаження..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
