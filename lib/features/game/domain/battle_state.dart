@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:front/features/game/domain/vec2.dart';
 
 /// Стадия битвы. Битва стартует, когда набралось достаточно участников,
@@ -40,8 +42,7 @@ class BattleParticipant {
 
   bool get isActive => state == ParticipantState.active;
 
-  bool isInvulnerable(DateTime now) =>
-      invulnerableUntil != null && now.isBefore(invulnerableUntil!);
+  bool isInvulnerable(DateTime now) => invulnerableUntil != null && now.isBefore(invulnerableUntil!);
 }
 
 /// Летящий снаряд: позиция и вектор движения на момент снимка.
@@ -90,6 +91,9 @@ class BattleState {
   /// Время мира на момент снимка, мс (сумма шагов на сервере); 0 — нет.
   final int worldTimeMs;
 
+  /// Текущий радиус стены арены (арена сужается во время боя); 0 — неизвестен.
+  final double arenaRadius;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -101,14 +105,22 @@ class BattleState {
     required this.receivedAt,
     this.tick = 0,
     this.worldTimeMs = 0,
+    this.arenaRadius = 0,
   });
+
+  /// Радиус круга, вписанного в карту, — стена в начале боя; 0 — карты нет.
+  double get fullArenaRadius => math.min(mapWidth, mapHeight) / 2;
+
+  /// Где сейчас стена: текущий радиус с сервера, без него — полный круг карты.
+  double get wallRadius {
+    final full = fullArenaRadius;
+    return arenaRadius > 0 && arenaRadius < full ? arenaRadius : full;
+  }
 
   bool get isStarted => status == BattleStatus.started;
 
   bool get isTerminal =>
-      status == BattleStatus.finished ||
-      status == BattleStatus.cancelled ||
-      status == BattleStatus.timeout;
+      status == BattleStatus.finished || status == BattleStatus.cancelled || status == BattleStatus.timeout;
 
   BattleParticipant? participant(String profileId) {
     for (final p in participants) {

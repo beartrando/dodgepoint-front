@@ -78,18 +78,34 @@ void main() {
       expect(CameraRotation.focusEnemy(me, 'me', [p('me', 0, 0)]), isNull);
     });
 
-    test('камера держит своего врага, даже если подошёл кто-то ближе', () {
-      final all = [p('cur', 300, 0), p('close', 0, 20)];
-      expect(CameraRotation.focusEnemy(me, 'me', all, currentId: 'cur')?.profileId, 'cur');
+    test('вверху — текущая цель, даже если ближе кто-то другой', () {
+      final all = [p('target', 300, 0), p('close', 0, 20), p('cur', 0, 50)];
+      expect(CameraRotation.focusEnemy(me, 'me', all, targetId: 'target', currentId: 'cur')?.profileId, 'target');
     });
 
-    test('свой враг выбыл или вышел — ближайший', () {
+    test('цель сменилась — камера переходит на новую', () {
+      final all = [p('old', 100, 0), p('next', 0, 400)];
+      expect(CameraRotation.focusEnemy(me, 'me', all, targetId: 'next', currentId: 'old')?.profileId, 'next');
+    });
+
+    test('цели нет или она выбыла — прежний враг камеры', () {
+      final all = [p('dead', 10, 0, state: ParticipantState.eliminated), p('cur', 300, 0), p('close', 0, 20)];
+      expect(CameraRotation.focusEnemy(me, 'me', all, currentId: 'cur')?.profileId, 'cur');
+      expect(CameraRotation.focusEnemy(me, 'me', all, targetId: 'dead', currentId: 'cur')?.profileId, 'cur');
+    });
+
+    test('ни цели, ни прежнего врага — ближайший', () {
       for (final state in [ParticipantState.eliminated, ParticipantState.left]) {
         final all = [p('cur', 50, 0, state: state), p('far', 0, 400), p('near', 0, 200)];
         expect(CameraRotation.focusEnemy(me, 'me', all, currentId: 'cur')?.profileId, 'near', reason: '$state');
       }
       final gone = [p('near', 0, 200)];
-      expect(CameraRotation.focusEnemy(me, 'me', gone, currentId: 'cur')?.profileId, 'near');
+      expect(CameraRotation.focusEnemy(me, 'me', gone, targetId: 'x', currentId: 'cur')?.profileId, 'near');
+    });
+
+    test('себя целью камера не берёт', () {
+      final all = [p('me', 0, 0), p('near', 0, 200)];
+      expect(CameraRotation.focusEnemy(me, 'me', all, targetId: 'me')?.profileId, 'near');
     });
   });
 }

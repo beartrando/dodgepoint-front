@@ -24,7 +24,7 @@ class DodgeGame extends FlameGame {
   /// Сколько мировых единиц помещается по короткой стороне экрана.
   static const double visibleWorldSize = 800;
 
-  /// Где на экране стоит игрок: на 20% ниже центра (ближайший враг — вверху).
+  /// Где на экране стоит игрок: на 20% ниже центра (цель — вверху).
   static const double anchorY = 0.7;
 
   /// Постоянная времени поворота камеры, с (≈95% поворота за 3τ).
@@ -35,11 +35,9 @@ class DodgeGame extends FlameGame {
   double _angle = 0;
   bool _hasAngle = false;
 
-  /// Враг, на которого сейчас ориентирована камера.
+  /// Враг, на которого сейчас ориентирована камера (обычно — текущая цель);
+  /// держится, пока сервер не прислал новую цель взамен выбывшей.
   String? _focusId;
-
-  /// Кнопка «ближайшая цель»: камера переключается на ближайшего врага.
-  void refocusNearest() => _focusId = null;
 
   DodgeGame({required this.view, required this.profiles});
 
@@ -87,11 +85,12 @@ class DodgeGame extends FlameGame {
       final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
       _cameraAnchor.position.setValues(p.x, p.y);
 
-      // Камера держит своего врага (он вверху); выбыл — берётся ближайший.
+      // Текущая цель — вверху; цели нет — прежний враг камеры или ближайший.
       final enemy = CameraRotation.focusEnemy(
         me.position,
         me.profileId,
         view.value?.participants ?? const [],
+        targetId: me.targetId,
         currentId: _focusId,
       );
       _focusId = enemy?.profileId;

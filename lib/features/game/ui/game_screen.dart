@@ -245,11 +245,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     return battle != null && battle.isStarted && me != null && me.isActive;
   }
 
-  /// «Ближайшая цель»: цель и камера переключаются на ближайшего врага.
-  void _nearestTarget() {
-    _controls.requestNearestTarget();
-    _game.refocusNearest();
-  }
+  /// «Ближайшая цель»: сервер переключает цель на ближайшего врага, камера
+  /// поворачивается за целью.
+  void _nearestTarget() => _controls.requestNearestTarget();
 
   // Клавиатура для десктопа и веба — раскладка в KeyboardBindings.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {

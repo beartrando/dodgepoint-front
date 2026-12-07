@@ -3,6 +3,9 @@ import 'dart:ui';
 abstract final class GamePalette {
   static const background = Color(0xFF05080D);
   static const floor = Color(0xFF101E2D);
+
+  /// Отрезанная сужением часть арены — за стеной.
+  static const outside = Color(0xFF0A1219);
   static const grid = Color(0xFF1A2E44);
   static const wall = Color(0xFF4FC3F7);
   static const player = Color(0xFF4CAF50);

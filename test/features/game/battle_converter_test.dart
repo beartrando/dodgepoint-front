@@ -16,22 +16,26 @@ battle_proto.Vec2 _v(double x, double y) => battle_proto.Vec2()
 void main() {
   group('BattleConverter', () {
     test('properties carry the map; queued and formed battles', () {
-      final properties = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()
-        ..id = 'b1'
-        ..status = battle_proto.BattleStatus.MATCHED
-        ..playerIds.addAll(['me', 'enemy'])
-        ..map = (battle_proto.BattleMap()
-          ..width = 2000
-          ..height = 1500));
+      final properties = BattleConverter.propertiesFromProto(
+        battle_proto.BattleProperties()
+          ..id = 'b1'
+          ..status = battle_proto.BattleStatus.MATCHED
+          ..playerIds.addAll(['me', 'enemy'])
+          ..map = (battle_proto.BattleMap()
+            ..width = 2000
+            ..height = 1500),
+      );
 
       expect(properties.hasMap, isTrue);
       expect(properties.isFormed, isTrue);
       expect(properties.isQueued, isFalse);
       expect(properties.playerIds, ['me', 'enemy']);
 
-      final queued = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()
-        ..id = 'b2'
-        ..status = battle_proto.BattleStatus.CREATED);
+      final queued = BattleConverter.propertiesFromProto(
+        battle_proto.BattleProperties()
+          ..id = 'b2'
+          ..status = battle_proto.BattleStatus.CREATED,
+      );
 
       expect(queued.isQueued, isTrue);
       expect(queued.hasMap, isFalse);
@@ -53,25 +57,31 @@ void main() {
       final proto = battle_proto.BattleObject()
         ..id = 'b1'
         ..status = battle_proto.BattleStatus.STARTED
-        ..participants.add(battle_proto.BattleParticipant()
-          ..profileId = 'me'
-          ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-          ..connected = true
-          ..position = _v(10, 20)
-          ..velocity = _v(1, 0)
-          ..radius = 18
-          ..lives = 4
-          ..targetId = 'enemy'
-          ..invulnerableUntil = (Timestamp()..seconds = Int64(2000000000)))
-        ..participants.add(battle_proto.BattleParticipant()
-          ..profileId = 'enemy'
-          ..state = battle_proto.ParticipantState.PARTICIPANT_ELIMINATED)
-        ..projectiles.add(battle_proto.BattleProjectile()
-          ..id = 'p1'
-          ..ownerId = 'me'
-          ..position = _v(5, 5)
-          ..velocity = _v(0, -620)
-          ..radius = 5);
+        ..participants.add(
+          battle_proto.BattleParticipant()
+            ..profileId = 'me'
+            ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+            ..connected = true
+            ..position = _v(10, 20)
+            ..velocity = _v(1, 0)
+            ..radius = 18
+            ..lives = 4
+            ..targetId = 'enemy'
+            ..invulnerableUntil = (Timestamp()..seconds = Int64(2000000000)),
+        )
+        ..participants.add(
+          battle_proto.BattleParticipant()
+            ..profileId = 'enemy'
+            ..state = battle_proto.ParticipantState.PARTICIPANT_ELIMINATED,
+        )
+        ..projectiles.add(
+          battle_proto.BattleProjectile()
+            ..id = 'p1'
+            ..ownerId = 'me'
+            ..position = _v(5, 5)
+            ..velocity = _v(0, -620)
+            ..radius = 5,
+        );
 
       final state = BattleConverter.fromProto(
         proto,
@@ -125,10 +135,12 @@ void main() {
         ..status = battle_proto.BattleStatus.STARTED
         ..tick = 42
         ..worldTimeMs = 2105
-        ..participants.add(battle_proto.BattleParticipant()
-          ..profileId = 'me'
-          ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-          ..lastIntentSeq = 17);
+        ..participants.add(
+          battle_proto.BattleParticipant()
+            ..profileId = 'me'
+            ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+            ..lastIntentSeq = 17,
+        );
 
       final state = BattleConverter.fromProto(proto);
 
@@ -138,13 +150,39 @@ void main() {
     });
 
     test('снимок старого engine без новых полей — нули', () {
-      final state = BattleConverter.fromProto(battle_proto.BattleObject()
-        ..id = 'b1'
-        ..participants.add(battle_proto.BattleParticipant()..profileId = 'me'));
+      final state = BattleConverter.fromProto(
+        battle_proto.BattleObject()
+          ..id = 'b1'
+          ..participants.add(battle_proto.BattleParticipant()..profileId = 'me'),
+      );
 
       expect(state.tick, 0);
       expect(state.worldTimeMs, 0);
       expect(state.participant('me')!.lastIntentSeq, 0);
+      expect(state.arenaRadius, 0);
+    });
+
+    test('сужение арены (DODGEPOINT-34): стена на текущем радиусе из снимка', () {
+      final properties = BattleProperties(
+        id: 'b1',
+        status: BattleStatus.started,
+        playerIds: const ['me'],
+        mapWidth: 2000,
+        mapHeight: 1500,
+      );
+      BattleState snapshot(double radius) => BattleConverter.fromProto(
+        battle_proto.BattleObject()
+          ..id = 'b1'
+          ..arenaRadius = radius,
+        properties: properties,
+      );
+
+      expect(snapshot(400).arenaRadius, 400);
+      expect(snapshot(400).fullArenaRadius, 750);
+      expect(snapshot(400).wallRadius, 400);
+      // Старый engine (0) или радиус больше карты — полный круг.
+      expect(snapshot(0).wallRadius, 750);
+      expect(snapshot(5000).wallRadius, 750);
     });
   });
 }

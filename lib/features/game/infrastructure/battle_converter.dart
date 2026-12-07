@@ -13,11 +13,7 @@ class BattleConverter {
   static const _timestamp = TimestampConverter();
 
   /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
-  static BattleState fromProto(
-    battle_proto.BattleObject battle, {
-    BattleProperties? properties,
-    DateTime? receivedAt,
-  }) {
+  static BattleState fromProto(battle_proto.BattleObject battle, {BattleProperties? properties, DateTime? receivedAt}) {
     final received = receivedAt ?? DateTime.now();
 
     return BattleState(
@@ -51,13 +47,11 @@ class BattleConverter {
             radius: p.radius,
           ),
       ],
-      pickups: [
-        for (final p in battle.pickups)
-          BattlePickup(id: p.id, position: _vec(p.position), radius: p.radius),
-      ],
+      pickups: [for (final p in battle.pickups) BattlePickup(id: p.id, position: _vec(p.position), radius: p.radius)],
       receivedAt: received,
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,
+      arenaRadius: battle.arenaRadius,
     );
   }
 
@@ -68,12 +62,16 @@ class BattleConverter {
       playerIds: List.unmodifiable(properties.playerIds),
       mapWidth: properties.hasMap() ? properties.map.width : 0,
       mapHeight: properties.hasMap() ? properties.map.height : 0,
-      rating: List.unmodifiable(properties.rating.map((row) => BattleRatingRow(
+      rating: List.unmodifiable(
+        properties.rating.map(
+          (row) => BattleRatingRow(
             profileId: row.profileId,
             hitsDealt: row.hitsDealt,
             hitsTaken: row.hitsTaken,
             eliminations: row.eliminations,
-          ))),
+          ),
+        ),
+      ),
     );
   }
 
@@ -96,20 +94,20 @@ class BattleConverter {
   static Vec2 _vec(battle_proto.Vec2 v) => Vec2(v.x, v.y);
 
   static BattleStatus _status(battle_proto.BattleStatus status) => switch (status) {
-        battle_proto.BattleStatus.CREATED => BattleStatus.created,
-        battle_proto.BattleStatus.MATCHED => BattleStatus.matched,
-        battle_proto.BattleStatus.READY => BattleStatus.ready,
-        battle_proto.BattleStatus.STARTED => BattleStatus.started,
-        battle_proto.BattleStatus.FINISHED => BattleStatus.finished,
-        battle_proto.BattleStatus.CANCELLED => BattleStatus.cancelled,
-        battle_proto.BattleStatus.TIMEOUT => BattleStatus.timeout,
-        _ => BattleStatus.unknown,
-      };
+    battle_proto.BattleStatus.CREATED => BattleStatus.created,
+    battle_proto.BattleStatus.MATCHED => BattleStatus.matched,
+    battle_proto.BattleStatus.READY => BattleStatus.ready,
+    battle_proto.BattleStatus.STARTED => BattleStatus.started,
+    battle_proto.BattleStatus.FINISHED => BattleStatus.finished,
+    battle_proto.BattleStatus.CANCELLED => BattleStatus.cancelled,
+    battle_proto.BattleStatus.TIMEOUT => BattleStatus.timeout,
+    _ => BattleStatus.unknown,
+  };
 
   static ParticipantState _participantState(battle_proto.ParticipantState state) => switch (state) {
-        battle_proto.ParticipantState.PARTICIPANT_ACTIVE => ParticipantState.active,
-        battle_proto.ParticipantState.PARTICIPANT_ELIMINATED => ParticipantState.eliminated,
-        battle_proto.ParticipantState.PARTICIPANT_LEFT => ParticipantState.left,
-        _ => ParticipantState.unknown,
-      };
+    battle_proto.ParticipantState.PARTICIPANT_ACTIVE => ParticipantState.active,
+    battle_proto.ParticipantState.PARTICIPANT_ELIMINATED => ParticipantState.eliminated,
+    battle_proto.ParticipantState.PARTICIPANT_LEFT => ParticipantState.left,
+    _ => ParticipantState.unknown,
+  };
 }
