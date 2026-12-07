@@ -9,6 +9,44 @@ enum BattleStatus { unknown, created, matched, ready, started, finished, cancell
 /// Состояние участника.
 enum ParticipantState { unknown, active, eliminated, left }
 
+/// Слот способности — направление правого стика, которое его заряжает (DODGEPOINT-37).
+enum AbilitySlot { up, down }
+
+/// Способность: срабатывает сама, когда шкала слота заполнилась.
+enum AbilityKind { unknown, shot, volley }
+
+/// Бонус из лутбокса.
+enum BonusKind { unknown, heart, speed, charge, fireRate, shield, multishot, blast, magnet }
+
+/// Редкость лутбокса и бонуса.
+enum Rarity { unknown, common, rare, epic }
+
+/// Способность в слоте со шкалой заряда 0..1.
+class BattleAbility {
+  final AbilitySlot slot;
+  final AbilityKind kind;
+  final double charge;
+
+  const BattleAbility({required this.slot, required this.kind, required this.charge});
+}
+
+/// Действующий бонус участника.
+class BattleEffect {
+  final BonusKind kind;
+  final Rarity rarity;
+
+  /// Когда закончится.
+  final DateTime until;
+
+  /// Щит: сколько попаданий ещё поглотит.
+  final int charges;
+
+  const BattleEffect({required this.kind, required this.rarity, required this.until, this.charges = 0});
+
+  /// Секунд до конца (по часам клиента).
+  double remaining(DateTime now) => until.difference(now).inMilliseconds / 1000;
+}
+
 /// Участник арены по последнему снимку сервера.
 class BattleParticipant {
   final String profileId;
@@ -26,6 +64,12 @@ class BattleParticipant {
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
 
+  /// Способности по слотам (DODGEPOINT-37).
+  final List<BattleAbility> abilities;
+
+  /// Действующие бонусы.
+  final List<BattleEffect> effects;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -38,9 +82,25 @@ class BattleParticipant {
     required this.targetId,
     required this.aim,
     this.lastIntentSeq = 0,
+    this.abilities = const [],
+    this.effects = const [],
   });
 
   bool get isActive => state == ParticipantState.active;
+
+  BattleAbility? ability(AbilitySlot slot) {
+    for (final a in abilities) {
+      if (a.slot == slot) return a;
+    }
+    return null;
+  }
+
+  BattleEffect? effect(BonusKind kind) {
+    for (final e in effects) {
+      if (e.kind == kind) return e;
+    }
+    return null;
+  }
 
   bool isInvulnerable(DateTime now) => invulnerableUntil != null && now.isBefore(invulnerableUntil!);
 }
@@ -62,13 +122,22 @@ class BattleProjectile {
   });
 }
 
-/// Бонус на карте (пока только +1 жизнь).
+/// Лутбокс на карте (DODGEPOINT-37): видна редкость, бонус выпадает при подборе.
+/// velocity — магнит тянет его к участнику.
 class BattlePickup {
   final String id;
   final Vec2 position;
   final double radius;
+  final Rarity rarity;
+  final Vec2 velocity;
 
-  const BattlePickup({required this.id, required this.position, required this.radius});
+  const BattlePickup({
+    required this.id,
+    required this.position,
+    required this.radius,
+    this.rarity = Rarity.common,
+    this.velocity = Vec2.zero,
+  });
 }
 
 /// Снимок битвы от сервера. Клиент его не изменяет и ничего в мире не рассчитывает:

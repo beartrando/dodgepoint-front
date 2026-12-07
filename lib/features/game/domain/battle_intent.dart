@@ -1,33 +1,19 @@
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Смена цели в намерении: следующая (более дальняя) или ближайшая (DODGEPOINT-26).
-enum TargetSwitch { none, next, nearest }
-
 /// Управляющее намерение игрока на ближайший срок (сервер держит его 1 с).
 /// Передаёт намерение, а не результат: результат рассчитывает сервер.
+/// Цель сервер выбирает сам — ближайший противник (DODGEPOINT-37).
 class BattleIntent {
-  /// Направление движения, длина ≤ 1.
+  /// Направление движения (левый стик), длина ≤ 1.
   final Vec2 move;
 
-  /// Боковое смещение выстрела, -1..1.
-  final double aimX;
+  /// Правый стик (DODGEPOINT-37): x — поворот выстрелов относительно цели,
+  /// -1..1 (±45°, + — вправо); y — заряд способностей, > 0 — слот «вверх»,
+  /// < 0 — «вниз».
+  final Vec2 aim;
 
-  final TargetSwitch switchTarget;
-
-  /// Дополнительный выстрел.
-  final bool fire;
-
-  const BattleIntent({
-    this.move = Vec2.zero,
-    this.aimX = 0,
-    this.switchTarget = TargetSwitch.none,
-    this.fire = false,
-  });
+  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero});
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
-  bool get isIdle =>
-      move.lengthSquared < 1e-6 &&
-      aimX.abs() < 1e-3 &&
-      switchTarget == TargetSwitch.none &&
-      !fire;
+  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6;
 }

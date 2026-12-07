@@ -35,6 +35,19 @@ class BattleConverter {
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
             lastIntentSeq: p.lastIntentSeq,
+            abilities: [
+              for (final a in p.abilities)
+                if (_slot(a.slot) case final slot?) BattleAbility(slot: slot, kind: _ability(a.kind), charge: a.charge),
+            ],
+            effects: [
+              for (final e in p.effects)
+                BattleEffect(
+                  kind: _bonus(e.kind),
+                  rarity: _rarity(e.rarity),
+                  until: _timestamp.from(e.until),
+                  charges: e.charges,
+                ),
+            ],
           ),
       ],
       projectiles: [
@@ -47,7 +60,16 @@ class BattleConverter {
             radius: p.radius,
           ),
       ],
-      pickups: [for (final p in battle.pickups) BattlePickup(id: p.id, position: _vec(p.position), radius: p.radius)],
+      pickups: [
+        for (final p in battle.pickups)
+          BattlePickup(
+            id: p.id,
+            position: _vec(p.position),
+            radius: p.radius,
+            rarity: _rarity(p.rarity),
+            velocity: _vec(p.velocity),
+          ),
+      ],
       receivedAt: received,
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,
@@ -82,15 +104,40 @@ class BattleConverter {
         ..x = intent.move.x
         ..y = intent.move.y)
       ..aim = (battle_proto.Vec2()
-        ..x = intent.aimX
-        ..y = 0)
-      ..switchTarget = switch (intent.switchTarget) {
-        TargetSwitch.next => battle_proto.TargetSwitch.TARGET_SWITCH_NEXT,
-        TargetSwitch.nearest => battle_proto.TargetSwitch.TARGET_SWITCH_NEAREST,
-        TargetSwitch.none => battle_proto.TargetSwitch.TARGET_SWITCH_NONE,
-      }
-      ..fire = intent.fire;
+        ..x = intent.aim.x
+        ..y = intent.aim.y);
   }
+
+  static AbilitySlot? _slot(battle_proto.AbilitySlot slot) => switch (slot) {
+    battle_proto.AbilitySlot.ABILITY_SLOT_UP => AbilitySlot.up,
+    battle_proto.AbilitySlot.ABILITY_SLOT_DOWN => AbilitySlot.down,
+    _ => null,
+  };
+
+  static AbilityKind _ability(battle_proto.AbilityKind kind) => switch (kind) {
+    battle_proto.AbilityKind.ABILITY_SHOT => AbilityKind.shot,
+    battle_proto.AbilityKind.ABILITY_VOLLEY => AbilityKind.volley,
+    _ => AbilityKind.unknown,
+  };
+
+  static BonusKind _bonus(battle_proto.BonusKind kind) => switch (kind) {
+    battle_proto.BonusKind.BONUS_HEART => BonusKind.heart,
+    battle_proto.BonusKind.BONUS_SPEED => BonusKind.speed,
+    battle_proto.BonusKind.BONUS_CHARGE => BonusKind.charge,
+    battle_proto.BonusKind.BONUS_FIRE_RATE => BonusKind.fireRate,
+    battle_proto.BonusKind.BONUS_SHIELD => BonusKind.shield,
+    battle_proto.BonusKind.BONUS_MULTISHOT => BonusKind.multishot,
+    battle_proto.BonusKind.BONUS_BLAST => BonusKind.blast,
+    battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
+    _ => BonusKind.unknown,
+  };
+
+  static Rarity _rarity(battle_proto.Rarity rarity) => switch (rarity) {
+    battle_proto.Rarity.RARITY_COMMON => Rarity.common,
+    battle_proto.Rarity.RARITY_RARE => Rarity.rare,
+    battle_proto.Rarity.RARITY_EPIC => Rarity.epic,
+    _ => Rarity.unknown,
+  };
 
   static Vec2 _vec(battle_proto.Vec2 v) => Vec2(v.x, v.y);
 

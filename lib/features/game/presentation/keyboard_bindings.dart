@@ -3,38 +3,22 @@ import 'package:front/features/game/domain/vec2.dart';
 
 /// Дискретные действия с клавиатуры на экране битвы.
 enum GameKeyAction {
-  /// Выстрел (в бою).
-  fire,
-
-  /// Следующая, более дальняя цель.
-  nextTarget,
-
-  /// Ближайшая цель.
-  nearestTarget,
-
   /// Показать / скрыть рейтинг.
   toggleRating,
 }
 
 /// Раскладка клавиатуры для десктопа и веба.
 ///
-/// | Клавиши            | Действие                                   |
-/// |--------------------|--------------------------------------------|
-/// | WASD               | движение (как левый джойстик)              |
-/// | ← / →              | смещение выстрела (как ползунок)           |
-/// | ↑                  | следующая (более дальняя) цель             |
-/// | ↓                  | ближайшая цель                             |
-/// | Shift, Space       | доп. выстрел                               |
-/// | Tab                | рейтинг                                    |
+/// | Клавиши            | Действие                                                    |
+/// |--------------------|-------------------------------------------------------------|
+/// | WASD               | движение (как левый джойстик)                               |
+/// | ← / →              | поворот выстрелов относительно цели (правый джойстик вбок)  |
+/// | ↑ / ↓              | заряд способности вверх / вниз (правый джойстик)            |
+/// | Tab                | рейтинг                                                     |
 class KeyboardBindings {
   KeyboardBindings._();
 
   static final Map<LogicalKeyboardKey, GameKeyAction> _actions = {
-    LogicalKeyboardKey.shiftLeft: GameKeyAction.fire,
-    LogicalKeyboardKey.shiftRight: GameKeyAction.fire,
-    LogicalKeyboardKey.space: GameKeyAction.fire,
-    LogicalKeyboardKey.arrowUp: GameKeyAction.nextTarget,
-    LogicalKeyboardKey.arrowDown: GameKeyAction.nearestTarget,
     LogicalKeyboardKey.tab: GameKeyAction.toggleRating,
   };
 
@@ -44,9 +28,11 @@ class KeyboardBindings {
     _axis(keys, LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyS),
   ).clampLength(1);
 
-  /// Смещение выстрела: ← — влево (-1), → — вправо (1), обе или ни одной — 0.
-  static double aim(Set<LogicalKeyboardKey> keys) =>
-      _axis(keys, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight);
+  /// Правый стик по стрелкам, экранные оси (y вниз), длина ≤ 1.
+  static Vec2 aim(Set<LogicalKeyboardKey> keys) => Vec2(
+    _axis(keys, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight),
+    _axis(keys, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown),
+  ).clampLength(1);
 
   static double _axis(Set<LogicalKeyboardKey> keys, LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
       (keys.contains(pos) ? 1.0 : 0.0) - (keys.contains(neg) ? 1.0 : 0.0);

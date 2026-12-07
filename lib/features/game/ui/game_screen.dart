@@ -22,10 +22,10 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
-import 'package:front/features/game/ui/widgets/aim_slider.dart';
+import 'package:front/features/game/ui/widgets/charge_gauges.dart';
+import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
-import 'package:front/features/game/ui/widgets/touch_button.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
@@ -259,10 +259,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     return battle != null && battle.isStarted && me != null && me.isActive;
   }
 
-  /// «Ближайшая цель»: сервер переключает цель на ближайшего врага, камера
-  /// поворачивается за целью.
-  void _nearestTarget() => _controls.requestNearestTarget();
-
   // Клавиатура для десктопа и веба — раскладка в KeyboardBindings.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
@@ -271,12 +267,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     if (event is KeyDownEvent) {
       switch (KeyboardBindings.action(event.logicalKey)) {
-        case GameKeyAction.fire:
-          if (_playing) _controls.requestFire();
-        case GameKeyAction.nextTarget:
-          if (_playing) _controls.requestNextTarget();
-        case GameKeyAction.nearestTarget:
-          if (_playing) _nearestTarget();
         case GameKeyAction.toggleRating:
           if (_playing) setState(() => _showRating = !_showRating);
         case null:
@@ -341,7 +331,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  _buildControls(),
+                  _buildControls(me),
                   GameHud(
                     players: battle.activeCount,
                     lives: me.lives,
@@ -399,12 +389,14 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     );
   }
 
-  Widget _buildControls() {
+  /// Левый джойстик — движение, правый — стрельба (DODGEPOINT-37): вбок —
+  /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей.
+  /// У правого края — шкалы заряда, вверху — действующие бонусы.
+  Widget _buildControls(BattleParticipant me) {
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final zoneHeight = constraints.maxHeight * 0.55;
-          final sliderWidth = (constraints.maxWidth / 2 - 32).clamp(120.0, 280.0);
           return Stack(
             children: [
               Positioned(
@@ -414,47 +406,30 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 height: zoneHeight,
                 child: VirtualJoystick(onChanged: (o) => _controls.leftStick = Vec2(o.dx, o.dy)),
               ),
-              // Справа: ползунок смещения выстрела, следующая цель ▲ / ближайшая цель ◎, выстрел.
               Positioned(
-                right: 16,
-                bottom: 16,
-                width: sliderWidth,
-                height: 64,
-                child: AimSlider(onChanged: (v) => _controls.aimSlider = v),
+                right: 0,
+                bottom: 0,
+                width: constraints.maxWidth / 2,
+                height: zoneHeight,
+                child: VirtualJoystick(
+                  key: const ValueKey('rightStick'),
+                  color: Colors.amberAccent,
+                  onChanged: (o) => _controls.rightStick = Vec2(o.dx, o.dy),
+                ),
               ),
               Positioned(
-                right: 16,
-                bottom: 16 + 64 + 12,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    TouchButton(
-                      key: const ValueKey('fire'),
-                      icon: Icons.bolt,
-                      color: Colors.orangeAccent,
-                      size: 72,
-                      onPressed: _controls.requestFire,
-                    ),
-                    const SizedBox(width: 16),
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TouchButton(
-                          key: const ValueKey('targetFarther'),
-                          icon: Icons.keyboard_arrow_up,
-                          color: Colors.amberAccent,
-                          onPressed: _controls.requestNextTarget,
-                        ),
-                        const SizedBox(height: 8),
-                        TouchButton(
-                          key: const ValueKey('targetNearest'),
-                          icon: Icons.my_location,
-                          color: Colors.amberAccent,
-                          onPressed: _nearestTarget,
-                        ),
-                      ],
-                    ),
-                  ],
+                right: 8,
+                bottom: 16,
+                height: zoneHeight - 32,
+                child: ChargeGauges(abilities: me.abilities),
+              ),
+              Positioned(
+                left: 12,
+                right: 12,
+                top: 52,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: EffectsBar(effects: me.effects, now: DateTime.now()),
                 ),
               ),
             ],

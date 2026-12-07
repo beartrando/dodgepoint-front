@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
 
 /// Раскладка клавиатуры на экране битвы.
@@ -30,36 +31,29 @@ void main() {
     });
   });
 
-  test('смещение выстрела: ← влево, → вправо', () {
-    expect(KeyboardBindings.aim({LogicalKeyboardKey.arrowLeft}), -1);
-    expect(KeyboardBindings.aim({LogicalKeyboardKey.arrowRight}), 1);
-    expect(KeyboardBindings.aim({LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight}), 0);
-    expect(KeyboardBindings.aim({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD}), 0);
+  test('стрелки — правый стик (DODGEPOINT-37): ←/→ поворот, ↑/↓ заряд (экранные оси)', () {
+    Vec2 aim(Set<LogicalKeyboardKey> keys) => KeyboardBindings.aim(keys);
+
+    expect(aim({LogicalKeyboardKey.arrowLeft}).x, -1);
+    expect(aim({LogicalKeyboardKey.arrowRight}).x, 1);
+    expect(aim({LogicalKeyboardKey.arrowUp}).y, -1);
+    expect(aim({LogicalKeyboardKey.arrowDown}).y, 1);
+    expect(aim({LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowRight}).length, closeTo(1, 1e-9));
+    expect(aim({LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight}).x, 0);
+    expect(aim({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD}), Vec2.zero);
   });
 
-  test('дискретные действия', () {
-    expect(KeyboardBindings.action(LogicalKeyboardKey.arrowUp), GameKeyAction.nextTarget);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.arrowDown), GameKeyAction.nearestTarget);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.shiftLeft), GameKeyAction.fire);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.shiftRight), GameKeyAction.fire);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.space), GameKeyAction.fire);
+  test('из дискретных действий остался только рейтинг', () {
     expect(KeyboardBindings.action(LogicalKeyboardKey.tab), GameKeyAction.toggleRating);
-  });
-
-  test('Esc, Enter и V ничего не делают', () {
-    for (final key in [LogicalKeyboardKey.escape, LogicalKeyboardKey.enter, LogicalKeyboardKey.keyV]) {
-      expect(KeyboardBindings.action(key), isNull, reason: key.keyLabel);
-    }
-  });
-
-  test('клавиши движения и прицела не дают дискретных действий', () {
     for (final key in [
+      LogicalKeyboardKey.escape,
+      LogicalKeyboardKey.enter,
+      LogicalKeyboardKey.space,
+      LogicalKeyboardKey.shiftLeft,
       LogicalKeyboardKey.keyW,
-      LogicalKeyboardKey.keyA,
-      LogicalKeyboardKey.keyS,
-      LogicalKeyboardKey.keyD,
+      LogicalKeyboardKey.arrowUp,
+      LogicalKeyboardKey.arrowDown,
       LogicalKeyboardKey.arrowLeft,
-      LogicalKeyboardKey.arrowRight,
     ]) {
       expect(KeyboardBindings.action(key), isNull, reason: key.keyLabel);
     }

@@ -157,11 +157,15 @@ void main() {
     expect(sender.isStopping, isTrue);
   });
 
-  test('дискретное действие уходит сразу', () {
-    sender.start();
-    controls.requestFire();
+  test('правый стик без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
+    controls.rightStick = const Vec2(0, -1);
+    sender.flush();
 
-    expect(sent.single.fire, isTrue);
-    sender.stop();
+    expect(sent.single.aim.y, 1);
+
+    controls.rightStick = Vec2.zero;
+    sender.flush();
+
+    expect(sent.last.isIdle, isTrue);
   });
 }

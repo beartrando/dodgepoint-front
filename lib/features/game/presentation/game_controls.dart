@@ -3,24 +3,19 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
 
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
-/// Непрерывная часть (движение, прицел) берётся как есть, дискретные действия
-/// (смена цели, выстрел) копятся и уходят по одному на намерение.
-/// Движение задаётся относительно экрана и переводится в мировое по углу камеры.
+///
+/// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
+/// Правый стик (DODGEPOINT-37) — стрельба: по горизонтали поворот выстрелов
+/// относительно цели, по вертикали заряд способностей (вверх — слот «вверх»).
+/// Разовых действий нет: цель выбирает сервер, способности срабатывают по шкале.
 class GameControls {
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
 
   Vec2 _leftStick = Vec2.zero;
-  double _aimSlider = 0;
+  Vec2 _rightStick = Vec2.zero;
   Vec2 _keyboardMove = Vec2.zero;
-  double _keyboardAim = 0;
-
-  int _pendingTargetSteps = 0;
-  bool _pendingNearest = false;
-  int _pendingFire = 0;
-
-  /// Вызывается при дискретном действии — чтобы отправить его без ожидания тика.
-  void Function()? onAction;
+  Vec2 _keyboardAim = Vec2.zero;
 
   /// Монотонные часы для задержки ввода, мс.
   static final Stopwatch _clock = Stopwatch()..start();
@@ -28,10 +23,16 @@ class GameControls {
   /// Когда начался ввод, ещё не ушедший в пакет (мс по [_clock]); null — такого нет.
   int? _inputStartedAt;
 
-  /// Движение появилось после покоя или нажато действие — отметить начало ввода.
+  /// Ввод появился после покоя — отметить начало ввода.
   void _inputStarted() => _inputStartedAt ??= _clock.elapsedMilliseconds;
 
-  bool get _moveIdle => _leftStick == Vec2.zero && _keyboardMove == Vec2.zero;
+  bool get _idle =>
+      _leftStick == Vec2.zero && _keyboardMove == Vec2.zero && _rightStick == Vec2.zero && _keyboardAim == Vec2.zero;
+
+  void _set(Vec2 value, void Function(Vec2) assign) {
+    if (_idle && value != Vec2.zero) _inputStarted();
+    assign(value);
+  }
 
   /// Задержка от начала ввода до отправки пакета, мс (DODGEPOINT-32); забирает
   /// отметку. null — с прошлой отправки нового ввода не было.
@@ -41,82 +42,41 @@ class GameControls {
     return startedAt == null ? null : _clock.elapsedMilliseconds - startedAt;
   }
 
-  set leftStick(Vec2 v) {
-    if (_moveIdle && v != Vec2.zero) _inputStarted();
-    _leftStick = v;
-  }
+  /// Левый стик, экранные оси (x вправо, y вниз).
+  set leftStick(Vec2 v) => _set(v, (v) => _leftStick = v);
 
-  /// Боковое смещение выстрела с экранного ползунка, -1..1.
-  set aimSlider(double v) => _aimSlider = v;
+  /// Правый стик, экранные оси (x вправо, y вниз).
+  set rightStick(Vec2 v) => _set(v, (v) => _rightStick = v);
 
-  set keyboardMove(Vec2 v) {
-    if (_moveIdle && v != Vec2.zero) _inputStarted();
-    _keyboardMove = v;
-  }
+  set keyboardMove(Vec2 v) => _set(v, (v) => _keyboardMove = v);
 
-  set keyboardAim(double v) => _keyboardAim = v;
+  /// Правый стик с клавиатуры, экранные оси.
+  set keyboardAim(Vec2 v) => _set(v, (v) => _keyboardAim = v);
 
-  /// Следующая, более дальняя цель. Шаги копятся: каждое нажатие — отдельный шаг.
-  void requestNextTarget() {
-    _inputStarted();
-    _pendingTargetSteps++;
-    onAction?.call();
-  }
-
-  /// Ближайшая цель. Несколько нажатий подряд — одно действие; шаги «дальше»,
-  /// накопленные до нажатия, отменяются (ближайшая перекрывает их).
-  void requestNearestTarget() {
-    _inputStarted();
-    _pendingTargetSteps = 0;
-    _pendingNearest = true;
-    onAction?.call();
-  }
-
-  void requestFire() {
-    _inputStarted();
-    _pendingFire++;
-    onAction?.call();
-  }
-
-  /// Намерение на ближайший срок; забирает одно накопленное дискретное действие.
+  /// Намерение на ближайший срок.
   BattleIntent takeIntent() {
-    var switchTarget = TargetSwitch.none;
-    if (_pendingNearest) {
-      switchTarget = TargetSwitch.nearest;
-      _pendingNearest = false;
-    } else if (_pendingTargetSteps > 0) {
-      switchTarget = TargetSwitch.next;
-      _pendingTargetSteps--;
-    }
-
-    final fire = _pendingFire > 0;
-    if (fire) _pendingFire--;
+    final aim = _rightStick != Vec2.zero ? _rightStick : _keyboardAim;
 
     return BattleIntent(
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
-      aimX: _aimSlider != 0 ? _aimSlider : _keyboardAim,
-      switchTarget: switchTarget,
-      fire: fire,
+      // Экранная ось Y вниз, а «вверх» правого стика — положительный заряд.
+      aim: Vec2(aim.x, -aim.y).clampLength(1),
     );
   }
 
   /// Клавиатура больше не доставляет события (фокус ушёл с экрана битвы, окно
   /// свернули): отпускание клавиш не придёт — движение и прицел с клавиатуры
-  /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные контролы и
-  /// накопленные действия не трогаются.
+  /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные стики не трогаются.
   void releaseKeyboard() {
     _keyboardMove = Vec2.zero;
-    _keyboardAim = 0;
+    _keyboardAim = Vec2.zero;
   }
 
   void reset() {
     _leftStick = Vec2.zero;
-    _aimSlider = 0;
+    _rightStick = Vec2.zero;
     _keyboardMove = Vec2.zero;
-    _keyboardAim = 0;
-    _pendingTargetSteps = 0;
-    _pendingNearest = false;
-    _pendingFire = 0;
+    _keyboardAim = Vec2.zero;
     _inputStartedAt = null;
   }
 }

@@ -110,23 +110,63 @@ void main() {
       expect(state.projectiles.single.velocity, const Vec2(0, -620));
     });
 
-    test('maps an intent to proto', () {
-      final proto = BattleConverter.intentToProto(
-        const BattleIntent(move: Vec2(0.6, -0.8), aimX: -0.5, switchTarget: TargetSwitch.next, fire: true),
-      );
+    test('намерение → proto: движение и правый стик (DODGEPOINT-37)', () {
+      final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), aim: Vec2(-0.5, 0.7)));
 
       expect(proto.move.x, closeTo(0.6, 1e-9));
       expect(proto.move.y, closeTo(-0.8, 1e-9));
       expect(proto.aim.x, closeTo(-0.5, 1e-9));
-      expect(proto.aim.y, 0);
-      expect(proto.switchTarget, battle_proto.TargetSwitch.TARGET_SWITCH_NEXT);
-      expect(proto.fire, isTrue);
+      expect(proto.aim.y, closeTo(0.7, 1e-9));
     });
 
-    test('ближайшая цель → TARGET_SWITCH_NEAREST', () {
-      final proto = BattleConverter.intentToProto(const BattleIntent(switchTarget: TargetSwitch.nearest));
+    test('снимок: шкалы способностей, действующие бонусы, лутбоксы с редкостью (DODGEPOINT-37)', () {
+      final until = DateTime.utc(2026, 1, 1, 0, 0, 10);
+      final proto = battle_proto.BattleObject()
+        ..id = 'b1'
+        ..status = battle_proto.BattleStatus.STARTED
+        ..participants.add(
+          battle_proto.BattleParticipant()
+            ..profileId = 'me'
+            ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+            ..abilities.addAll([
+              battle_proto.BattleAbility()
+                ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_UP
+                ..kind = battle_proto.AbilityKind.ABILITY_SHOT
+                ..charge = 0.75,
+              battle_proto.BattleAbility()
+                ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_DOWN
+                ..kind = battle_proto.AbilityKind.ABILITY_VOLLEY
+                ..charge = 0.25,
+            ])
+            ..effects.add(
+              battle_proto.BattleEffect()
+                ..kind = battle_proto.BonusKind.BONUS_SHIELD
+                ..rarity = battle_proto.Rarity.RARITY_EPIC
+                ..until = Timestamp.fromDateTime(until)
+                ..charges = 2,
+            ),
+        )
+        ..pickups.add(
+          battle_proto.BattlePickup()
+            ..id = 'p1'
+            ..kind = battle_proto.PickupKind.PICKUP_LOOTBOX
+            ..rarity = battle_proto.Rarity.RARITY_RARE
+            ..radius = 14
+            ..position = (battle_proto.Vec2()..x = 5)
+            ..velocity = (battle_proto.Vec2()..x = -10),
+        );
 
-      expect(proto.switchTarget, battle_proto.TargetSwitch.TARGET_SWITCH_NEAREST);
+      final state = BattleConverter.fromProto(proto);
+      final me = state.participant('me')!;
+
+      expect(me.ability(AbilitySlot.up)!.kind, AbilityKind.shot);
+      expect(me.ability(AbilitySlot.up)!.charge, closeTo(0.75, 1e-6));
+      expect(me.ability(AbilitySlot.down)!.kind, AbilityKind.volley);
+      expect(me.effect(BonusKind.shield)!.rarity, Rarity.epic);
+      expect(me.effect(BonusKind.shield)!.charges, 2);
+      expect(me.effect(BonusKind.shield)!.until.isAtSameMomentAs(until), isTrue);
+      expect(state.pickups.single.rarity, Rarity.rare);
+      expect(state.pickups.single.velocity, const Vec2(-10, 0));
     });
 
     test('снимок: номер подтверждённого пакета участника, номер шага и время мира', () {

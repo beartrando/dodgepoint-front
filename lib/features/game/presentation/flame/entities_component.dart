@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
+import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
@@ -12,8 +13,8 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
-/// Рисует объекты последнего снимка битвы: участников, снаряды, бонусы,
-/// выбранную цель и точку прицеливания. Если у участника есть аватарка,
+/// Рисует объекты последнего снимка битвы: участников, снаряды, лутбоксы
+/// (цвет — редкость, DODGEPOINT-37), выбранную цель, направление выстрела и щит. Если у участника есть аватарка,
 /// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю;
 /// под кружком — ник (DODGEPOINT-20).
 class EntitiesComponent extends Component {
@@ -31,8 +32,8 @@ class EntitiesComponent extends Component {
   /// Толщина цветного кольца вокруг аватарки — доля радиуса.
   static const double avatarRingWidth = 0.2;
 
-  /// Боковой сдвиг точки прицеливания при aim = ±1 (параметр оружия на сервере).
-  final double aimMaxOffset;
+  /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
+  final double maxAimAngle;
 
   double _time = 0;
 
@@ -41,7 +42,7 @@ class EntitiesComponent extends Component {
     required this.profiles,
     required this.cameraAngle,
     required this.zoom,
-    this.aimMaxOffset = 160,
+    this.maxAimAngle = math.pi / 4,
   }) : super(priority: 1);
 
   final _avatarPainter = AvatarPainter();
@@ -61,11 +62,15 @@ class EntitiesComponent extends Component {
   final _disconnected = Paint()..color = GamePalette.enemy.withValues(alpha: 0.45);
   final _myShot = Paint()..color = GamePalette.playerShot;
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
-  final _pickup = Paint()..color = GamePalette.pickup;
-  final _pickupCross = Paint()
-    ..color = const Color(0xFFFFFFFF)
-    ..strokeWidth = 4
-    ..strokeCap = StrokeCap.round;
+  final _pickupRibbon = Paint()..color = const Color(0xCCFFFFFF);
+  final _pickupEdge = Paint()
+    ..color = const Color(0x99000000)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2;
+  final _shield = Paint()
+    ..color = BonusVisuals.bonus(BonusKind.shield)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3;
   final _targetRing = Paint()
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
@@ -85,12 +90,7 @@ class EntitiesComponent extends Component {
     final now = DateTime.now();
 
     for (final pickup in state.pickups) {
-      final p = _o(pickup.position);
-      final r = pickup.radius * (1 + 0.12 * math.sin(_time * 5));
-      canvas.drawCircle(p, r, _pickup);
-      final arm = r * 0.55;
-      canvas.drawLine(p.translate(-arm, 0), p.translate(arm, 0), _pickupCross);
-      canvas.drawLine(p.translate(0, -arm), p.translate(0, arm), _pickupCross);
+      _renderLootbox(canvas, pickup, now);
     }
 
     for (final p in state.participants) {
@@ -137,14 +137,34 @@ class EntitiesComponent extends Component {
     }
 
     if (me.aim.x.abs() > 0.05) {
-      // Сдвиг прицела — перпендикулярно линии «я → цель» (так считает сервер);
-      // при цели вверху экрана это «влево/вправо».
-      final dir = (target.position - me.position).normalized();
-      final right = dir == Vec2.zero ? const Vec2(1, 0) : Vec2(-dir.y, dir.x);
-      final aim = center + _o(right * (me.aim.x * aimMaxOffset));
-      canvas.drawLine(center, aim, _aimLine);
+      // Выстрел повёрнут относительно направления на цель (так считает сервер);
+      // при цели вверху экрана + — вправо.
+      final from = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
+      final toTarget = center - from;
+      final angle = me.aim.x * maxAimAngle;
+      final cos = math.cos(angle);
+      final sin = math.sin(angle);
+      final aim = from + Offset(toTarget.dx * cos - toTarget.dy * sin, toTarget.dx * sin + toTarget.dy * cos);
+      canvas.drawLine(from, aim, _aimLine);
       canvas.drawCircle(aim, 5, _aimDot);
     }
+  }
+
+  /// Лутбокс: коробка цвета редкости с лентой; эпический — с ореолом.
+  void _renderLootbox(Canvas canvas, BattlePickup pickup, DateTime now) {
+    final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
+    final r = pickup.radius * (1 + 0.08 * math.sin(_time * 5));
+    final color = BonusVisuals.rarity(pickup.rarity);
+
+    if (pickup.rarity == Rarity.epic) {
+      canvas.drawCircle(p, r * 1.5, Paint()..color = color.withValues(alpha: 0.25 + 0.15 * math.sin(_time * 4)));
+    }
+
+    final box = RRect.fromRectAndRadius(Rect.fromCenter(center: p, width: r * 1.7, height: r * 1.7), Radius.circular(r * 0.3));
+    canvas.drawRRect(box, Paint()..color = color);
+    canvas.drawRect(Rect.fromCenter(center: p, width: r * 0.35, height: r * 1.7), _pickupRibbon);
+    canvas.drawRect(Rect.fromCenter(center: p, width: r * 1.7, height: r * 0.35), _pickupRibbon);
+    canvas.drawRRect(box, _pickupEdge);
   }
 
   void _renderMe(Canvas canvas, DateTime now) {
@@ -171,6 +191,11 @@ class EntitiesComponent extends Component {
     bool shaded = false,
   }) {
     canvas.drawCircle(center, participant.radius, color);
+
+    final shield = participant.effect(BonusKind.shield);
+    if (shield != null && shield.remaining(DateTime.now()) > 0) {
+      canvas.drawCircle(center, participant.radius + 5 + math.sin(_time * 6), _shield);
+    }
 
     final inner = participant.radius * (1 - avatarRingWidth);
     final painted = _avatarPainter.paint(

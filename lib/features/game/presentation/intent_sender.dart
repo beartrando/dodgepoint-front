@@ -65,13 +65,11 @@ class IntentSender {
 
   void start() {
     _timer ??= Timer.periodic(interval, (_) => flush());
-    controls.onAction = flush;
   }
 
   void stop() {
     _timer?.cancel();
     _timer = null;
-    controls.onAction = null;
   }
 
   void flush() {

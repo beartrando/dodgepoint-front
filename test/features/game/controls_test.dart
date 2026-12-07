@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 
@@ -27,62 +26,48 @@ void main() {
       expect(move.y, closeTo(0, 1e-9));
     });
 
-    test('фокус ушёл — движение и прицел с клавиатуры сброшены, джойстик и выстрел остаются', () {
+    test('фокус ушёл — движение и прицел с клавиатуры сброшены, джойстики остаются', () {
       final controls = GameControls()
         ..keyboardMove = const Vec2(1, 0)
-        ..keyboardAim = 1
-        ..leftStick = const Vec2(0, 1);
-      controls.requestFire();
+        ..keyboardAim = const Vec2(1, 0)
+        ..leftStick = const Vec2(0, 1)
+        ..rightStick = const Vec2(0, -1);
 
       controls.releaseKeyboard();
       final intent = controls.takeIntent();
 
       expect([intent.move.x, intent.move.y], [0, 1]);
-      expect(intent.aimX, 0);
-      expect(intent.fire, isTrue);
+      expect([intent.aim.x, intent.aim.y], [0, 1]);
     });
 
-    test('discrete actions are delivered one per intent', () {
-      final controls = GameControls()
-        ..requestNextTarget()
-        ..requestNextTarget()
-        ..requestFire();
+    test('правый стик (DODGEPOINT-37): вбок — поворот, вверх — положительный заряд, вниз — отрицательный', () {
+      final controls = GameControls()..cameraAngle = () => math.pi / 2;
 
-      final first = controls.takeIntent();
-      final second = controls.takeIntent();
-      final third = controls.takeIntent();
+      controls.rightStick = const Vec2(0.5, -0.5);
+      final up = controls.takeIntent().aim;
+      expect(up.x, closeTo(0.5, 1e-9));
+      expect(up.y, closeTo(0.5, 1e-9));
 
-      expect(first.switchTarget, TargetSwitch.next);
-      expect(first.fire, isTrue);
-      expect(second.switchTarget, TargetSwitch.next);
-      expect(second.fire, isFalse);
-      expect(third.isIdle, isTrue);
+      // Правый стик относительно экрана: поворот камеры на него не влияет.
+      controls.rightStick = const Vec2(0, 1);
+      expect(controls.takeIntent().aim.y, -1);
     });
 
-    test('ближайшая цель: отдельное действие, повторные нажатия — одно (DODGEPOINT-26)', () {
-      final controls = GameControls()
-        ..requestNearestTarget()
-        ..requestNearestTarget();
+    test('стик важнее клавиатуры; без стика — стрелки', () {
+      final controls = GameControls()..keyboardAim = const Vec2(-1, 0);
 
-      expect(controls.takeIntent().switchTarget, TargetSwitch.nearest);
+      expect(controls.takeIntent().aim.x, -1);
+
+      controls.rightStick = const Vec2(1, 0);
+      expect(controls.takeIntent().aim.x, 1);
+    });
+
+    test('разовых действий нет: без ввода намерение пустое; сброс снимает и правый стик', () {
+      final controls = GameControls();
+
       expect(controls.takeIntent().isIdle, isTrue);
-    });
 
-    test('ближайшая цель отменяет накопленные шаги «дальше», следующие шаги — после неё', () {
-      final controls = GameControls()
-        ..requestNextTarget()
-        ..requestNextTarget()
-        ..requestNearestTarget()
-        ..requestNextTarget();
-
-      expect(controls.takeIntent().switchTarget, TargetSwitch.nearest);
-      expect(controls.takeIntent().switchTarget, TargetSwitch.next);
-      expect(controls.takeIntent().isIdle, isTrue);
-    });
-
-    test('сброс управления снимает и ближайшую цель', () {
-      final controls = GameControls()..requestNearestTarget();
-
+      controls.rightStick = const Vec2(0, -1);
       controls.reset();
 
       expect(controls.takeIntent().isIdle, isTrue);
