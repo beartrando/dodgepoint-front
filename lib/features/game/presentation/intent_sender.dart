@@ -33,6 +33,9 @@ class IntentSender {
   /// Номер последнего принятого сервером пакета своего участника из последнего снимка.
   final int Function() acknowledgedSeq;
 
+  /// Задержка «начало ввода → пакет отправлен», мс (DODGEPOINT-32).
+  final void Function(int ms)? onInputLatency;
+
   Timer? _timer;
 
   /// Последний отправленный пакет был с вводом: при его прекращении нужен сигнал остановки.
@@ -53,6 +56,7 @@ class IntentSender {
     required this.canSend,
     required this.send,
     required this.acknowledgedSeq,
+    this.onInputLatency,
     this.interval = const Duration(milliseconds: 100),
   });
 
@@ -87,7 +91,10 @@ class IntentSender {
     if (!intent.isIdle) {
       _stopping = false;
       _moving = true;
-      send(intent);
+      if (send(intent) > 0) {
+        final latency = controls.takeInputLatencyMs();
+        if (latency != null) onInputLatency?.call(latency);
+      }
       return;
     }
 

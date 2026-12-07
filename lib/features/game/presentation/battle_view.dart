@@ -4,6 +4,24 @@ import 'package:flutter/foundation.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
+/// Наблюдатель сглаживания (DODGEPOINT-32): что из работы [BattleView] видно
+/// игроку как рывки. Все колбэки необязательны.
+class BattleViewTelemetry {
+  /// Поправка позиции участника при новом снимке, ед; snapped — показана сразу.
+  final void Function(double distance, {required bool self, required bool snapped})? correction;
+
+  /// Насколько отрисовка своего участника ушла от снимка, мс; clamped — упёрлась в предел.
+  final void Function(double ms, {required bool clamped})? extrapolation;
+
+  /// Снимок пришёл позже ожидаемого часами на ms (отрицательное — раньше).
+  final void Function(double ms)? clockLateness;
+
+  /// Часы сброшены из-за расхождения или перезапуска engine (не первый снимок битвы).
+  final void Function()? clockReset;
+
+  const BattleViewTelemetry({this.correction, this.extrapolation, this.clockLateness, this.clockReset});
+}
+
 /// Последний снимок битвы и «я» — источник данных для рендера и HUD.
 ///
 /// Отрисовка по шкале времени мира (DODGEPOINT-16). Снимок шага симуляции
@@ -23,7 +41,9 @@ import 'package:front/features/game/domain/vec2.dart';
 class BattleView extends ValueNotifier<BattleState?> {
   final String myId;
 
-  BattleView(this.myId) : super(null);
+  final BattleViewTelemetry? telemetry;
+
+  BattleView(this.myId, {this.telemetry}) : super(null);
 
   /// Дальше чем на столько секунд вперёд от снимка не дорисовываем: снимки
   /// перестали приходить — объекты не улетают.
@@ -92,13 +112,18 @@ class BattleView extends ValueNotifier<BattleState?> {
       if (state.tick <= _lastTick) {
         if (_lastTick - state.tick < restartTickGap) return;
         _resetClock();
+        telemetry?.clockReset?.call();
       }
 
       _lastTick = state.tick;
       final sample = world - local;
       final offset = _offset;
 
+      // Снимок позже ожидаемого: время мира на часах больше времени снимка.
+      if (offset != null) telemetry?.clockLateness?.call((offset - sample) * 1000);
+
       if (offset == null || (sample - offset).abs() > resetThreshold) {
+        if (offset != null) telemetry?.clockReset?.call();
         _offset = sample;
       } else {
         _offset = offset + (sample - offset) * (sample > offset ? fastAdjust : slowAdjust);
@@ -125,7 +150,12 @@ class BattleView extends ValueNotifier<BattleState?> {
     if (state == null) return position;
 
     final nowSeconds = _seconds(now);
-    final raw = position + velocity * _age(_snapshotWorld, state.receivedAt, nowSeconds);
+    final age = _age(_snapshotWorld, state.receivedAt, nowSeconds);
+    final raw = position + velocity * age;
+
+    if (key == myId) {
+      telemetry?.extrapolation?.call(age * 1000, clamped: age <= -maxRewind || age >= maxExtrapolation);
+    }
 
     if (key == null) return raw;
 
@@ -147,6 +177,11 @@ class BattleView extends ValueNotifier<BattleState?> {
         previous.velocity * _age(previous.snapshotWorld, previous.receivedAt, nowSeconds) +
         previous.errorAt(nowSeconds);
     final error = before - raw;
+
+    // Поправки только участников: снарядов много, они забили бы выборку.
+    if (telemetry?.correction != null && state.participant(key) != null) {
+      telemetry!.correction!(error.length, self: key == myId, snapped: error.length >= snapDistance);
+    }
 
     if (error.length < snapDistance) {
       correction

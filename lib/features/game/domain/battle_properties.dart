@@ -8,6 +8,9 @@ class BattleProperties {
   final BattleStatus status;
   final List<String> playerIds;
 
+  /// Боты, когда-либо входившие в битву.
+  final List<String> botIds;
+
   /// 0 — карты ещё нет: битва не дошла до engine.
   final double mapWidth;
   final double mapHeight;
@@ -19,6 +22,7 @@ class BattleProperties {
     required this.id,
     required this.status,
     required this.playerIds,
+    this.botIds = const [],
     required this.mapWidth,
     required this.mapHeight,
     this.rating = const [],

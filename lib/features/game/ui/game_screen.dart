@@ -15,6 +15,7 @@ import 'package:front/features/game/presentation/battle_join_flow.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
+import 'package:front/features/game/infrastructure/telemetry/client_telemetry_probes.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
@@ -82,6 +83,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   final ParticipantProfiles _profiles = ParticipantProfiles();
   late final GameControls _controls;
   late final IntentSender _sender;
+  late final ClientTelemetryProbes _probes;
   late final DodgeGame _game;
   late final MusicController _music;
   final FocusNode _focusNode = FocusNode();
@@ -105,7 +107,17 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   @override
   void initState() {
     super.initState();
-    _view = BattleView(_channel.profileId);
+    final telemetry = _channel.telemetry;
+    _view = BattleView(
+      _channel.profileId,
+      telemetry: BattleViewTelemetry(
+        correction: telemetry.correction,
+        extrapolation: telemetry.extrapolation,
+        clockLateness: telemetry.clockLateness,
+        clockReset: telemetry.clockReset,
+      ),
+    );
+    _probes = ClientTelemetryProbes(telemetry)..start();
     _controls = GameControls();
     _sender = IntentSender(
       controls: _controls,
@@ -115,6 +127,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
         return battle == null ? 0 : _channel.move(battle.id, intent);
       },
       acknowledgedSeq: () => _view.me?.lastIntentSeq ?? 0,
+      onInputLatency: (ms) => telemetry.inputLatency(ms.toDouble()),
     )..start();
     _game = DodgeGame(view: _view, profiles: _profiles);
     _controls.cameraAngle = () => _game.cameraAngle;
@@ -145,6 +158,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _probes.dispose();
     _leaveCurrent();
     _sender.stop();
     _subscription?.cancel();

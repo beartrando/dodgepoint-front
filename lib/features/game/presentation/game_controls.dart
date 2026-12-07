@@ -22,17 +22,43 @@ class GameControls {
   /// Вызывается при дискретном действии — чтобы отправить его без ожидания тика.
   void Function()? onAction;
 
-  set leftStick(Vec2 v) => _leftStick = v;
+  /// Монотонные часы для задержки ввода, мс.
+  static final Stopwatch _clock = Stopwatch()..start();
+
+  /// Когда начался ввод, ещё не ушедший в пакет (мс по [_clock]); null — такого нет.
+  int? _inputStartedAt;
+
+  /// Движение появилось после покоя или нажато действие — отметить начало ввода.
+  void _inputStarted() => _inputStartedAt ??= _clock.elapsedMilliseconds;
+
+  bool get _moveIdle => _leftStick == Vec2.zero && _keyboardMove == Vec2.zero;
+
+  /// Задержка от начала ввода до отправки пакета, мс (DODGEPOINT-32); забирает
+  /// отметку. null — с прошлой отправки нового ввода не было.
+  int? takeInputLatencyMs() {
+    final startedAt = _inputStartedAt;
+    _inputStartedAt = null;
+    return startedAt == null ? null : _clock.elapsedMilliseconds - startedAt;
+  }
+
+  set leftStick(Vec2 v) {
+    if (_moveIdle && v != Vec2.zero) _inputStarted();
+    _leftStick = v;
+  }
 
   /// Боковое смещение выстрела с экранного ползунка, -1..1.
   set aimSlider(double v) => _aimSlider = v;
 
-  set keyboardMove(Vec2 v) => _keyboardMove = v;
+  set keyboardMove(Vec2 v) {
+    if (_moveIdle && v != Vec2.zero) _inputStarted();
+    _keyboardMove = v;
+  }
 
   set keyboardAim(double v) => _keyboardAim = v;
 
   /// Следующая, более дальняя цель. Шаги копятся: каждое нажатие — отдельный шаг.
   void requestNextTarget() {
+    _inputStarted();
     _pendingTargetSteps++;
     onAction?.call();
   }
@@ -40,12 +66,14 @@ class GameControls {
   /// Ближайшая цель. Несколько нажатий подряд — одно действие; шаги «дальше»,
   /// накопленные до нажатия, отменяются (ближайшая перекрывает их).
   void requestNearestTarget() {
+    _inputStarted();
     _pendingTargetSteps = 0;
     _pendingNearest = true;
     onAction?.call();
   }
 
   void requestFire() {
+    _inputStarted();
     _pendingFire++;
     onAction?.call();
   }
@@ -89,5 +117,6 @@ class GameControls {
     _pendingTargetSteps = 0;
     _pendingNearest = false;
     _pendingFire = 0;
+    _inputStartedAt = null;
   }
 }

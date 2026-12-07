@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
@@ -24,8 +25,12 @@ class BattleStartResult {
 class BattleChannel extends WebsocketConnection<BattleState> {
   final String profileId;
 
-  /// Как часто отправлять отчёт сетевой телеметрии.
-  static const Duration telemetryInterval = Duration(seconds: 10);
+  /// Как часто отправлять отчёт телеметрии: раз в 5 с, чтобы по одной игре
+  /// набирались гистограммы (DODGEPOINT-32).
+  static const Duration telemetryInterval = Duration(seconds: 5);
+
+  /// Сколько неподтверждённых пакетов помнить для задержки подтверждения.
+  static const int maxPendingAcks = 64;
 
   final NetworkTelemetry telemetry;
 
@@ -35,6 +40,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   /// в рамках битвы. engine возвращает номер последнего принятого в снимке
   /// (last_intent_seq) — по нему подтверждается сигнал остановки.
   final Map<String, int> _moveSeqs = {};
+
+  /// Когда отправлен пакет (seq → мс по монотонным часам) текущей битвы:
+  /// по last_intent_seq в снимке — задержка подтверждения engine.
+  final Map<int, int> _sentAt = {};
+  String? _sentBattleId;
+
+  static final Stopwatch _clock = Stopwatch()..start();
 
   final StreamController<BattleStartResult> _startResults = StreamController<BattleStartResult>.broadcast();
 
@@ -59,7 +71,12 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   Uri getWsUri() {
     final uri = super.getWsUri();
 
-    return uri.replace(queryParameters: {...uri.queryParameters, 'profileId': profileId});
+    // client — тип клиента для метрик streaming (DODGEPOINT-31): платформа.
+    return uri.replace(queryParameters: {
+      ...uri.queryParameters,
+      'profileId': profileId,
+      'client': NetworkTelemetry.platformName(),
+    });
   }
 
   @override
@@ -71,6 +88,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
         telemetry.snapshot(response.battle.id, response.battle.tick);
+        _observeBattle(response.battle);
         safeAdd(BattleConverter.fromProto(response.battle, properties: properties[response.battle.id]));
       } else if (response.hasStart()) {
         if (!_startResults.isClosed) {
@@ -99,6 +117,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
     final seq = (_moveSeqs[battleId] ?? 0) + 1;
     _moveSeqs[battleId] = seq;
+
+    if (_sentBattleId != battleId) {
+      _sentBattleId = battleId;
+      _sentAt.clear();
+    }
+    if (_sentAt.length >= maxPendingAcks) _sentAt.remove(_sentAt.keys.first);
+    _sentAt[seq] = _clock.elapsedMilliseconds;
 
     _send(streaming_proto.BattleRequest()
       ..move = (streaming_proto.BattleMove()
@@ -136,6 +161,39 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     }
 
     return super.close();
+  }
+
+  /// Свой участник в снимке: подтверждение пакетов и размер битвы для телеметрии.
+  void _observeBattle(battle_proto.BattleObject battle) {
+    final bots = properties[battle.id]?.botIds.toSet() ?? const <String>{};
+    var humans = 0;
+    var botCount = 0;
+
+    for (final participant in battle.participants) {
+      if (participant.state == battle_proto.ParticipantState.PARTICIPANT_ACTIVE) {
+        if (bots.contains(participant.profileId)) {
+          botCount++;
+        } else {
+          humans++;
+        }
+      }
+
+      if (participant.profileId == profileId && battle.id == _sentBattleId) {
+        _acknowledge(participant.lastIntentSeq);
+      }
+    }
+
+    telemetry.battleSize(humans: humans, bots: botCount);
+  }
+
+  /// engine применил пакеты до [seq]: задержка — для самого пакета [seq].
+  void _acknowledge(int seq) {
+    if (seq <= 0 || _sentAt.isEmpty) return;
+
+    final sentAt = _sentAt[seq];
+    if (sentAt != null) telemetry.moveAcknowledged((_clock.elapsedMilliseconds - sentAt).toDouble());
+
+    _sentAt.removeWhere((sent, _) => sent <= seq);
   }
 
   void _sendTelemetry() {

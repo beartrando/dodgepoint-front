@@ -60,6 +60,7 @@ class BattleConverter {
       id: properties.id,
       status: _status(properties.status),
       playerIds: List.unmodifiable(properties.playerIds),
+      botIds: List.unmodifiable(properties.botIds),
       mapWidth: properties.hasMap() ? properties.map.width : 0,
       mapHeight: properties.hasMap() ? properties.map.height : 0,
       rating: List.unmodifiable(
