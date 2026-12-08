@@ -16,13 +16,16 @@ class CameraRotation {
     return math.atan2(d.y, d.x) + math.pi / 2;
   }
 
-  /// Плавное приближение [current] к [desired] по кратчайшей дуге:
-  /// экспоненциальное сглаживание с постоянной времени [tau] секунд.
-  static double smooth(double current, double desired, double dt, double tau) {
-    final diff = normalize(desired - current);
-    if (tau <= 0) return normalize(current + diff);
-    final k = 1 - math.exp(-dt / tau);
-    return normalize(current + diff * k);
+  /// Поворот за целью (DODGEPOINT-38): критически демпфированная пружина по
+  /// кратчайшей дуге. В отличие от экспоненциального сглаживания скорость поворота
+  /// нарастает плавно — смена цели без рывка камеры, — и перелёта нет.
+  /// [omega] — жёсткость, рад/с: поворот почти завершается за ≈ 4.7 / omega с.
+  /// Точное решение — устойчиво при любом dt. Возвращает (угол, угловая скорость).
+  static (double, double) spring(double angle, double velocity, double desired, double dt, double omega) {
+    final x = normalize(angle - desired);
+    final decay = math.exp(-omega * dt);
+    final temp = (velocity + omega * x) * dt;
+    return (normalize(desired + (x + temp) * decay), (velocity - omega * temp) * decay);
   }
 
   /// Ближайший активный враг; null — врагов нет.
@@ -72,4 +75,44 @@ class CameraRotation {
 
   /// Мировой вектор — в экранные оси (без масштаба).
   static Vec2 worldToScreen(Vec2 v, double angle) => v.rotated(-angle);
+}
+
+/// Поворот камеры за целью (DODGEPOINT-38). Пока цель та же, камера следит
+/// быстро ([trackOmega], ≈ 0.26 с) — враг не уходит из верха экрана. Сменился
+/// соперник — маркер цели переходит мгновенно, а камера поворачивается к новому
+/// в 10 раз плавнее ([switchOmega], ≈ 2.6 с); довернулась до [settled] рад —
+/// снова быстрое слежение. Первый угол ставится сразу.
+class CameraTurn {
+  static const double trackOmega = 18;
+  static const double switchOmega = 1.8;
+  static const double settled = 0.03;
+
+  double angle = 0;
+  double _velocity = 0;
+  String? _focusId;
+  bool _hasAngle = false;
+  bool _switching = false;
+
+  /// Сейчас идёт плавный поворот к новому сопернику.
+  bool get isSwitching => _switching;
+
+  /// Шаг dt: враг камеры [focusId], угол, при котором он вверху, — [desired]
+  /// (null — врагов нет, угол сохраняется). Возвращает угол камеры.
+  double update(String? focusId, double? desired, double dt) {
+    if (desired == null) return angle;
+
+    if (!_hasAngle) {
+      angle = desired;
+      _velocity = 0;
+      _hasAngle = true;
+    } else {
+      if (focusId != _focusId && _focusId != null) _switching = true;
+      final (a, v) = CameraRotation.spring(angle, _velocity, desired, dt, _switching ? switchOmega : trackOmega);
+      angle = a;
+      _velocity = v;
+      if (_switching && CameraRotation.normalize(desired - angle).abs() < settled) _switching = false;
+    }
+    _focusId = focusId;
+    return angle;
+  }
 }

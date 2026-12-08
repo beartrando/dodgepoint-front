@@ -13,21 +13,38 @@ enum ParticipantState { unknown, active, eliminated, left }
 enum AbilitySlot { up, down }
 
 /// Способность: срабатывает сама, когда шкала слота заполнилась.
-enum AbilityKind { unknown, shot, volley }
+/// weapon — выстрел оружием слота (DODGEPOINT-38).
+enum AbilityKind { unknown, weapon }
+
+/// Паттерн стрельбы оружия (DODGEPOINT-38).
+enum WeaponPattern { unknown, single, spread, triple, ring, laser, rocketSalvo, doubleShot, cross, spiral, wave }
+
+/// Роль оружия: основное — автоогонь, второстепенное — слоты правого стика.
+enum WeaponRole { unknown, primary, secondary }
 
 /// Бонус из лутбокса.
-enum BonusKind { unknown, heart, speed, charge, fireRate, shield, multishot, blast, magnet }
+/// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
+enum BonusKind { unknown, heart, speed, charge, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink }
 
 /// Редкость лутбокса и бонуса.
 enum Rarity { unknown, common, rare, epic }
 
-/// Способность в слоте со шкалой заряда 0..1.
+/// Оружие: паттерн и редкость.
+class BattleWeapon {
+  final WeaponPattern pattern;
+  final Rarity rarity;
+
+  const BattleWeapon(this.pattern, [this.rarity = Rarity.common]);
+}
+
+/// Способность в слоте со шкалой заряда 0..1 и оружием слота.
 class BattleAbility {
   final AbilitySlot slot;
   final AbilityKind kind;
   final double charge;
+  final BattleWeapon? weapon;
 
-  const BattleAbility({required this.slot, required this.kind, required this.charge});
+  const BattleAbility({required this.slot, required this.kind, required this.charge, this.weapon});
 }
 
 /// Действующий бонус участника.
@@ -70,6 +87,9 @@ class BattleParticipant {
   /// Действующие бонусы.
   final List<BattleEffect> effects;
 
+  /// Основное оружие — автоогонь (DODGEPOINT-38).
+  final BattleWeapon? primary;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -84,6 +104,7 @@ class BattleParticipant {
     this.lastIntentSeq = 0,
     this.abilities = const [],
     this.effects = const [],
+    this.primary,
   });
 
   bool get isActive => state == ParticipantState.active;
@@ -113,16 +134,40 @@ class BattleProjectile {
   final Vec2 velocity;
   final double radius;
 
+  /// Каким паттерном выпущен — вид снаряда.
+  final WeaponPattern pattern;
+
   const BattleProjectile({
     required this.id,
     required this.ownerId,
     required this.position,
     required this.velocity,
     required this.radius,
+    this.pattern = WeaponPattern.single,
   });
 }
 
-/// Лутбокс на карте (DODGEPOINT-37): видна редкость, бонус выпадает при подборе.
+/// Луч лазера: отрезок from → to шириной width, горит до until.
+class BattleBeam {
+  final String id;
+  final String ownerId;
+  final Vec2 from;
+  final Vec2 to;
+  final double width;
+  final DateTime until;
+
+  const BattleBeam({
+    required this.id,
+    required this.ownerId,
+    required this.from,
+    required this.to,
+    required this.width,
+    required this.until,
+  });
+}
+
+/// Лутбокс на карте: содержимое и редкость видны до подбора (DODGEPOINT-38) —
+/// бонус (подбирается сам) или оружие с ролью (подбирается тапом).
 /// velocity — магнит тянет его к участнику.
 class BattlePickup {
   final String id;
@@ -130,6 +175,9 @@ class BattlePickup {
   final double radius;
   final Rarity rarity;
   final Vec2 velocity;
+  final BonusKind bonus;
+  final WeaponPattern weapon;
+  final WeaponRole role;
 
   const BattlePickup({
     required this.id,
@@ -137,7 +185,12 @@ class BattlePickup {
     required this.radius,
     this.rarity = Rarity.common,
     this.velocity = Vec2.zero,
+    this.bonus = BonusKind.unknown,
+    this.weapon = WeaponPattern.unknown,
+    this.role = WeaponRole.unknown,
   });
+
+  bool get isWeapon => weapon != WeaponPattern.unknown;
 }
 
 /// Снимок битвы от сервера. Клиент его не изменяет и ничего в мире не рассчитывает:
@@ -150,6 +203,9 @@ class BattleState {
   final List<BattleParticipant> participants;
   final List<BattleProjectile> projectiles;
   final List<BattlePickup> pickups;
+
+  /// Лучи лазеров (DODGEPOINT-38).
+  final List<BattleBeam> beams;
 
   /// Когда снимок получен — подстраивает часы воспроизведения (BattleView).
   final DateTime receivedAt;
@@ -175,6 +231,7 @@ class BattleState {
     this.tick = 0,
     this.worldTimeMs = 0,
     this.arenaRadius = 0,
+    this.beams = const [],
   });
 
   /// Радиус круга, вписанного в карту, — стена в начале боя; 0 — карты нет.

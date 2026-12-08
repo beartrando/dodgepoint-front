@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,10 +21,12 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/charge_gauges.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
@@ -134,7 +135,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _music = ref.read(musicControllerProvider)..play();
 
     _client = ref.read(battleClientProvider);
-    _rating = BattleRatingPoller(getProperties: _client.getProperties);
+    _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
     _join = BattleJoinFlow(
       init: _client.init,
       getProperties: _client.getProperties,
@@ -269,6 +270,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       switch (KeyboardBindings.action(event.logicalKey)) {
         case GameKeyAction.toggleRating:
           if (_playing) setState(() => _showRating = !_showRating);
+        case GameKeyAction.pick:
+          if (_playing) _controls.requestPick();
         case null:
           break;
       }
@@ -290,7 +293,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       child: Stack(
         fit: StackFit.expand,
         children: [
-          GameWidget(game: _game),
+          ArenaCanvas(game: _game),
           ValueListenableBuilder<BattleState?>(
             valueListenable: _view,
             builder: (context, battle, _) {
@@ -390,9 +393,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   }
 
   /// Левый джойстик — движение, правый — стрельба (DODGEPOINT-37): вбок —
-  /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей.
-  /// У правого края — шкалы заряда, вверху — действующие бонусы.
+  /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей,
+  /// тап — взять оружие из лутбокса (DODGEPOINT-38; над стиком — подсказка).
+  /// У правого края — шкалы заряда с оружием, вверху — действующие бонусы.
   Widget _buildControls(BattleParticipant me) {
+    final weapon = WeaponPickPrompt.touched(me, _view.value?.pickups ?? const []);
+
     return SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -415,13 +421,20 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   key: const ValueKey('rightStick'),
                   color: Colors.amberAccent,
                   onChanged: (o) => _controls.rightStick = Vec2(o.dx, o.dy),
+                  onTap: _controls.requestPick,
                 ),
               ),
+              if (weapon != null)
+                Positioned(
+                  right: 40,
+                  bottom: zoneHeight + 8,
+                  child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon),
+                ),
               Positioned(
                 right: 8,
                 bottom: 16,
                 height: zoneHeight - 32,
-                child: ChargeGauges(abilities: me.abilities),
+                child: ChargeGauges(abilities: me.abilities, primary: me.primary),
               ),
               Positioned(
                 left: 12,

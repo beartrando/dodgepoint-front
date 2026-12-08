@@ -1,5 +1,6 @@
 /// Строка рейтинга битвы (DODGEPOINT-19): счётчики участника за сессию в битве.
-/// Считает engine; вышел или выбыл — строки нет, вернулся — с нулями.
+/// Считает engine; вышел или выбыл — строки нет, вернулся — с нулями. Свою
+/// строку фронт держит и после выбывания — с последним счётом и [out].
 class BattleRatingRow {
   final String profileId;
 
@@ -12,12 +13,24 @@ class BattleRatingRow {
   /// Сколько участников выбил.
   final int eliminations;
 
+  /// Выбыл: engine строку больше не присылает, показан последний счёт.
+  final bool out;
+
   const BattleRatingRow({
     required this.profileId,
     this.hitsDealt = 0,
     this.hitsTaken = 0,
     this.eliminations = 0,
+    this.out = false,
   });
+
+  BattleRatingRow asOut() => BattleRatingRow(
+        profileId: profileId,
+        hitsDealt: hitsDealt,
+        hitsTaken: hitsTaken,
+        eliminations: eliminations,
+        out: true,
+      );
 
   /// Порядок в таблице: по исходящим попаданиям по убыванию, при равенстве —
   /// по выбиваниям по убыванию, затем по входящим по возрастанию; дальше —

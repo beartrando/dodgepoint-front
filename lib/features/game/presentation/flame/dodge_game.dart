@@ -27,13 +27,12 @@ class DodgeGame extends FlameGame {
   /// Где на экране стоит игрок: на 20% ниже центра (цель — вверху).
   static const double anchorY = 0.7;
 
-  /// Постоянная времени поворота камеры, с (≈95% поворота за 3τ).
-  static const double rotationTau = 0.08;
-
   late final PositionComponent _cameraAnchor;
 
   double _angle = 0;
-  bool _hasAngle = false;
+
+  /// Поворот за целью: быстро за той же, плавно — к новому сопернику.
+  final _turn = CameraTurn();
 
   /// Враг, на которого сейчас ориентирована камера (обычно — текущая цель);
   /// держится, пока сервер не прислал новую цель взамен выбывшей.
@@ -101,11 +100,8 @@ class DodgeGame extends FlameGame {
               view.extrapolate(enemy.position, enemy.velocity, now, key: enemy.profileId),
             );
 
-      // Без врагов угол сохраняется; первый угол ставится сразу, дальше — плавно.
-      if (desired != null) {
-        _angle = _hasAngle ? CameraRotation.smooth(_angle, desired, dt, rotationTau) : desired;
-        _hasAngle = true;
-      }
+      // Без врагов угол сохраняется; первый угол ставится сразу (CameraTurn).
+      _angle = _turn.update(_focusId, desired, dt);
 
       camera.viewfinder.angle = _angle;
     }

@@ -87,7 +87,14 @@ class RatingTable extends StatelessWidget {
               ? const Icon(Icons.person, size: 24)
               : ProfileAvatarView(avatar: avatar, size: 24, fallback: const Icon(Icons.person, size: 24)),
           const SizedBox(width: 8),
-          Expanded(child: Text(nickname, style: style, overflow: TextOverflow.ellipsis)),
+          Expanded(
+            child: Text(
+              row.out ? '$nickname · ${S.of(context).ratingOut}' : nickname,
+              key: row.out ? ValueKey('ratingOut:${row.profileId}') : null,
+              style: row.out ? style.copyWith(color: Theme.of(context).hintColor) : style,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
           _number('${row.hitsDealt}', style),
           _number('${row.hitsTaken}', style),
           _number('${row.eliminations}', style),

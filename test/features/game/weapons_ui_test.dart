@@ -1,0 +1,121 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/presentation/flame/loot_art.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
+import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
+import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
+import 'package:front/infrastructure/localization/generated/l10n.dart';
+
+/// Оружие на экране (DODGEPOINT-38): тап по правому стику, подсказка «взять»,
+/// значки паттернов и лутбоксы.
+void main() {
+  BattleParticipant me(Vec2 position) => BattleParticipant(
+        profileId: 'me',
+        state: ParticipantState.active,
+        connected: true,
+        position: position,
+        velocity: Vec2.zero,
+        radius: 18,
+        lives: 5,
+        invulnerableUntil: null,
+        targetId: null,
+        aim: Vec2.zero,
+      );
+
+  BattlePickup weapon(String id, Vec2 at, {WeaponRole role = WeaponRole.secondary}) =>
+      BattlePickup(id: id, position: at, radius: 14, weapon: WeaponPattern.laser, role: role, rarity: Rarity.epic);
+
+  group('VirtualJoystick: тап', () {
+    Future<(int, List<Offset>)> gesture(WidgetTester tester, Future<void> Function(TestGesture g) act) async {
+      var taps = 0;
+      final moves = <Offset>[];
+      await tester.pumpWidget(MaterialApp(
+        home: SizedBox(width: 400, height: 400, child: VirtualJoystick(onChanged: moves.add, onTap: () => taps++)),
+      ));
+      final g = await tester.startGesture(const Offset(200, 200));
+      await act(g);
+      return (taps, moves);
+    }
+
+    testWidgets('короткое касание без отклонения — тап', (tester) async {
+      final (taps, _) = await gesture(tester, (g) async => g.up());
+
+      expect(taps, 1);
+    });
+
+    testWidgets('отклонение стика — не тап', (tester) async {
+      final (taps, moves) = await gesture(tester, (g) async {
+        await g.moveBy(const Offset(40, 0));
+        await g.up();
+      });
+
+      expect(taps, 0);
+      expect(moves.any((o) => o.dx > 0.5), isTrue);
+    });
+
+    testWidgets('долгое удержание — не тап', (tester) async {
+      final (taps, _) = await gesture(tester, (g) async {
+        await g.up(timeStamp: const Duration(milliseconds: 400));
+      });
+
+      expect(taps, 0);
+    });
+  });
+
+  group('WeaponPickPrompt', () {
+    test('касается — ближайший лутбокс с оружием; бонусы и далёкие не в счёт', () {
+      final pickups = [
+        weapon('far', const Vec2(31, 0)),
+        weapon('near', const Vec2(10, 0)),
+        const BattlePickup(id: 'bonus', position: Vec2.zero, radius: 14, bonus: BonusKind.heart),
+        weapon('away', const Vec2(100, 0)),
+      ];
+
+      expect(WeaponPickPrompt.touched(me(Vec2.zero), pickups)!.id, 'near');
+      expect(WeaponPickPrompt.touched(me(const Vec2(500, 0)), pickups), isNull);
+    });
+
+    testWidgets('показывает название, роль и как взять', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+        supportedLocales: S.delegate.supportedLocales,
+        home: Scaffold(body: WeaponPickPrompt(pickup: weapon('w', Vec2.zero, role: WeaponRole.primary))),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Лазер · основное'), findsOneWidget);
+      expect(find.textContaining('взять'), findsOneWidget);
+    });
+  });
+
+  test('значки всех паттернов и лутбоксы всех видов рисуются', () {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final art = LootArt();
+
+    for (final pattern in WeaponPattern.values) {
+      WeaponVisuals.paintGlyph(canvas, const Offset(20, 20), 24, pattern, Colors.white);
+      for (final role in [WeaponRole.primary, WeaponRole.secondary]) {
+        art.paint(canvas, const Offset(50, 50), 14,
+            BattlePickup(id: '$pattern$role', position: Vec2.zero, radius: 14, weapon: pattern, role: role), 1.5, angle: 0.7);
+      }
+    }
+    for (final bonus in BonusKind.values) {
+      for (final rarity in Rarity.values) {
+        art.paint(canvas, const Offset(50, 50), 14,
+            BattlePickup(id: '$bonus$rarity', position: Vec2.zero, radius: 14, bonus: bonus, rarity: rarity), 2.5);
+      }
+    }
+
+    // Поворот на угол камеры (низом вниз экрана) не оставляет холст повёрнутым.
+    expect(canvas.getSaveCount(), 1);
+    expect(recorder.endRecording(), isNotNull);
+  });
+}
+

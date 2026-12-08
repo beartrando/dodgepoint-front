@@ -86,6 +86,33 @@ void main() {
       poller.dispose();
     });
 
+    test('выбыл — своя строка остаётся с последним счётом, на своём месте, отмечена', () async {
+      var rows = const [
+        BattleRatingRow(profileId: me, hitsDealt: 3, eliminations: 1),
+        BattleRatingRow(profileId: bot, hitsDealt: 1),
+      ];
+      final poller = BattleRatingPoller(
+        getProperties: (_) async => properties(rating: rows),
+        interval: const Duration(hours: 1),
+        myId: me,
+      );
+
+      poller.watch('b1');
+      await Future<void>.delayed(Duration.zero);
+      rows = const [BattleRatingRow(profileId: bot, hitsDealt: 5)];
+      await poller.refresh();
+
+      final mine = poller.rating.value.last;
+      expect(poller.rating.value.map((r) => r.profileId), [bot, me]);
+      expect([mine.hitsDealt, mine.eliminations, mine.out], [3, 1, true]);
+
+      // Новая битва — прежняя своя строка не переносится.
+      poller.watch('b2');
+      await Future<void>.delayed(Duration.zero);
+      expect(poller.rating.value.map((r) => r.profileId), [bot]);
+      poller.dispose();
+    });
+
     test('ошибка запроса — остаётся прежний рейтинг', () async {
       var fail = false;
       final poller = BattleRatingPoller(
@@ -188,6 +215,14 @@ void main() {
         ),
       );
     }
+
+    testWidgets('выбывший — с пометкой «выбыл»', (tester) async {
+      await pump(tester, const [BattleRatingRow(profileId: me, hitsDealt: 2, out: true)], ParticipantProfiles());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('ratingOut:$me')), findsOneWidget);
+      expect(find.textContaining('выбыл'), findsOneWidget);
+    });
 
     testWidgets('ник и счётчики; ник не загружен — короткий id', (tester) async {
       final profiles = ParticipantProfiles()..set(me, avatar: ProfileAvatar.preset(1), nickname: 'neo');

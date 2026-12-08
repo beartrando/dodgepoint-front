@@ -30,19 +30,87 @@ void main() {
       expect(back.y, closeTo(v.y, 1e-9));
     });
 
-    test('smooths along the shortest arc and converges', () {
+    test('DODGEPOINT-38: пружина — по кратчайшей дуге, старт без рывка, без перелёта, ≈ 0.26 с', () {
       // От 170° к −170°: кратчайший путь — через 180°, а не назад через 0.
       final from = 170 * math.pi / 180;
       final to = -170 * math.pi / 180;
-      final step = CameraRotation.smooth(from, to, 0.016, 0.08);
+      var (a, v) = (from, 0.0);
+      final remaining = <double>[];
 
-      expect(step.abs(), greaterThan(from));
-
-      var a = from;
-      for (var i = 0; i < 60; i++) {
-        a = CameraRotation.smooth(a, to, 1 / 60, 0.08);
+      for (var i = 0; i < 30; i++) {
+        (a, v) = CameraRotation.spring(a, v, to, 1 / 60, 18);
+        remaining.add(CameraRotation.normalize(to - a));
       }
-      expect(CameraRotation.normalize(a - to).abs(), lessThan(1e-3));
+
+      // Первый кадр сдвигает меньше, чем второй: скорость нарастает плавно.
+      final first = 20 * math.pi / 180 - remaining[0];
+      final second = remaining[0] - remaining[1];
+      expect(first, greaterThan(0));
+      expect(second, greaterThan(first));
+      // Монотонно к цели, без перелёта.
+      for (var i = 1; i < remaining.length; i++) {
+        expect(remaining[i], lessThanOrEqualTo(remaining[i - 1]));
+        expect(remaining[i], greaterThanOrEqualTo(0));
+      }
+      // За ~0.26 с (16 кадров) пройдено больше 95%.
+      expect(remaining[15], lessThan(20 * math.pi / 180 * 0.05));
+    });
+
+    test('пружина устойчива при большом шаге', () {
+      final (a, _) = CameraRotation.spring(0, 0, 1, 1, 18);
+
+      expect(a, closeTo(1, 1e-3));
+    });
+  });
+
+  group('CameraTurn (DODGEPOINT-38)', () {
+    const step = 1 / 60;
+
+    /// Сколько секунд камера доворачивает на 95% от 0 к 90°.
+    double turnTime(CameraTurn turn, String focus) {
+      var t = 0.0;
+      while (CameraRotation.normalize(math.pi / 2 - turn.update(focus, math.pi / 2, step)) > math.pi / 2 * 0.05) {
+        t += step;
+      }
+      return t;
+    }
+
+    test('первый угол — сразу', () {
+      expect(CameraTurn().update('a', 1.0, step), 1.0);
+    });
+
+    test('та же цель — быстрое слежение (≈ 0.26 с)', () {
+      final turn = CameraTurn()..update('a', 0, step);
+
+      expect(turnTime(turn, 'a'), lessThan(0.3));
+      expect(turn.isSwitching, isFalse);
+    });
+
+    test('новый соперник — минимум в 10 раз плавнее; довернулась — снова быстро', () {
+      final fast = CameraTurn()..update('a', 0, step);
+      final slow = CameraTurn()..update('a', 0, step);
+
+      final fastTime = turnTime(fast, 'a');
+      final slowTime = turnTime(slow, 'b');
+
+      expect(slowTime, greaterThanOrEqualTo(fastTime * 10));
+
+      for (var i = 0; i < 600 && slow.isSwitching; i++) {
+        slow.update('b', math.pi / 2, step);
+      }
+      expect(slow.isSwitching, isFalse);
+      // Дальше за той же целью — быстро: та же b ушла на 90° в сторону.
+      var t = 0.0;
+      while (slow.update('b', 0, step).abs() > math.pi / 2 * 0.05) {
+        t += step;
+      }
+      expect(t, lessThan(0.3));
+    });
+
+    test('врагов нет — угол сохраняется', () {
+      final turn = CameraTurn()..update('a', 0.5, step);
+
+      expect(turn.update(null, null, step), 0.5);
     });
   });
 

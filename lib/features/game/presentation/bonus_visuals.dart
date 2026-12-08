@@ -19,6 +19,8 @@ abstract final class BonusVisuals {
     BonusKind.multishot => const Color(0xFF9CCC65),
     BonusKind.blast => const Color(0xFFFF7043),
     BonusKind.magnet => const Color(0xFFEF5350),
+    BonusKind.arenaGrow => const Color(0xFF66BB6A),
+    BonusKind.arenaShrink => const Color(0xFFE53935),
     BonusKind.unknown => Colors.white,
   };
 
@@ -32,16 +34,32 @@ abstract final class BonusVisuals {
     BonusKind.multishot => Icons.call_split,
     BonusKind.blast => Icons.flare,
     BonusKind.magnet => null,
+    BonusKind.arenaGrow => Icons.open_in_full,
+    BonusKind.arenaShrink => Icons.close_fullscreen,
     BonusKind.unknown => Icons.help_outline,
   };
 
-  static IconData ability(AbilityKind kind) => switch (kind) {
-    AbilityKind.shot => Icons.my_location,
-    AbilityKind.volley => Icons.wifi,
-    AbilityKind.unknown => Icons.circle_outlined,
-  };
-
   static const abilityColor = Color(0xFFFFD54F);
+
+  /// Подкова магнита в квадрате [box]: дуга внизу, ножки вверх, светлые полюса.
+  static void paintMagnet(Canvas canvas, Rect box, Color color) {
+    final w = box.width;
+    Offset at(double x, double y) => box.topLeft + Offset(x, y);
+    final stroke = w * 0.24;
+    final body = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    final arc = Rect.fromLTWH(box.left + w * 0.2, box.top + w * 0.3, w * 0.6, w * 0.6);
+
+    canvas.drawArc(arc, 0, 3.14159, false, body);
+    canvas.drawLine(Offset(arc.left, arc.center.dy), at(w * 0.2, w * 0.18), body);
+    canvas.drawLine(Offset(arc.right, arc.center.dy), at(w * 0.8, w * 0.18), body);
+
+    final tip = Paint()..color = const Color(0xFFE0E0E0);
+    canvas.drawRect(Rect.fromCenter(center: at(w * 0.2, w * 0.14), width: stroke, height: w * 0.14), tip);
+    canvas.drawRect(Rect.fromCenter(center: at(w * 0.8, w * 0.14), width: stroke, height: w * 0.14), tip);
+  }
 }
 
 /// Значок бонуса заданного размера.
@@ -67,24 +85,7 @@ class _MagnetPainter extends CustomPainter {
   const _MagnetPainter(this.color);
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final stroke = w * 0.24;
-    final body = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke;
-    final rect = Rect.fromLTWH(w * 0.2, w * 0.3, w * 0.6, w * 0.6);
-
-    // Дуга внизу и две ножки вверх.
-    canvas.drawArc(rect, 0, 3.14159, false, body);
-    canvas.drawLine(Offset(rect.left, rect.center.dy), Offset(rect.left, w * 0.18), body);
-    canvas.drawLine(Offset(rect.right, rect.center.dy), Offset(rect.right, w * 0.18), body);
-
-    final tip = Paint()..color = const Color(0xFFE0E0E0);
-    canvas.drawRect(Rect.fromCenter(center: Offset(rect.left, w * 0.14), width: stroke, height: w * 0.14), tip);
-    canvas.drawRect(Rect.fromCenter(center: Offset(rect.right, w * 0.14), width: stroke, height: w * 0.14), tip);
-  }
+  void paint(Canvas canvas, Size size) => BonusVisuals.paintMagnet(canvas, Offset.zero & size, color);
 
   @override
   bool shouldRepaint(_MagnetPainter old) => old.color != color;

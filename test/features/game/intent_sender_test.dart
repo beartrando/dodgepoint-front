@@ -168,4 +168,16 @@ void main() {
 
     expect(sent.last.isIdle, isTrue);
   });
+
+  test('DODGEPOINT-38: тап «взять» уходит сразу и один раз', () {
+    controls.requestPick();
+
+    expect(sent, hasLength(1));
+    expect(sent.single.pick, isTrue);
+
+    hold();
+    sender.flush();
+
+    expect(sent.last.pick, isFalse);
+  });
 }

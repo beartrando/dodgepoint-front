@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Шкалы заряда способностей (DODGEPOINT-37): верхняя — слот «вверх» (заполняется
 /// вверх от центра), нижняя — «вниз». Отметка посередине каждой — предел
 /// пассивного накопления (50%). Значения — из снимка сервера, сглажены анимацией.
+/// У каждой шкалы — значок оружия слота, между шкалами — основное оружие (DODGEPOINT-38).
 class ChargeGauges extends StatelessWidget {
   final List<BattleAbility> abilities;
+  final BattleWeapon? primary;
   final double width;
 
-  const ChargeGauges({super.key, required this.abilities, this.width = 14});
+  const ChargeGauges({super.key, required this.abilities, this.primary, this.width = 14});
 
   BattleAbility? _slot(AbilitySlot slot) {
     for (final a in abilities) {
@@ -27,15 +30,36 @@ class ChargeGauges extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.max,
         children: [
-          if (up != null) Icon(BonusVisuals.ability(up.kind), size: 18, color: BonusVisuals.abilityColor),
+          _slotWeapon(up, 'weaponUp'),
           Expanded(child: _Gauge(key: const ValueKey('gaugeUp'), charge: up?.charge ?? 0, upward: true, width: width)),
-          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: primary == null
+                ? const SizedBox(height: 6)
+                : WeaponGlyph(
+                    primary!.pattern,
+                    key: const ValueKey('weaponPrimary'),
+                    color: WeaponVisuals.role(WeaponRole.primary),
+                    size: 22,
+                  ),
+          ),
           Expanded(child: _Gauge(key: const ValueKey('gaugeDown'), charge: down?.charge ?? 0, upward: false, width: width)),
-          if (down != null) Icon(BonusVisuals.ability(down.kind), size: 18, color: BonusVisuals.abilityColor),
+          _slotWeapon(down, 'weaponDown'),
         ],
       ),
     );
   }
+}
+
+Widget _slotWeapon(BattleAbility? ability, String key) {
+  final weapon = ability?.weapon;
+  if (weapon == null) return const SizedBox.shrink();
+  return WeaponGlyph(
+    weapon.pattern,
+    key: ValueKey(key),
+    color: Color.lerp(WeaponVisuals.role(WeaponRole.secondary), BonusVisuals.rarity(weapon.rarity), 0.35)!,
+    size: 20,
+  );
 }
 
 class _Gauge extends StatelessWidget {

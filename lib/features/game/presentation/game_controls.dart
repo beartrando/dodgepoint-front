@@ -7,15 +7,42 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
 /// Правый стик (DODGEPOINT-37) — стрельба: по горизонтали поворот выстрелов
 /// относительно цели, по вертикали заряд способностей (вверх — слот «вверх»).
-/// Разовых действий нет: цель выбирает сервер, способности срабатывают по шкале.
+/// Цель выбирает сервер, способности срабатывают по шкале. Разовое действие одно —
+/// тап по правому стику «взять оружие» (DODGEPOINT-38, [requestPick]).
+///
+/// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
+/// доводит отклонение до упора за [keyboardAimRampUp] с — поворот выстрела и сила
+/// заряда растут постепенно, как при плавном наклоне стика; отпускание возвращает
+/// в центр за [keyboardAimRampDown] с.
 class GameControls {
+  /// Сколько секунд удержания стрелки до полного отклонения.
+  static const double keyboardAimRampUp = 0.6;
+
+  /// За сколько секунд отклонение с клавиатуры возвращается из упора в центр.
+  static const double keyboardAimRampDown = 0.2;
+
+  /// Монотонные часы, мс (в тестах подменяются).
+  final int Function() _nowMs;
+
+  GameControls({int Function()? nowMs}) : _nowMs = nowMs ?? (() => _clock.elapsedMilliseconds);
+
+  /// Вызывается при тапе «взять»: отправитель шлёт пакет сразу, не дожидаясь таймера.
+  void Function()? onPick;
+
+  bool _pick = false;
+
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
 
   Vec2 _leftStick = Vec2.zero;
   Vec2 _rightStick = Vec2.zero;
   Vec2 _keyboardMove = Vec2.zero;
+  /// Куда тянут нажатые стрелки.
   Vec2 _keyboardAim = Vec2.zero;
+
+  /// Текущее плавное отклонение с клавиатуры и когда оно пересчитано (мс).
+  Vec2 _keyboardAimSmooth = Vec2.zero;
+  int? _keyboardAimAt;
 
   /// Монотонные часы для задержки ввода, мс.
   static final Stopwatch _clock = Stopwatch()..start();
@@ -24,7 +51,7 @@ class GameControls {
   int? _inputStartedAt;
 
   /// Ввод появился после покоя — отметить начало ввода.
-  void _inputStarted() => _inputStartedAt ??= _clock.elapsedMilliseconds;
+  void _inputStarted() => _inputStartedAt ??= _nowMs();
 
   bool get _idle =>
       _leftStick == Vec2.zero && _keyboardMove == Vec2.zero && _rightStick == Vec2.zero && _keyboardAim == Vec2.zero;
@@ -39,7 +66,7 @@ class GameControls {
   int? takeInputLatencyMs() {
     final startedAt = _inputStartedAt;
     _inputStartedAt = null;
-    return startedAt == null ? null : _clock.elapsedMilliseconds - startedAt;
+    return startedAt == null ? null : _nowMs() - startedAt;
   }
 
   /// Левый стик, экранные оси (x вправо, y вниз).
@@ -50,14 +77,46 @@ class GameControls {
 
   set keyboardMove(Vec2 v) => _set(v, (v) => _keyboardMove = v);
 
-  /// Правый стик с клавиатуры, экранные оси.
-  set keyboardAim(Vec2 v) => _set(v, (v) => _keyboardAim = v);
+  /// Правый стик с клавиатуры (куда тянут нажатые стрелки), экранные оси.
+  /// Отклонение догоняет его плавно ([keyboardAimRampUp]).
+  set keyboardAim(Vec2 v) => _set(v, (v) {
+        if (_keyboardAim == Vec2.zero && _keyboardAimSmooth == Vec2.zero) _keyboardAimAt = _nowMs();
+        _keyboardAim = v;
+      });
 
-  /// Намерение на ближайший срок.
+  /// Плавное отклонение с клавиатуры на сейчас: к цели — со скоростью разгона,
+  /// к центру (отпускание, смена стороны) — со скоростью возврата.
+  Vec2 _smoothKeyboardAim() {
+    final now = _nowMs();
+    final dt = (now - (_keyboardAimAt ?? now)) / 1000;
+    _keyboardAimAt = now;
+    double step(double current, double target) {
+      final away = target != 0 && (current == 0 || current.sign == target.sign) && target.abs() > current.abs();
+      final rate = away ? 1 / keyboardAimRampUp : 1 / keyboardAimRampDown;
+      final next = current + (target - current).sign * rate * dt;
+      return (target - current).abs() <= rate * dt ? target : next;
+    }
+
+    _keyboardAimSmooth = Vec2(step(_keyboardAimSmooth.x, _keyboardAim.x), step(_keyboardAimSmooth.y, _keyboardAim.y));
+    return _keyboardAimSmooth;
+  }
+
+  /// Тап «взять оружие»: уходит в ближайшем намерении один раз.
+  void requestPick() {
+    if (_idle) _inputStarted();
+    _pick = true;
+    onPick?.call();
+  }
+
+  /// Намерение на ближайший срок; тап «взять» забирается.
   BattleIntent takeIntent() {
-    final aim = _rightStick != Vec2.zero ? _rightStick : _keyboardAim;
+    final keyboard = _smoothKeyboardAim();
+    final aim = _rightStick != Vec2.zero ? _rightStick : keyboard;
+    final pick = _pick;
+    _pick = false;
 
     return BattleIntent(
+      pick: pick,
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
       // Экранная ось Y вниз, а «вверх» правого стика — положительный заряд.
       aim: Vec2(aim.x, -aim.y).clampLength(1),
@@ -70,6 +129,7 @@ class GameControls {
   void releaseKeyboard() {
     _keyboardMove = Vec2.zero;
     _keyboardAim = Vec2.zero;
+    _keyboardAimSmooth = Vec2.zero;
   }
 
   void reset() {
@@ -77,6 +137,8 @@ class GameControls {
     _rightStick = Vec2.zero;
     _keyboardMove = Vec2.zero;
     _keyboardAim = Vec2.zero;
+    _keyboardAimSmooth = Vec2.zero;
+    _pick = false;
     _inputStartedAt = null;
   }
 }

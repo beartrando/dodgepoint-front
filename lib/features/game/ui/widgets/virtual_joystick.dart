@@ -6,8 +6,12 @@ import 'package:flutter/material.dart';
 ///
 /// [onChanged] receives the deflection with screen axes (x right, y down),
 /// each component in -1..1 and total length ≤ 1.
+///
+/// [onTap] — a short touch without noticeable deflection (DODGEPOINT-38: pick up
+/// a weapon with the right stick).
 class VirtualJoystick extends StatefulWidget {
   final ValueChanged<Offset> onChanged;
+  final VoidCallback? onTap;
   final double radius;
   final Alignment idleAlignment;
   final Color color;
@@ -16,6 +20,7 @@ class VirtualJoystick extends StatefulWidget {
   const VirtualJoystick({
     super.key,
     required this.onChanged,
+    this.onTap,
     this.radius = 56,
     this.idleAlignment = const Alignment(0, 0.35),
     this.color = Colors.white,
@@ -27,12 +32,20 @@ class VirtualJoystick extends StatefulWidget {
 }
 
 class _VirtualJoystickState extends State<VirtualJoystick> {
+  /// Tap: released within [tapTime] and never moved beyond [tapSlop] of the radius.
+  static const tapTime = Duration(milliseconds: 250);
+  static const tapSlop = 0.3;
+
   int? _pointer;
   Offset? _base;
   Offset _knob = Offset.zero;
+  Duration _pressedAt = Duration.zero;
+  double _maxDeflection = 0;
 
   void _onDown(PointerDownEvent e) {
     if (_pointer != null) return;
+    _pressedAt = e.timeStamp;
+    _maxDeflection = 0;
     setState(() {
       _pointer = e.pointer;
       _base = e.localPosition;
@@ -47,12 +60,15 @@ class _VirtualJoystickState extends State<VirtualJoystick> {
     if (delta.distance > widget.radius) {
       delta = delta / delta.distance * widget.radius;
     }
+    _maxDeflection = delta.distance / widget.radius > _maxDeflection ? delta.distance / widget.radius : _maxDeflection;
     setState(() => _knob = delta);
     widget.onChanged(delta / widget.radius);
   }
 
   void _onUp(PointerEvent e) {
     if (e.pointer != _pointer) return;
+    final tap = e is PointerUpEvent && e.timeStamp - _pressedAt <= tapTime && _maxDeflection <= tapSlop;
+    if (tap) widget.onTap?.call();
     setState(() {
       _pointer = null;
       _base = null;

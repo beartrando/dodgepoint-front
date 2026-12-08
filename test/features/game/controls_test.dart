@@ -54,12 +54,54 @@ void main() {
     });
 
     test('стик важнее клавиатуры; без стика — стрелки', () {
-      final controls = GameControls()..keyboardAim = const Vec2(-1, 0);
+      var now = 0;
+      final controls = GameControls(nowMs: () => now)..keyboardAim = const Vec2(-1, 0);
 
+      now = 1000;
       expect(controls.takeIntent().aim.x, -1);
 
       controls.rightStick = const Vec2(1, 0);
       expect(controls.takeIntent().aim.x, 1);
+    });
+
+    test('DODGEPOINT-38: стрелки плавно: упор за 0.6 с, отпустил — в центр за 0.2 с, заряд ↑ растёт так же', () {
+      var now = 0;
+      final controls = GameControls(nowMs: () => now)..keyboardAim = const Vec2(-1, -1);
+      final x = <double>[];
+      final y = <double>[];
+
+      for (var t = 100; t <= 800; t += 100) {
+        now = t;
+        final aim = controls.takeIntent().aim;
+        x.add(aim.x);
+        y.add(aim.y);
+      }
+
+      // Каждые 100 мс — на 1/6 ближе к упору; дальше упора не идёт. Длина ≤ 1.
+      expect(x[0], closeTo(-1 / 6, 1e-9));
+      expect(x[2], closeTo(-0.5, 1e-9));
+      expect(x.last, closeTo(-Vec2(1, 1).clampLength(1).x, 1e-9));
+      expect(y[2], closeTo(0.5, 1e-9)); // ↑ — заряд вверх (+)
+
+      controls.keyboardAim = Vec2.zero;
+      now = 900;
+      expect(controls.takeIntent().isIdle, isFalse); // возвращается, а не прыгает в центр
+      now = 1000;
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
+
+    test('смена стороны: ← после → сначала возвращает к центру быстро, дальше разгон', () {
+      var now = 0;
+      final controls = GameControls(nowMs: () => now)..keyboardAim = const Vec2(1, 0);
+
+      now = 600;
+      expect(controls.takeIntent().aim.x, 1);
+
+      controls.keyboardAim = const Vec2(-1, 0);
+      now = 800;
+      expect(controls.takeIntent().aim.x, closeTo(0, 1e-9));
+      now = 900;
+      expect(controls.takeIntent().aim.x, closeTo(-1 / 6, 1e-9));
     });
 
     test('разовых действий нет: без ввода намерение пустое; сброс снимает и правый стик', () {
@@ -68,6 +110,21 @@ void main() {
       expect(controls.takeIntent().isIdle, isTrue);
 
       controls.rightStick = const Vec2(0, -1);
+      controls.reset();
+
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
+      test('DODGEPOINT-38: тап «взять» — в ближайшем намерении один раз, сразу зовёт onPick; сброс снимает', () {
+      var picks = 0;
+      final controls = GameControls()..onPick = () => picks++;
+
+      controls.requestPick();
+
+      expect(picks, 1);
+      expect(controls.takeIntent().pick, isTrue);
+      expect(controls.takeIntent().pick, isFalse);
+
+      controls.requestPick();
       controls.reset();
 
       expect(controls.takeIntent().isIdle, isTrue);

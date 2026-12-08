@@ -12,8 +12,12 @@ class BattleIntent {
   /// < 0 — «вниз».
   final Vec2 aim;
 
-  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero});
+  /// Тап по правому стику (DODGEPOINT-38): взять оружие из лутбокса, которого
+  /// касается игрок. Уходит в одном пакете.
+  final bool pick;
+
+  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false});
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
-  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6;
+  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick;
 }

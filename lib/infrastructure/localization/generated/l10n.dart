@@ -443,6 +443,96 @@ class S {
   String get ratingEmpty {
     return Intl.message('No data yet', name: 'ratingEmpty', desc: '', args: []);
   }
+
+  /// `out`
+  String get ratingOut {
+    return Intl.message('out', name: 'ratingOut', desc: '', args: []);
+  }
+
+  /// `Single`
+  String get weaponSingle {
+    return Intl.message('Single', name: 'weaponSingle', desc: '', args: []);
+  }
+
+  /// `Spread`
+  String get weaponSpread {
+    return Intl.message('Spread', name: 'weaponSpread', desc: '', args: []);
+  }
+
+  /// `Triple`
+  String get weaponTriple {
+    return Intl.message('Triple', name: 'weaponTriple', desc: '', args: []);
+  }
+
+  /// `Ring`
+  String get weaponRing {
+    return Intl.message('Ring', name: 'weaponRing', desc: '', args: []);
+  }
+
+  /// `Laser`
+  String get weaponLaser {
+    return Intl.message('Laser', name: 'weaponLaser', desc: '', args: []);
+  }
+
+  /// `Rocket Salvo`
+  String get weaponRocketSalvo {
+    return Intl.message(
+      'Rocket Salvo',
+      name: 'weaponRocketSalvo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Double`
+  String get weaponDouble {
+    return Intl.message('Double', name: 'weaponDouble', desc: '', args: []);
+  }
+
+  /// `Cross`
+  String get weaponCross {
+    return Intl.message('Cross', name: 'weaponCross', desc: '', args: []);
+  }
+
+  /// `Spiral`
+  String get weaponSpiral {
+    return Intl.message('Spiral', name: 'weaponSpiral', desc: '', args: []);
+  }
+
+  /// `Wave`
+  String get weaponWave {
+    return Intl.message('Wave', name: 'weaponWave', desc: '', args: []);
+  }
+
+  /// `Tap the right stick / Space to pick up`
+  String get gamePickWeapon {
+    return Intl.message(
+      'Tap the right stick / Space to pick up',
+      name: 'gamePickWeapon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `primary`
+  String get gameWeaponPrimary {
+    return Intl.message(
+      'primary',
+      name: 'gameWeaponPrimary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `secondary`
+  String get gameWeaponSecondary {
+    return Intl.message(
+      'secondary',
+      name: 'gameWeaponSecondary',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

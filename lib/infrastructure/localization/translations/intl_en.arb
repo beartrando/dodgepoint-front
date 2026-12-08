@@ -8,18 +8,42 @@
   "vibration": "Vibration",
   "profile": "Profile",
   "profileId": "ID: {id}",
-  "@profileId": { "placeholders": { "id": {} } },
+  "@profileId": {
+    "placeholders": {
+      "id": {}
+    }
+  },
   "profileNickname": "Nickname: {nickname}",
-  "@profileNickname": { "placeholders": { "nickname": {} } },
+  "@profileNickname": {
+    "placeholders": {
+      "nickname": {}
+    }
+  },
   "profileLevel": "Level: {level}",
-  "@profileLevel": { "placeholders": { "level": {} } },
+  "@profileLevel": {
+    "placeholders": {
+      "level": {}
+    }
+  },
   "profileRating": "Rating: {rating}",
-  "@profileRating": { "placeholders": { "rating": {} } },
+  "@profileRating": {
+    "placeholders": {
+      "rating": {}
+    }
+  },
   "profileExperience": "Experience: {experience}",
-  "@profileExperience": { "placeholders": { "experience": {} } },
+  "@profileExperience": {
+    "placeholders": {
+      "experience": {}
+    }
+  },
   "loading": "Loading...",
   "error": "Error: {error}",
-  "@error": { "placeholders": { "error": {} } },
+  "@error": {
+    "placeholders": {
+      "error": {}
+    }
+  },
   "connectionLost": "Connection to the server was lost",
   "battleTitle": "Battle: Tic Tac Toe",
   "matchFinished": "Match finished",
@@ -38,14 +62,56 @@
   "yourTurn": "Your turn",
   "notYourTurn": "Not your turn",
   "secondsRemaining": "({seconds} s)",
-  "@secondsRemaining": { "placeholders": { "seconds": {} } },
+  "@secondsRemaining": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
   "localeLoadingError": "Failed to load locale. Please try again later.",
   "gamePlayers": "Players: {count}",
-  "@gameLevel": { "placeholders": { "level": {} } },
+  "@gameLevel": {
+    "placeholders": {
+      "level": {}
+    }
+  },
   "gameOver": "Game over",
   "gameEliminated": "You are out",
-  "@gameReachedLevel": { "placeholders": { "level": {} } },
+  "@gameReachedLevel": {
+    "placeholders": {
+      "level": {}
+    }
+  },
   "gameRestart": "Play again",
   "gameBackToLobby": "Back to lobby",
-  "editProfile": "Edit profile", "nicknameLabel": "Nickname", "nicknameHint": "3–16 characters: letters, digits, _ and -", "nicknameInvalid": "Nickname must be 3–16 characters: letters, digits, _ and -", "avatarLabel": "Avatar", "avatarNone": "None", "avatarGravatar": "Gravatar", "emailLabel": "Email for Gravatar", "emailInvalid": "Enter a valid email", "save": "Save", "profileSaved": "Profile saved", "gameRating": "Rating", "ratingPlayer": "Player", "ratingHitsDealt": "Hits", "ratingHitsTaken": "Taken", "ratingEliminations": "Kills", "ratingEmpty": "No data yet"
+  "editProfile": "Edit profile",
+  "nicknameLabel": "Nickname",
+  "nicknameHint": "3–16 characters: letters, digits, _ and -",
+  "nicknameInvalid": "Nickname must be 3–16 characters: letters, digits, _ and -",
+  "avatarLabel": "Avatar",
+  "avatarNone": "None",
+  "avatarGravatar": "Gravatar",
+  "emailLabel": "Email for Gravatar",
+  "emailInvalid": "Enter a valid email",
+  "save": "Save",
+  "profileSaved": "Profile saved",
+  "gameRating": "Rating",
+  "ratingPlayer": "Player",
+  "ratingHitsDealt": "Hits",
+  "ratingHitsTaken": "Taken",
+  "ratingEliminations": "Kills",
+  "ratingEmpty": "No data yet",
+  "ratingOut": "out",
+  "weaponSingle": "Single",
+  "weaponSpread": "Spread",
+  "weaponTriple": "Triple",
+  "weaponRing": "Ring",
+  "weaponLaser": "Laser",
+  "weaponRocketSalvo": "Rocket Salvo",
+  "weaponDouble": "Double",
+  "weaponCross": "Cross",
+  "weaponSpiral": "Spiral",
+  "weaponWave": "Wave",
+  "gamePickWeapon": "Tap the right stick / Space to pick up",
+  "gameWeaponPrimary": "primary",
+  "gameWeaponSecondary": "secondary"
 }

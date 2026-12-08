@@ -131,11 +131,11 @@ void main() {
             ..abilities.addAll([
               battle_proto.BattleAbility()
                 ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_UP
-                ..kind = battle_proto.AbilityKind.ABILITY_SHOT
+                ..kind = battle_proto.AbilityKind.ABILITY_WEAPON
                 ..charge = 0.75,
               battle_proto.BattleAbility()
                 ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_DOWN
-                ..kind = battle_proto.AbilityKind.ABILITY_VOLLEY
+                ..kind = battle_proto.AbilityKind.ABILITY_WEAPON
                 ..charge = 0.25,
             ])
             ..effects.add(
@@ -159,14 +159,87 @@ void main() {
       final state = BattleConverter.fromProto(proto);
       final me = state.participant('me')!;
 
-      expect(me.ability(AbilitySlot.up)!.kind, AbilityKind.shot);
+      expect(me.ability(AbilitySlot.up)!.kind, AbilityKind.weapon);
       expect(me.ability(AbilitySlot.up)!.charge, closeTo(0.75, 1e-6));
-      expect(me.ability(AbilitySlot.down)!.kind, AbilityKind.volley);
+      expect(me.ability(AbilitySlot.down)!.weapon, isNull);
       expect(me.effect(BonusKind.shield)!.rarity, Rarity.epic);
       expect(me.effect(BonusKind.shield)!.charges, 2);
       expect(me.effect(BonusKind.shield)!.until.isAtSameMomentAs(until), isTrue);
       expect(state.pickups.single.rarity, Rarity.rare);
       expect(state.pickups.single.velocity, const Vec2(-10, 0));
+    });
+
+    test('DODGEPOINT-38: оружие участника, паттерн снаряда, лучи, содержимое лутбоксов, тап «взять»', () {
+      final until = DateTime.utc(2026, 1, 1, 0, 0, 1);
+      battle_proto.BattleWeapon weapon(battle_proto.WeaponPattern pattern, battle_proto.Rarity rarity) =>
+          battle_proto.BattleWeapon()
+            ..pattern = pattern
+            ..rarity = rarity;
+      final proto = battle_proto.BattleObject()
+        ..id = 'b1'
+        ..status = battle_proto.BattleStatus.STARTED
+        ..participants.add(
+          battle_proto.BattleParticipant()
+            ..profileId = 'me'
+            ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+            ..primary = weapon(battle_proto.WeaponPattern.PATTERN_RING, battle_proto.Rarity.RARITY_EPIC)
+            ..abilities.add(
+              battle_proto.BattleAbility()
+                ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_UP
+                ..kind = battle_proto.AbilityKind.ABILITY_WEAPON
+                ..weapon = weapon(battle_proto.WeaponPattern.PATTERN_LASER, battle_proto.Rarity.RARITY_RARE),
+            ),
+        )
+        ..projectiles.add(
+          battle_proto.BattleProjectile()
+            ..id = 'p1'
+            ..pattern = battle_proto.WeaponPattern.PATTERN_ROCKET_SALVO,
+        )
+        ..beams.add(
+          battle_proto.BattleBeam()
+            ..id = 'l1'
+            ..ownerId = 'me'
+            ..from = (battle_proto.Vec2()..x = 1)
+            ..to = (battle_proto.Vec2()..y = -400)
+            ..width = 6
+            ..until = Timestamp.fromDateTime(until),
+        )
+        ..pickups.addAll([
+          battle_proto.BattlePickup()
+            ..id = 'w'
+            ..weapon = battle_proto.WeaponPattern.PATTERN_DOUBLE
+            ..role = battle_proto.WeaponRole.WEAPON_PRIMARY,
+          battle_proto.BattlePickup()
+            ..id = 'b'
+            ..bonus = battle_proto.BonusKind.BONUS_MAGNET,
+        ]);
+
+      final state = BattleConverter.fromProto(proto);
+      final me = state.participant('me')!;
+
+      expect([me.primary!.pattern, me.primary!.rarity], [WeaponPattern.ring, Rarity.epic]);
+      expect([me.ability(AbilitySlot.up)!.weapon!.pattern, me.ability(AbilitySlot.up)!.weapon!.rarity], [WeaponPattern.laser, Rarity.rare]);
+      expect(state.projectiles.single.pattern, WeaponPattern.rocketSalvo);
+      expect(state.beams.single.to, const Vec2(0, -400));
+      expect(state.beams.single.until.isAtSameMomentAs(until), isTrue);
+      expect([state.pickups[0].isWeapon, state.pickups[0].weapon, state.pickups[0].role], [true, WeaponPattern.doubleShot, WeaponRole.primary]);
+      expect([state.pickups[1].isWeapon, state.pickups[1].bonus], [false, BonusKind.magnet]);
+
+      // DODGEPOINT-39: лутбоксы арены
+      BonusKind bonus(battle_proto.BonusKind kind) =>
+          BattleConverter.fromProto(battle_proto.BattleObject()
+                ..id = 'b'
+                ..pickups.add(battle_proto.BattlePickup()
+                  ..id = 'a'
+                  ..bonus = kind))
+              .pickups
+              .single
+              .bonus;
+      expect(bonus(battle_proto.BonusKind.BONUS_ARENA_GROW), BonusKind.arenaGrow);
+      expect(bonus(battle_proto.BonusKind.BONUS_ARENA_SHRINK), BonusKind.arenaShrink);
+
+      expect(BattleConverter.intentToProto(const BattleIntent(pick: true)).pick, isTrue);
+      expect(BattleConverter.intentToProto(const BattleIntent(move: Vec2(1, 0))).pick, isFalse);
     });
 
     test('снимок: номер подтверждённого пакета участника, номер шага и время мира', () {

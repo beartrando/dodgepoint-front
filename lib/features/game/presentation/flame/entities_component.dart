@@ -8,13 +8,15 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
+import 'package:front/features/game/presentation/flame/loot_art.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
 
-/// Рисует объекты последнего снимка битвы: участников, снаряды, лутбоксы
-/// (цвет — редкость, DODGEPOINT-37), выбранную цель, направление выстрела и щит. Если у участника есть аватарка,
+/// Рисует объекты последнего снимка битвы: участников, снаряды (вид — по
+/// паттерну оружия), лучи лазеров, лутбоксы с видимым содержимым (LootArt,
+/// DODGEPOINT-38), выбранную цель, направление выстрела и щит. Если у участника есть аватарка,
 /// она рисуется внутри кружка, а цвет «свой/враг» остаётся кольцом по краю;
 /// под кружком — ник (DODGEPOINT-20).
 class EntitiesComponent extends Component {
@@ -62,11 +64,7 @@ class EntitiesComponent extends Component {
   final _disconnected = Paint()..color = GamePalette.enemy.withValues(alpha: 0.45);
   final _myShot = Paint()..color = GamePalette.playerShot;
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
-  final _pickupRibbon = Paint()..color = const Color(0xCCFFFFFF);
-  final _pickupEdge = Paint()
-    ..color = const Color(0x99000000)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2;
+  final _lootArt = LootArt();
   final _shield = Paint()
     ..color = BonusVisuals.bonus(BonusKind.shield)
     ..style = PaintingStyle.stroke
@@ -90,7 +88,8 @@ class EntitiesComponent extends Component {
     final now = DateTime.now();
 
     for (final pickup in state.pickups) {
-      _renderLootbox(canvas, pickup, now);
+      final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
+      _lootArt.paint(canvas, p, pickup.radius, pickup, _time, angle: cameraAngle());
     }
 
     for (final p in state.participants) {
@@ -108,12 +107,12 @@ class EntitiesComponent extends Component {
 
     _renderTarget(canvas, now);
 
+    for (final beam in state.beams) {
+      _renderBeam(canvas, beam, now);
+    }
+
     for (final p in state.projectiles) {
-      canvas.drawCircle(
-        _o(view.extrapolate(p.position, p.velocity, now, key: p.id)),
-        p.radius,
-        p.ownerId == view.myId ? _myShot : _enemyShot,
-      );
+      _renderProjectile(canvas, p, now);
     }
 
     _renderMe(canvas, now);
@@ -150,21 +149,65 @@ class EntitiesComponent extends Component {
     }
   }
 
-  /// Лутбокс: коробка цвета редкости с лентой; эпический — с ореолом.
-  void _renderLootbox(Canvas canvas, BattlePickup pickup, DateTime now) {
-    final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
-    final r = pickup.radius * (1 + 0.08 * math.sin(_time * 5));
-    final color = BonusVisuals.rarity(pickup.rarity);
+  /// Снаряд: ракета — вытянутый треугольник по ходу полёта с выхлопом; волна и
+  /// спираль — с коротким следом; остальные — шарик.
+  void _renderProjectile(Canvas canvas, BattleProjectile p, DateTime now) {
+    final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.id));
+    final paint = p.ownerId == view.myId ? _myShot : _enemyShot;
+    final speed = p.velocity.length;
+    final dir = speed > 1e-6 ? Offset(p.velocity.x / speed, p.velocity.y / speed) : const Offset(0, -1);
 
-    if (pickup.rarity == Rarity.epic) {
-      canvas.drawCircle(p, r * 1.5, Paint()..color = color.withValues(alpha: 0.25 + 0.15 * math.sin(_time * 4)));
+    switch (p.pattern) {
+      case WeaponPattern.rocketSalvo:
+        final side = Offset(-dir.dy, dir.dx);
+        final nose = center + dir * p.radius * 1.8;
+        final tail = center - dir * p.radius * 1.2;
+        canvas.drawCircle(tail - dir * p.radius * 0.6, p.radius * (0.55 + 0.2 * math.sin(_time * 30)), _exhaust);
+        canvas.drawPath(
+          Path()
+            ..moveTo(nose.dx, nose.dy)
+            ..lineTo(tail.dx + side.dx * p.radius, tail.dy + side.dy * p.radius)
+            ..lineTo(tail.dx - side.dx * p.radius, tail.dy - side.dy * p.radius)
+            ..close(),
+          paint,
+        );
+      case WeaponPattern.wave || WeaponPattern.spiral:
+        canvas.drawLine(center - dir * p.radius * 3, center, _trail(paint.color, p.radius));
+        canvas.drawCircle(center, p.radius, paint);
+      default:
+        canvas.drawCircle(center, p.radius, paint);
     }
+  }
 
-    final box = RRect.fromRectAndRadius(Rect.fromCenter(center: p, width: r * 1.7, height: r * 1.7), Radius.circular(r * 0.3));
-    canvas.drawRRect(box, Paint()..color = color);
-    canvas.drawRect(Rect.fromCenter(center: p, width: r * 0.35, height: r * 1.7), _pickupRibbon);
-    canvas.drawRect(Rect.fromCenter(center: p, width: r * 1.7, height: r * 0.35), _pickupRibbon);
-    canvas.drawRRect(box, _pickupEdge);
+  final _exhaust = Paint()..color = const Color(0xCCFFB74D);
+
+  Paint _trail(Color color, double radius) => Paint()
+    ..color = color.withValues(alpha: 0.4)
+    ..strokeWidth = radius * 1.4
+    ..strokeCap = StrokeCap.round;
+
+  /// Луч лазера: широкое свечение, яркая сердцевина; гаснет к концу.
+  void _renderBeam(Canvas canvas, BattleBeam beam, DateTime now) {
+    final left = beam.until.difference(now).inMilliseconds;
+    if (left <= 0) return;
+    final fade = (left / 150).clamp(0.0, 1.0);
+    final color = beam.ownerId == view.myId ? GamePalette.playerShot : GamePalette.enemyShot;
+    final from = _o(beam.from);
+    final to = _o(beam.to);
+    final flicker = 1 + 0.15 * math.sin(_time * 40);
+
+    canvas.drawLine(from, to, Paint()
+      ..color = color.withValues(alpha: 0.25 * fade)
+      ..strokeWidth = beam.width * 3 * flicker
+      ..strokeCap = StrokeCap.round);
+    canvas.drawLine(from, to, Paint()
+      ..color = color.withValues(alpha: 0.8 * fade)
+      ..strokeWidth = beam.width
+      ..strokeCap = StrokeCap.round);
+    canvas.drawLine(from, to, Paint()
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: fade)
+      ..strokeWidth = beam.width * 0.35
+      ..strokeCap = StrokeCap.round);
   }
 
   void _renderMe(Canvas canvas, DateTime now) {
