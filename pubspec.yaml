@@ -31,9 +31,7 @@ dependencies:
   http: ^1.0.0
   record: ^6.0.0
   protobuf: ^6.1.0
-  firebase_core: ^4.15.0
-  firebase_crashlytics: ^5.4.0
-  firebase_analytics: ^12.6.0
+  sentry_flutter: ^9.16.0
   audioplayers: ^6.7.1
   connectivity_plus: ^7.3.2
 

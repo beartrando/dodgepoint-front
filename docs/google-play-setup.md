@@ -56,7 +56,7 @@ https://console.cloud.google.com/iam-admin/serviceaccounts/create?project=dodgep
 
 1. Play Console → **Create app**:
     - App name: `Dodgepoint` (или актуальное название);
-    - Package: **`org.beartrando.dodgepoint`** (зафиксирован в `android/app/build.gradle.kts`, в CI deploy.yml и firebase_options — не меняется);
+    - Package: **`org.beartrando.dodgepoint`** (зафиксирован в `android/app/build.gradle.kts` и CI deploy.yml — не меняется);
     - Free / Paid: **Free**;
     - Default language: `en-US`.
 2. Поставить галочки утверждений (контент для детей, соответствие законам и т.п.).

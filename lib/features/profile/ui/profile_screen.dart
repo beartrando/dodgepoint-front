@@ -125,8 +125,38 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     try {
       _email = await ref.read(profileRepositoryProvider).getMyEmail();
     } catch (_) {
-      // email не обязателен: пользователь введёт его сам
+      // email не обязателен: пользователь введёт его сам.
+      // Сбрасываем флаг, чтобы следующее сохранение повторило загрузку.
+      _emailLoaded = false;
     }
+  }
+
+  /// Что уйдёт на сервер: аватар и опциональный email.
+  ///
+  /// Email из auth грузится только при открытии окна выбора аватарки, поэтому
+  /// при сохранении «нетронутой» формы с Gravatar подтягиваем его здесь.
+  /// Если email получить не удалось, а профиль уже на Gravatar — оставляем
+  /// текущий `gravatar:<hash>` (сервер принимает его и без email).
+  Future<(String avatar, String? email)?> _resolveAvatarUpdate() async {
+    final choice = _choice;
+    if (choice is _NoneChoice) return ('', null);
+    if (choice is _PresetChoice) {
+      return (ProfileAvatar.preset(choice.index).value, null);
+    }
+
+    final email = _email.trim();
+    if (email.isNotEmpty) return (ProfileAvatar.gravatarRequest, email);
+
+    await _ensureEmailLoaded();
+    final loadedEmail = _email.trim();
+    if (loadedEmail.isNotEmpty) {
+      return (ProfileAvatar.gravatarRequest, loadedEmail);
+    }
+
+    final current = widget.profile.avatar;
+    if (current.isGravatar) return (current.value, null);
+
+    return null;
   }
 
   Future<void> _editAvatar() async {
@@ -155,14 +185,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     setState(() => _serverError = null);
     if (!_formKey.currentState!.validate()) return;
 
-    final (avatar, email) = switch (_choice) {
-      _NoneChoice() => ('', null),
-      _PresetChoice(:final index) => (ProfileAvatar.preset(index).value, null),
-      _GravatarChoice() => (ProfileAvatar.gravatarRequest, _email.trim()),
-    };
-
     setState(() => _saving = true);
     try {
+      final resolved = await _resolveAvatarUpdate();
+      if (resolved == null) {
+        // Gravatar выбран, но email ни в форме, ни в auth нет.
+        if (mounted) setState(() => _serverError = S.of(context).emailInvalid);
+        return;
+      }
+      final (avatar, email) = resolved;
+
       final updated = await ref
           .read(profileRepositoryProvider)
           .update(
