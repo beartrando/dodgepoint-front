@@ -118,4 +118,3 @@ void main() {
     expect(recorder.endRecording(), isNotNull);
   });
 }
-
