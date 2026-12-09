@@ -214,13 +214,28 @@ jobs:
           npm run build
 
       - name: Build appbundle
+        env:
+          GRADLE_OPTS: -Dorg.gradle.workers.max=2
         run: |
-          flutter build appbundle \
-            --release \
-            --build-name=$VERSION \
-            --dart-define=APP_VERSION=$VERSION \
-            --dart-define=GIT_SHA=$GITHUB_SHA \
-            --build-number=$GITHUB_RUN_NUMBER
+          for attempt in 1 2 3 4; do
+            if flutter build appbundle \
+              --release \
+              --build-name=$VERSION \
+              --dart-define=APP_VERSION=$VERSION \
+              --dart-define=GIT_SHA=$GITHUB_SHA \
+              --build-number=$GITHUB_RUN_NUMBER; then
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 4 ]; then
+              echo "App bundle build failed after $attempt attempts" >&2
+              exit 1
+            fi
+
+            delay=$((30 * attempt))
+            echo "Build failed; retrying in ${delay}s (attempt $((attempt + 1))/4)"
+            sleep "$delay"
+          done
 
       - name: Upload to Google Play (internal)
         if: github.ref_name != 'prod'
