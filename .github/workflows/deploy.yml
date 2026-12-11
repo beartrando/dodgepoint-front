@@ -122,6 +122,45 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # Кэш ~/.gradle между запусками: без него каждая сборка заново качает
+      # все зависимости и упирается в лимит Maven Central (429 Too Many Requests).
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      # Зеркало Maven Central от Google — первым репозиторием во всех сборках,
+      # включая included build flutter_tools/gradle из Flutter SDK, чьи
+      # репозитории settings.gradle.kts не задаёт. Central и Plugin Portal
+      # остаются запасными. В сборке Flutter SDK стоит FAIL_ON_PROJECT_REPOS —
+      # там зеркало добавляется только в dependencyResolutionManagement.
+      - name: Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def projectReposAllowed = [:]  // по сборке: в composite у каждой свой settings
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = mirror }
+                  gradlePluginPortal()
+              }
+              settings.dependencyResolutionManagement.repositories {
+                  maven { url = mirror }
+              }
+          }
+          settingsEvaluated { settings ->
+              def mode = settings.dependencyResolutionManagement.repositoriesMode.get()
+              projectReposAllowed[settings.gradle] = mode != RepositoriesMode.FAIL_ON_PROJECT_REPOS
+          }
+          allprojects {
+              buildscript.repositories { maven { url = mirror } }
+              if (projectReposAllowed.get(gradle, true)) {
+                  repositories { maven { url = mirror } }
+              }
+          }
+          EOF
+
       - name: Generate environment files
         run: dart run env/generate.dart
 
