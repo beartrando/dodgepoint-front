@@ -15,7 +15,7 @@ import 'package:front/infrastructure/http/config/http_config.dart';
 import 'package:front/infrastructure/http/models/http_response.dart';
 import 'package:front/infrastructure/storage/secure_storage.dart';
 
-/// secure storage в памяти; [shared] — «одно устройство» для нескольких экземпляров.
+/// secure storage в памяти; [data] — «одно устройство» для нескольких экземпляров.
 class MemoryStorage extends SecureStorage {
   MemoryStorage([Map<String, String>? shared]) : data = shared ?? {};
   final Map<String, String> data;
@@ -40,29 +40,34 @@ class MemoryTokenStorage extends TokenStorage {
   Future<void> delete(String key) async => data.remove(key);
 }
 
-/// Провайдер, который на каждый вызов отдаёт новый ID и отвечает с задержкой.
+String uuidN(int n) =>
+    '00000000-0000-4000-8000-${n.toString().padLeft(12, '0')}';
+
+/// Провайдер, который на каждый вызов отдаёт новый UUID и отвечает с задержкой.
 class CountingProvider implements DeviceIdProvider {
   int calls = 0;
   @override
   Future<String> getDeviceId() async {
     calls++;
     await Future<void>.delayed(const Duration(milliseconds: 5));
-    return 'uuid-$calls';
+    return uuidN(calls);
   }
+}
+
+class FixedProvider implements DeviceIdProvider {
+  FixedProvider(this.id);
+  final String id;
+  @override
+  Future<String> getDeviceId() async => id;
 }
 
 class FakeAuthClient extends AuthClient {
   FakeAuthClient() : super(HttpClient(const HttpConfig(origin: 'http://x')));
-  final calls = <(DeviceId, DeviceId?)>[];
-  bool fail = false;
+  final calls = <DeviceId>[];
 
   @override
-  Future<SessionObject> anonymousSignIn(
-    DeviceId deviceId, {
-    DeviceId? legacyDeviceId,
-  }) async {
-    calls.add((deviceId, legacyDeviceId));
-    if (fail) throw Exception('network');
+  Future<SessionObject> anonymousSignIn(DeviceId deviceId) async {
+    calls.add(deviceId);
     return const SessionObject(
       accessToken: AccessToken('a'),
       refreshToken: RefreshToken('r'),
@@ -84,7 +89,7 @@ class CapturingHttpClient extends HttpClient {
   }
 }
 
-final _uuid = RegExp(
+final _uuidV4 = RegExp(
   r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
 );
 
@@ -95,8 +100,8 @@ void main() {
     test('Android: случайный UUID v4, разный на разных устройствах', () async {
       final a = await AndroidDeviceIdProvider().getDeviceId();
       final b = await AndroidDeviceIdProvider().getDeviceId();
-      expect(a, matches(_uuid));
-      expect(b, matches(_uuid));
+      expect(a, matches(_uuidV4));
+      expect(b, matches(_uuidV4));
       expect(a, isNot(b));
     });
 
@@ -114,7 +119,7 @@ void main() {
           final id = await IosDeviceIdProvider(
             vendorId: () async => vendor,
           ).getDeviceId();
-          expect(id, matches(_uuid), reason: 'vendor=$vendor');
+          expect(id, matches(_uuidV4), reason: 'vendor=$vendor');
         }
       },
     );
@@ -130,7 +135,6 @@ void main() {
           deviceIdProvider: provider,
           storage: MemoryStorage(storage),
         ).getDeviceId();
-        // «перезапуск»: новый экземпляр на том же хранилище
         final again = await DeviceService(
           deviceIdProvider: provider,
           storage: MemoryStorage(storage),
@@ -161,119 +165,73 @@ void main() {
     });
 
     test(
-      'после обновления: старый ID (номер прошивки) не используется как текущий, '
-      'но отдаётся как legacy',
+      'сохранённый номер прошивки заменяется новым UUID (без переноса)',
       () async {
-        final storage = {DeviceService.legacyDeviceIdKey: 'TP1A.220624.014'};
-        final service = DeviceService(
+        final storage = {DeviceService.deviceIdKey: 'TP1A.220624.014'};
+
+        final id = await DeviceService(
           deviceIdProvider: CountingProvider(),
           storage: MemoryStorage(storage),
+        ).getDeviceId();
+
+        expect(id.value, uuidN(1));
+        expect(storage[DeviceService.deviceIdKey], uuidN(1));
+      },
+    );
+
+    test('сохранённый UUID с iOS/web остаётся (аккаунт тот же)', () async {
+      const ios = 'E621E1F8-C36C-495A-93FC-0C247A3E6E5F';
+      final provider = CountingProvider();
+
+      final id = await DeviceService(
+        deviceIdProvider: provider,
+        storage: MemoryStorage({DeviceService.deviceIdKey: ios}),
+      ).getDeviceId();
+
+      expect(id.value, ios);
+      expect(provider.calls, 0);
+    });
+
+    test('пустой или не-UUID ID от провайдера не сохраняется', () async {
+      for (final bad in ['', ' ', 'TP1A.220624.014']) {
+        final storage = <String, String>{};
+        await expectLater(
+          DeviceService(
+            deviceIdProvider: FixedProvider(bad),
+            storage: MemoryStorage(storage),
+          ).getDeviceId(),
+          throwsStateError,
+          reason: bad,
         );
-
-        expect((await service.getDeviceId()).value, 'uuid-1');
-        expect((await service.getLegacyDeviceId())?.value, 'TP1A.220624.014');
-
-        await service.forgetLegacyDeviceId();
-        expect(await service.getLegacyDeviceId(), isNull);
-      },
-    );
-
-    test('пустой ID от провайдера не сохраняется', () async {
-      final storage = <String, String>{};
-      final service = DeviceService(
-        deviceIdProvider: _EmptyProvider(),
-        storage: MemoryStorage(storage),
-      );
-      await expectLater(service.getDeviceId(), throwsStateError);
-      expect(storage, isEmpty);
+        expect(storage, isEmpty);
+      }
     });
   });
 
-  group('AuthService: анонимный вход с переносом', () {
-    late Map<String, String> device;
-    late FakeAuthClient client;
-    late AuthService auth;
-
-    setUp(() {
-      device = {};
-      client = FakeAuthClient();
-      auth = AuthService(
-        client,
-        MemoryTokenStorage(),
-        DeviceService(
-          deviceIdProvider: CountingProvider(),
-          storage: MemoryStorage(device),
-        ),
-      );
-    });
-
-    test('новая установка: только новый ID, без legacy', () async {
-      await auth.getOrCreateAccessToken(true);
-
-      expect(client.calls.single.$1.value, 'uuid-1');
-      expect(client.calls.single.$2, isNull);
-    });
-
-    test(
-      'обновление: старый ID отправляется один раз и удаляется после входа',
-      () async {
-        device[DeviceService.legacyDeviceIdKey] = 'TP1A.220624.014';
-
-        await auth.getOrCreateAccessToken(true);
-        await auth.getOrCreateAccessToken(true);
-
-        expect(client.calls[0].$1.value, 'uuid-1');
-        expect(client.calls[0].$2?.value, 'TP1A.220624.014');
-        expect(client.calls[1].$1.value, 'uuid-1');
-        expect(client.calls[1].$2, isNull);
-        expect(device.containsKey(DeviceService.legacyDeviceIdKey), isFalse);
-      },
+  test('AuthService: анонимный вход отправляет сохранённый UUID', () async {
+    final client = FakeAuthClient();
+    final auth = AuthService(
+      client,
+      MemoryTokenStorage(),
+      DeviceService(
+        deviceIdProvider: CountingProvider(),
+        storage: MemoryStorage({DeviceService.deviceIdKey: 'TP1A.220624.014'}),
+      ),
     );
 
-    test('вход не удался — старый ID остаётся до следующей попытки', () async {
-      device[DeviceService.legacyDeviceIdKey] = 'TP1A.220624.014';
-      client.fail = true;
+    await auth.getOrCreateAccessToken(true);
+    await auth.getOrCreateAccessToken(true);
 
-      await expectLater(auth.getOrCreateAccessToken(true), throwsException);
-
-      expect(device[DeviceService.legacyDeviceIdKey], 'TP1A.220624.014');
-    });
-
-    test('старый ID совпадает с текущим (iOS) — legacy не шлётся', () async {
-      device[DeviceService.legacyDeviceIdKey] = 'same';
-      device[DeviceService.deviceIdKey] = 'same';
-
-      await auth.getOrCreateAccessToken(true);
-
-      expect(client.calls.single.$2, isNull);
-    });
+    expect(client.calls.map((d) => d.value), [uuidN(1), uuidN(1)]);
   });
 
-  test(
-    'AuthClient кладёт legacyDeviceId в тело только когда он есть',
-    () async {
-      final http = CapturingHttpClient();
-      final client = AuthClient(http);
+  test('AuthClient: в теле только deviceId', () async {
+    final http = CapturingHttpClient();
 
-      await expectLater(
-        client.anonymousSignIn(
-          const DeviceId('new'),
-          legacyDeviceId: const DeviceId('old'),
-        ),
-        throwsStateError,
-      );
-      expect(http.body, {'deviceId': 'new', 'legacyDeviceId': 'old'});
-
-      await expectLater(
-        client.anonymousSignIn(const DeviceId('new')),
-        throwsStateError,
-      );
-      expect(http.body, {'deviceId': 'new'});
-    },
-  );
-}
-
-class _EmptyProvider implements DeviceIdProvider {
-  @override
-  Future<String> getDeviceId() async => ' ';
+    await expectLater(
+      AuthClient(http).anonymousSignIn(DeviceId(uuidN(7))),
+      throwsStateError,
+    );
+    expect(http.body, {'deviceId': uuidN(7)});
+  });
 }

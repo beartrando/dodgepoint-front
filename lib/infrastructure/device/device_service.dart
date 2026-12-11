@@ -5,13 +5,17 @@ import 'package:front/infrastructure/storage/secure_storage.dart';
 
 /// ID устройства для анонимного входа.
 ///
-/// Текущий ID хранится под [deviceIdKey]. Под [legacyDeviceIdKey] лежит ID,
-/// который сохраняли прежние версии клиента (на Android это был номер прошивки,
-/// общий для многих телефонов). Он отдаётся как [getLegacyDeviceId], пока вход
-/// с переносом не прошёл, затем удаляется через [forgetLegacyDeviceId].
+/// Сохранённый ID используется, только если это UUID. Прежние версии клиента на
+/// Android сохраняли номер прошивки (`Build.ID`), общий для многих телефонов, —
+/// такой ID заменяется новым, без переноса аккаунта (TASK-1). ID с iOS
+/// (`identifierForVendor`) и web — UUID и остаются как есть.
 class DeviceService {
-  static const deviceIdKey = 'device.id.v2';
-  static const legacyDeviceIdKey = 'device.id';
+  static const deviceIdKey = 'device.id';
+
+  static final _uuid = RegExp(
+    r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+    caseSensitive: false,
+  );
 
   /// Общий на процесс: несколько экземпляров (auth, серверный лог) при первом
   /// запуске не должны сгенерировать и сохранить разные ID.
@@ -29,7 +33,7 @@ class DeviceService {
   Future<DeviceId> getDeviceId() async {
     final stored = await _storage.read(deviceIdKey);
 
-    if (stored != null && stored.isNotEmpty) {
+    if (stored != null && _uuid.hasMatch(stored)) {
       return DeviceId(stored);
     }
 
@@ -41,18 +45,10 @@ class DeviceService {
     }
   }
 
-  Future<DeviceId?> getLegacyDeviceId() async {
-    final legacy = await _storage.read(legacyDeviceIdKey);
-    if (legacy == null || legacy.trim().isEmpty) return null;
-    return DeviceId(legacy);
-  }
-
-  Future<void> forgetLegacyDeviceId() => _storage.delete(legacyDeviceIdKey);
-
   Future<String> _createAndStore() async {
     final deviceId = await _deviceIdProvider.getDeviceId();
-    if (deviceId.trim().isEmpty) {
-      throw StateError('Device ID provider returned an empty ID');
+    if (!_uuid.hasMatch(deviceId)) {
+      throw StateError('Device ID provider returned a non-UUID ID');
     }
     await _storage.save(deviceIdKey, deviceId);
     return deviceId;
