@@ -44,10 +44,19 @@ class AuthService {
     }
 
     final deviceId = await deviceService.getDeviceId();
+    final legacyDeviceId = await deviceService.getLegacyDeviceId();
 
-    final response = await authClient.anonymousSignIn(deviceId);
+    final response = await authClient.anonymousSignIn(
+      deviceId,
+      legacyDeviceId: legacyDeviceId == deviceId ? null : legacyDeviceId,
+    );
 
     await tokenStorage.saveAuthObject(response);
+
+    // Сервер привязал новый ID к аккаунту — старый больше не нужен.
+    if (legacyDeviceId != null) {
+      await deviceService.forgetLegacyDeviceId();
+    }
 
     return response.accessToken;
   }

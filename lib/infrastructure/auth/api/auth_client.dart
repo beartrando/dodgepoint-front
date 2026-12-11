@@ -11,10 +11,16 @@ class AuthClient {
 
   AuthClient(this.httpClient);
 
-  Future<SessionObject> anonymousSignIn(DeviceId deviceId) async {
+  Future<SessionObject> anonymousSignIn(
+    DeviceId deviceId, {
+    DeviceId? legacyDeviceId,
+  }) async {
     final response = await httpClient.post(
       '/auth/anonymousSignIn',
-      body: {'deviceId': deviceId.value},
+      body: {
+        'deviceId': deviceId.value,
+        if (legacyDeviceId != null) 'legacyDeviceId': legacyDeviceId.value,
+      },
     );
 
     return SessionResponseConverter.fromString(response.body);
