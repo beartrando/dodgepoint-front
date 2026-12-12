@@ -16,7 +16,7 @@ String? battleToLeave({
   if (viewBattleId == battleId) return !viewTerminal && meActive ? battleId : null;
 
   return switch (stage) {
-    BattleJoinStage.queued || BattleJoinStage.connecting || BattleJoinStage.joined => battleId,
+    BattleJoinStage.queued || BattleJoinStage.connecting || BattleJoinStage.joined || BattleJoinStage.unavailable => battleId,
     BattleJoinStage.searching || BattleJoinStage.cancelled => null,
   };
 }

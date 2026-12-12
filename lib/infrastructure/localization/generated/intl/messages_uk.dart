@@ -50,6 +50,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage(
       "Матч: Хрестики-нулики",
     ),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Сервер не відповідає. Спробуйте ще раз",
+    ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(

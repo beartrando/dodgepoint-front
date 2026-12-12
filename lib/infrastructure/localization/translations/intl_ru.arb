@@ -30,6 +30,7 @@
   "versus": "против",
   "winner": "Победитель:",
   "battleCancelled": "Матч отменён",
+  "battleUnavailable": "Сервер не отвечает. Попробуйте ещё раз",
   "battleReadyWait": "Матч готов, подождите секунду.",
   "yourTurn": "Ваш ход",
   "notYourTurn": "Ход соперника",

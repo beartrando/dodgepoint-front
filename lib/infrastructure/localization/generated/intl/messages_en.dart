@@ -48,6 +48,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Battle ready, wait a sec.",
     ),
     "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Tic Tac Toe"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "The server is not responding. Please try again",
+    ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(

@@ -249,6 +249,16 @@ class S {
     );
   }
 
+  /// `The server is not responding. Please try again`
+  String get battleUnavailable {
+    return Intl.message(
+      'The server is not responding. Please try again',
+      name: 'battleUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Battle ready, wait a sec.`
   String get battleReadyWait {
     return Intl.message(

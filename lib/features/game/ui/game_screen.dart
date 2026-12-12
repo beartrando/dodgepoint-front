@@ -315,6 +315,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     if (stage == BattleJoinStage.cancelled) {
                       return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);
                     }
+                    if (stage == BattleJoinStage.unavailable) {
+                      // Из битвы не выходим: повторный вход заново отправит приём в engine (TASK-17).
+                      return GameOverPanel(title: s.battleUnavailable, onRestart: _join.begin, onExit: _exit);
+                    }
                     return const Center(child: CircularProgressIndicator());
                   },
                 );

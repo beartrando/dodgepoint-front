@@ -24,6 +24,10 @@ enum BattleJoinStage {
 
   /// Битва завершилась, не начавшись для игрока (отменена, истекла).
   cancelled,
+
+  /// Сервер не довёл вход до конца за [BattleJoinFlow.stallTimeout]: опрос остановлен,
+  /// игроку предлагается повторить (TASK-17).
+  unavailable,
 }
 
 /// Отложенный запуск; в тестах — ручной.
@@ -36,7 +40,11 @@ typedef JoinScheduler = Timer Function(Duration delay, void Function() callback)
 ///  3. отказ engine — повтор через [interval]; после [maxStartRejections]
 ///     отказов подряд — снова initBattle;
 ///  4. initBattle с id ответил NOT_FOUND (битва истекла, отменена) — id
-///     забывается, следующий initBattle идёт без него (новая битва).
+///     забывается, следующий initBattle идёт без него (новая битва);
+///  5. вход стоит на месте (initBattle не отвечает или битва сформирована, но engine
+///     её не поднял): через [reinitAfter] — ещё один initBattle, сервер повторит приём;
+///     через [stallTimeout] — [BattleJoinStage.unavailable]. Ожидание соперников в очереди
+///     не ограничено.
 class BattleJoinFlow {
   final Future<BattleProperties?> Function(String? battleId) init;
   final Future<BattleProperties?> Function(String battleId) getProperties;
@@ -47,7 +55,14 @@ class BattleJoinFlow {
 
   final Duration interval;
   final int maxStartRejections;
+  final Duration reinitAfter;
+  final Duration stallTimeout;
   final JoinScheduler _schedule;
+  final DateTime Function() _now;
+
+  /// С какого момента вход не продвигается; null — ждать нечего (очередь, бой).
+  DateTime? _stalledSince;
+  bool _reinitialized = false;
 
   final ValueNotifier<BattleJoinStage> stage = ValueNotifier(BattleJoinStage.searching);
 
@@ -70,8 +85,12 @@ class BattleJoinFlow {
     required this.onProperties,
     this.interval = const Duration(seconds: 1),
     this.maxStartRejections = 10,
+    this.reinitAfter = const Duration(seconds: 10),
+    this.stallTimeout = const Duration(seconds: 30),
     JoinScheduler? schedule,
-  }) : _schedule = schedule ?? Timer.new;
+    DateTime Function()? now,
+  }) : _schedule = schedule ?? Timer.new,
+       _now = now ?? DateTime.now;
 
   String? get battleId => _battleId;
 
@@ -82,6 +101,7 @@ class BattleJoinFlow {
     _stopAll();
     _generation++;
     _forgetBattle();
+    _trackStall(restart: true);
     _pollInit(_generation);
   }
 
@@ -97,6 +117,32 @@ class BattleJoinFlow {
     stage.value = BattleJoinStage.searching;
   }
 
+  /// Отсчёт простоя: начинается, когда вход ждёт сервер, и не сбрасывается, пока он ждёт.
+  void _trackStall({bool restart = false}) {
+    final waiting = stage.value == BattleJoinStage.searching || stage.value == BattleJoinStage.connecting;
+
+    if (!waiting) {
+      _stalledSince = null;
+    } else if (restart || _stalledSince == null) {
+      _stalledSince = _now();
+      _reinitialized = false;
+    }
+  }
+
+  Duration get _stalledFor => _stalledSince == null ? Duration.zero : _now().difference(_stalledSince!);
+
+  /// Сервер не отвечает слишком долго: опрос прекращается.
+  bool _giveUpIfStalled() {
+    if (_stalledFor < stallTimeout) return false;
+
+    _logger.w('battle join stalled: battleId=$_battleId stage=${stage.value} for $_stalledFor');
+    _stopAll();
+    _generation++;
+    _stalledSince = null;
+    stage.value = BattleJoinStage.unavailable;
+    return true;
+  }
+
   /// Ответ streaming на BattleStart.
   void onStartResult(BattleStartResult result) {
     if (_disposed || result.battleId != _battleId || stage.value != BattleJoinStage.connecting) return;
@@ -104,8 +150,11 @@ class BattleJoinFlow {
     if (result.accepted) {
       _rejections = 0;
       stage.value = BattleJoinStage.joined;
+      _trackStall();
       return;
     }
+
+    if (_giveUpIfStalled()) return;
 
     if (++_rejections < maxStartRejections) {
       _startTimer = _schedule(interval, _sendStart);
@@ -149,6 +198,8 @@ class BattleJoinFlow {
     }
 
     if (properties == null) {
+      _trackStall();
+      if (_giveUpIfStalled()) return;
       _initTimer = _schedule(interval, () => _pollInit(generation));
       return;
     }
@@ -158,9 +209,13 @@ class BattleJoinFlow {
 
     if (properties.isQueued) {
       stage.value = BattleJoinStage.queued;
+      _trackStall();
       _initTimer = _schedule(interval, () => _pollInit(generation));
     } else if (properties.isFormed) {
+      final wasConnecting = stage.value == BattleJoinStage.connecting;
       stage.value = BattleJoinStage.connecting;
+      _trackStall(restart: !wasConnecting);
+      if (_giveUpIfStalled()) return;
       _maybeStart();
       _propertiesTimer ??= _schedule(interval, () => _pollProperties(generation));
     } else {
@@ -195,6 +250,17 @@ class BattleJoinFlow {
       }
 
       _maybeStart();
+    }
+
+    if (stage.value == BattleJoinStage.connecting) {
+      if (_giveUpIfStalled()) return;
+
+      // Карты всё нет — engine битву не поднял: повторный initBattle отправит приём заново.
+      if (!_reinitialized && _properties?.hasMap != true && _initTimer == null && _stalledFor >= reinitAfter) {
+        _reinitialized = true;
+        _initTimer = _schedule(interval, () => _pollInit(generation));
+        return;
+      }
     }
 
     if (_initTimer == null) {

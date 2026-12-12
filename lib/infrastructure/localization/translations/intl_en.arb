@@ -60,6 +60,7 @@
   "versus": "vs",
   "winner": "Winner:",
   "battleCancelled": "Battle cancelled",
+  "battleUnavailable": "The server is not responding. Please try again",
   "battleReadyWait": "Battle ready, wait a sec.",
   "yourTurn": "Your turn",
   "notYourTurn": "Not your turn",

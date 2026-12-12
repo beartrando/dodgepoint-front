@@ -43,6 +43,7 @@ class _Harness {
   final List<String> starts = [];
   final List<_ManualTimer> timers = [];
   late final BattleJoinFlow flow;
+  DateTime time = DateTime.utc(2026);
 
   _Harness({List<Object?> init = const [], List<BattleProperties?> properties = const []})
       : initResponses = Queue.of(init),
@@ -58,6 +59,7 @@ class _Harness {
       sendStart: starts.add,
       onProperties: (_) {},
       maxStartRejections: 3,
+      now: () => time,
       schedule: (delay, callback) {
         final timer = _ManualTimer(callback);
         timers.add(timer);
@@ -150,6 +152,50 @@ void main() {
 
       expect(h.flow.stage.value, BattleJoinStage.cancelled);
       expect(h.starts, isEmpty);
+    });
+
+    test('TASK-17: engine never brings the battle up: initBattle once more, then unavailable', () async {
+      final h = _Harness(init: [_props(BattleStatus.matched), _props(BattleStatus.matched)]);
+
+      await h.begin();
+      for (var second = 0; second < 60; second++) {
+        h.time = h.time.add(const Duration(seconds: 1));
+        await h.tick();
+      }
+
+      expect(h.initCalls, [null, 'b1']);
+      expect(h.flow.stage.value, BattleJoinStage.unavailable);
+      expect(h.timers.where((t) => t.isActive), isEmpty);
+
+      // «Заново» — вход с начала.
+      h.initResponses.add(_props(BattleStatus.started, map: true));
+      await h.begin();
+      expect(h.flow.stage.value, BattleJoinStage.connecting);
+      expect(h.starts, ['b1']);
+    });
+
+    test('TASK-17: initBattle never answers: unavailable', () async {
+      final h = _Harness();
+
+      await h.begin();
+      for (var second = 0; second < 31; second++) {
+        h.time = h.time.add(const Duration(seconds: 1));
+        await h.tick();
+      }
+
+      expect(h.flow.stage.value, BattleJoinStage.unavailable);
+    });
+
+    test('TASK-17: waiting for opponents in the queue is not limited', () async {
+      final h = _Harness(init: List.filled(100, _props(BattleStatus.created)));
+
+      await h.begin();
+      for (var second = 0; second < 90; second++) {
+        h.time = h.time.add(const Duration(seconds: 1));
+        await h.tick();
+      }
+
+      expect(h.flow.stage.value, BattleJoinStage.queued);
     });
 
     test('restart forgets the previous battle', () async {
