@@ -3,7 +3,15 @@ import 'package:logger/logger.dart';
 
 final _logger = Logger();
 
+/// Плеер звуковых эффектов.
+///
+/// Эффект не запрашивает аудиофокус Android: иначе система отбирает его у плеера
+/// фоновой музыки, тот встаёт на паузу и сам уже не возобновляется.
 class AudioPlayer {
+  static final _mixWithMusic = ap.AudioContext(
+    android: const ap.AudioContextAndroid(audioFocus: ap.AndroidAudioFocus.none),
+  );
+
   final ap.AudioPlayer _player;
 
   AudioPlayer({ap.AudioPlayer? player}) : _player = player ?? ap.AudioPlayer();
@@ -13,7 +21,7 @@ class AudioPlayer {
       await _player.setReleaseMode(
         loop ? ap.ReleaseMode.loop : ap.ReleaseMode.stop,
       );
-      await _player.play(ap.AssetSource(asset));
+      await _player.play(ap.AssetSource(asset), ctx: _mixWithMusic);
     } catch (error) {
       // В браузере play() отменяется (AbortError), если до старта вызван
       // pause/stop или следующий play — звук просто не доигрывает.
