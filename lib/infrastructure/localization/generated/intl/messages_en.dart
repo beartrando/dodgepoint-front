@@ -85,6 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Not your turn"),
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
+    "playNoBots": MessageLookupByLibrary.simpleMessage("No bots"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileExperience": m2,

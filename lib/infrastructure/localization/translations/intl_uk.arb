@@ -2,6 +2,7 @@
   "@@locale": "uk",
   "appTitle": "Хрестики-нулики",
   "play": "Грати",
+  "playNoBots": "Без ботів",
   "settings": "Налаштування",
   "sound": "Звук",
   "effects": "Ефекти",

@@ -11,6 +11,7 @@ import 'package:front/features/game/infrastructure/api/battle_client_provider.da
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
 import 'package:front/features/game/presentation/battle_join_flow.dart';
+import 'package:front/features/game/presentation/battle_leave.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
@@ -41,7 +42,10 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 /// к сформированной битве по streaming, отображает снимки арены и отправляет намерения.
 /// Мир считается на сервере.
 class GameScreen extends ConsumerWidget {
-  const GameScreen({super.key});
+  /// Кнопка «без ботов» (TASK-21): новая арена, куда боты не заходят.
+  final bool noBots;
+
+  const GameScreen({super.key, this.noBots = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +54,7 @@ class GameScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: channel.when(
-        data: (channel) => _BattleArena(channel: channel),
+        data: (channel) => _BattleArena(channel: channel, noBots: noBots),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(
           child: Column(
@@ -72,8 +76,9 @@ class GameScreen extends ConsumerWidget {
 
 class _BattleArena extends ConsumerStatefulWidget {
   final BattleChannel channel;
+  final bool noBots;
 
-  const _BattleArena({required this.channel});
+  const _BattleArena({required this.channel, this.noBots = false});
 
   @override
   ConsumerState<_BattleArena> createState() => _BattleArenaState();
@@ -137,7 +142,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
     _join = BattleJoinFlow(
-      init: _client.init,
+      init: (battleId) => _client.init(battleId, widget.noBots),
       getProperties: _client.getProperties,
       sendStart: _channel.start,
       onProperties: (properties) => _channel.properties[properties.id] = properties,
@@ -221,22 +226,20 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Явный выход: из идущей битвы — по streaming (место освобождается для добора),
-  /// из очереди или битвы, куда игрок принят, но не подключился, — по HTTP.
+  /// Явный выход — всегда по HTTP battle/leave (TASK-19): matchmaking освобождает
+  /// место и передаёт выход в engine на любой стадии, включая принятого, но ещё
+  /// не подключившегося игрока.
   void _leaveCurrent() {
-    final battleId = _join.battleId;
-    if (battleId == null) return;
-
     final battle = _view.value;
-    if (battle != null && battle.id == battleId) {
-      if (!battle.isTerminal && _view.me?.isActive == true) _channel.leave(battleId);
-      return;
-    }
+    final battleId = battleToLeave(
+      battleId: _join.battleId,
+      stage: _join.stage.value,
+      viewBattleId: battle?.id,
+      viewTerminal: battle?.isTerminal ?? false,
+      meActive: _view.me?.isActive == true,
+    );
 
-    final stage = _join.stage.value;
-    if (stage == BattleJoinStage.queued || stage == BattleJoinStage.connecting) {
-      unawaited(_client.leave(battleId).catchError((Object _) {}));
-    }
+    if (battleId != null) unawaited(_client.leave(battleId).catchError((Object _) {}));
   }
 
   void _restart() {

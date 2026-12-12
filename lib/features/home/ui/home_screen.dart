@@ -94,16 +94,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const SizedBox(height: 40),
-            ElevatedButton(
-              onPressed: () => Navigator.pushNamed(context, '/battle'),
-              style: ElevatedButton.styleFrom(
-                shape: const CircleBorder(),
-                padding: const EdgeInsets.all(60),
-              ),
-              child: Text(
-                S.of(context).play,
-                style: const TextStyle(fontSize: 24),
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ElevatedButton(
+                  onPressed: () => Navigator.pushNamed(context, '/battle'),
+                  style: ElevatedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding: const EdgeInsets.all(60),
+                  ),
+                  child: Text(
+                    S.of(context).play,
+                    style: const TextStyle(fontSize: 24),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                // TASK-21: своя арена без ботов
+                OutlinedButton(
+                  key: const Key('playNoBots'),
+                  onPressed: () => Navigator.pushNamed(context, '/battle/no-bots'),
+                  style: OutlinedButton.styleFrom(
+                    shape: const CircleBorder(),
+                    padding: const EdgeInsets.all(18),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.person_outline),
+                      Text(S.of(context).playNoBots, style: const TextStyle(fontSize: 11)),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ],
         ),

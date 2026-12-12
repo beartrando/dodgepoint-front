@@ -14,10 +14,15 @@ class BattleClient {
 
   /// Вход в бой и heartbeat очереди: битва, в которой игрок активен, иначе
   /// очередь matchmaking (поставить, подтвердить или принять в идущую битву).
-  Future<BattleProperties?> init([String? battleId]) async {
+  /// [noBots] — кнопка «без ботов» (TASK-21): новая битва, куда боты не заходят;
+  /// уходит только с первым запросом, пока битвы ещё нет.
+  Future<BattleProperties?> init([String? battleId, bool noBots = false]) async {
     final response = await authorizedHttpClient.post(
       '/battle/init',
-      body: {if (battleId != null) 'battleId': battleId},
+      body: {
+        if (battleId != null) 'battleId': battleId,
+        if (battleId == null && noBots) 'noBots': true,
+      },
     );
 
     return _properties(response);
@@ -29,7 +34,7 @@ class BattleClient {
     return _properties(response);
   }
 
-  /// Выход из очереди или из битвы, куда игрок принят, но ещё не подключился.
+  /// Явный выход из битвы на любой стадии (TASK-19).
   Future<void> leave(String battleId) async {
     await authorizedHttpClient.post('/battle/leave', body: {'battleId': battleId});
   }

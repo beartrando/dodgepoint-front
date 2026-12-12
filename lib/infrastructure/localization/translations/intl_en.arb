@@ -2,6 +2,7 @@
   "@@locale": "en",
   "appTitle": "Tic Tac Toe",
   "play": "Play",
+  "playNoBots": "No bots",
   "settings": "Settings",
   "sound": "Sound",
   "effects": "Effects",
