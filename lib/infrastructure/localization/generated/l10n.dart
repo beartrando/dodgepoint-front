@@ -54,9 +54,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Tic Tac Toe`
+  /// `Dodgepoint`
   String get appTitle {
-    return Intl.message('Tic Tac Toe', name: 'appTitle', desc: '', args: []);
+    return Intl.message('Dodgepoint', name: 'appTitle', desc: '', args: []);
   }
 
   /// `Play`
@@ -169,10 +169,10 @@ class S {
     );
   }
 
-  /// `Battle: Tic Tac Toe`
+  /// `Battle: Dodgepoint`
   String get battleTitle {
     return Intl.message(
-      'Battle: Tic Tac Toe',
+      'Battle: Dodgepoint',
       name: 'battleTitle',
       desc: '',
       args: [],
@@ -561,6 +561,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
   List<Locale> get supportedLocales {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'de'),
       Locale.fromSubtags(languageCode: 'ru'),
       Locale.fromSubtags(languageCode: 'uk'),
     ];

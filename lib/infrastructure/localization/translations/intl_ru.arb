@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "appTitle": "Крестики-нолики",
+  "appTitle": "Dodgepoint",
   "play": "Играть",
   "playNoBots": "Без ботов",
   "playTraining": "Тренировка",
@@ -17,7 +17,7 @@
   "loading": "Загрузка...",
   "error": "Ошибка: {error}",
   "connectionLost": "Соединение с сервером потеряно",
-  "battleTitle": "Матч: Крестики-нолики",
+  "battleTitle": "Матч: Dodgepoint",
   "matchFinished": "Матч завершён",
   "cancelled": "Отменено",
   "draw": "Ничья",

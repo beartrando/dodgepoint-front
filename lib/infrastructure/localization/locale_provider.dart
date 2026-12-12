@@ -8,7 +8,7 @@ final localeProvider = FutureProvider<Locale>((ref) async {
   final languageCode = switch (storedLocale) {
     'ua' => 'uk',
     'us' => 'en',
-    'ru' || 'uk' || 'en' => storedLocale,
+    'ru' || 'uk' || 'en' || 'de' => storedLocale,
     _ => 'en',
   };
 

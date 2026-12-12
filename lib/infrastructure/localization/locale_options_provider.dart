@@ -14,5 +14,6 @@ final localeOptionsProvider = Provider<List<LocaleOption>>((ref) {
     LocaleOption('ru', Locale('ru'), '🇷🇺'),
     LocaleOption('uk', Locale('uk'), '🇺🇦'),
     LocaleOption('en', Locale('en'), '🇺🇸'),
+    LocaleOption('de', Locale('de'), '🇩🇪'),
   ];
 });

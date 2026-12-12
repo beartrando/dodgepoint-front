@@ -1,6 +1,6 @@
 {
   "@@locale": "uk",
-  "appTitle": "Хрестики-нулики",
+  "appTitle": "Dodgepoint",
   "play": "Грати",
   "playNoBots": "Без ботів",
   "playTraining": "Тренування",
@@ -17,7 +17,7 @@
   "loading": "Завантаження...",
   "error": "Помилка: {error}",
   "connectionLost": "З'єднання із сервером втрачено",
-  "battleTitle": "Матч: Хрестики-нулики",
+  "battleTitle": "Матч: Dodgepoint",
   "matchFinished": "Матч завершено",
   "cancelled": "Скасовано",
   "draw": "Нічия",

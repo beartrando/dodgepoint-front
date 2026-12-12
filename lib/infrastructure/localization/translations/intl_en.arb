@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Tic Tac Toe",
+  "appTitle": "Dodgepoint",
   "play": "Play",
   "playNoBots": "No bots",
   "playTraining": "Training",
@@ -47,7 +47,7 @@
     }
   },
   "connectionLost": "Connection to the server was lost",
-  "battleTitle": "Battle: Tic Tac Toe",
+  "battleTitle": "Battle: Dodgepoint",
   "matchFinished": "Match finished",
   "cancelled": "Cancelled",
   "draw": "Draw",
