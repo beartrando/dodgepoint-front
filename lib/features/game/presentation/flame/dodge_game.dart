@@ -12,8 +12,7 @@ import 'package:front/features/game/presentation/flame/offscreen_target_indicato
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
 /// Flame-хост арены: рисует последний снимок битвы. Камера следует за игроком.
-/// Два вида: вращающийся мир (выбранная цель вверху экрана, игрок сдвинут вниз
-/// от центра) и север вверху (игрок в центре). Смена вида — плавная.
+/// Игрок всегда в центре экрана, мир вращается так, что выбранная цель — вверху.
 /// Мир не симулирует — только отображает состояние от сервера.
 class DodgeGame extends FlameGame {
   final BattleView view;
@@ -23,9 +22,6 @@ class DodgeGame extends FlameGame {
 
   /// Сколько мировых единиц помещается по короткой стороне экрана.
   static const double visibleWorldSize = 800;
-
-  /// Где на экране стоит игрок: на 20% ниже центра (цель — вверху).
-  static const double anchorY = 0.7;
 
   late final PositionComponent _cameraAnchor;
 
@@ -54,7 +50,7 @@ class DodgeGame extends FlameGame {
       EntitiesComponent(view, profiles: profiles, cameraAngle: () => _angle, zoom: () => camera.viewfinder.zoom),
       _cameraAnchor,
     ]);
-    camera.viewfinder.anchor = const Anchor(0.5, anchorY);
+    camera.viewfinder.anchor = Anchor.center;
     camera.follow(_cameraAnchor, snap: true);
     camera.viewport.add(
       OffscreenTargetIndicator(
