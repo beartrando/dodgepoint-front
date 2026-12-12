@@ -10,4 +10,5 @@ final appRouter = <String, WidgetBuilder>{
   '/profile': (context) => const ProfileScreen(),
   '/battle': (context) => const GameScreen(),
   '/battle/no-bots': (context) => const GameScreen(noBots: true),
+  '/battle/training': (context) => const GameScreen(training: true),
 };

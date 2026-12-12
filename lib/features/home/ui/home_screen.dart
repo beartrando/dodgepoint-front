@@ -109,21 +109,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
                 const SizedBox(width: 16),
-                // TASK-21: своя арена без ботов
-                OutlinedButton(
-                  key: const Key('playNoBots'),
-                  onPressed: () => Navigator.pushNamed(context, '/battle/no-bots'),
-                  style: OutlinedButton.styleFrom(
-                    shape: const CircleBorder(),
-                    padding: const EdgeInsets.all(18),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.person_outline),
-                      Text(S.of(context).playNoBots, style: const TextStyle(fontSize: 11)),
-                    ],
-                  ),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // TASK-2: личная арена с ботами, которые не стреляют
+                    _SmallPlayButton(
+                      key: const Key('playTraining'),
+                      icon: Icons.track_changes,
+                      label: S.of(context).playTraining,
+                      onPressed: () => Navigator.pushNamed(context, '/battle/training'),
+                    ),
+                    const SizedBox(height: 12),
+                    // TASK-21: своя арена без ботов
+                    _SmallPlayButton(
+                      key: const Key('playNoBots'),
+                      icon: Icons.person_outline,
+                      label: S.of(context).playNoBots,
+                      onPressed: () => Navigator.pushNamed(context, '/battle/no-bots'),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -143,6 +147,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
+    );
+  }
+}
+
+/// Маленькая кнопка рядом с Play: особый режим арены.
+class _SmallPlayButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  const _SmallPlayButton({super.key, required this.icon, required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(shape: const CircleBorder(), padding: const EdgeInsets.all(18)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon),
+          Text(label, style: const TextStyle(fontSize: 11)),
+        ],
+      ),
     );
   }
 }

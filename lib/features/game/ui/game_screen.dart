@@ -45,7 +45,10 @@ class GameScreen extends ConsumerWidget {
   /// Кнопка «без ботов» (TASK-21): новая арена, куда боты не заходят.
   final bool noBots;
 
-  const GameScreen({super.key, this.noBots = false});
+  /// Тренировка (TASK-2): личная арена с ботами, которые не стреляют.
+  final bool training;
+
+  const GameScreen({super.key, this.noBots = false, this.training = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,7 +57,7 @@ class GameScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: channel.when(
-        data: (channel) => _BattleArena(channel: channel, noBots: noBots),
+        data: (channel) => _BattleArena(channel: channel, noBots: noBots, training: training),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(
           child: Column(
@@ -77,8 +80,9 @@ class GameScreen extends ConsumerWidget {
 class _BattleArena extends ConsumerStatefulWidget {
   final BattleChannel channel;
   final bool noBots;
+  final bool training;
 
-  const _BattleArena({required this.channel, this.noBots = false});
+  const _BattleArena({required this.channel, this.noBots = false, this.training = false});
 
   @override
   ConsumerState<_BattleArena> createState() => _BattleArenaState();
@@ -142,7 +146,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
     _join = BattleJoinFlow(
-      init: (battleId) => _client.init(battleId, widget.noBots),
+      init: (battleId) => _client.init(battleId, widget.noBots, widget.training),
       getProperties: _client.getProperties,
       sendStart: _channel.start,
       onProperties: (properties) => _channel.properties[properties.id] = properties,

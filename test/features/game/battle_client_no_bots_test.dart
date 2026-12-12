@@ -34,6 +34,18 @@ void main() {
       expect(http.bodies.single, {'battleId': 'b1'});
     });
 
+    test('тренировка (TASK-2): training только в первом запросе', () async {
+      final http = _CapturingClient();
+
+      await BattleClient(http).init(null, false, true);
+      await BattleClient(http).init('b1', false, true);
+
+      expect(http.bodies, [
+        {'training': true},
+        {'battleId': 'b1'},
+      ]);
+    });
+
     test('обычный Play — без noBots', () async {
       final http = _CapturingClient();
 

@@ -86,6 +86,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playNoBots": MessageLookupByLibrary.simpleMessage("No bots"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileExperience": m2,
