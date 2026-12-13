@@ -11,6 +11,7 @@ import 'package:front/features/game/infrastructure/api/battle_client_provider.da
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
 import 'package:front/features/game/presentation/battle_join_flow.dart';
+import 'package:front/features/game/presentation/battle_snapshot_gate.dart';
 import 'package:front/features/game/presentation/battle_leave.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
@@ -106,9 +107,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   /// Таблица рейтинга поверх арены открыта.
   bool _showRating = false;
 
-  /// Битвы, снимки которых больше не показываются (после «Заново» сокет
-  /// может ещё получать прежнюю битву).
-  final Set<String> _abandoned = {};
+  /// Какие снимки показывать: «Заново» может вернуть в ту же битву (TASK-34).
+  late final BattleSnapshotGate _gate;
 
   int? _lastLives;
 
@@ -139,6 +139,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       acknowledgedSeq: () => _view.me?.lastIntentSeq ?? 0,
       onInputLatency: (ms) => telemetry.inputLatency(ms.toDouble()),
     )..start();
+    _gate = BattleSnapshotGate(_channel.profileId);
     _game = DodgeGame(view: _view, profiles: _profiles);
     _controls.cameraAngle = () => _game.cameraAngle;
     _music = ref.read(musicControllerProvider)..play();
@@ -183,8 +184,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   }
 
   void _onBattle(BattleState battle) {
-    // После «Заново» сокет может ещё получать прежнюю битву.
-    if (_abandoned.contains(battle.id) || battle.id != _join.battleId) return;
+    // После «Заново» сокет может ещё получать прежнюю битву — в том числе ту же,
+    // куда игрок возвращается (TASK-33): до приёма engine её снимки не показываются.
+    if (!_gate.accepts(battle, battleId: _join.battleId, stage: _join.stage.value)) return;
 
     _view.value = battle;
     _rating.watch(battle.id);
@@ -247,9 +249,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   }
 
   void _restart() {
-    final battleId = _join.battleId;
     _leaveCurrent();
-    if (battleId != null) _abandoned.add(battleId);
+    _gate.begin();
     _controls.reset();
     _showRating = false;
     _lastLives = null;

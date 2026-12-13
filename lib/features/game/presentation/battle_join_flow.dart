@@ -90,7 +90,11 @@ class BattleJoinFlow {
     JoinScheduler? schedule,
     DateTime Function()? now,
   }) : _schedule = schedule ?? Timer.new,
-       _now = now ?? DateTime.now;
+       _now = now ?? DateTime.now {
+    // Переходы входа (TASK-34): по попытке и битве сопоставляются с логами
+    // matchmaking и engine (participant_admitted/joined); пишутся только смены стадии.
+    stage.addListener(() => _logger.i('battle join: attempt=$_generation battleId=$_battleId stage=${stage.value.name}'));
+  }
 
   String? get battleId => _battleId;
 

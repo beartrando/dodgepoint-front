@@ -132,6 +132,31 @@ void main() {
       expect(h.starts, hasLength(4));
     });
 
+    test('TASK-34: Play Again returns to the same battle; temporary engine rejections end in joined', () async {
+      final h = _Harness(init: [
+        _props(BattleStatus.started, map: true),
+        _props(BattleStatus.started, map: true),
+      ]);
+
+      await h.begin();
+      h.flow.onStartResult(const BattleStartResult('b1', true));
+      expect(h.flow.stage.value, BattleJoinStage.joined);
+
+      // Выбыл, «Заново»: matchmaking вернул ту же битву.
+      await h.begin();
+      expect(h.initCalls, [null, null]);
+      expect(h.flow.stage.value, BattleJoinStage.connecting);
+      expect(h.starts, ['b1', 'b1']);
+
+      // engine ещё не получил приём (not_admitted / battle_not_found) — повтор BattleStart.
+      h.flow.onStartResult(const BattleStartResult('b1', false));
+      await h.tick();
+      expect(h.starts, ['b1', 'b1', 'b1']);
+
+      h.flow.onStartResult(const BattleStartResult('b1', true));
+      expect(h.flow.stage.value, BattleJoinStage.joined);
+    });
+
     test('result for another battle is ignored', () async {
       final h = _Harness(init: [_props(BattleStatus.started, map: true)]);
 
