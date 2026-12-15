@@ -64,9 +64,9 @@ void main() {
     expect(http.bodies.single, {'game': 'GAME_SPIN_SWORD', 'training': true});
   });
 
-  test('игра сборки: по умолчанию Dodgepoint; spin_sword — Spin Sword Arena', () {
+  test('игра сборки: по умолчанию Dodgepoint; spinswordarena — Spin Sword Arena', () {
     expect(appGame, AppGame.dodgepoint);
-    expect(AppGame.parse('spin_sword'), AppGame.spinSword);
+    expect(AppGame.parse('spinswordarena'), AppGame.spinSword);
     expect(AppGame.parse(''), AppGame.dodgepoint);
     expect(AppGame.spinSword.title, 'Spin Sword Arena');
   });

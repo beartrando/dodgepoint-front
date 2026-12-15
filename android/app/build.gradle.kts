@@ -15,8 +15,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
-// Игра сборки (TASK-60): --dart-define=GAME=spin_sword собирает Spin Sword Arena —
-// свой package id, название и иконки (оверлей brand/spin_sword/android/res). Flutter
+// Игра сборки (TASK-60): --dart-define=GAME=spinswordarena собирает Spin Sword Arena —
+// свой package id, название и иконки (оверлей brand/spinswordarena/android/res). Flutter
 // передаёт dart-define в Gradle свойством dart-defines: base64 через запятую.
 val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as String?)
     ?.split(",")
@@ -26,7 +26,7 @@ val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as 
     }
     ?.toMap()
     ?: emptyMap()
-val spinSword = dartDefines["GAME"] == "spin_sword"
+val spinSword = dartDefines["GAME"] == "spinswordarena"
 
 android {
     namespace = "org.beartrando.dodgepoint"
@@ -59,9 +59,9 @@ android {
 
     // Ресурсы build type перекрывают main без конфликта дубликатов.
     if (spinSword) {
-        sourceSets.maybeCreate("debug").res.srcDir("../../brand/spin_sword/android/res")
-        sourceSets.maybeCreate("profile").res.srcDir("../../brand/spin_sword/android/res")
-        sourceSets.maybeCreate("release").res.srcDir("../../brand/spin_sword/android/res")
+        sourceSets.maybeCreate("debug").res.srcDir("../../brand/spinswordarena/android/res")
+        sourceSets.maybeCreate("profile").res.srcDir("../../brand/spinswordarena/android/res")
+        sourceSets.maybeCreate("release").res.srcDir("../../brand/spinswordarena/android/res")
     }
 
     buildTypes {

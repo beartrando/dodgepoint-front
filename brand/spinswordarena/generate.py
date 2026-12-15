@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Иконка и лого Spin Sword Arena (TASK-60).
 
-Запуск из services/front: python3 brand/spin_sword/generate.py
+Запуск из services/front: python3 brand/spinswordarena/generate.py
 Пишет:
-  brand/spin_sword/android/res/...  — mipmap и адаптивная иконка (оверлей ресурсов Android)
-  brand/spin_sword/web/...          — иконки и favicon веба (оверлей web/)
-  brand/spin_sword/icon.png         — иконка 1024 (стор, сайт)
-  brand/spin_sword/logo.png         — лого: иконка + надпись (сайт, стор)
+  brand/spinswordarena/android/res/...  — mipmap и адаптивная иконка (оверлей ресурсов Android)
+  brand/spinswordarena/web/...          — иконки и favicon веба (оверлей web/)
+  brand/spinswordarena/icon.png         — иконка 1024 (стор, сайт)
+  brand/spinswordarena/logo.png         — лого: иконка + надпись (сайт, стор)
 """
 import math
 import os

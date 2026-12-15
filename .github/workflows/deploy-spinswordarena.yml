@@ -1,6 +1,6 @@
-# Spin Sword Arena (TASK-60): тот же код, что Dodgepoint, собранный с GAME=spin_sword —
-# свой package id, название, иконки (android/app/build.gradle.kts, brand/spin_sword),
-# свой ключ подписи (секреты SPIN_SWORD_ANDROID_*) и свои теги версий ssa-vX.Y.Z.
+# Spin Sword Arena (TASK-60): тот же код, что Dodgepoint, собранный с GAME=spinswordarena —
+# свой package id, название, иконки (android/app/build.gradle.kts, brand/spinswordarena),
+# свой ключ подписи (секреты SPINSWORDARENA_ANDROID_*) и свои теги версий spinswordarena-vX.Y.Z.
 # Веб собирается артефактом и никуда не выкладывается.
 name: Build & Publish Spin Sword Arena
 
@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: mobile-spin-sword-${{ github.ref_name }}
+  group: mobile-spinswordarena-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -39,14 +39,14 @@ jobs:
 
           git fetch origin 'refs/tags/*:refs/tags/*'
 
-          TAG=$(git tag --list 'ssa-v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          TAG=$(git tag --list 'spinswordarena-v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
 
           if [ -z "$TAG" ]; then
             TAG="v0.0.0"
           fi
 
-          # Remove leading "ssa-v" for calculations
-          TAG=${TAG#ssa-v}
+          # Remove leading "spinswordarena-v" for calculations
+          TAG=${TAG#spinswordarena-v}
 
           echo "TAG=$TAG"
           echo "TAG=$TAG" >> $GITHUB_ENV
@@ -64,7 +64,7 @@ jobs:
           MINOR=${MINOR:-0}
           PATCH=${PATCH:-0}
 
-          while git tag -l "ssa-v$MAJOR.$MINOR.$PATCH" | grep -q .; do
+          while git tag -l "spinswordarena-v$MAJOR.$MINOR.$PATCH" | grep -q .; do
             if [ "$GITHUB_REF_NAME" = "dev" ]; then
               PATCH=$((PATCH + 1))
             fi
@@ -84,7 +84,7 @@ jobs:
 
           VERSION="$MAJOR.$MINOR.$PATCH"
 
-          echo "Generated version: ssa-v$VERSION"
+          echo "Generated version: spinswordarena-v$VERSION"
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -94,9 +94,9 @@ jobs:
         run: |
           git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}.git
 
-          git tag -a "ssa-v$VERSION" -m "Spin Sword Arena release v$VERSION"
+          git tag -a "spinswordarena-v$VERSION" -m "Spin Sword Arena release v$VERSION"
 
-          git push origin "ssa-v$VERSION"
+          git push origin "spinswordarena-v$VERSION"
 
   build-and-publish:
     runs-on: ubuntu-latest
@@ -183,7 +183,7 @@ jobs:
 
       - name: Decode keystore
         run: |
-          echo "${{ secrets.SPIN_SWORD_ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+          echo "${{ secrets.SPINSWORDARENA_ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
 
       #      - name: Debug keystore
       #        run: |
@@ -199,9 +199,9 @@ jobs:
       - name: Create key.properties
         run: |
           cat > android/key.properties <<EOF
-          storePassword=${{ secrets.SPIN_SWORD_ANDROID_STORE_PASSWORD }}
-          keyPassword=${{ secrets.SPIN_SWORD_ANDROID_KEY_PASSWORD }}
-          keyAlias=${{ secrets.SPIN_SWORD_ANDROID_KEY_ALIAS }}
+          storePassword=${{ secrets.SPINSWORDARENA_ANDROID_STORE_PASSWORD }}
+          keyPassword=${{ secrets.SPINSWORDARENA_ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.SPINSWORDARENA_ANDROID_KEY_ALIAS }}
           storeFile=upload-keystore.jks
           EOF
 
@@ -235,7 +235,7 @@ jobs:
       - name: Prepare release notes
         run: |
           mkdir -p whatsnew
-          for dir in brand/spin_sword/release-notes/*/; do
+          for dir in brand/spinswordarena/release-notes/*/; do
             locale=$(basename "$dir")
             cp "$dir/default.txt" "whatsnew/whatsnew-$locale"
           done
@@ -266,7 +266,7 @@ jobs:
               --build-name=$VERSION \
               --dart-define=APP_VERSION=$VERSION \
               --dart-define=GIT_SHA=$GITHUB_SHA \
-              --dart-define=GAME=spin_sword \
+              --dart-define=GAME=spinswordarena \
               --build-number=$GITHUB_RUN_NUMBER; then
               exit 0
             fi
@@ -281,20 +281,20 @@ jobs:
             sleep "$delay"
           done
 
-      # Веб Spin Sword Arena: название и иконки — оверлей brand/spin_sword/web; не выкладывается.
+      # Веб Spin Sword Arena: название и иконки — оверлей brand/spinswordarena/web; не выкладывается.
       - name: Build web
         run: |
-          cp -r brand/spin_sword/web/. web/
+          cp -r brand/spinswordarena/web/. web/
           flutter build web \
             --release \
             --dart-define=APP_VERSION=$VERSION \
             --dart-define=GIT_SHA=$GITHUB_SHA \
-            --dart-define=GAME=spin_sword
+            --dart-define=GAME=spinswordarena
 
       - name: Upload web artifact
         uses: actions/upload-artifact@v4
         with:
-          name: spin-sword-arena-web-${{ env.VERSION }}
+          name: spinswordarena-web-${{ env.VERSION }}
           path: build/web
           retention-days: 14
 
