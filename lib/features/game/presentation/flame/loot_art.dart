@@ -57,8 +57,9 @@ class LootArt {
   }
 
   /// Кристалл бонуса: вытянутый шестигранник с гранями и бликом, знак бонуса внутри.
+  /// Цвет кристалла — категория бонуса (TASK-16), знак — белый.
   void _crystal(Canvas canvas, Offset c, double r, BonusKind bonus, double time) {
-    final color = BonusVisuals.bonus(bonus);
+    final color = BonusVisuals.categoryColor(BonusVisuals.category(bonus));
     final sway = math.sin(time * 1.3) * 0.08;
 
     canvas.save();
@@ -137,7 +138,11 @@ class LootArt {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.2,
     );
-    WeaponVisuals.paintGlyph(canvas, c, r * 1.25, pickup.weapon, roleColor);
+    if (pickup.isSwords) {
+      WeaponVisuals.paintSwordsGlyph(canvas, c, r * 1.25, roleColor);
+    } else {
+      WeaponVisuals.paintGlyph(canvas, c, r * 1.25, pickup.weapon, roleColor);
+    }
   }
 
   void _dashedRing(Canvas canvas, Offset c, double radius, Color color, double angle, int dashes) {

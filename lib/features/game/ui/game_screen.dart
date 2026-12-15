@@ -447,7 +447,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 Positioned(
                   right: 8,
                   bottom: zoneHeight / 2 - 11,
-                  child: PrimaryWeaponBadge(weapon: primary),
+                  child: PrimaryWeaponBadge(weapon: primary, power: me.power),
                 ),
               Positioned(
                 left: 12,

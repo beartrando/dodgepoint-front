@@ -1,9 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 
+/// Категория лутбокса (TASK-16). Оружие — печать ([WeaponVisuals]), остальные — кристаллы.
+enum LootCategory { weapon, weaponModifier, characterModifier, arena }
+
 /// Цвета и значки способностей, бонусов и редкостей (DODGEPOINT-37). Свои
 /// ассеты: Material-значки и нарисованный магнит, без внешних картинок.
 abstract final class BonusVisuals {
+  /// Категория бонуса (TASK-16): модификаторы оружия, персонажа, арены.
+  static LootCategory category(BonusKind kind) => switch (kind) {
+    BonusKind.fireRate || BonusKind.multishot || BonusKind.blast || BonusKind.weaponBoost => LootCategory.weaponModifier,
+    BonusKind.arenaGrow || BonusKind.arenaShrink => LootCategory.arena,
+    _ => LootCategory.characterModifier,
+  };
+
+  /// Цвет категории — цвет кристалла на арене. Оружие — золото печати.
+  /// Отличаются от цветов редкости (серый, синий, фиолетовый — ореол и искры).
+  static Color categoryColor(LootCategory category) => switch (category) {
+    LootCategory.weapon => const Color(0xFFFFC94D),
+    LootCategory.weaponModifier => const Color(0xFFFF7043),
+    LootCategory.characterModifier => const Color(0xFF66BB6A),
+    LootCategory.arena => const Color(0xFFEC407A),
+  };
+
   static Color rarity(Rarity rarity) => switch (rarity) {
     Rarity.rare => const Color(0xFF42A5F5),
     Rarity.epic => const Color(0xFFAB47BC),
@@ -20,6 +39,7 @@ abstract final class BonusVisuals {
     BonusKind.magnet => const Color(0xFFEF5350),
     BonusKind.arenaGrow => const Color(0xFF66BB6A),
     BonusKind.arenaShrink => const Color(0xFFE53935),
+    BonusKind.weaponBoost => const Color(0xFFFFD54F),
     BonusKind.unknown => Colors.white,
   };
 
@@ -34,6 +54,7 @@ abstract final class BonusVisuals {
     BonusKind.magnet => null,
     BonusKind.arenaGrow => Icons.open_in_full,
     BonusKind.arenaShrink => Icons.close_fullscreen,
+    BonusKind.weaponBoost => Icons.upgrade,
     BonusKind.unknown => Icons.help_outline,
   };
 

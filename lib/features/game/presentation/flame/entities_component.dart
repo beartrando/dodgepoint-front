@@ -35,8 +35,10 @@ class EntitiesComponent extends Component {
   static const double avatarRingWidth = 0.2;
 
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
-  /// Длина линии направления стрельбы от края аватара, ед. арены.
-  final double fireLineLength;
+
+  /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере (TASK-56).
+  final double swordSpin;
+  final double swordSticky;
 
   double _time = 0;
 
@@ -45,7 +47,8 @@ class EntitiesComponent extends Component {
     required this.profiles,
     required this.cameraAngle,
     required this.zoom,
-    this.fireLineLength = 120,
+    this.swordSpin = 2 * math.pi,
+    this.swordSticky = 0.75,
   }) : super(priority: 1);
 
   final _avatarPainter = AvatarPainter();
@@ -74,10 +77,6 @@ class EntitiesComponent extends Component {
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
     ..strokeWidth = 3;
-  final _aimLine = Paint()
-    ..color = GamePalette.target.withValues(alpha: 0.6)
-    ..strokeWidth = 2;
-  final _aimDot = Paint()..color = GamePalette.target;
 
   @override
   void update(double dt) => _time += dt;
@@ -104,6 +103,12 @@ class EntitiesComponent extends Component {
         shaded: !p.connected,
         nicknameColor: p.connected ? _nickname : _disconnectedNickname,
       );
+    }
+
+    // Мечи (TASK-56) — и свои, и чужие, поверх участников.
+    for (final p in state.participants) {
+      if (!p.isActive || p.swords.isEmpty) continue;
+      _renderSwords(canvas, p, view.extrapolate(p.position, p.velocity, now, key: p.profileId), now);
     }
 
     _renderTarget(canvas, now);
@@ -199,6 +204,39 @@ class EntitiesComponent extends Component {
       ..strokeCap = StrokeCap.round);
   }
 
+  /// Мечи вокруг владельца в [center]: угол со снимка, довёрнутый на время от снимка
+  /// с той же скоростью, что на сервере (1 оборот в секунду, залипание к стику ×0,75).
+  /// Клинок — по радиусу от владельца; цвет — от серебра (цел) к красному (ранен).
+  void _renderSwords(Canvas canvas, BattleParticipant owner, Vec2 center, DateTime now) {
+    final age = view.snapshotAge(now).clamp(0.0, 0.15);
+    final stick = owner.fireDirection;
+    final strength = math.min(1.0, stick.length);
+    final heading = math.atan2(stick.y, stick.x);
+
+    for (final sword in owner.swords) {
+      final orbit = (sword.position - owner.position).length;
+      final slow = strength > 0 ? swordSticky * strength * math.cos(sword.angle - heading) : 0.0;
+      final angle = sword.angle + swordSpin * (1 - slow) * age;
+      final dir = Offset(math.cos(angle), math.sin(angle));
+      final at = _o(center) + dir * orbit;
+      final r = sword.radius;
+      final color = Color.lerp(const Color(0xFFFF5252), const Color(0xFFE0F2F1), sword.healthRatio)!;
+      final blade = Paint()
+        ..color = color
+        ..strokeWidth = math.max(2.5, r * 0.45)
+        ..strokeCap = StrokeCap.round;
+      final guard = Paint()
+        ..color = const Color(0xFFFFC94D)
+        ..strokeWidth = math.max(2, r * 0.3)
+        ..strokeCap = StrokeCap.round;
+      final side = Offset(-dir.dy, dir.dx);
+      final hilt = at - dir * r * 1.1;
+
+      canvas.drawLine(hilt, at + dir * r * 1.3, blade);
+      canvas.drawLine(hilt - side * r * 0.6, hilt + side * r * 0.6, guard);
+    }
+  }
+
   void _renderMe(Canvas canvas, DateTime now) {
     final me = view.me;
     if (me == null || !me.isActive) return;
@@ -210,14 +248,6 @@ class EntitiesComponent extends Component {
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
-
-    // Направление стрельбы правым стиком (TASK-57).
-    if (me.fireDirection.lengthSquared > 1e-6) {
-      final fire = me.fireDirection.normalized();
-      final aim = p + Offset(fire.x, fire.y) * (me.radius + fireLineLength);
-      canvas.drawLine(p + Offset(fire.x, fire.y) * me.radius, aim, _aimLine);
-      canvas.drawCircle(aim, 5, _aimDot);
-    }
   }
 
   /// Кружок участника: цветной круг, аватарка поверх него и ник под ним

@@ -46,17 +46,17 @@ class WeaponPickPrompt extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            WeaponGlyph(pickup.weapon, color: color, size: 26),
+            WeaponGlyph(pickup.weapon, color: color, size: 26, swords: pickup.isSwords),
             const SizedBox(width: 8),
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  WeaponVisuals.name(s, pickup.weapon),
+                  WeaponVisuals.weaponName(s, pattern: pickup.weapon, swords: pickup.isSwords),
                   style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 14),
                 ),
-                Text(WeaponVisuals.info(s, pickup.weapon), style: const TextStyle(color: Colors.white, fontSize: 12)),
+                Text(WeaponVisuals.weaponInfo(s, pattern: pickup.weapon, swords: pickup.isSwords), style: const TextStyle(color: Colors.white, fontSize: 12)),
                 Text(s.gameWeaponStepOn, style: const TextStyle(color: Colors.white70, fontSize: 11)),
               ],
             ),

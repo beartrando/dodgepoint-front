@@ -618,6 +618,206 @@ class S {
       args: [],
     );
   }
+
+  /// `Swords`
+  String get weaponSwords {
+    return Intl.message('Swords', name: 'weaponSwords', desc: '', args: []);
+  }
+
+  /// `Swords spin around you; the right stick sets where they slow down`
+  String get weaponSwordsInfo {
+    return Intl.message(
+      'Swords spin around you; the right stick sets where they slow down',
+      name: 'weaponSwordsInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Battle history`
+  String get historyTitle {
+    return Intl.message(
+      'Battle history',
+      name: 'historyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No battles yet`
+  String get historyEmpty {
+    return Intl.message(
+      'No battles yet',
+      name: 'historyEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Participants: {count}`
+  String historyParticipants(Object count) {
+    return Intl.message(
+      'Participants: $count',
+      name: 'historyParticipants',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{minutes} min {seconds} s`
+  String historyDuration(Object minutes, Object seconds) {
+    return Intl.message(
+      '$minutes min $seconds s',
+      name: 'historyDuration',
+      desc: '',
+      args: [minutes, seconds],
+    );
+  }
+
+  /// `Dealt`
+  String get historyDealt {
+    return Intl.message('Dealt', name: 'historyDealt', desc: '', args: []);
+  }
+
+  /// `Taken`
+  String get historyTaken {
+    return Intl.message('Taken', name: 'historyTaken', desc: '', args: []);
+  }
+
+  /// `Eliminated`
+  String get historyEliminations {
+    return Intl.message(
+      'Eliminated',
+      name: 'historyEliminations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In battle`
+  String get exitInBattle {
+    return Intl.message('In battle', name: 'exitInBattle', desc: '', args: []);
+  }
+
+  /// `Eliminated`
+  String get exitEliminated {
+    return Intl.message(
+      'Eliminated',
+      name: 'exitEliminated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Left`
+  String get exitLeft {
+    return Intl.message('Left', name: 'exitLeft', desc: '', args: []);
+  }
+
+  /// `Disconnected`
+  String get exitDisconnected {
+    return Intl.message(
+      'Disconnected',
+      name: 'exitDisconnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Idle`
+  String get exitIdle {
+    return Intl.message('Idle', name: 'exitIdle', desc: '', args: []);
+  }
+
+  /// `Did not join`
+  String get exitNotStarted {
+    return Intl.message(
+      'Did not join',
+      name: 'exitNotStarted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Survived to the end`
+  String get exitBattleFinished {
+    return Intl.message(
+      'Survived to the end',
+      name: 'exitBattleFinished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Battle`
+  String get detailsTitle {
+    return Intl.message('Battle', name: 'detailsTitle', desc: '', args: []);
+  }
+
+  /// `Player`
+  String get detailsPlayer {
+    return Intl.message('Player', name: 'detailsPlayer', desc: '', args: []);
+  }
+
+  /// `Statistics`
+  String get statsTitle {
+    return Intl.message('Statistics', name: 'statsTitle', desc: '', args: []);
+  }
+
+  /// `Battles`
+  String get statsBattles {
+    return Intl.message('Battles', name: 'statsBattles', desc: '', args: []);
+  }
+
+  /// `Survived`
+  String get statsSurvived {
+    return Intl.message('Survived', name: 'statsSurvived', desc: '', args: []);
+  }
+
+  /// `Eliminations`
+  String get statsEliminations {
+    return Intl.message(
+      'Eliminations',
+      name: 'statsEliminations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hits dealt`
+  String get statsHitsDealt {
+    return Intl.message(
+      'Hits dealt',
+      name: 'statsHitsDealt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hits taken`
+  String get statsHitsTaken {
+    return Intl.message(
+      'Hits taken',
+      name: 'statsHitsTaken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best battle: {eliminations} eliminations`
+  String statsBest(Object eliminations) {
+    return Intl.message(
+      'Best battle: $eliminations eliminations',
+      name: 'statsBest',
+      desc: '',
+      args: [eliminations],
+    );
+  }
+
+  /// `Retry`
+  String get retry {
+    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

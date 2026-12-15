@@ -17,17 +17,44 @@ enum WeaponRole { unknown, primary }
 
 /// Бонус из лутбокса.
 /// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
-enum BonusKind { unknown, heart, speed, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink }
+/// weaponBoost (TASK-56) — усиление оружия: +1 сила (стрелку +1 урон снаряда, мечнику +1 меч).
+enum BonusKind { unknown, heart, speed, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink, weaponBoost }
+
+/// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
+enum WeaponType { shooting, swords }
 
 /// Редкость лутбокса и бонуса.
 enum Rarity { unknown, common, rare, epic }
 
-/// Оружие: паттерн и редкость.
+/// Оружие: паттерн и редкость; у мечей (TASK-56) паттерна нет.
 class BattleWeapon {
   final WeaponPattern pattern;
   final Rarity rarity;
+  final WeaponType type;
 
-  const BattleWeapon(this.pattern, [this.rarity = Rarity.common]);
+  const BattleWeapon(this.pattern, [this.rarity = Rarity.common, this.type = WeaponType.shooting]);
+
+  bool get isSwords => type == WeaponType.swords;
+}
+
+/// Меч мечника (TASK-56): центр в координатах арены, угол на орбите и здоровье.
+class BattleSword {
+  final Vec2 position;
+  final double radius;
+  final double health;
+  final double maxHealth;
+  final double angle;
+
+  const BattleSword({
+    required this.position,
+    required this.radius,
+    required this.health,
+    required this.maxHealth,
+    required this.angle,
+  });
+
+  /// Доля здоровья 0..1.
+  double get healthRatio => maxHealth > 0 ? (health / maxHealth).clamp(0.0, 1.0) : 1;
 }
 
 /// Действующий бонус участника.
@@ -74,6 +101,12 @@ class BattleParticipant {
   /// Основное оружие — автоогонь (DODGEPOINT-38).
   final BattleWeapon? primary;
 
+  /// Сила оружия (TASK-56): стрелок — урон снаряда 1 + power, мечник — мечей 1 + power.
+  final int power;
+
+  /// Мечи мечника (TASK-56); у стрелка пусто.
+  final List<BattleSword> swords;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -89,7 +122,11 @@ class BattleParticipant {
     this.lastIntentSeq = 0,
     this.effects = const [],
     this.primary,
+    this.power = 0,
+    this.swords = const [],
   });
+
+  bool get isSwordsman => primary?.isSwords ?? false;
 
   bool get isActive => state == ParticipantState.active;
 
@@ -114,6 +151,9 @@ class BattleProjectile {
   /// Каким паттерном выпущен — вид снаряда.
   final WeaponPattern pattern;
 
+  /// Урон (TASK-56): 1 + сила стрелка.
+  final int damage;
+
   const BattleProjectile({
     required this.id,
     required this.ownerId,
@@ -121,6 +161,7 @@ class BattleProjectile {
     required this.velocity,
     required this.radius,
     this.pattern = WeaponPattern.single,
+    this.damage = 1,
   });
 }
 
@@ -156,6 +197,9 @@ class BattlePickup {
   final WeaponPattern weapon;
   final WeaponRole role;
 
+  /// Оружие-мечи (TASK-56).
+  final WeaponType weaponType;
+
   const BattlePickup({
     required this.id,
     required this.position,
@@ -165,9 +209,12 @@ class BattlePickup {
     this.bonus = BonusKind.unknown,
     this.weapon = WeaponPattern.unknown,
     this.role = WeaponRole.unknown,
+    this.weaponType = WeaponType.shooting,
   });
 
-  bool get isWeapon => weapon != WeaponPattern.unknown;
+  bool get isWeapon => weapon != WeaponPattern.unknown || isSwords;
+
+  bool get isSwords => weaponType == WeaponType.swords;
 }
 
 /// Снимок битвы от сервера. Клиент его не изменяет и ничего в мире не рассчитывает:

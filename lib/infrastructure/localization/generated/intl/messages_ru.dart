@@ -24,17 +24,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(count) => "Игроков: ${count}";
 
-  static String m2(experience) => "Опыт: ${experience}";
+  static String m2(minutes, seconds) => "${minutes} мин ${seconds} с";
 
-  static String m3(id) => "ID: ${id}";
+  static String m3(count) => "Участников: ${count}";
 
-  static String m4(level) => "Уровень: ${level}";
+  static String m4(experience) => "Опыт: ${experience}";
 
-  static String m5(nickname) => "Никнейм: ${nickname}";
+  static String m5(id) => "ID: ${id}";
 
-  static String m6(rating) => "Рейтинг: ${rating}";
+  static String m6(level) => "Уровень: ${level}";
 
-  static String m7(seconds) => "(${seconds} с)";
+  static String m7(nickname) => "Никнейм: ${nickname}";
+
+  static String m8(rating) => "Рейтинг: ${rating}";
+
+  static String m9(seconds) => "(${seconds} с)";
+
+  static String m10(eliminations) => "Лучший бой: ${eliminations} выбиваний";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -56,6 +62,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Соединение с сервером потеряно",
     ),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("Игрок"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("Бой"),
     "draw": MessageLookupByLibrary.simpleMessage("Ничья"),
     "editProfile": MessageLookupByLibrary.simpleMessage(
       "Редактировать профиль",
@@ -66,6 +74,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
     "error": m0,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "Дожил до конца",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("Отключился"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("Выбыл"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("Бездействовал"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("В бою"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("Вышел"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("Не подключился"),
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("В лобби"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Вы выбыли"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
@@ -75,6 +92,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Наступи — оружие сменится",
     ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("Нанёс"),
+    "historyDuration": m2,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("Боёв пока нет"),
+    "historyParticipants": m3,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("Получил"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("История боёв"),
     "loading": MessageLookupByLibrary.simpleMessage("Загрузка..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
@@ -94,11 +118,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренировка"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m2,
-    "profileId": m3,
-    "profileLevel": m4,
-    "profileNickname": m5,
-    "profileRating": m6,
+    "profileExperience": m4,
+    "profileId": m5,
+    "profileLevel": m6,
+    "profileNickname": m7,
+    "profileRating": m8,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профиль сохранён"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Пока нет данных"),
@@ -106,10 +130,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("выбыл"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Игрок"),
+    "retry": MessageLookupByLibrary.simpleMessage("Повторить"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
-    "secondsRemaining": m7,
+    "secondsRemaining": m9,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("Боёв"),
+    "statsBest": m10,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("Выбиваний"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Попаданий нанёс"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Попаданий получил"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("Дожил до конца"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Крест"),
@@ -139,6 +171,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weaponSpread": MessageLookupByLibrary.simpleMessage("Веер"),
     "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
       "Веер из пяти снарядов",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("Мечи"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "Мечи вращаются вокруг тебя; правый стик — где они медленнее",
     ),
     "weaponTriple": MessageLookupByLibrary.simpleMessage("Тройной"),
     "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(

@@ -1,0 +1,335 @@
+# Spin Sword Arena (TASK-60): тот же код, что Dodgepoint, собранный с GAME=spin_sword —
+# свой package id, название, иконки (android/app/build.gradle.kts, brand/spin_sword),
+# свой ключ подписи (секреты SPIN_SWORD_ANDROID_*) и свои теги версий ssa-vX.Y.Z.
+# Веб собирается артефактом и никуда не выкладывается.
+name: Build & Publish Spin Sword Arena
+
+on:
+  push:
+    branches:
+#      - dev
+      - uat
+      - prod
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobile-spin-sword-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  determine-version:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+
+    outputs:
+      version: ${{ steps.bump_version.outputs.version }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get current version from the latest git tag
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+          git fetch origin 'refs/tags/*:refs/tags/*'
+
+          TAG=$(git tag --list 'ssa-v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+
+          if [ -z "$TAG" ]; then
+            TAG="v0.0.0"
+          fi
+
+          # Remove leading "ssa-v" for calculations
+          TAG=${TAG#ssa-v}
+
+          echo "TAG=$TAG"
+          echo "TAG=$TAG" >> $GITHUB_ENV
+
+      - name: Bump version
+        id: bump_version
+        run: |
+          IFS='.' read -r -a VERSION_PARTS <<< "$TAG"
+
+          MAJOR="${VERSION_PARTS[0]}"
+          MINOR="${VERSION_PARTS[1]}"
+          PATCH="${VERSION_PARTS[2]}"
+
+          MAJOR=${MAJOR:-0}
+          MINOR=${MINOR:-0}
+          PATCH=${PATCH:-0}
+
+          while git tag -l "ssa-v$MAJOR.$MINOR.$PATCH" | grep -q .; do
+            if [ "$GITHUB_REF_NAME" = "dev" ]; then
+              PATCH=$((PATCH + 1))
+            fi
+
+            if [ "$GITHUB_REF_NAME" = "uat" ]; then
+              MINOR=$((MINOR + 1))
+              PATCH=0
+            fi
+
+            if [ "$GITHUB_REF_NAME" = "prod" ]; then
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+            fi
+
+          done
+
+          VERSION="$MAJOR.$MINOR.$PATCH"
+
+          echo "Generated version: ssa-v$VERSION"
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push release tag
+        env:
+          VERSION: ${{ steps.bump_version.outputs.version }}
+        run: |
+          git remote set-url origin https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }}.git
+
+          git tag -a "ssa-v$VERSION" -m "Spin Sword Arena release v$VERSION"
+
+          git push origin "ssa-v$VERSION"
+
+  build-and-publish:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    needs: determine-version
+
+    env:
+      VERSION: ${{ needs.determine-version.outputs.version }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # JDK раннера (25) несовместим с Gradle 8.14 из wrapper'а — фиксируем 17
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Кэш ~/.gradle между запусками: без него каждая сборка заново качает
+      # все зависимости и упирается в лимит Maven Central (429 Too Many Requests).
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      # Зеркало Maven Central от Google — первым репозиторием во всех сборках,
+      # включая included build flutter_tools/gradle из Flutter SDK, чьи
+      # репозитории settings.gradle.kts не задаёт. Central и Plugin Portal
+      # остаются запасными. В сборке Flutter SDK стоит FAIL_ON_PROJECT_REPOS —
+      # там зеркало добавляется только в dependencyResolutionManagement.
+      - name: Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def projectReposAllowed = [:]  // по сборке: в composite у каждой свой settings
+          beforeSettings { settings ->
+              settings.pluginManagement.repositories {
+                  maven { url = mirror }
+                  gradlePluginPortal()
+              }
+              settings.dependencyResolutionManagement.repositories {
+                  maven { url = mirror }
+              }
+          }
+          settingsEvaluated { settings ->
+              def mode = settings.dependencyResolutionManagement.repositoriesMode.get()
+              projectReposAllowed[settings.gradle] = mode != RepositoriesMode.FAIL_ON_PROJECT_REPOS
+          }
+          allprojects {
+              buildscript.repositories { maven { url = mirror } }
+              if (projectReposAllowed.get(gradle, true)) {
+                  repositories { maven { url = mirror } }
+              }
+          }
+          EOF
+
+      - name: Generate environment files
+        run: dart run env/generate.dart
+
+      - name: Create .env
+        run: |
+          cp ".env.${{ github.ref_name }}" .env
+          cat .env
+
+      #      - name: Verify .env
+      #        run: |
+      #          echo "Created .env:"
+      #          cat .env
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Decode keystore
+        run: |
+          echo "${{ secrets.SPIN_SWORD_ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+
+      #      - name: Debug keystore
+      #        run: |
+      #          ls -la android
+      #          ls -la android/app
+      #          cat android/app/upload-keystore.jks
+      #
+      #      - name: Check keystore
+      #        run: |
+      #          ls -lh android/app/upload-keystore.jks
+      #          file android/app/upload-keystore.jks
+
+      - name: Create key.properties
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=${{ secrets.SPIN_SWORD_ANDROID_STORE_PASSWORD }}
+          keyPassword=${{ secrets.SPIN_SWORD_ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.SPIN_SWORD_ANDROID_KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Checkout proto repository
+        uses: actions/checkout@v4
+        with:
+          repository: beartrando/dodgepoint-proto
+          ref: ${{ github.ref_name }}
+          path: infra/proto
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Generate protobuf files
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler
+          dart pub global activate protoc_plugin 25.0.0
+          mkdir -p lib/contracts/proto/
+          protoc \
+            --dart_out=grpc:lib/contracts/proto \
+            --proto_path=infra/proto \
+            $(find infra/proto -name "*.proto")
+
+      - name: Create Google Play credentials
+        run: |
+          cat > google-play.json <<'EOF'
+          ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          EOF
+
+      # r0adkll/upload-google-play читает только файлы whatsnew-<LOCALE>
+      # непосредственно в whatsNewDirectory — готовим их из release-notes/<locale>/default.txt
+      - name: Prepare release notes
+        run: |
+          mkdir -p whatsnew
+          for dir in brand/spin_sword/release-notes/*/; do
+            locale=$(basename "$dir")
+            cp "$dir/default.txt" "whatsnew/whatsnew-$locale"
+          done
+          ls -la whatsnew
+
+      - name: Checkout play-publish (verify-CLI Google Play)
+        uses: actions/checkout@v4
+        with:
+          repository: beartrando/dodgepoint-infra
+          ref: ${{ github.ref_name }}
+          path: play-publish-src
+          sparse-checkout: tools/play-publish
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Build play-publish
+        working-directory: play-publish-src/tools/play-publish
+        run: |
+          npm install
+          npm run build
+
+      - name: Build appbundle
+        env:
+          GRADLE_OPTS: -Dorg.gradle.workers.max=2
+        run: |
+          for attempt in 1 2 3 4; do
+            if flutter build appbundle \
+              --release \
+              --build-name=$VERSION \
+              --dart-define=APP_VERSION=$VERSION \
+              --dart-define=GIT_SHA=$GITHUB_SHA \
+              --dart-define=GAME=spin_sword \
+              --build-number=$GITHUB_RUN_NUMBER; then
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 4 ]; then
+              echo "App bundle build failed after $attempt attempts" >&2
+              exit 1
+            fi
+
+            delay=$((30 * attempt))
+            echo "Build failed; retrying in ${delay}s (attempt $((attempt + 1))/4)"
+            sleep "$delay"
+          done
+
+      # Веб Spin Sword Arena: название и иконки — оверлей brand/spin_sword/web; не выкладывается.
+      - name: Build web
+        run: |
+          cp -r brand/spin_sword/web/. web/
+          flutter build web \
+            --release \
+            --dart-define=APP_VERSION=$VERSION \
+            --dart-define=GIT_SHA=$GITHUB_SHA \
+            --dart-define=GAME=spin_sword
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spin-sword-arena-web-${{ env.VERSION }}
+          path: build/web
+          retention-days: 14
+
+      - name: Upload to Google Play (internal)
+        if: github.ref_name != 'prod'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: google-play.json
+          packageName: org.beartrando.spinswordarena
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          tracks: internal
+          whatsNewDirectory: ./whatsnew
+
+      - name: Verify release accepted (internal)
+        if: github.ref_name != 'prod'
+        working-directory: play-publish-src/tools/play-publish
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          PLAY_PACKAGE_NAME: org.beartrando.spinswordarena
+        run: node dist/index.js release-wait --track internal --timeout 600 --interval 20
+
+      - name: Upload to Google Play (production)
+        if: github.ref_name == 'prod'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: google-play.json
+          packageName: org.beartrando.spinswordarena
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          tracks: production
+          whatsNewDirectory: ./whatsnew
+
+      - name: Verify release accepted (production)
+        if: github.ref_name == 'prod'
+        working-directory: play-publish-src/tools/play-publish
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          PLAY_PACKAGE_NAME: org.beartrando.spinswordarena
+        run: node dist/index.js release-wait --track production --timeout 600 --interval 20

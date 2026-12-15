@@ -1,3 +1,4 @@
+import 'package:front/features/history/ui/widgets/player_stats_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/contracts/proto/common/error.pb.dart' as error_proto;
@@ -286,6 +287,9 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
+          const SizedBox(height: 16),
+          // TASK-59: статистика по боям
+          const PlayerStatsCard(),
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: _saving ? null : _save,

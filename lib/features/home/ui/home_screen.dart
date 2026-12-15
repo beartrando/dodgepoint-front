@@ -46,6 +46,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onPressed: () => Navigator.pushNamed(context, '/profile'),
         ),
         actions: [
+          // TASK-59: история боёв
+          IconButton(
+            key: const Key('historyButton'),
+            icon: const Icon(Icons.history),
+            tooltip: S.of(context).historyTitle,
+            onPressed: () => Navigator.pushNamed(context, '/history'),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: DropdownButtonHideUnderline(

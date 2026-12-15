@@ -24,17 +24,24 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(count) => "Spieler: ${count}";
 
-  static String m2(experience) => "Erfahrung: ${experience}";
+  static String m2(minutes, seconds) => "${minutes} Min ${seconds} s";
 
-  static String m3(id) => "ID: ${id}";
+  static String m3(count) => "Teilnehmer: ${count}";
 
-  static String m4(level) => "Level: ${level}";
+  static String m4(experience) => "Erfahrung: ${experience}";
 
-  static String m5(nickname) => "Nickname: ${nickname}";
+  static String m5(id) => "ID: ${id}";
 
-  static String m6(rating) => "Wertung: ${rating}";
+  static String m6(level) => "Level: ${level}";
 
-  static String m7(seconds) => "(${seconds} s)";
+  static String m7(nickname) => "Nickname: ${nickname}";
+
+  static String m8(rating) => "Wertung: ${rating}";
+
+  static String m9(seconds) => "(${seconds} s)";
+
+  static String m10(eliminations) =>
+      "Bester Kampf: ${eliminations} Ausschaltungen";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -58,6 +65,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Verbindung zum Server verloren",
     ),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("Spieler"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("Kampf"),
     "draw": MessageLookupByLibrary.simpleMessage("Unentschieden"),
     "editProfile": MessageLookupByLibrary.simpleMessage("Profil bearbeiten"),
     "effects": MessageLookupByLibrary.simpleMessage("Effekte"),
@@ -66,6 +75,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("E-Mail für Gravatar"),
     "error": m0,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "Bis zum Ende überlebt",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("Getrennt"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("Ausgeschieden"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("Untätig"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("Im Kampf"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("Verlassen"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("Nicht beigetreten"),
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Zur Lobby"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Du bist raus"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Spiel vorbei"),
@@ -75,6 +93,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Drauftreten – Waffe wechselt",
     ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("Ausgeteilt"),
+    "historyDuration": m2,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage(
+      "Ausgeschaltet",
+    ),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("Noch keine Kämpfe"),
+    "historyParticipants": m3,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("Eingesteckt"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("Kampfverlauf"),
     "loading": MessageLookupByLibrary.simpleMessage("Wird geladen..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Sprache konnte nicht geladen werden. Bitte versuche es später erneut.",
@@ -94,11 +121,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gegen KI spielen"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m2,
-    "profileId": m3,
-    "profileLevel": m4,
-    "profileNickname": m5,
-    "profileRating": m6,
+    "profileExperience": m4,
+    "profileId": m5,
+    "profileLevel": m6,
+    "profileNickname": m7,
+    "profileRating": m8,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil gespeichert"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Kills"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Noch keine Daten"),
@@ -106,10 +133,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Kassiert"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("raus"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Spieler"),
+    "retry": MessageLookupByLibrary.simpleMessage("Erneut versuchen"),
     "save": MessageLookupByLibrary.simpleMessage("Speichern"),
-    "secondsRemaining": m7,
+    "secondsRemaining": m9,
     "settings": MessageLookupByLibrary.simpleMessage("Einstellungen"),
     "sound": MessageLookupByLibrary.simpleMessage("Ton"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("Kämpfe"),
+    "statsBest": m10,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("Ausschaltungen"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage(
+      "Treffer ausgeteilt",
+    ),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage(
+      "Treffer eingesteckt",
+    ),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("Überlebt"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("Statistik"),
     "versus": MessageLookupByLibrary.simpleMessage("gegen"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Kreuz"),
@@ -139,6 +178,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "weaponSpread": MessageLookupByLibrary.simpleMessage("Fächer"),
     "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
       "Fächer aus fünf Schüssen",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("Schwerter"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "Schwerter kreisen um dich; der rechte Stick bremst sie in seiner Richtung",
     ),
     "weaponTriple": MessageLookupByLibrary.simpleMessage("Dreifach"),
     "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(

@@ -46,6 +46,17 @@ class BattleConverter {
                 ),
             ],
             primary: p.hasPrimary() ? _weapon(p.primary) : null,
+            power: p.power,
+            swords: [
+              for (final s in p.swords)
+                BattleSword(
+                  position: _vec(s.position),
+                  radius: s.radius,
+                  health: s.health,
+                  maxHealth: s.maxHealth,
+                  angle: s.angle,
+                ),
+            ],
           ),
       ],
       projectiles: [
@@ -57,6 +68,7 @@ class BattleConverter {
             velocity: _vec(p.velocity),
             radius: p.radius,
             pattern: _pattern(p.pattern),
+            damage: p.damage == 0 ? 1 : p.damage,
           ),
       ],
       beams: [
@@ -81,6 +93,7 @@ class BattleConverter {
             bonus: _bonus(p.bonus),
             weapon: _pattern(p.weapon),
             role: _role(p.role),
+            weaponType: _type(p.weaponType),
           ),
       ],
       receivedAt: received,
@@ -123,7 +136,11 @@ class BattleConverter {
       ..pick = intent.pick;
   }
 
-  static BattleWeapon _weapon(battle_proto.BattleWeapon w) => BattleWeapon(_pattern(w.pattern), _rarity(w.rarity));
+  static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>
+      BattleWeapon(_pattern(w.pattern), _rarity(w.rarity), _type(w.type));
+
+  static WeaponType _type(battle_proto.WeaponType type) =>
+      type == battle_proto.WeaponType.WEAPON_TYPE_SWORDS ? WeaponType.swords : WeaponType.shooting;
 
   static WeaponPattern _pattern(battle_proto.WeaponPattern pattern) => switch (pattern) {
     battle_proto.WeaponPattern.PATTERN_SINGLE => WeaponPattern.single,
@@ -153,6 +170,7 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
     battle_proto.BonusKind.BONUS_ARENA_GROW => BonusKind.arenaGrow,
     battle_proto.BonusKind.BONUS_ARENA_SHRINK => BonusKind.arenaShrink,
+    battle_proto.BonusKind.BONUS_WEAPON_BOOST => BonusKind.weaponBoost,
     _ => BonusKind.unknown,
   };
 

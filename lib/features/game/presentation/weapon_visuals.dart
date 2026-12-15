@@ -40,6 +40,29 @@ abstract final class WeaponVisuals {
     WeaponPattern.unknown => '',
   };
 
+  /// Название оружия (TASK-56: у мечей паттерна нет).
+  static String weaponName(S s, {required WeaponPattern pattern, required bool swords}) =>
+      swords ? s.weaponSwords : name(s, pattern);
+
+  static String weaponInfo(S s, {required WeaponPattern pattern, required bool swords}) =>
+      swords ? s.weaponSwordsInfo : info(s, pattern);
+
+  /// Значок мечей (TASK-56): два скрещённых клинка в круге диаметром [size].
+  static void paintSwordsGlyph(Canvas canvas, Offset center, double size, Color color) {
+    final r = size / 2;
+    final blade = Paint()
+      ..color = color
+      ..strokeWidth = math.max(1.4, size * 0.1)
+      ..strokeCap = StrokeCap.round;
+    for (final a in [math.pi / 4, -math.pi / 4]) {
+      final dir = Offset(math.sin(a), -math.cos(a));
+      final side = Offset(-dir.dy, dir.dx);
+      final hilt = center - dir * r * 0.55;
+      canvas.drawLine(hilt, center + dir * r * 0.8, blade);
+      canvas.drawLine(hilt - side * r * 0.25, hilt + side * r * 0.25, blade);
+    }
+  }
+
   /// Значок паттерна в круге диаметром [size] с центром [center].
   static void paintGlyph(Canvas canvas, Offset center, double size, WeaponPattern pattern, Color color) {
     final r = size / 2;
@@ -131,23 +154,28 @@ class WeaponGlyph extends StatelessWidget {
   final Color color;
   final double size;
 
-  const WeaponGlyph(this.pattern, {super.key, required this.color, this.size = 20});
+  /// Мечи (TASK-56) вместо паттерна.
+  final bool swords;
+
+  const WeaponGlyph(this.pattern, {super.key, required this.color, this.size = 20, this.swords = false});
 
   @override
   Widget build(BuildContext context) =>
-      CustomPaint(size: Size.square(size), painter: _GlyphPainter(pattern, color));
+      CustomPaint(size: Size.square(size), painter: _GlyphPainter(pattern, color, swords));
 }
 
 class _GlyphPainter extends CustomPainter {
   final WeaponPattern pattern;
   final Color color;
+  final bool swords;
 
-  const _GlyphPainter(this.pattern, this.color);
-
-  @override
-  void paint(Canvas canvas, Size size) =>
-      WeaponVisuals.paintGlyph(canvas, size.center(Offset.zero), size.shortestSide, pattern, color);
+  const _GlyphPainter(this.pattern, this.color, this.swords);
 
   @override
-  bool shouldRepaint(_GlyphPainter old) => old.pattern != pattern || old.color != color;
+  void paint(Canvas canvas, Size size) => swords
+      ? WeaponVisuals.paintSwordsGlyph(canvas, size.center(Offset.zero), size.shortestSide, color)
+      : WeaponVisuals.paintGlyph(canvas, size.center(Offset.zero), size.shortestSide, pattern, color);
+
+  @override
+  bool shouldRepaint(_GlyphPainter old) => old.pattern != pattern || old.color != color || old.swords != swords;
 }

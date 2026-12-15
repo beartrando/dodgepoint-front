@@ -141,6 +141,14 @@ class BattleView extends ValueNotifier<BattleState?> {
     super.value = state;
   }
 
+  /// Сколько секунд прошло от снимка по часам воспроизведения (с ограничениями
+  /// экстраполяции); снимка нет — 0. Для вращения мечей (TASK-56).
+  double snapshotAge(DateTime now) {
+    final state = value;
+    if (state == null) return 0;
+    return _age(_snapshotWorld, state.receivedAt, _seconds(now));
+  }
+
   /// Визуальная позиция объекта на часах воспроизведения: позиция + скорость ×
   /// (часы − время снимка) с плавным гашением поправки после нового снимка.
   /// [key] — id объекта (участник, снаряд); без него поправка не сглаживается.
