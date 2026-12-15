@@ -13,7 +13,6 @@ abstract final class BonusVisuals {
   static Color bonus(BonusKind kind) => switch (kind) {
     BonusKind.heart => const Color(0xFFEC407A),
     BonusKind.speed => const Color(0xFFFFEE58),
-    BonusKind.charge => const Color(0xFF26C6DA),
     BonusKind.fireRate => const Color(0xFFFFA726),
     BonusKind.shield => const Color(0xFF81D4FA),
     BonusKind.multishot => const Color(0xFF9CCC65),
@@ -28,7 +27,6 @@ abstract final class BonusVisuals {
   static IconData? icon(BonusKind kind) => switch (kind) {
     BonusKind.heart => Icons.favorite,
     BonusKind.speed => Icons.bolt,
-    BonusKind.charge => Icons.battery_charging_full,
     BonusKind.fireRate => Icons.keyboard_double_arrow_up,
     BonusKind.shield => Icons.shield,
     BonusKind.multishot => Icons.call_split,
@@ -38,8 +36,6 @@ abstract final class BonusVisuals {
     BonusKind.arenaShrink => Icons.close_fullscreen,
     BonusKind.unknown => Icons.help_outline,
   };
-
-  static const abilityColor = Color(0xFFFFD54F);
 
   /// Подкова магнита в квадрате [box]: дуга внизу, ножки вверх, светлые полюса.
   static void paintMagnet(Canvas canvas, Rect box, Color color) {

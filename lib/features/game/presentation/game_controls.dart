@@ -5,14 +5,13 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 ///
 /// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
-/// Правый стик (DODGEPOINT-37) — стрельба: по горизонтали поворот выстрелов
-/// относительно цели, по вертикали заряд способностей (вверх — слот «вверх»).
-/// Цель выбирает сервер, способности срабатывают по шкале. Разовое действие одно —
-/// тап по правому стику «взять оружие» (DODGEPOINT-38, [requestPick]).
+/// Правый стик стрелка (TASK-57) — направление стрельбы относительно экрана
+/// (переводится в мировое по углу камеры); в мёртвой зоне [fireDeadZone] или
+/// отпущен — автоприцел по ближайшей цели (выбирает сервер). Разовое действие
+/// одно — тап по правому стику «взять оружие» (DODGEPOINT-38, [requestPick]).
 ///
 /// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
-/// доводит отклонение до упора за [keyboardAimRampUp] с — поворот выстрела и сила
-/// заряда растут постепенно, как при плавном наклоне стика; отпускание возвращает
+/// доводит отклонение до упора за [keyboardAimRampUp] с; отпускание возвращает
 /// в центр за [keyboardAimRampDown] с.
 class GameControls {
   /// Сколько секунд удержания стрелки до полного отклонения.
@@ -20,6 +19,10 @@ class GameControls {
 
   /// За сколько секунд отклонение с клавиатуры возвращается из упора в центр.
   static const double keyboardAimRampDown = 0.2;
+
+  /// Отклонение правого стика меньше этого — направления стрельбы нет (тап «взять»
+  /// не должен сбивать прицел).
+  static const double fireDeadZone = 0.2;
 
   /// Монотонные часы, мс (в тестах подменяются).
   final int Function() _nowMs;
@@ -111,15 +114,16 @@ class GameControls {
   /// Намерение на ближайший срок; тап «взять» забирается.
   BattleIntent takeIntent() {
     final keyboard = _smoothKeyboardAim();
-    final aim = _rightStick != Vec2.zero ? _rightStick : keyboard;
+    // Мёртвая зона — только у экранного стика: у стрелок дрожания нет, разгон плавный.
+    final stick = _rightStick.length < fireDeadZone ? Vec2.zero : _rightStick;
+    final aim = _rightStick != Vec2.zero ? stick : keyboard;
     final pick = _pick;
     _pick = false;
 
     return BattleIntent(
       pick: pick,
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
-      // Экранная ось Y вниз, а «вверх» правого стика — положительный заряд.
-      aim: Vec2(aim.x, -aim.y).clampLength(1),
+      aim: CameraRotation.screenToWorld(aim.clampLength(1), cameraAngle()),
     );
   }
 

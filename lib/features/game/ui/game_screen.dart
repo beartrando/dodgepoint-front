@@ -24,7 +24,7 @@ import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
-import 'package:front/features/game/ui/widgets/charge_gauges.dart';
+import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
@@ -406,10 +406,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   /// Левый джойстик — движение, правый — стрельба (DODGEPOINT-37): вбок —
   /// поворот выстрелов относительно цели, вверх / вниз — заряд способностей,
-  /// тап — взять оружие из лутбокса (DODGEPOINT-38; над стиком — подсказка).
+  /// оружие берётся касанием лутбокса (TASK-55; в тренировке над стиком — описание).
   /// У правого края — шкалы заряда с оружием, вверху — действующие бонусы.
   Widget _buildControls(BattleParticipant me) {
-    final weapon = WeaponPickPrompt.touched(me, _view.value?.pickups ?? const []);
+    // Описание оружия — только в тренировке (TASK-55).
+    final weapon = widget.training ? WeaponPickPrompt.nearby(me, _view.value?.pickups ?? const []) : null;
 
     return SafeArea(
       child: LayoutBuilder(
@@ -442,12 +443,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   bottom: zoneHeight + 8,
                   child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon),
                 ),
-              Positioned(
-                right: 8,
-                bottom: 16,
-                height: zoneHeight - 32,
-                child: ChargeGauges(abilities: me.abilities, primary: me.primary),
-              ),
+              if (me.primary case final primary?)
+                Positioned(
+                  right: 8,
+                  bottom: zoneHeight / 2 - 11,
+                  child: PrimaryWeaponBadge(weapon: primary),
+                ),
               Positioned(
                 left: 12,
                 right: 12,

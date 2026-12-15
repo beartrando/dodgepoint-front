@@ -4,21 +4,25 @@ import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Подсказка над правым джойстиком (DODGEPOINT-38): игрок касается лутбокса с
-/// оружием — что это за оружие и как его взять.
+/// Подсказка над правым джойстиком — только в тренировке (TASK-55): игрок подошёл
+/// к лутбоксу с оружием — что это за оружие. Оружие берётся касанием, сразу; в бою
+/// подсказки нет.
 class WeaponPickPrompt extends StatelessWidget {
+  /// Насколько ближе касания (между краями, ед. арены) подсказка уже видна.
+  static const double approach = 80;
+
   final BattlePickup pickup;
 
   const WeaponPickPrompt({super.key, required this.pickup});
 
-  /// Ближайший лутбокс с оружием, которого касается [me]; null — такого нет.
-  static BattlePickup? touched(BattleParticipant me, List<BattlePickup> pickups) {
+  /// Ближайший лутбокс с оружием в пределах [approach] от края [me]; null — такого нет.
+  static BattlePickup? nearby(BattleParticipant me, List<BattlePickup> pickups) {
     BattlePickup? nearest;
     var best = double.infinity;
     for (final p in pickups) {
       if (!p.isWeapon) continue;
       final d = (p.position - me.position).length;
-      if (d <= p.radius + me.radius && d < best) {
+      if (d <= p.radius + me.radius + approach && d < best) {
         nearest = p;
         best = d;
       }
@@ -30,7 +34,6 @@ class WeaponPickPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final color = WeaponVisuals.role(pickup.role);
-    final role = pickup.role == WeaponRole.primary ? s.gameWeaponPrimary : s.gameWeaponSecondary;
 
     return IgnorePointer(
       child: Container(
@@ -50,10 +53,11 @@ class WeaponPickPrompt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${WeaponVisuals.name(s, pickup.weapon)} · $role',
+                  WeaponVisuals.name(s, pickup.weapon),
                   style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 14),
                 ),
-                Text(s.gamePickWeapon, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                Text(WeaponVisuals.info(s, pickup.weapon), style: const TextStyle(color: Colors.white, fontSize: 12)),
+                Text(s.gameWeaponStepOn, style: const TextStyle(color: Colors.white70, fontSize: 11)),
               ],
             ),
           ],

@@ -9,22 +9,15 @@ enum BattleStatus { unknown, created, matched, ready, started, finished, cancell
 /// Состояние участника.
 enum ParticipantState { unknown, active, eliminated, left }
 
-/// Слот способности — направление правого стика, которое его заряжает (DODGEPOINT-37).
-enum AbilitySlot { up, down }
-
-/// Способность: срабатывает сама, когда шкала слота заполнилась.
-/// weapon — выстрел оружием слота (DODGEPOINT-38).
-enum AbilityKind { unknown, weapon }
-
 /// Паттерн стрельбы оружия (DODGEPOINT-38).
-enum WeaponPattern { unknown, single, spread, triple, ring, laser, rocketSalvo, doubleShot, cross, spiral, wave }
+enum WeaponPattern { unknown, single, spread, triple, laser, rocketSalvo, doubleShot, cross, spiral, wave }
 
-/// Роль оружия: основное — автоогонь, второстепенное — слоты правого стика.
-enum WeaponRole { unknown, primary, secondary }
+/// Роль оружия: основное — автоогонь. Второстепенного нет (TASK-61).
+enum WeaponRole { unknown, primary }
 
 /// Бонус из лутбокса.
 /// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
-enum BonusKind { unknown, heart, speed, charge, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink }
+enum BonusKind { unknown, heart, speed, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink }
 
 /// Редкость лутбокса и бонуса.
 enum Rarity { unknown, common, rare, epic }
@@ -35,16 +28,6 @@ class BattleWeapon {
   final Rarity rarity;
 
   const BattleWeapon(this.pattern, [this.rarity = Rarity.common]);
-}
-
-/// Способность в слоте со шкалой заряда 0..1 и оружием слота.
-class BattleAbility {
-  final AbilitySlot slot;
-  final AbilityKind kind;
-  final double charge;
-  final BattleWeapon? weapon;
-
-  const BattleAbility({required this.slot, required this.kind, required this.charge, this.weapon});
 }
 
 /// Действующий бонус участника.
@@ -77,12 +60,13 @@ class BattleParticipant {
   final String? targetId;
   final Vec2 aim;
 
+  /// Направление стрельбы правым стиком (TASK-57), координаты арены; ноль — автоприцел.
+  final Vec2 fireDirection;
+
   /// Номер последнего принятого сервером управляющего пакета этого участника
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
 
-  /// Способности по слотам (DODGEPOINT-37).
-  final List<BattleAbility> abilities;
 
   /// Действующие бонусы.
   final List<BattleEffect> effects;
@@ -101,20 +85,13 @@ class BattleParticipant {
     required this.invulnerableUntil,
     required this.targetId,
     required this.aim,
+    this.fireDirection = Vec2.zero,
     this.lastIntentSeq = 0,
-    this.abilities = const [],
     this.effects = const [],
     this.primary,
   });
 
   bool get isActive => state == ParticipantState.active;
-
-  BattleAbility? ability(AbilitySlot slot) {
-    for (final a in abilities) {
-      if (a.slot == slot) return a;
-    }
-    return null;
-  }
 
   BattleEffect? effect(BonusKind kind) {
     for (final e in effects) {

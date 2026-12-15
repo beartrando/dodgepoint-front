@@ -65,14 +65,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Back to lobby"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("You are out"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
-    "gamePickWeapon": MessageLookupByLibrary.simpleMessage(
-      "Tap the right stick / Space to pick up",
-    ),
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Rating"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
-    "gameWeaponPrimary": MessageLookupByLibrary.simpleMessage("primary"),
-    "gameWeaponSecondary": MessageLookupByLibrary.simpleMessage("secondary"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "Step on it to switch weapons",
+    ),
     "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Failed to load locale. Please try again later.",
@@ -111,15 +109,41 @@ class MessageLookup extends MessageLookupByLibrary {
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Cross"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "Forward, back and to both sides",
+    ),
     "weaponDouble": MessageLookupByLibrary.simpleMessage("Double"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
+      "Two parallel shots",
+    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
-    "weaponRing": MessageLookupByLibrary.simpleMessage("Ring"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "A beam that hits everyone in line",
+    ),
     "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Rocket Salvo"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "Homing rockets",
+    ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Single"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "One shot straight at the target",
+    ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spiral"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "Shots spiral outward",
+    ),
     "weaponSpread": MessageLookupByLibrary.simpleMessage("Spread"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "A fan of five shots",
+    ),
     "weaponTriple": MessageLookupByLibrary.simpleMessage("Triple"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "Three shots in a narrow fan",
+    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Wave"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "Shots fly in a wave",
+    ),
     "winner": MessageLookupByLibrary.simpleMessage("Winner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("You lost!"),
     "youWon": MessageLookupByLibrary.simpleMessage("You won!"),

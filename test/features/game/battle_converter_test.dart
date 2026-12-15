@@ -110,16 +110,52 @@ void main() {
       expect(state.projectiles.single.velocity, const Vec2(0, -620));
     });
 
-    test('намерение → proto: движение и правый стик (DODGEPOINT-37)', () {
+    test('TASK-61: устаревшие Ring, «Энергия» и второстепенная роль — unknown', () {
+      final state = BattleConverter.fromProto(battle_proto.BattleObject()
+        ..id = 'b1'
+        ..participants.add(battle_proto.BattleParticipant()
+          ..profileId = 'me'
+          ..primary = (battle_proto.BattleWeapon()..pattern = battle_proto.WeaponPattern.PATTERN_RING))
+        ..pickups.addAll([
+          battle_proto.BattlePickup()
+            ..id = 'w'
+            ..weapon = battle_proto.WeaponPattern.PATTERN_LASER
+            ..role = battle_proto.WeaponRole.WEAPON_SECONDARY,
+          battle_proto.BattlePickup()
+            ..id = 'c'
+            ..bonus = battle_proto.BonusKind.BONUS_CHARGE,
+        ]));
+
+      expect(state.participant('me')!.primary!.pattern, WeaponPattern.unknown);
+      expect(state.pickups[0].role, WeaponRole.unknown);
+      expect(state.pickups[1].bonus, BonusKind.unknown);
+    });
+
+    test('намерение → proto: движение и направление стрельбы правым стиком (TASK-57)', () {
       final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), aim: Vec2(-0.5, 0.7)));
 
       expect(proto.move.x, closeTo(0.6, 1e-9));
       expect(proto.move.y, closeTo(-0.8, 1e-9));
-      expect(proto.aim.x, closeTo(-0.5, 1e-9));
-      expect(proto.aim.y, closeTo(0.7, 1e-9));
+      expect(proto.fireDirection.x, closeTo(-0.5, 1e-9));
+      expect(proto.fireDirection.y, closeTo(0.7, 1e-9));
+      expect(proto.hasAim(), isFalse);
     });
 
-    test('снимок: шкалы способностей, действующие бонусы, лутбоксы с редкостью (DODGEPOINT-37)', () {
+    test('снимок: направление стрельбы участника (TASK-57); нет поля — ноль', () {
+      final state = BattleConverter.fromProto(battle_proto.BattleObject()
+        ..id = 'b1'
+        ..participants.addAll([
+          battle_proto.BattleParticipant()
+            ..profileId = 'me'
+            ..fireDirection = (battle_proto.Vec2()..x = -1),
+          battle_proto.BattleParticipant()..profileId = 'other',
+        ]));
+
+      expect(state.participant('me')!.fireDirection, const Vec2(-1, 0));
+      expect(state.participant('other')!.fireDirection, Vec2.zero);
+    });
+
+    test('снимок: действующие бонусы, лутбоксы с редкостью (DODGEPOINT-37); способности игнорируются (TASK-61)', () {
       final until = DateTime.utc(2026, 1, 1, 0, 0, 10);
       final proto = battle_proto.BattleObject()
         ..id = 'b1'
@@ -159,9 +195,6 @@ void main() {
       final state = BattleConverter.fromProto(proto);
       final me = state.participant('me')!;
 
-      expect(me.ability(AbilitySlot.up)!.kind, AbilityKind.weapon);
-      expect(me.ability(AbilitySlot.up)!.charge, closeTo(0.75, 1e-6));
-      expect(me.ability(AbilitySlot.down)!.weapon, isNull);
       expect(me.effect(BonusKind.shield)!.rarity, Rarity.epic);
       expect(me.effect(BonusKind.shield)!.charges, 2);
       expect(me.effect(BonusKind.shield)!.until.isAtSameMomentAs(until), isTrue);
@@ -182,13 +215,7 @@ void main() {
           battle_proto.BattleParticipant()
             ..profileId = 'me'
             ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-            ..primary = weapon(battle_proto.WeaponPattern.PATTERN_RING, battle_proto.Rarity.RARITY_EPIC)
-            ..abilities.add(
-              battle_proto.BattleAbility()
-                ..slot = battle_proto.AbilitySlot.ABILITY_SLOT_UP
-                ..kind = battle_proto.AbilityKind.ABILITY_WEAPON
-                ..weapon = weapon(battle_proto.WeaponPattern.PATTERN_LASER, battle_proto.Rarity.RARITY_RARE),
-            ),
+            ..primary = weapon(battle_proto.WeaponPattern.PATTERN_SPIRAL, battle_proto.Rarity.RARITY_EPIC),
         )
         ..projectiles.add(
           battle_proto.BattleProjectile()
@@ -217,8 +244,7 @@ void main() {
       final state = BattleConverter.fromProto(proto);
       final me = state.participant('me')!;
 
-      expect([me.primary!.pattern, me.primary!.rarity], [WeaponPattern.ring, Rarity.epic]);
-      expect([me.ability(AbilitySlot.up)!.weapon!.pattern, me.ability(AbilitySlot.up)!.weapon!.rarity], [WeaponPattern.laser, Rarity.rare]);
+      expect([me.primary!.pattern, me.primary!.rarity], [WeaponPattern.spiral, Rarity.epic]);
       expect(state.projectiles.single.pattern, WeaponPattern.rocketSalvo);
       expect(state.beams.single.to, const Vec2(0, -400));
       expect(state.beams.single.until.isAtSameMomentAs(until), isTrue);

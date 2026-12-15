@@ -484,11 +484,6 @@ class S {
     return Intl.message('Triple', name: 'weaponTriple', desc: '', args: []);
   }
 
-  /// `Ring`
-  String get weaponRing {
-    return Intl.message('Ring', name: 'weaponRing', desc: '', args: []);
-  }
-
   /// `Laser`
   String get weaponLaser {
     return Intl.message('Laser', name: 'weaponLaser', desc: '', args: []);
@@ -524,31 +519,101 @@ class S {
     return Intl.message('Wave', name: 'weaponWave', desc: '', args: []);
   }
 
-  /// `Tap the right stick / Space to pick up`
-  String get gamePickWeapon {
+  /// `One shot straight at the target`
+  String get weaponSingleInfo {
     return Intl.message(
-      'Tap the right stick / Space to pick up',
-      name: 'gamePickWeapon',
+      'One shot straight at the target',
+      name: 'weaponSingleInfo',
       desc: '',
       args: [],
     );
   }
 
-  /// `primary`
-  String get gameWeaponPrimary {
+  /// `A fan of five shots`
+  String get weaponSpreadInfo {
     return Intl.message(
-      'primary',
-      name: 'gameWeaponPrimary',
+      'A fan of five shots',
+      name: 'weaponSpreadInfo',
       desc: '',
       args: [],
     );
   }
 
-  /// `secondary`
-  String get gameWeaponSecondary {
+  /// `Three shots in a narrow fan`
+  String get weaponTripleInfo {
     return Intl.message(
-      'secondary',
-      name: 'gameWeaponSecondary',
+      'Three shots in a narrow fan',
+      name: 'weaponTripleInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A beam that hits everyone in line`
+  String get weaponLaserInfo {
+    return Intl.message(
+      'A beam that hits everyone in line',
+      name: 'weaponLaserInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Homing rockets`
+  String get weaponRocketSalvoInfo {
+    return Intl.message(
+      'Homing rockets',
+      name: 'weaponRocketSalvoInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Two parallel shots`
+  String get weaponDoubleInfo {
+    return Intl.message(
+      'Two parallel shots',
+      name: 'weaponDoubleInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forward, back and to both sides`
+  String get weaponCrossInfo {
+    return Intl.message(
+      'Forward, back and to both sides',
+      name: 'weaponCrossInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shots spiral outward`
+  String get weaponSpiralInfo {
+    return Intl.message(
+      'Shots spiral outward',
+      name: 'weaponSpiralInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shots fly in a wave`
+  String get weaponWaveInfo {
+    return Intl.message(
+      'Shots fly in a wave',
+      name: 'weaponWaveInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step on it to switch weapons`
+  String get gameWeaponStepOn {
+    return Intl.message(
+      'Step on it to switch weapons',
+      name: 'gameWeaponStepOn',
       desc: '',
       args: [],
     );

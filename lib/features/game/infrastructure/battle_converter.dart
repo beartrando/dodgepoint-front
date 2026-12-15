@@ -34,17 +34,8 @@ class BattleConverter {
             invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
+            fireDirection: _vec(p.fireDirection),
             lastIntentSeq: p.lastIntentSeq,
-            abilities: [
-              for (final a in p.abilities)
-                if (_slot(a.slot) case final slot?)
-                  BattleAbility(
-                    slot: slot,
-                    kind: _ability(a.kind),
-                    charge: a.charge,
-                    weapon: a.hasWeapon() ? _weapon(a.weapon) : null,
-                  ),
-            ],
             effects: [
               for (final e in p.effects)
                 BattleEffect(
@@ -125,7 +116,8 @@ class BattleConverter {
       ..move = (battle_proto.Vec2()
         ..x = intent.move.x
         ..y = intent.move.y)
-      ..aim = (battle_proto.Vec2()
+      // Направление стрельбы правым стиком (TASK-57); aim (поворот к цели) не шлём.
+      ..fireDirection = (battle_proto.Vec2()
         ..x = intent.aim.x
         ..y = intent.aim.y)
       ..pick = intent.pick;
@@ -137,7 +129,6 @@ class BattleConverter {
     battle_proto.WeaponPattern.PATTERN_SINGLE => WeaponPattern.single,
     battle_proto.WeaponPattern.PATTERN_SPREAD => WeaponPattern.spread,
     battle_proto.WeaponPattern.PATTERN_TRIPLE => WeaponPattern.triple,
-    battle_proto.WeaponPattern.PATTERN_RING => WeaponPattern.ring,
     battle_proto.WeaponPattern.PATTERN_LASER => WeaponPattern.laser,
     battle_proto.WeaponPattern.PATTERN_ROCKET_SALVO => WeaponPattern.rocketSalvo,
     battle_proto.WeaponPattern.PATTERN_DOUBLE => WeaponPattern.doubleShot,
@@ -149,25 +140,12 @@ class BattleConverter {
 
   static WeaponRole _role(battle_proto.WeaponRole role) => switch (role) {
     battle_proto.WeaponRole.WEAPON_PRIMARY => WeaponRole.primary,
-    battle_proto.WeaponRole.WEAPON_SECONDARY => WeaponRole.secondary,
     _ => WeaponRole.unknown,
-  };
-
-  static AbilitySlot? _slot(battle_proto.AbilitySlot slot) => switch (slot) {
-    battle_proto.AbilitySlot.ABILITY_SLOT_UP => AbilitySlot.up,
-    battle_proto.AbilitySlot.ABILITY_SLOT_DOWN => AbilitySlot.down,
-    _ => null,
-  };
-
-  static AbilityKind _ability(battle_proto.AbilityKind kind) => switch (kind) {
-    battle_proto.AbilityKind.ABILITY_WEAPON => AbilityKind.weapon,
-    _ => AbilityKind.unknown,
   };
 
   static BonusKind _bonus(battle_proto.BonusKind kind) => switch (kind) {
     battle_proto.BonusKind.BONUS_HEART => BonusKind.heart,
     battle_proto.BonusKind.BONUS_SPEED => BonusKind.speed,
-    battle_proto.BonusKind.BONUS_CHARGE => BonusKind.charge,
     battle_proto.BonusKind.BONUS_FIRE_RATE => BonusKind.fireRate,
     battle_proto.BonusKind.BONUS_SHIELD => BonusKind.shield,
     battle_proto.BonusKind.BONUS_MULTISHOT => BonusKind.multishot,

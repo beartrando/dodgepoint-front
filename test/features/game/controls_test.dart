@@ -37,20 +37,28 @@ void main() {
       final intent = controls.takeIntent();
 
       expect([intent.move.x, intent.move.y], [0, 1]);
-      expect([intent.aim.x, intent.aim.y], [0, 1]);
+      expect([intent.aim.x, intent.aim.y], [0, -1]);
     });
 
-    test('правый стик (DODGEPOINT-37): вбок — поворот, вверх — положительный заряд, вниз — отрицательный', () {
+    test('TASK-57: правый стик — направление стрельбы относительно экрана, в мир — по углу камеры', () {
+      // Камера повёрнута на +90°: «вверх» на экране = +X мира (как у движения).
       final controls = GameControls()..cameraAngle = () => math.pi / 2;
 
-      controls.rightStick = const Vec2(0.5, -0.5);
+      controls.rightStick = const Vec2(0, -1);
       final up = controls.takeIntent().aim;
-      expect(up.x, closeTo(0.5, 1e-9));
-      expect(up.y, closeTo(0.5, 1e-9));
+      expect(up.x, closeTo(1, 1e-9));
+      expect(up.y, closeTo(0, 1e-9));
 
-      // Правый стик относительно экрана: поворот камеры на него не влияет.
-      controls.rightStick = const Vec2(0, 1);
-      expect(controls.takeIntent().aim.y, -1);
+      controls.rightStick = const Vec2(-0.6, 0);
+      final left = controls.takeIntent().aim;
+      expect(left.x, closeTo(0, 1e-9));
+      expect(left.y, closeTo(-0.6, 1e-9));
+    });
+
+    test('TASK-57: стик в мёртвой зоне (например, при тапе «взять») — направления нет, автоприцел', () {
+      final controls = GameControls()..rightStick = const Vec2(0.1, -0.1);
+
+      expect(controls.takeIntent().aim, Vec2.zero);
     });
 
     test('стик важнее клавиатуры; без стика — стрелки', () {
@@ -64,7 +72,7 @@ void main() {
       expect(controls.takeIntent().aim.x, 1);
     });
 
-    test('DODGEPOINT-38: стрелки плавно: упор за 0.6 с, отпустил — в центр за 0.2 с, заряд ↑ растёт так же', () {
+    test('DODGEPOINT-38: стрелки плавно: упор за 0.6 с, отпустил — в центр за 0.2 с, ↑ — вверх экрана', () {
       var now = 0;
       final controls = GameControls(nowMs: () => now)..keyboardAim = const Vec2(-1, -1);
       final x = <double>[];
@@ -81,7 +89,7 @@ void main() {
       expect(x[0], closeTo(-1 / 6, 1e-9));
       expect(x[2], closeTo(-0.5, 1e-9));
       expect(x.last, closeTo(-Vec2(1, 1).clampLength(1).x, 1e-9));
-      expect(y[2], closeTo(0.5, 1e-9)); // ↑ — заряд вверх (+)
+      expect(y[2], closeTo(-0.5, 1e-9)); // ↑ — вверх экрана (−y), без поворота камеры совпадает с миром
 
       controls.keyboardAim = Vec2.zero;
       now = 900;

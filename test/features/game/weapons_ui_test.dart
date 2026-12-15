@@ -27,7 +27,7 @@ void main() {
         aim: Vec2.zero,
       );
 
-  BattlePickup weapon(String id, Vec2 at, {WeaponRole role = WeaponRole.secondary}) =>
+  BattlePickup weapon(String id, Vec2 at, {WeaponRole role = WeaponRole.primary}) =>
       BattlePickup(id: id, position: at, radius: 14, weapon: WeaponPattern.laser, role: role, rarity: Rarity.epic);
 
   group('VirtualJoystick: тап', () {
@@ -68,19 +68,21 @@ void main() {
   });
 
   group('WeaponPickPrompt', () {
-    test('касается — ближайший лутбокс с оружием; бонусы и далёкие не в счёт', () {
+    test('TASK-55: ближайший лутбокс с оружием в пределах подхода; бонусы и далёкие не в счёт', () {
+      final edge = 14 + 18 + WeaponPickPrompt.approach;
       final pickups = [
-        weapon('far', const Vec2(31, 0)),
-        weapon('near', const Vec2(10, 0)),
+        weapon('far', Vec2(edge - 5, 0)),
+        weapon('near', const Vec2(40, 0)),
         const BattlePickup(id: 'bonus', position: Vec2.zero, radius: 14, bonus: BonusKind.heart),
-        weapon('away', const Vec2(100, 0)),
+        weapon('away', Vec2(edge + 500, 0)),
       ];
 
-      expect(WeaponPickPrompt.touched(me(Vec2.zero), pickups)!.id, 'near');
-      expect(WeaponPickPrompt.touched(me(const Vec2(500, 0)), pickups), isNull);
+      expect(WeaponPickPrompt.nearby(me(Vec2.zero), pickups)!.id, 'near');
+      expect(WeaponPickPrompt.nearby(me(Vec2(edge + 40, 0)), [pickups.first])!.id, 'far');
+      expect(WeaponPickPrompt.nearby(me(Vec2(-edge, 0)), [pickups.first]), isNull);
     });
 
-    testWidgets('показывает название, роль и как взять', (tester) async {
+    testWidgets('TASK-55: показывает название, описание и что взять — наступить', (tester) async {
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('ru'),
         localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
@@ -89,8 +91,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('Лазер · основное'), findsOneWidget);
-      expect(find.textContaining('взять'), findsOneWidget);
+      expect(find.text('Лазер'), findsOneWidget);
+      expect(find.text('Луч насквозь — бьёт всех на линии'), findsOneWidget);
+      expect(find.textContaining('Наступи'), findsOneWidget);
     });
   });
 
@@ -101,7 +104,7 @@ void main() {
 
     for (final pattern in WeaponPattern.values) {
       WeaponVisuals.paintGlyph(canvas, const Offset(20, 20), 24, pattern, Colors.white);
-      for (final role in [WeaponRole.primary, WeaponRole.secondary]) {
+      for (final role in WeaponRole.values) {
         art.paint(canvas, const Offset(50, 50), 14,
             BattlePickup(id: '$pattern$role', position: Vec2.zero, radius: 14, weapon: pattern, role: role), 1.5, angle: 0.7);
       }

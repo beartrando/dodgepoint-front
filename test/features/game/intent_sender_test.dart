@@ -161,7 +161,7 @@ void main() {
     controls.rightStick = const Vec2(0, -1);
     sender.flush();
 
-    expect(sent.single.aim.y, 1);
+    expect(sent.single.aim.y, -1);
 
     controls.rightStick = Vec2.zero;
     sender.flush();

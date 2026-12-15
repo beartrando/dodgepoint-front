@@ -1,29 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_state.dart';
-import 'package:front/features/game/ui/widgets/charge_gauges.dart';
+import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
-/// Шкалы заряда и панель действующих бонусов (DODGEPOINT-37).
+/// Значок основного оружия (TASK-61: шкал заряда нет) и панель действующих бонусов (DODGEPOINT-37).
 void main() {
   Widget host(Widget child) => MaterialApp(home: Scaffold(body: SizedBox(height: 300, child: child)));
 
-  testWidgets('шкалы: по одной на слот, у каждой — оружие слота, между ними — основное (DODGEPOINT-38)', (tester) async {
-    await tester.pumpWidget(host(const ChargeGauges(
-      primary: BattleWeapon(WeaponPattern.ring),
-      abilities: [
-        BattleAbility(slot: AbilitySlot.up, kind: AbilityKind.weapon, charge: 0.5, weapon: BattleWeapon(WeaponPattern.laser, Rarity.epic)),
-        BattleAbility(slot: AbilitySlot.down, kind: AbilityKind.weapon, charge: 1, weapon: BattleWeapon(WeaponPattern.spread)),
-      ],
-    )));
+  testWidgets('у стика — только значок основного оружия, шкал заряда нет (TASK-61)', (tester) async {
+    await tester.pumpWidget(host(const PrimaryWeaponBadge(weapon: BattleWeapon(WeaponPattern.spiral))));
 
-    expect(find.byKey(const ValueKey('gaugeUp')), findsOneWidget);
-    expect(find.byKey(const ValueKey('gaugeDown')), findsOneWidget);
-    WeaponPattern glyph(String key) => tester.widget<WeaponGlyph>(find.byKey(ValueKey(key))).pattern;
-    expect(glyph('weaponUp'), WeaponPattern.laser);
-    expect(glyph('weaponDown'), WeaponPattern.spread);
-    expect(glyph('weaponPrimary'), WeaponPattern.ring);
+    expect(tester.widget<WeaponGlyph>(find.byKey(const ValueKey('weaponPrimary'))).pattern, WeaponPattern.spiral);
+    expect(find.byKey(const ValueKey('gaugeUp')), findsNothing);
+    expect(find.byKey(const ValueKey('gaugeDown')), findsNothing);
   });
 
   testWidgets('бонусы: оставшиеся секунды, у щита — заряды; закончившиеся не показываются', (tester) async {

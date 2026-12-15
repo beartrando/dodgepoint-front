@@ -67,14 +67,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("До лобі"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
-    "gamePickWeapon": MessageLookupByLibrary.simpleMessage(
-      "Тап по правому стіку / пробіл — взяти",
-    ),
     "gamePlayers": m1,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
-    "gameWeaponPrimary": MessageLookupByLibrary.simpleMessage("основна"),
-    "gameWeaponSecondary": MessageLookupByLibrary.simpleMessage("другорядна"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "Наступи — зброя зміниться",
+    ),
     "loading": MessageLookupByLibrary.simpleMessage("Завантаження..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
@@ -113,15 +111,41 @@ class MessageLookup extends MessageLookupByLibrary {
     "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Хрест"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "Вперед, назад і в обидва боки",
+    ),
     "weaponDouble": MessageLookupByLibrary.simpleMessage("Подвійний"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
+      "Два паралельні снаряди",
+    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Лазер"),
-    "weaponRing": MessageLookupByLibrary.simpleMessage("Кільце"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "Промінь наскрізь — б’є всіх на лінії",
+    ),
     "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Ракетний залп"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "Самонавідні ракети",
+    ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Одиночний"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "Один снаряд прямо в ціль",
+    ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Спіраль"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "Снаряди розходяться спіраллю",
+    ),
     "weaponSpread": MessageLookupByLibrary.simpleMessage("Віяло"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "Віяло з п’яти снарядів",
+    ),
     "weaponTriple": MessageLookupByLibrary.simpleMessage("Потрійний"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "Три снаряди вузьким віялом",
+    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Хвиля"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "Снаряди летять хвилею",
+    ),
     "winner": MessageLookupByLibrary.simpleMessage("Переможець:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Ви програли!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Ви перемогли!"),

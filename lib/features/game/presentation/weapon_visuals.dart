@@ -17,7 +17,6 @@ abstract final class WeaponVisuals {
     WeaponPattern.single => s.weaponSingle,
     WeaponPattern.spread => s.weaponSpread,
     WeaponPattern.triple => s.weaponTriple,
-    WeaponPattern.ring => s.weaponRing,
     WeaponPattern.laser => s.weaponLaser,
     WeaponPattern.rocketSalvo => s.weaponRocketSalvo,
     WeaponPattern.doubleShot => s.weaponDouble,
@@ -25,6 +24,20 @@ abstract final class WeaponVisuals {
     WeaponPattern.spiral => s.weaponSpiral,
     WeaponPattern.wave => s.weaponWave,
     WeaponPattern.unknown => '?',
+  };
+
+  /// Короткое описание оружия (TASK-55, подсказка в тренировке).
+  static String info(S s, WeaponPattern pattern) => switch (pattern) {
+    WeaponPattern.single => s.weaponSingleInfo,
+    WeaponPattern.spread => s.weaponSpreadInfo,
+    WeaponPattern.triple => s.weaponTripleInfo,
+    WeaponPattern.laser => s.weaponLaserInfo,
+    WeaponPattern.rocketSalvo => s.weaponRocketSalvoInfo,
+    WeaponPattern.doubleShot => s.weaponDoubleInfo,
+    WeaponPattern.cross => s.weaponCrossInfo,
+    WeaponPattern.spiral => s.weaponSpiralInfo,
+    WeaponPattern.wave => s.weaponWaveInfo,
+    WeaponPattern.unknown => '',
   };
 
   /// Значок паттерна в круге диаметром [size] с центром [center].
@@ -61,12 +74,6 @@ abstract final class WeaponVisuals {
       case WeaponPattern.doubleShot:
         for (final dx in [-r * 0.35, r * 0.35]) {
           ray(base + Offset(dx, 0), 0, r * 1.4);
-        }
-      case WeaponPattern.ring:
-        canvas.drawCircle(center, tip * 1.3, dot);
-        for (var i = 0; i < 8; i++) {
-          final a = i * math.pi / 4;
-          canvas.drawCircle(center + Offset(math.cos(a), math.sin(a)) * r * 0.75, tip, dot);
         }
       case WeaponPattern.cross:
         for (var i = 0; i < 4; i++) {

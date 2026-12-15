@@ -35,7 +35,8 @@ class EntitiesComponent extends Component {
   static const double avatarRingWidth = 0.2;
 
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
-  final double maxAimAngle;
+  /// Длина линии направления стрельбы от края аватара, ед. арены.
+  final double fireLineLength;
 
   double _time = 0;
 
@@ -44,7 +45,7 @@ class EntitiesComponent extends Component {
     required this.profiles,
     required this.cameraAngle,
     required this.zoom,
-    this.maxAimAngle = math.pi / 4,
+    this.fireLineLength = 120,
   }) : super(priority: 1);
 
   final _avatarPainter = AvatarPainter();
@@ -135,18 +136,6 @@ class EntitiesComponent extends Component {
       );
     }
 
-    if (me.aim.x.abs() > 0.05) {
-      // Выстрел повёрнут относительно направления на цель (так считает сервер);
-      // при цели вверху экрана + — вправо.
-      final from = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
-      final toTarget = center - from;
-      final angle = me.aim.x * maxAimAngle;
-      final cos = math.cos(angle);
-      final sin = math.sin(angle);
-      final aim = from + Offset(toTarget.dx * cos - toTarget.dy * sin, toTarget.dx * sin + toTarget.dy * cos);
-      canvas.drawLine(from, aim, _aimLine);
-      canvas.drawCircle(aim, 5, _aimDot);
-    }
   }
 
   /// Снаряд: ракета — вытянутый треугольник по ходу полёта с выхлопом; волна и
@@ -221,6 +210,14 @@ class EntitiesComponent extends Component {
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
+
+    // Направление стрельбы правым стиком (TASK-57).
+    if (me.fireDirection.lengthSquared > 1e-6) {
+      final fire = me.fireDirection.normalized();
+      final aim = p + Offset(fire.x, fire.y) * (me.radius + fireLineLength);
+      canvas.drawLine(p + Offset(fire.x, fire.y) * me.radius, aim, _aimLine);
+      canvas.drawCircle(aim, 5, _aimDot);
+    }
   }
 
   /// Кружок участника: цветной круг, аватарка поверх него и ник под ним
