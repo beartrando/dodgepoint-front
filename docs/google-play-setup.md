@@ -114,8 +114,8 @@ GOOGLE_PLAY_SERVICE_ACCOUNT
 
 Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Dodgepoint.
 1. Открой управление пользователями
-   Google Play Console → Users and permissions
    https://play.google.com/console/?utm_source=chatgpt.com
+   Google Play Console → Manage accounts - Users and permissions
 
 3. Настрой доступ
    В разделе App permissions выбери приложение Dodgepoint.
@@ -133,4 +133,4 @@ GOOGLE_PLAY_SERVICE_ACCOUNT
 Открой ссылку из ошибки:
 
 Enable Google Play Android Developer API
-https://console.developers.google.com/apis/api/androidpublisher.googleapis.com/overview?project=707300025769&utm_source=chatgpt.com
+https://console.developers.google.com/apis/api/androidpublisher.googleapis.com/overview?project=spin-sword-arena-517823&utm_source=chatgpt.com
