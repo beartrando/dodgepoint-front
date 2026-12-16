@@ -6,7 +6,9 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
+import 'package:front/features/game/presentation/damage_marks.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
+import 'package:front/features/game/presentation/flame/damage_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
@@ -52,6 +54,8 @@ class EntitiesComponent extends Component {
   }) : super(priority: 1);
 
   final _avatarPainter = AvatarPainter();
+  final _damageMarks = DamageMarks();
+  final _damagePainter = DamagePainter();
   final _nicknamePainter = NicknamePainter();
 
   static const _myNickname = GamePalette.playerHeading;
@@ -86,6 +90,7 @@ class EntitiesComponent extends Component {
     final state = view.value;
     if (state == null) return;
     final now = DateTime.now();
+    _damageMarks.observe(state, now);
 
     for (final pickup in state.pickups) {
       final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
@@ -122,6 +127,17 @@ class EntitiesComponent extends Component {
     }
 
     _renderMe(canvas, now);
+    _renderDamage(canvas, state, now);
+  }
+
+  /// Попадания (TASK-66): вспышка и «−N» на месте участника, поверх всего.
+  void _renderDamage(Canvas canvas, BattleState state, DateTime now) {
+    for (final mark in _damageMarks.active(now)) {
+      final p = state.participant(mark.profileId);
+      if (p == null) continue;
+      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
+      _damagePainter.paint(canvas, center, p.radius, mark.amount, mark.progress(now), cameraAngle(), zoom());
+    }
   }
 
   void _renderTarget(Canvas canvas, DateTime now) {
