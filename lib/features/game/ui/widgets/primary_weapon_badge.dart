@@ -3,7 +3,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Значок основного оружия участника (DODGEPOINT-38) у правого стика и сила
-/// оружия (TASK-56): у стрелка — урон снаряда, у мечника — мечей (1 + сила).
+/// оружия (TASK-56): у стрелка — выстрелов за цикл (TASK-65), у мечника — мечей (1 + сила).
 /// Шкал заряда и слотов второстепенного оружия нет (TASK-61).
 class PrimaryWeaponBadge extends StatelessWidget {
   final BattleWeapon weapon;

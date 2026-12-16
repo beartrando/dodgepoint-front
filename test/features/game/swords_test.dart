@@ -70,7 +70,7 @@ void main() {
   group('вид', () {
     Widget host(Widget child) => MaterialApp(home: Scaffold(body: Center(child: child)));
 
-    testWidgets('значок у стика: мечи и число мечей; у стрелка — урон снаряда', (tester) async {
+    testWidgets('значок у стика: мечи и число мечей; у стрелка — выстрелов за цикл (TASK-65)', (tester) async {
       await tester.pumpWidget(host(const PrimaryWeaponBadge(
         weapon: BattleWeapon(WeaponPattern.single, Rarity.common, WeaponType.swords),
         power: 3,
