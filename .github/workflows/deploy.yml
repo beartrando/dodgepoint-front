@@ -276,22 +276,22 @@ jobs:
             sleep "$delay"
           done
 
-      - name: Upload to Google Play (internal)
+      - name: Upload to Google Play (closed testing, alpha)
         if: github.ref_name != 'prod'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: google-play.json
           packageName: org.beartrando.dodgepoint
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
-          tracks: internal
+          tracks: alpha
           whatsNewDirectory: ./whatsnew
 
-      - name: Verify release accepted (internal)
+      - name: Verify release accepted (closed testing, alpha)
         if: github.ref_name != 'prod'
         working-directory: play-publish-src/tools/play-publish
         env:
           GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-        run: node dist/index.js release-wait --track internal --timeout 600 --interval 20
+        run: node dist/index.js release-wait --track alpha --timeout 600 --interval 20
 
       - name: Upload to Google Play (production)
         if: github.ref_name == 'prod'
