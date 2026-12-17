@@ -1,9 +1,13 @@
-name: Build & Publish Mobile App
+name: Build & Publish Mobile Apps
+
+# На пуш в dev / uat / prod: общая версия (тег vX.Y.Z), затем build.yml —
+# по разу на каждое приложение, независимо (падение одного не останавливает другое).
+# dev → Google Play internal, uat → alpha (закрытое тестирование), prod → production.
 
 on:
   push:
     branches:
-#      - dev
+      - dev
       - uat
       - prod
 
@@ -94,218 +98,25 @@ jobs:
 
           git push origin "v$VERSION"
 
-  build-and-publish:
-    runs-on: ubuntu-latest
-    environment: ${{ github.ref_name }}
+      - name: Build summary
+        env:
+          VERSION: ${{ steps.bump_version.outputs.version }}
+        run: |
+          {
+            echo "### Версия $VERSION (тег \`v$VERSION\`)"
+            echo ""
+            echo "- Ветка: \`$GITHUB_REF_NAME\`, коммит \`${GITHUB_SHA::7}\`, build number \`$GITHUB_RUN_NUMBER\`"
+            echo "- Приложения: Dodgepoint, Spin Sword Arena"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
     needs: determine-version
-
-    env:
-      VERSION: ${{ needs.determine-version.outputs.version }}
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      # JDK раннера (25) несовместим с Gradle 8.14 из wrapper'а — фиксируем 17
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      # Кэш ~/.gradle между запусками: без него каждая сборка заново качает
-      # все зависимости и упирается в лимит Maven Central (429 Too Many Requests).
-      - name: Setup Gradle cache
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-read-only: false
-
-      # Зеркало Maven Central от Google — первым репозиторием во всех сборках,
-      # включая included build flutter_tools/gradle из Flutter SDK, чьи
-      # репозитории settings.gradle.kts не задаёт. Central и Plugin Portal
-      # остаются запасными. В сборке Flutter SDK стоит FAIL_ON_PROJECT_REPOS —
-      # там зеркало добавляется только в dependencyResolutionManagement.
-      - name: Gradle Maven Central mirror
-        run: |
-          mkdir -p ~/.gradle/init.d
-          cat > ~/.gradle/init.d/maven-central-mirror.gradle <<'EOF'
-          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
-          def projectReposAllowed = [:]  // по сборке: в composite у каждой свой settings
-          beforeSettings { settings ->
-              settings.pluginManagement.repositories {
-                  maven { url = mirror }
-                  gradlePluginPortal()
-              }
-              settings.dependencyResolutionManagement.repositories {
-                  maven { url = mirror }
-              }
-          }
-          settingsEvaluated { settings ->
-              def mode = settings.dependencyResolutionManagement.repositoriesMode.get()
-              projectReposAllowed[settings.gradle] = mode != RepositoriesMode.FAIL_ON_PROJECT_REPOS
-          }
-          allprojects {
-              buildscript.repositories { maven { url = mirror } }
-              if (projectReposAllowed.get(gradle, true)) {
-                  repositories { maven { url = mirror } }
-              }
-          }
-          EOF
-
-      - name: Generate environment files
-        run: dart run env/generate.dart
-
-      - name: Create .env
-        run: |
-          cp ".env.${{ github.ref_name }}" .env
-          cat .env
-
-      #      - name: Verify .env
-      #        run: |
-      #          echo "Created .env:"
-      #          cat .env
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Decode keystore
-        run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
-
-      #      - name: Debug keystore
-      #        run: |
-      #          ls -la android
-      #          ls -la android/app
-      #          cat android/app/upload-keystore.jks
-      #
-      #      - name: Check keystore
-      #        run: |
-      #          ls -lh android/app/upload-keystore.jks
-      #          file android/app/upload-keystore.jks
-
-      - name: Create key.properties
-        run: |
-          cat > android/key.properties <<EOF
-          storePassword=${{ secrets.ANDROID_STORE_PASSWORD }}
-          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
-          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
-          storeFile=upload-keystore.jks
-          EOF
-
-      - name: Checkout proto repository
-        uses: actions/checkout@v4
-        with:
-          repository: beartrando/dodgepoint-proto
-          ref: ${{ github.ref_name }}
-          path: infra/proto
-          token: ${{ secrets.GH_PAT }}
-
-      - name: Generate protobuf files
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y protobuf-compiler
-          dart pub global activate protoc_plugin 25.0.0
-          mkdir -p lib/contracts/proto/
-          protoc \
-            --dart_out=grpc:lib/contracts/proto \
-            --proto_path=infra/proto \
-            $(find infra/proto -name "*.proto")
-
-      - name: Create Google Play credentials
-        run: |
-          cat > google-play.json <<'EOF'
-          ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-          EOF
-
-      # r0adkll/upload-google-play читает только файлы whatsnew-<LOCALE>
-      # непосредственно в whatsNewDirectory — готовим их из release-notes/<locale>/default.txt
-      - name: Prepare release notes
-        run: |
-          mkdir -p whatsnew
-          for dir in release-notes/*/; do
-            locale=$(basename "$dir")
-            cp "$dir/default.txt" "whatsnew/whatsnew-$locale"
-          done
-          ls -la whatsnew
-
-      - name: Checkout play-publish (verify-CLI Google Play)
-        uses: actions/checkout@v4
-        with:
-          repository: beartrando/dodgepoint-infra
-          ref: ${{ github.ref_name }}
-          path: play-publish-src
-          sparse-checkout: tools/play-publish
-          token: ${{ secrets.GH_PAT }}
-
-      - name: Build play-publish
-        working-directory: play-publish-src/tools/play-publish
-        run: |
-          npm install
-          npm run build
-
-      - name: Build appbundle
-        env:
-          GRADLE_OPTS: -Dorg.gradle.workers.max=2
-        run: |
-          for attempt in 1 2 3 4; do
-            if flutter build appbundle \
-              --release \
-              --build-name=$VERSION \
-              --dart-define=APP_VERSION=$VERSION \
-              --dart-define=GIT_SHA=$GITHUB_SHA \
-              --build-number=$GITHUB_RUN_NUMBER; then
-              exit 0
-            fi
-
-            if [ "$attempt" -eq 4 ]; then
-              echo "App bundle build failed after $attempt attempts" >&2
-              exit 1
-            fi
-
-            delay=$((30 * attempt))
-            echo "Build failed; retrying in ${delay}s (attempt $((attempt + 1))/4)"
-            sleep "$delay"
-          done
-
-      - name: Upload to Google Play (closed testing, alpha)
-        if: github.ref_name != 'prod'
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: google-play.json
-          packageName: org.beartrando.dodgepoint
-          releaseFiles: build/app/outputs/bundle/release/app-release.aab
-          tracks: alpha
-          whatsNewDirectory: ./whatsnew
-
-      - name: Verify release accepted (closed testing, alpha)
-        if: github.ref_name != 'prod'
-        working-directory: play-publish-src/tools/play-publish
-        env:
-          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-        run: node dist/index.js release-wait --track alpha --timeout 600 --interval 20
-
-      - name: Upload to Google Play (production)
-        if: github.ref_name == 'prod'
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: google-play.json
-          packageName: org.beartrando.dodgepoint
-          releaseFiles: build/app/outputs/bundle/release/app-release.aab
-          tracks: production
-          whatsNewDirectory: ./whatsnew
-
-      - name: Verify release accepted (production)
-        if: github.ref_name == 'prod'
-        working-directory: play-publish-src/tools/play-publish
-        env:
-          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
-        run: node dist/index.js release-wait --track production --timeout 600 --interval 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [dodgepoint, spinswordarena]
+    uses: ./.github/workflows/build.yml
+    with:
+      app: ${{ matrix.app }}
+      version: ${{ needs.determine-version.outputs.version }}
+    secrets: inherit

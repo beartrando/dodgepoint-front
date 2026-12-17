@@ -106,11 +106,23 @@ https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.co
 - Не переименовывай и не редактируй его.
 - Не добавляй в Git.
 - Не отправляй его в открытые чаты.
-  Он понадобится для GitHub Secret:
+  Он понадобится для GitHub Secret <APP>_GOOGLE_PLAY_SERVICE_ACCOUNT
+  (DODGEPOINT_… / SPINSWORDARENA_…).
 
-GOOGLE_PLAY_SERVICE_ACCOUNT
+Положить файл в secret/keys/googlePlay/<app>-google-play-key.json
+(<app> — dodgepoint или spinswordarena).
 
-положить  содержимое сюда secret/keys/googlePlay/spinswordarena-google-play-key.json
+Секреты сборки — в GitHub environments dev, uat, prod репозитория фронта (значения
+продублированы). Ставит их secret/set_secrets_for_front_services.pl из файлов:
+- keys/github/gh_pat.txt — GH_PAT (общий);
+- keys/googlePlay/<app>-google-play-key.json — <APP>_GOOGLE_PLAY_SERVICE_ACCOUNT;
+- keys/googlePlay/<app>-game-key.jks — <APP>_ANDROID_KEYSTORE_BASE64;
+- keys/googlePlay/<app>-keystore.properties (storePassword, keyPassword, keyAlias) —
+  <APP>_ANDROID_STORE_PASSWORD, <APP>_ANDROID_KEY_PASSWORD, <APP>_ANDROID_KEY_ALIAS.
+
+Сборка: .github/workflows/deploy.yml на пуш в dev / uat / prod ставит общую версию
+(тег vX.Y.Z) и дважды вызывает build.yml — для dodgepoint и spinswordarena, независимо.
+dev → internal, uat → alpha (закрытое тестирование), prod → production.
 
 Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Dodgepoint.
 1. Открой управление пользователями
