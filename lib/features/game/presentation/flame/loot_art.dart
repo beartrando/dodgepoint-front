@@ -38,6 +38,8 @@ class LootArt {
 
     if (pickup.isWeapon) {
       _sigil(canvas, p, r, pickup, rarity, time + phase);
+    } else if (pickup.bonus == BonusKind.magnet) {
+      _magnet(canvas, p, r, time + phase);
     } else {
       _crystal(canvas, p, r, pickup.bonus, time + phase);
     }
@@ -106,9 +108,27 @@ class LootArt {
       ..strokeWidth = 1;
     canvas.drawLine(top, Offset.zero, edge);
     canvas.drawLine(Offset.zero, bottom, edge);
-    canvas.drawPath(gem, edge..color = const Color(0xAA000000)..strokeWidth = 1.5);
+    canvas.drawPath(
+      gem,
+      edge
+        ..color = const Color(0xAA000000)
+        ..strokeWidth = 1.5,
+    );
 
     _bonusSign(canvas, Offset(0, -r * 0.05), r * 0.95, bonus);
+    canvas.restore();
+  }
+
+  /// Лутбокс-магнит (TASK-87): сам лутбокс — крупная красная подкова, а не кристалл.
+  void _magnet(Canvas canvas, Offset c, double r, double time) {
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(math.sin(time * 1.3) * 0.08);
+    BonusVisuals.paintMagnet(
+      canvas,
+      Rect.fromCenter(center: Offset.zero, width: r * 2.6, height: r * 2.6),
+      BonusVisuals.bonus(BonusKind.magnet),
+    );
     canvas.restore();
   }
 
@@ -191,7 +211,11 @@ class LootArt {
   void _bonusSign(Canvas canvas, Offset c, double size, BonusKind bonus) {
     final icon = BonusVisuals.icon(bonus);
     if (icon == null) {
-      BonusVisuals.paintMagnet(canvas, Rect.fromCenter(center: c, width: size, height: size), BonusVisuals.bonus(BonusKind.magnet));
+      BonusVisuals.paintMagnet(
+        canvas,
+        Rect.fromCenter(center: c, width: size, height: size),
+        BonusVisuals.bonus(BonusKind.magnet),
+      );
       return;
     }
     final painter = _icon(icon, size);

@@ -22,6 +22,7 @@ FLOOR = (16, 30, 45)        # GamePalette.floor
 GRID = (26, 46, 68)         # GamePalette.grid
 WALL = (79, 195, 247)       # GamePalette.wall
 PLAYER = (76, 175, 80)      # GamePalette.player
+ENEMY = (229, 57, 53)       # GamePalette.enemy
 HEADING = (200, 230, 201)   # GamePalette.playerHeading
 BLADE = (224, 242, 241)     # клинок целого меча
 GUARD = (255, 201, 77)      # гарда
@@ -30,12 +31,14 @@ ORBIT = GUARD
 PLAYER_R = 18
 SWORD_ORBIT = 45
 SWORD_R = 18
-SWORDS = 4
-TILT = -math.pi / 4 + 0.3
+SWORDS = 6
+# Три «вентилятора»: игрок и два соперника по вершинам треугольника, ед от центра.
+FANS = [(-math.pi / 2, PLAYER, 0.0), (math.pi / 6, ENEMY, 0.25), (5 * math.pi / 6, ENEMY, 0.5)]
+FAN_SPREAD = 80
 
 
 def emblem(size: int, background: str) -> Image.Image:
-    """Игрок с мечами на полу арены, как на экране боя.
+    """Три участника с мечами («вентиляторы») на полу арены, как на экране боя.
 
     background: "circle" — арена со стеной; "square" — пол во весь квадрат;
     "none" — прозрачный (передний план адаптивной иконки, фон — цвет пола).
@@ -44,8 +47,8 @@ def emblem(size: int, background: str) -> Image.Image:
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     c = s / 2
-    # Масштаб: от центра до острия меча (45 + 18·1.3) — 40 % стороны.
-    k = s * 0.40 / (SWORD_ORBIT + SWORD_R * 1.3)
+    # Масштаб: от центра иконки до острия дальнего меча — 36 % стороны.
+    k = s * 0.36 / (FAN_SPREAD + SWORD_ORBIT + SWORD_R * 1.3)
 
     if background != "none":
         step = 100 * k * 0.55
@@ -67,30 +70,34 @@ def emblem(size: int, background: str) -> Image.Image:
             img = floor
             d = ImageDraw.Draw(img)
 
-    # Игрок.
-    r = PLAYER_R * k
-    d.ellipse([c - r, c - r, c + r, c + r], fill=PLAYER)
-    # Направление движения.
-    hx, hy = math.cos(-math.pi / 2 - 0.5), math.sin(-math.pi / 2 - 0.5)
-    hw = max(1, int(2.5 * k))
-    d.line([(c, c), (c + hx * r * 0.9, c + hy * r * 0.9)], fill=HEADING, width=hw)
+    for angle, color, tilt in FANS:
+        fan(d, c + math.cos(angle) * FAN_SPREAD * k, c + math.sin(angle) * FAN_SPREAD * k, k, color, tilt,
+            heading=color == PLAYER)
 
-    # Мечи: клинок по радиусу, гарда поперёк (как _renderSwords).
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def fan(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, color, tilt: float, heading: bool) -> None:
+    """Участник с мечами вокруг: клинок по радиусу, гарда поперёк (как _renderSwords)."""
+    r = PLAYER_R * k
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
+    if heading:
+        hx, hy = math.cos(-math.pi / 2 - 0.5), math.sin(-math.pi / 2 - 0.5)
+        d.line([(cx, cy), (cx + hx * r * 0.9, cy + hy * r * 0.9)], fill=HEADING, width=max(1, int(2.5 * k)))
+
     sr = SWORD_R * k
     blade_w = max(2.5 * k, sr * 0.45)
     guard_w = max(2 * k, sr * 0.3)
     for i in range(SWORDS):
-        a = TILT + i * 2 * math.pi / SWORDS
+        a = tilt + i * 2 * math.pi / SWORDS
         dx, dy = math.cos(a), math.sin(a)
         nx, ny = -dy, dx
-        at = (c + dx * SWORD_ORBIT * k, c + dy * SWORD_ORBIT * k)
+        at = (cx + dx * SWORD_ORBIT * k, cy + dy * SWORD_ORBIT * k)
         hilt = (at[0] - dx * sr * 1.1, at[1] - dy * sr * 1.1)
         tip = (at[0] + dx * sr * 1.3, at[1] + dy * sr * 1.3)
         round_line(d, hilt, tip, blade_w, BLADE)
         round_line(d, (hilt[0] - nx * sr * 0.6, hilt[1] - ny * sr * 0.6),
                    (hilt[0] + nx * sr * 0.6, hilt[1] + ny * sr * 0.6), guard_w, GUARD)
-
-    return img.resize((size, size), Image.LANCZOS)
 
 
 def round_line(d: ImageDraw.ImageDraw, a, b, width: float, color) -> None:
