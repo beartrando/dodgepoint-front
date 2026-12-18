@@ -84,7 +84,7 @@ class AuthService {
     return await getOrCreateAccessToken();
   }
 
-  /// Удаление аккаунта (TASK-74.15): сервер удаляет пользователя и профиль, клиент
+  /// Удаление аккаунта (TASK-74.15): сервер удаляет пользователя (auth; профиль остаётся), клиент
   /// забывает токены и ID устройства — следующий вход создаёт новый аккаунт.
   Future<void> deleteAccount() async {
     final accessToken = await ensureAccessToken();

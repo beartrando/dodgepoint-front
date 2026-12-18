@@ -49,7 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Delete"),
     "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
-      "Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.",
+      "Your sign-in on this device and your email will be deleted. The game profile (nickname, rating, battle history) stays but will no longer be linked to you. This cannot be undone.",
     ),
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
       "Delete account?",

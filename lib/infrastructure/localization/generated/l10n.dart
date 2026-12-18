@@ -1039,10 +1039,10 @@ class S {
     );
   }
 
-  /// `Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.`
+  /// `Your sign-in on this device and your email will be deleted. The game profile (nickname, rating, battle history) stays but will no longer be linked to you. This cannot be undone.`
   String get accountDeleteMessage {
     return Intl.message(
-      'Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.',
+      'Your sign-in on this device and your email will be deleted. The game profile (nickname, rating, battle history) stays but will no longer be linked to you. This cannot be undone.',
       name: 'accountDeleteMessage',
       desc: '',
       args: [],

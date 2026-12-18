@@ -48,7 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Скасувати"),
     "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Видалити"),
     "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
-      "Буде видалено нік, аватар, email, рівень, рейтинг і досягнення. Історія боїв залишиться без зв’язку з вами. Скасувати неможливо.",
+      "Буде видалено вхід у гру з цього пристрою та email. Ігровий профіль (нік, рейтинг, історія боїв) залишиться, але більше не буде пов’язаний з вами. Скасувати неможливо.",
     ),
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
       "Видалити акаунт?",

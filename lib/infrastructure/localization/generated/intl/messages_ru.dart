@@ -48,7 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Отмена"),
     "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Удалить"),
     "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
-      "Будут удалены ник, аватар, email, уровень, рейтинг и достижения. История боёв останется без связи с вами. Отменить нельзя.",
+      "Будут удалены вход в игру с этого устройства и email. Игровой профиль (ник, рейтинг, история боёв) останется, но больше не будет связан с вами. Отменить нельзя.",
     ),
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
       "Удалить аккаунт?",

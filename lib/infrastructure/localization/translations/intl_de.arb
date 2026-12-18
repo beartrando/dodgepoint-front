@@ -131,7 +131,7 @@
   "profileIdCopied": "ID kopiert",
   "accountDelete": "Konto löschen",
   "accountDeleteTitle": "Konto löschen?",
-  "accountDeleteMessage": "Spitzname, Avatar, E-Mail, Level, Wertung und Erfolge werden gelöscht. Der Kampfverlauf bleibt ohne Bezug zu dir. Das kann nicht rückgängig gemacht werden.",
+  "accountDeleteMessage": "Die Anmeldung auf diesem Gerät und deine E-Mail werden gelöscht. Das Spielprofil (Spitzname, Wertung, Kampfverlauf) bleibt, ist aber nicht mehr mit dir verknüpft. Das kann nicht rückgängig gemacht werden.",
   "accountDeleteConfirm": "Löschen",
   "accountDeleteCancel": "Abbrechen",
   "accountDeleted": "Konto gelöscht"

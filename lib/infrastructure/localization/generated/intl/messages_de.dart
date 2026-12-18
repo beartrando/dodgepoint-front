@@ -49,7 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Abbrechen"),
     "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Löschen"),
     "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
-      "Spitzname, Avatar, E-Mail, Level, Wertung und Erfolge werden gelöscht. Der Kampfverlauf bleibt ohne Bezug zu dir. Das kann nicht rückgängig gemacht werden.",
+      "Die Anmeldung auf diesem Gerät und deine E-Mail werden gelöscht. Das Spielprofil (Spitzname, Wertung, Kampfverlauf) bleibt, ist aber nicht mehr mit dir verknüpft. Das kann nicht rückgängig gemacht werden.",
     ),
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
       "Konto löschen?",
