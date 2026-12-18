@@ -26,12 +26,13 @@ ENEMY = (229, 57, 53)       # GamePalette.enemy
 HEADING = (200, 230, 201)   # GamePalette.playerHeading
 BLADE = (224, 242, 241)     # клинок целого меча
 GUARD = (255, 201, 77)      # гарда
+HANDLE = (176, 120, 82)      # рукоять (только на иконке)
 ORBIT = GUARD
 # Размеры как в бою (engine config): игрок 18, орбита мечей 45, меч 18.
 PLAYER_R = 18
 SWORD_ORBIT = 45
 # На иконке мечи чуть дальше от игрока, чем в бою, — между гардой и кругом зазор.
-ICON_SWORD_ORBIT = 54
+ICON_SWORD_ORBIT = 62
 SWORD_R = 18
 SWORDS = 6
 # Три «вентилятора»: игрок и два соперника по вершинам треугольника, ед от центра.
@@ -80,7 +81,7 @@ def emblem(size: int, background: str) -> Image.Image:
 
 
 def fan(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, color, tilt: float, heading: bool) -> None:
-    """Участник с мечами вокруг: клинок по радиусу, гарда поперёк (как _renderSwords)."""
+    """Участник с мечами вокруг: клинок по радиусу, гарда поперёк (как _renderSwords), рукоять с навершием."""
     r = PLAYER_R * k
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=color)
     if heading:
@@ -97,6 +98,11 @@ def fan(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, color, tilt: flo
         at = (cx + dx * ICON_SWORD_ORBIT * k, cy + dy * ICON_SWORD_ORBIT * k)
         hilt = (at[0] - dx * sr * 1.1, at[1] - dy * sr * 1.1)
         tip = (at[0] + dx * sr * 1.3, at[1] + dy * sr * 1.3)
+        # Рукоять от гарды к игроку и навершие.
+        grip = (hilt[0] - dx * sr * 0.7, hilt[1] - dy * sr * 0.7)
+        round_line(d, hilt, grip, blade_w * 0.85, HANDLE)
+        pr = blade_w * 0.6
+        d.ellipse([grip[0] - pr, grip[1] - pr, grip[0] + pr, grip[1] + pr], fill=GUARD)
         round_line(d, hilt, tip, blade_w, BLADE)
         round_line(d, (hilt[0] - nx * sr * 0.6, hilt[1] - ny * sr * 0.6),
                    (hilt[0] + nx * sr * 0.6, hilt[1] + ny * sr * 0.6), guard_w, GUARD)
