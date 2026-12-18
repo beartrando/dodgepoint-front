@@ -30,11 +30,13 @@ ORBIT = GUARD
 # Размеры как в бою (engine config): игрок 18, орбита мечей 45, меч 18.
 PLAYER_R = 18
 SWORD_ORBIT = 45
+# На иконке мечи чуть дальше от игрока, чем в бою, — между гардой и кругом зазор.
+ICON_SWORD_ORBIT = 54
 SWORD_R = 18
 SWORDS = 6
 # Три «вентилятора»: игрок и два соперника по вершинам треугольника, ед от центра.
 FANS = [(-math.pi / 2, PLAYER, 0.0), (math.pi / 6, ENEMY, 0.25), (5 * math.pi / 6, ENEMY, 0.5)]
-FAN_SPREAD = 80
+FAN_SPREAD = 100
 
 
 def emblem(size: int, background: str) -> Image.Image:
@@ -47,8 +49,8 @@ def emblem(size: int, background: str) -> Image.Image:
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     c = s / 2
-    # Масштаб: от центра иконки до острия дальнего меча — 36 % стороны.
-    k = s * 0.36 / (FAN_SPREAD + SWORD_ORBIT + SWORD_R * 1.3)
+    # Масштаб объектов как в бою: участник с мечами (45 + 18·1.3) — 0,17 стороны.
+    k = s * 0.36 / (80 + SWORD_ORBIT + SWORD_R * 1.3)
 
     if background != "none":
         step = 100 * k * 0.55
@@ -92,7 +94,7 @@ def fan(d: ImageDraw.ImageDraw, cx: float, cy: float, k: float, color, tilt: flo
         a = tilt + i * 2 * math.pi / SWORDS
         dx, dy = math.cos(a), math.sin(a)
         nx, ny = -dy, dx
-        at = (cx + dx * SWORD_ORBIT * k, cy + dy * SWORD_ORBIT * k)
+        at = (cx + dx * ICON_SWORD_ORBIT * k, cy + dy * ICON_SWORD_ORBIT * k)
         hilt = (at[0] - dx * sr * 1.1, at[1] - dy * sr * 1.1)
         tip = (at[0] + dx * sr * 1.3, at[1] + dy * sr * 1.3)
         round_line(d, hilt, tip, blade_w, BLADE)
