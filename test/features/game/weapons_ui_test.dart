@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
+import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
@@ -68,16 +69,17 @@ void main() {
   });
 
   group('WeaponPickPrompt', () {
-    test('TASK-55: ближайший лутбокс с оружием в пределах подхода; бонусы и далёкие не в счёт', () {
+    test('TASK-79: ближайший предмет в пределах подхода — оружие или бонус; далёкие не в счёт', () {
       final edge = 14 + 18 + WeaponPickPrompt.approach;
       final pickups = [
         weapon('far', Vec2(edge - 5, 0)),
         weapon('near', const Vec2(40, 0)),
-        const BattlePickup(id: 'bonus', position: Vec2.zero, radius: 14, bonus: BonusKind.heart),
+        const BattlePickup(id: 'bonus', position: Vec2(20, 0), radius: 14, bonus: BonusKind.heart),
         weapon('away', Vec2(edge + 500, 0)),
       ];
 
-      expect(WeaponPickPrompt.nearby(me(Vec2.zero), pickups)!.id, 'near');
+      expect(WeaponPickPrompt.nearby(me(Vec2.zero), pickups)!.id, 'bonus');
+      expect(WeaponPickPrompt.nearby(me(Vec2.zero), pickups.where((p) => p.id != 'bonus').toList())!.id, 'near');
       expect(WeaponPickPrompt.nearby(me(Vec2(edge + 40, 0)), [pickups.first])!.id, 'far');
       expect(WeaponPickPrompt.nearby(me(Vec2(-edge, 0)), [pickups.first]), isNull);
     });
@@ -94,6 +96,31 @@ void main() {
       expect(find.text('Лазер'), findsOneWidget);
       expect(find.text('Луч насквозь — бьёт всех на линии'), findsOneWidget);
       expect(find.textContaining('Наступи'), findsOneWidget);
+    });
+
+    testWidgets('TASK-79: бонус — название, что даёт стрелку и мечнику, наступить', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('ru'),
+        localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+        supportedLocales: S.delegate.supportedLocales,
+        home: const Scaffold(
+            body: WeaponPickPrompt(pickup: BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.multishot))),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Мультивыстрел'), findsOneWidget);
+      expect(find.text('Стрелку — больше снарядов, мечнику — +1 меч'), findsOneWidget);
+      expect(find.text('Наступи — подберёшь'), findsOneWidget);
+    });
+
+    test('TASK-79: у каждого бонуса есть название и описание на всех языках', () async {
+      for (final locale in S.delegate.supportedLocales) {
+        final s = await S.load(locale);
+        for (final kind in BonusKind.values) {
+          expect(BonusVisuals.name(s, kind), isNotEmpty);
+          expect(BonusVisuals.info(s, kind), isNotEmpty);
+        }
+      }
     });
   });
 

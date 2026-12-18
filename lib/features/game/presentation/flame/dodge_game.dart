@@ -20,8 +20,8 @@ class DodgeGame extends FlameGame {
   /// Ник и аватарка участников, которые рисуются на их кружках.
   final ParticipantProfiles profiles;
 
-  /// Сколько мировых единиц помещается по короткой стороне экрана.
-  static const double visibleWorldSize = 800;
+  /// Сколько мировых единиц помещается по короткой стороне экрана; TASK-76 — крупнее в 1.5 раза (было 800).
+  static const double visibleWorldSize = 800 / 1.5;
 
   late final PositionComponent _cameraAnchor;
 

@@ -54,6 +54,11 @@ class DeviceService {
     return deviceId;
   }
 
+  /// Забыть ID устройства (удаление аккаунта, TASK-74.15): следующий вход — новый ID.
+  Future<void> forget() async {
+    await _storage.delete(deviceIdKey);
+  }
+
   @visibleForTesting
   static void resetForTest() => _pending = null;
 }

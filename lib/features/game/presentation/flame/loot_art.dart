@@ -187,11 +187,11 @@ class LootArt {
     }
   }
 
-  /// Знак бонуса белым: значок Material, магнит — нарисованный.
+  /// Знак бонуса белым: значок Material; магнит — нарисованная цветная подкова (TASK-82).
   void _bonusSign(Canvas canvas, Offset c, double size, BonusKind bonus) {
     final icon = BonusVisuals.icon(bonus);
     if (icon == null) {
-      BonusVisuals.paintMagnet(canvas, Rect.fromCenter(center: c, width: size * 0.9, height: size * 0.9), const Color(0xFFFFFFFF));
+      BonusVisuals.paintMagnet(canvas, Rect.fromCenter(center: c, width: size, height: size), BonusVisuals.bonus(BonusKind.magnet));
       return;
     }
     final painter = _icon(icon, size);

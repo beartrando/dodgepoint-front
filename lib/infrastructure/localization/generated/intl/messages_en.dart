@@ -45,6 +45,16 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("Delete account"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Delete"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "Delete account?",
+    ),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("Account deleted"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
@@ -57,6 +67,44 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage("Battle: Dodgepoint"),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "The server is not responding. Please try again",
+    ),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Wider arena"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "The arena wall moves out",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("Narrower arena"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "The arena wall moves in",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("Blast"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "Shooter: exploding shots, swordsman: +1 sword",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Fire rate"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "Shooter: faster shots, swordsman: +1 sword",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("Heart"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 life"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnet"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "Pulls bonuses to you for a while",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multishot"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "Shooter: more projectiles, swordsman: +1 sword",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("Shield"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorbs hits"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("Speed"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
+      "Run faster for a while",
+    ),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Unknown bonus"),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Boost"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "Shooter: +1 shot, swordsman: +1 sword",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
@@ -81,6 +129,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "exitLeft": MessageLookupByLibrary.simpleMessage("Left"),
     "exitNotStarted": MessageLookupByLibrary.simpleMessage("Did not join"),
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Back to lobby"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage(
+      "Step on it to pick up",
+    ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("You are out"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
     "gamePlayers": m1,
@@ -117,6 +168,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileExperience": m4,
     "profileId": m5,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID copied"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("Copy ID"),
     "profileLevel": m6,
     "profileNickname": m7,
     "profileRating": m8,

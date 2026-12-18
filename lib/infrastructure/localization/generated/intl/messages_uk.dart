@@ -44,6 +44,16 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("Видалити акаунт"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Скасувати"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Видалити"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "Буде видалено нік, аватар, email, рівень, рейтинг і досягнення. Історія боїв залишиться без зв’язку з вами. Скасувати неможливо.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "Видалити акаунт?",
+    ),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("Акаунт видалено"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
@@ -56,6 +66,46 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage("Матч: Dodgepoint"),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Сервер не відповідає. Спробуйте ще раз",
+    ),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Арена ширша"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Стіна арени відсувається",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("Арена вужча"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "Стіна арени насувається",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("Вибух"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "Стрільцю — снаряди вибухають, мечнику — +1 меч",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Скорострільність"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "Стрільцю — частіші постріли, мечнику — +1 меч",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("Серце"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 життя"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("Магніт"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "Притягує бонуси до тебе на час",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультипостріл"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "Стрільцю — більше снарядів, мечнику — +1 меч",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Поглинає влучання",
+    ),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("Швидкість"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
+      "Швидше бігаєш на час",
+    ),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("Бонус"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Невідомий бонус"),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Посилення"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "Стрільцю — +1 постріл, мечнику — +1 меч",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
@@ -82,6 +132,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "exitLeft": MessageLookupByLibrary.simpleMessage("Вийшов"),
     "exitNotStarted": MessageLookupByLibrary.simpleMessage("Не підключився"),
     "gameBackToLobby": MessageLookupByLibrary.simpleMessage("До лобі"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage(
+      "Наступи — підбереш",
+    ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
     "gamePlayers": m1,
@@ -118,6 +171,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
     "profileExperience": m4,
     "profileId": m5,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопійовано"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопіювати ID"),
     "profileLevel": m6,
     "profileNickname": m7,
     "profileRating": m8,

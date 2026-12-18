@@ -409,7 +409,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   /// оружие берётся касанием лутбокса (TASK-55; в тренировке над стиком — описание).
   /// У правого края — шкалы заряда с оружием, вверху — действующие бонусы.
   Widget _buildControls(BattleParticipant me) {
-    // Описание оружия — только в тренировке (TASK-55).
+    // Описание предмета рядом — только в тренировке (TASK-55, TASK-79: любой предмет).
     final weapon = widget.training ? WeaponPickPrompt.nearby(me, _view.value?.pickups ?? const []) : null;
 
     return SafeArea(

@@ -1,5 +1,6 @@
 import 'package:front/features/history/ui/widgets/player_stats_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/contracts/proto/common/error.pb.dart' as error_proto;
 import 'package:front/domain/profile/entities/profile.dart';
@@ -9,6 +10,7 @@ import 'package:front/domain/profile/value_objects/profile_nickname.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/features/profile/ui/widgets/profile_avatar_view.dart';
+import 'package:front/infrastructure/auth/auth_service_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -102,6 +104,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   String _email = '';
   bool _emailLoaded = false;
   bool _saving = false;
+  bool _deleting = false;
   String? _serverError;
 
   @override
@@ -221,20 +224,92 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
     }
   }
 
+  /// ID игрока в буфер обмена (TASK-83).
+  Future<void> _copyId() async {
+    await Clipboard.setData(ClipboardData(text: widget.profile.id.value));
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(S.of(context).profileIdCopied)));
+  }
+
+  /// Удаление аккаунта с подтверждением (TASK-74.15).
+  Future<void> _deleteAccount() async {
+    final s = S.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(s.accountDeleteTitle),
+        content: Text(s.accountDeleteMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(s.accountDeleteCancel),
+          ),
+          TextButton(
+            key: const ValueKey('accountDeleteConfirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            child: Text(s.accountDeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() {
+      _deleting = true;
+      _serverError = null;
+    });
+    try {
+      await ref.read(authServiceProvider).deleteAccount();
+      ref.invalidate(myProfileProvider);
+      ref.invalidate(profileProvider(widget.profile.id));
+
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      Navigator.of(context).popUntil(ModalRoute.withName('/'));
+      messenger.showSnackBar(SnackBar(content: Text(s.accountDeleted)));
+    } on error_proto.ErrorObject catch (error) {
+      if (mounted) setState(() => _serverError = error.details);
+    } catch (error) {
+      if (mounted) setState(() => _serverError = error.toString());
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final profile = widget.profile;
+    final busy = _saving || _deleting;
 
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            s.profileId(profile.id.value),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(
+                  s.profileId(profile.id.value),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('profileIdCopy'),
+                icon: const Icon(Icons.copy, size: 16),
+                tooltip: s.profileIdCopy,
+                visualDensity: VisualDensity.compact,
+                onPressed: _copyId,
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           Center(
@@ -292,7 +367,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           const PlayerStatsCard(),
           const SizedBox(height: 24),
           ElevatedButton(
-            onPressed: _saving ? null : _save,
+            onPressed: busy ? null : _save,
             child: _saving
                 ? const SizedBox(
                     width: 20,
@@ -300,6 +375,21 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : Text(s.save),
+          ),
+          const SizedBox(height: 32),
+          TextButton(
+            key: const ValueKey('accountDelete'),
+            onPressed: busy ? null : _deleteAccount,
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            child: _deleting
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(s.accountDelete),
           ),
         ],
       ),

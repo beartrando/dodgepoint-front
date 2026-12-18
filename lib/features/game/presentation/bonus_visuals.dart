@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Категория лутбокса (TASK-16). Оружие — печать ([WeaponVisuals]), остальные — кристаллы.
 enum LootCategory { weapon, weaponModifier, characterModifier, arena }
@@ -9,7 +10,10 @@ enum LootCategory { weapon, weaponModifier, characterModifier, arena }
 abstract final class BonusVisuals {
   /// Категория бонуса (TASK-16): модификаторы оружия, персонажа, арены.
   static LootCategory category(BonusKind kind) => switch (kind) {
-    BonusKind.fireRate || BonusKind.multishot || BonusKind.blast || BonusKind.weaponBoost => LootCategory.weaponModifier,
+    BonusKind.fireRate ||
+    BonusKind.multishot ||
+    BonusKind.blast ||
+    BonusKind.weaponBoost => LootCategory.weaponModifier,
     BonusKind.arenaGrow || BonusKind.arenaShrink => LootCategory.arena,
     _ => LootCategory.characterModifier,
   };
@@ -43,6 +47,36 @@ abstract final class BonusVisuals {
     BonusKind.unknown => Colors.white,
   };
 
+  /// Название бонуса (TASK-79).
+  static String name(S s, BonusKind kind) => switch (kind) {
+    BonusKind.heart => s.bonusHeart,
+    BonusKind.speed => s.bonusSpeed,
+    BonusKind.fireRate => s.bonusFireRate,
+    BonusKind.shield => s.bonusShield,
+    BonusKind.multishot => s.bonusMultishot,
+    BonusKind.blast => s.bonusBlast,
+    BonusKind.magnet => s.bonusMagnet,
+    BonusKind.arenaGrow => s.bonusArenaGrow,
+    BonusKind.arenaShrink => s.bonusArenaShrink,
+    BonusKind.weaponBoost => s.bonusWeaponBoost,
+    BonusKind.unknown => s.bonusUnknown,
+  };
+
+  /// Что даёт бонус стрелку и мечнику (TASK-79).
+  static String info(S s, BonusKind kind) => switch (kind) {
+    BonusKind.heart => s.bonusHeartInfo,
+    BonusKind.speed => s.bonusSpeedInfo,
+    BonusKind.fireRate => s.bonusFireRateInfo,
+    BonusKind.shield => s.bonusShieldInfo,
+    BonusKind.multishot => s.bonusMultishotInfo,
+    BonusKind.blast => s.bonusBlastInfo,
+    BonusKind.magnet => s.bonusMagnetInfo,
+    BonusKind.arenaGrow => s.bonusArenaGrowInfo,
+    BonusKind.arenaShrink => s.bonusArenaShrinkInfo,
+    BonusKind.weaponBoost => s.bonusWeaponBoostInfo,
+    BonusKind.unknown => s.bonusUnknownInfo,
+  };
+
   /// Значок бонуса; магнит рисуется отдельно ([BonusIcon]).
   static IconData? icon(BonusKind kind) => switch (kind) {
     BonusKind.heart => Icons.favorite,
@@ -58,24 +92,55 @@ abstract final class BonusVisuals {
     BonusKind.unknown => Icons.help_outline,
   };
 
-  /// Подкова магнита в квадрате [box]: дуга внизу, ножки вверх, светлые полюса.
+  /// Магнитная подкова в квадрате [box] (TASK-82): тело цвета [color], серебристые
+  /// полюса, тёмный контур, наклон 45° — как привычный значок магнита.
   static void paintMagnet(Canvas canvas, Rect box, Color color) {
     final w = box.width;
-    Offset at(double x, double y) => box.topLeft + Offset(x, y);
-    final stroke = w * 0.24;
-    final body = Paint()
-      ..color = color
+    const outer = 0.33;
+    const inner = 0.13;
+    const cy = 0.56;
+    const top = 0.14;
+    const pole = 0.32;
+
+    Offset at(double x, double y) => Offset(x * w, y * w);
+
+    Path leg(double from, double to, double yTop, double yBottom) => Path()
+      ..moveTo(at(0.5 + from, yTop).dx, at(0, yTop).dy)
+      ..lineTo(at(0.5 + to, yTop).dx, at(0, yTop).dy)
+      ..lineTo(at(0.5 + to, yBottom).dx, at(0, yBottom).dy)
+      ..lineTo(at(0.5 + from, yBottom).dx, at(0, yBottom).dy)
+      ..close();
+
+    final body = Path()
+      ..moveTo(at(0.5 - outer, top).dx, at(0, top).dy)
+      ..lineTo(at(0.5 - outer, cy).dx, at(0, cy).dy)
+      ..arcTo(Rect.fromCircle(center: at(0.5, cy), radius: outer * w), 3.14159265, -3.14159265, false)
+      ..lineTo(at(0.5 + outer, top).dx, at(0, top).dy)
+      ..lineTo(at(0.5 + inner, top).dx, at(0, top).dy)
+      ..lineTo(at(0.5 + inner, cy).dx, at(0, cy).dy)
+      ..arcTo(Rect.fromCircle(center: at(0.5, cy), radius: inner * w), 0, 3.14159265, false)
+      ..lineTo(at(0.5 - inner, top).dx, at(0, top).dy)
+      ..close();
+    final poles = Path()
+      ..addPath(leg(-outer, -inner, top, pole), Offset.zero)
+      ..addPath(leg(inner, outer, top, pole), Offset.zero);
+    final outline = Paint()
+      ..color = const Color(0xFF1B1B1F)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke;
-    final arc = Rect.fromLTWH(box.left + w * 0.2, box.top + w * 0.3, w * 0.6, w * 0.6);
+      ..strokeWidth = w * 0.045
+      ..strokeJoin = StrokeJoin.round;
 
-    canvas.drawArc(arc, 0, 3.14159, false, body);
-    canvas.drawLine(Offset(arc.left, arc.center.dy), at(w * 0.2, w * 0.18), body);
-    canvas.drawLine(Offset(arc.right, arc.center.dy), at(w * 0.8, w * 0.18), body);
-
-    final tip = Paint()..color = const Color(0xFFE0E0E0);
-    canvas.drawRect(Rect.fromCenter(center: at(w * 0.2, w * 0.14), width: stroke, height: w * 0.14), tip);
-    canvas.drawRect(Rect.fromCenter(center: at(w * 0.8, w * 0.14), width: stroke, height: w * 0.14), tip);
+    canvas.save();
+    canvas.translate(box.center.dx, box.center.dy);
+    canvas.rotate(-0.785398);
+    canvas.scale(0.9);
+    canvas.translate(-w / 2, -w / 2);
+    canvas.drawPath(body, Paint()..color = color);
+    canvas.drawPath(poles, Paint()..color = const Color(0xFFE6E9EE));
+    canvas.drawPath(body, outline);
+    canvas.drawLine(at(0.5 - outer, pole), at(0.5 - inner, pole), outline);
+    canvas.drawLine(at(0.5 + inner, pole), at(0.5 + outer, pole), outline);
+    canvas.restore();
   }
 }
 
@@ -95,7 +160,7 @@ class BonusIcon extends StatelessWidget {
   }
 }
 
-/// Подкова магнита: дуга с полюсами.
+/// Магнитная подкова (TASK-82).
 class _MagnetPainter extends CustomPainter {
   final Color color;
 

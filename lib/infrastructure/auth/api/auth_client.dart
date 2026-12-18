@@ -37,4 +37,14 @@ class AuthClient {
 
     return SuccessResponseConverter.fromString(response.body);
   }
+
+  /// Удалить аккаунт владельца токена (TASK-74.15); ошибка сервера — исключение.
+  Future<bool> deleteAccount(AccessToken accessToken) async {
+    final response = await httpClient.post(
+      '/account/delete',
+      headers: {'Authorization': 'Bearer ${accessToken.value}'},
+    );
+
+    return SuccessResponseConverter.fromString(response.body);
+  }
 }

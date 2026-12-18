@@ -818,6 +818,266 @@ class S {
   String get retry {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
   }
+
+  /// `Heart`
+  String get bonusHeart {
+    return Intl.message('Heart', name: 'bonusHeart', desc: '', args: []);
+  }
+
+  /// `+1 life`
+  String get bonusHeartInfo {
+    return Intl.message('+1 life', name: 'bonusHeartInfo', desc: '', args: []);
+  }
+
+  /// `Speed`
+  String get bonusSpeed {
+    return Intl.message('Speed', name: 'bonusSpeed', desc: '', args: []);
+  }
+
+  /// `Run faster for a while`
+  String get bonusSpeedInfo {
+    return Intl.message(
+      'Run faster for a while',
+      name: 'bonusSpeedInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fire rate`
+  String get bonusFireRate {
+    return Intl.message('Fire rate', name: 'bonusFireRate', desc: '', args: []);
+  }
+
+  /// `Shooter: faster shots, swordsman: +1 sword`
+  String get bonusFireRateInfo {
+    return Intl.message(
+      'Shooter: faster shots, swordsman: +1 sword',
+      name: 'bonusFireRateInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shield`
+  String get bonusShield {
+    return Intl.message('Shield', name: 'bonusShield', desc: '', args: []);
+  }
+
+  /// `Absorbs hits`
+  String get bonusShieldInfo {
+    return Intl.message(
+      'Absorbs hits',
+      name: 'bonusShieldInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Multishot`
+  String get bonusMultishot {
+    return Intl.message(
+      'Multishot',
+      name: 'bonusMultishot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shooter: more projectiles, swordsman: +1 sword`
+  String get bonusMultishotInfo {
+    return Intl.message(
+      'Shooter: more projectiles, swordsman: +1 sword',
+      name: 'bonusMultishotInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Blast`
+  String get bonusBlast {
+    return Intl.message('Blast', name: 'bonusBlast', desc: '', args: []);
+  }
+
+  /// `Shooter: exploding shots, swordsman: +1 sword`
+  String get bonusBlastInfo {
+    return Intl.message(
+      'Shooter: exploding shots, swordsman: +1 sword',
+      name: 'bonusBlastInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Magnet`
+  String get bonusMagnet {
+    return Intl.message('Magnet', name: 'bonusMagnet', desc: '', args: []);
+  }
+
+  /// `Pulls bonuses to you for a while`
+  String get bonusMagnetInfo {
+    return Intl.message(
+      'Pulls bonuses to you for a while',
+      name: 'bonusMagnetInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wider arena`
+  String get bonusArenaGrow {
+    return Intl.message(
+      'Wider arena',
+      name: 'bonusArenaGrow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The arena wall moves out`
+  String get bonusArenaGrowInfo {
+    return Intl.message(
+      'The arena wall moves out',
+      name: 'bonusArenaGrowInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Narrower arena`
+  String get bonusArenaShrink {
+    return Intl.message(
+      'Narrower arena',
+      name: 'bonusArenaShrink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The arena wall moves in`
+  String get bonusArenaShrinkInfo {
+    return Intl.message(
+      'The arena wall moves in',
+      name: 'bonusArenaShrinkInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Boost`
+  String get bonusWeaponBoost {
+    return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
+  }
+
+  /// `Shooter: +1 shot, swordsman: +1 sword`
+  String get bonusWeaponBoostInfo {
+    return Intl.message(
+      'Shooter: +1 shot, swordsman: +1 sword',
+      name: 'bonusWeaponBoostInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bonus`
+  String get bonusUnknown {
+    return Intl.message('Bonus', name: 'bonusUnknown', desc: '', args: []);
+  }
+
+  /// `Unknown bonus`
+  String get bonusUnknownInfo {
+    return Intl.message(
+      'Unknown bonus',
+      name: 'bonusUnknownInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step on it to pick up`
+  String get gameBonusStepOn {
+    return Intl.message(
+      'Step on it to pick up',
+      name: 'gameBonusStepOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy ID`
+  String get profileIdCopy {
+    return Intl.message('Copy ID', name: 'profileIdCopy', desc: '', args: []);
+  }
+
+  /// `ID copied`
+  String get profileIdCopied {
+    return Intl.message(
+      'ID copied',
+      name: 'profileIdCopied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account`
+  String get accountDelete {
+    return Intl.message(
+      'Delete account',
+      name: 'accountDelete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account?`
+  String get accountDeleteTitle {
+    return Intl.message(
+      'Delete account?',
+      name: 'accountDeleteTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.`
+  String get accountDeleteMessage {
+    return Intl.message(
+      'Your nickname, avatar, email, level, rating and achievements will be deleted. Battle history stays without any link to you. This cannot be undone.',
+      name: 'accountDeleteMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete`
+  String get accountDeleteConfirm {
+    return Intl.message(
+      'Delete',
+      name: 'accountDeleteConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get accountDeleteCancel {
+    return Intl.message(
+      'Cancel',
+      name: 'accountDeleteCancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account deleted`
+  String get accountDeleted {
+    return Intl.message(
+      'Account deleted',
+      name: 'accountDeleted',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
