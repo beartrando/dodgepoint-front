@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Иконка и лого Spin Sword Arena (TASK-60).
+"""Иконка и лого Spin Sword Arena (TASK-60): как на экране боя.
 
 Запуск из services/front: python3 brand/spinswordarena/generate.py
 Пишет:
   brand/spinswordarena/android/res/...  — mipmap и адаптивная иконка (оверлей ресурсов Android)
   brand/spinswordarena/web/...          — иконки и favicon веба (оверлей web/)
-  brand/spinswordarena/icon.png         — иконка 1024 (стор, сайт)
+  brand/spinswordarena/icon.png         — иконка 1024 (сайт)
+  brand/spinswordarena/play-icon-512.png — значок для Google Play (512×512)
   brand/spinswordarena/logo.png         — лого: иконка + надпись (сайт, стор)
 """
 import math
@@ -16,108 +17,88 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SS = 4  # суперсэмплинг
 
-BG = (14, 20, 36)
-BG_EDGE = (6, 9, 18)
-ORBIT = (255, 201, 77)
-BLADE = (226, 232, 240)
-BLADE_SHADE = (148, 163, 184)
-GUARD = (255, 193, 7)
-HANDLE = (92, 64, 51)
-CORE = (64, 196, 255)
-CORE_RIM = (225, 245, 255)
-TRAIL = (255, 201, 77)
+# Цвета игрового экрана (game_palette.dart, entities_component.dart).
+FLOOR = (16, 30, 45)        # GamePalette.floor
+GRID = (26, 46, 68)         # GamePalette.grid
+WALL = (79, 195, 247)       # GamePalette.wall
+PLAYER = (76, 175, 80)      # GamePalette.player
+HEADING = (200, 230, 201)   # GamePalette.playerHeading
+BLADE = (224, 242, 241)     # клинок целого меча
+GUARD = (255, 201, 77)      # гарда
+ORBIT = GUARD
+# Размеры как в бою (engine config): игрок 18, орбита мечей 45, меч 18.
+PLAYER_R = 18
+SWORD_ORBIT = 45
+SWORD_R = 18
 SWORDS = 4
-TILT = -math.pi / 4
-
-
-def radial_background(size: int, circle: bool) -> Image.Image:
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    px = img.load()
-    c = (size - 1) / 2
-    for y in range(size):
-        for x in range(size):
-            d = math.hypot(x - c, y - c) / c
-            if circle and d > 1:
-                continue
-            t = min(1.0, d)
-            px[x, y] = tuple(int(BG[i] * (1 - t) + BG_EDGE[i] * t) for i in range(3)) + (255,)
-    return img
-
-
-def sword(draw: ImageDraw.ImageDraw, cx: float, cy: float, angle: float, length: float, width: float) -> None:
-    """Меч по касательной к орбите: остриё по направлению вращения (против часовой)."""
-    dx, dy = math.cos(angle), math.sin(angle)
-    nx, ny = -dy, dx
-    hilt = length * 0.28
-    tip = (cx + dx * length * 0.62, cy + dy * length * 0.62)
-    base = (cx - dx * length * 0.08, cy - dy * length * 0.08)
-    w = width / 2
-    blade = [
-        (base[0] + nx * w, base[1] + ny * w),
-        (tip[0] - dx * width * 1.2 + nx * w, tip[1] - dy * width * 1.2 + ny * w),
-        tip,
-        (tip[0] - dx * width * 1.2 - nx * w, tip[1] - dy * width * 1.2 - ny * w),
-        (base[0] - nx * w, base[1] - ny * w),
-    ]
-    draw.polygon(blade, fill=BLADE)
-    # Тень на одной половине клинка — объём.
-    draw.polygon([blade[0], blade[1], tip, (base[0], base[1])], fill=BLADE_SHADE)
-    # Гарда.
-    g = width * 1.9
-    gc = base
-    gt = width * 0.45
-    draw.polygon([
-        (gc[0] + nx * g + dx * gt, gc[1] + ny * g + dy * gt),
-        (gc[0] + nx * g - dx * gt, gc[1] + ny * g - dy * gt),
-        (gc[0] - nx * g - dx * gt, gc[1] - ny * g - dy * gt),
-        (gc[0] - nx * g + dx * gt, gc[1] - ny * g + dy * gt),
-    ], fill=GUARD)
-    # Рукоять и навершие.
-    h0 = (gc[0] - dx * gt, gc[1] - dy * gt)
-    h1 = (gc[0] - dx * hilt, gc[1] - dy * hilt)
-    hw = width * 0.32
-    draw.polygon([
-        (h0[0] + nx * hw, h0[1] + ny * hw), (h1[0] + nx * hw, h1[1] + ny * hw),
-        (h1[0] - nx * hw, h1[1] - ny * hw), (h0[0] - nx * hw, h0[1] - ny * hw),
-    ], fill=HANDLE)
-    r = width * 0.55
-    draw.ellipse([h1[0] - r, h1[1] - r, h1[0] + r, h1[1] + r], fill=GUARD)
+TILT = -math.pi / 4 + 0.3
 
 
 def emblem(size: int, background: str) -> Image.Image:
-    """background: "circle" — круг; "square" — квадрат; "none" — прозрачный (передний план адаптивной)."""
+    """Игрок с мечами на полу арены, как на экране боя.
+
+    background: "circle" — арена со стеной; "square" — пол во весь квадрат;
+    "none" — прозрачный (передний план адаптивной иконки, фон — цвет пола).
+    """
     s = size * SS
-    img = radial_background(s, background == "circle") if background != "none" else Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    if background == "square":
-        img = Image.new("RGBA", (s, s), BG + (255,))
-        img.alpha_composite(radial_background(s, False))
-    c = s / 2
-    orbit = s * 0.30
-    sword_len = s * 0.30
-    sword_w = s * 0.045
-
-    # След вращения: дуги за каждым мечом.
-    glow = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    for i in range(SWORDS):
-        a = TILT + i * 2 * math.pi / SWORDS
-        start = math.degrees(a) - 70
-        gd.arc([c - orbit, c - orbit, c + orbit, c + orbit], start, math.degrees(a) - 8, fill=TRAIL + (150,), width=int(s * 0.03))
-    glow = glow.filter(ImageFilter.GaussianBlur(s * 0.008))
-    img.alpha_composite(glow)
-
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    # Игрок в центре.
-    core = s * 0.10
-    d.ellipse([c - core * 1.18, c - core * 1.18, c + core * 1.18, c + core * 1.18], fill=CORE_RIM)
-    d.ellipse([c - core, c - core, c + core, c + core], fill=CORE)
+    c = s / 2
+    # Масштаб: от центра до острия меча (45 + 18·1.3) — 40 % стороны.
+    k = s * 0.40 / (SWORD_ORBIT + SWORD_R * 1.3)
 
+    if background != "none":
+        step = 100 * k * 0.55
+        floor = Image.new("RGBA", (s, s), FLOOR + (255,))
+        fd = ImageDraw.Draw(floor)
+        line = max(1, int(s * 0.004))
+        v = c % step
+        while v < s:
+            fd.line([(v, 0), (v, s)], fill=GRID, width=line)
+            fd.line([(0, v), (s, v)], fill=GRID, width=line)
+            v += step
+        if background == "circle":
+            mask = Image.new("L", (s, s), 0)
+            ImageDraw.Draw(mask).ellipse([0, 0, s - 1, s - 1], fill=255)
+            img.paste(floor, (0, 0), mask)
+            w = s * 0.035
+            d.ellipse([w / 2, w / 2, s - w / 2, s - w / 2], outline=WALL, width=int(w))
+        else:
+            img = floor
+            d = ImageDraw.Draw(img)
+
+    # Игрок.
+    r = PLAYER_R * k
+    d.ellipse([c - r, c - r, c + r, c + r], fill=PLAYER)
+    # Направление движения.
+    hx, hy = math.cos(-math.pi / 2 - 0.5), math.sin(-math.pi / 2 - 0.5)
+    hw = max(1, int(2.5 * k))
+    d.line([(c, c), (c + hx * r * 0.9, c + hy * r * 0.9)], fill=HEADING, width=hw)
+
+    # Мечи: клинок по радиусу, гарда поперёк (как _renderSwords).
+    sr = SWORD_R * k
+    blade_w = max(2.5 * k, sr * 0.45)
+    guard_w = max(2 * k, sr * 0.3)
     for i in range(SWORDS):
         a = TILT + i * 2 * math.pi / SWORDS
-        px, py = c + math.cos(a) * orbit, c + math.sin(a) * orbit
-        sword(d, px, py, a + math.pi / 2, sword_len, sword_w)
+        dx, dy = math.cos(a), math.sin(a)
+        nx, ny = -dy, dx
+        at = (c + dx * SWORD_ORBIT * k, c + dy * SWORD_ORBIT * k)
+        hilt = (at[0] - dx * sr * 1.1, at[1] - dy * sr * 1.1)
+        tip = (at[0] + dx * sr * 1.3, at[1] + dy * sr * 1.3)
+        round_line(d, hilt, tip, blade_w, BLADE)
+        round_line(d, (hilt[0] - nx * sr * 0.6, hilt[1] - ny * sr * 0.6),
+                   (hilt[0] + nx * sr * 0.6, hilt[1] + ny * sr * 0.6), guard_w, GUARD)
 
     return img.resize((size, size), Image.LANCZOS)
+
+
+def round_line(d: ImageDraw.ImageDraw, a, b, width: float, color) -> None:
+    """Линия с круглыми концами (StrokeCap.round)."""
+    d.line([a, b], fill=color, width=int(width))
+    h = width / 2
+    for x, y in (a, b):
+        d.ellipse([x - h, y - h, x + h, y + h], fill=color)
 
 
 def save(img: Image.Image, *parts: str) -> None:
@@ -141,6 +122,8 @@ def logo() -> Image.Image:
 
 def main() -> None:
     save(emblem(1024, "square"), "icon.png")
+    # Google Play: значок приложения 512×512 PNG (Store listing → App icon).
+    save(emblem(512, "square").convert("RGB").convert("RGBA"), "play-icon-512.png")
     save(logo(), "logo.png")
 
     for folder, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
