@@ -18,7 +18,19 @@ enum WeaponRole { unknown, primary }
 /// Бонус из лутбокса.
 /// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
 /// weaponBoost (TASK-56) — усиление оружия: +1 сила (стрелку +1 урон снаряда, мечнику +1 меч).
-enum BonusKind { unknown, heart, speed, fireRate, shield, multishot, blast, magnet, arenaGrow, arenaShrink, weaponBoost }
+enum BonusKind {
+  unknown,
+  heart,
+  speed,
+  fireRate,
+  shield,
+  multishot,
+  blast,
+  magnet,
+  arenaGrow,
+  arenaShrink,
+  weaponBoost,
+}
 
 /// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
 enum WeaponType { shooting, swords }
@@ -37,24 +49,14 @@ class BattleWeapon {
   bool get isSwords => type == WeaponType.swords;
 }
 
-/// Меч мечника (TASK-56): центр в координатах арены, угол на орбите и здоровье.
-class BattleSword {
-  final Vec2 position;
-  final double radius;
-  final double health;
-  final double maxHealth;
+/// Секция мечей мечника (TASK-89): угол на орбите, мечей в секции и из них раненых.
+/// Центр — позиция владельца + (cos angle, sin angle) · [BattleParticipant.swordOrbit].
+class BattleSwordSection {
   final double angle;
+  final int count;
+  final int wounded;
 
-  const BattleSword({
-    required this.position,
-    required this.radius,
-    required this.health,
-    required this.maxHealth,
-    required this.angle,
-  });
-
-  /// Доля здоровья 0..1.
-  double get healthRatio => maxHealth > 0 ? (health / maxHealth).clamp(0.0, 1.0) : 1;
+  const BattleSwordSection({required this.angle, required this.count, this.wounded = 0});
 }
 
 /// Действующий бонус участника.
@@ -94,7 +96,6 @@ class BattleParticipant {
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
 
-
   /// Действующие бонусы.
   final List<BattleEffect> effects;
 
@@ -104,8 +105,12 @@ class BattleParticipant {
   /// Сила оружия (TASK-56): стрелок — урон снаряда 1 + power, мечник — мечей 1 + power.
   final int power;
 
-  /// Мечи мечника (TASK-56); у стрелка пусто.
-  final List<BattleSword> swords;
+  /// Секции мечей мечника (TASK-89); у стрелка пусто.
+  final List<BattleSwordSection> swords;
+
+  /// Радиус орбиты мечей и хитбокс меча (TASK-89); у стрелка 0.
+  final double swordOrbit;
+  final double swordRadius;
 
   const BattleParticipant({
     required this.profileId,
@@ -124,6 +129,8 @@ class BattleParticipant {
     this.primary,
     this.power = 0,
     this.swords = const [],
+    this.swordOrbit = 0,
+    this.swordRadius = 0,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;

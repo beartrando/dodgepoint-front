@@ -48,15 +48,10 @@ class BattleConverter {
             primary: p.hasPrimary() ? _weapon(p.primary) : null,
             power: p.power,
             swords: [
-              for (final s in p.swords)
-                BattleSword(
-                  position: _vec(s.position),
-                  radius: s.radius,
-                  health: s.health,
-                  maxHealth: s.maxHealth,
-                  angle: s.angle,
-                ),
+              for (final s in p.swordSections) BattleSwordSection(angle: s.angle, count: s.count, wounded: s.wounded),
             ],
+            swordOrbit: p.swordOrbit,
+            swordRadius: p.swordRadius,
           ),
       ],
       projectiles: [

@@ -38,6 +38,22 @@ class EntitiesComponent extends Component {
 
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
 
+  /// Сколько клинков рисовать в одной секции мечей, остальные не рисуются (TASK-89).
+  static const int swordsPerSection = 4;
+
+  /// Секций мечей на орбите — как на сервере (TASK-89).
+  static const int swordSections = 12;
+
+  /// Сколько клинков секции рисовать и сколько из них раненых (TASK-89).
+  static ({int shown, int hurt}) visibleSwords(BattleSwordSection section) {
+    final shown = math.min(section.count, swordsPerSection);
+
+    return (shown: shown, hurt: math.min(section.wounded, shown));
+  }
+
+  static const _swordWhole = Color(0xFFE0F2F1);
+  static const _swordWounded = Color(0xFFFF8A80);
+
   /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере (TASK-56).
   final double swordSpin;
   final double swordSticky;
@@ -156,7 +172,6 @@ class EntitiesComponent extends Component {
         _targetRing,
       );
     }
-
   }
 
   /// Снаряд: ракета — вытянутый треугольник по ходу полёта с выхлопом; волна и
@@ -206,50 +221,75 @@ class EntitiesComponent extends Component {
     final to = _o(beam.to);
     final flicker = 1 + 0.15 * math.sin(_time * 40);
 
-    canvas.drawLine(from, to, Paint()
-      ..color = color.withValues(alpha: 0.25 * fade)
-      ..strokeWidth = beam.width * 3 * flicker
-      ..strokeCap = StrokeCap.round);
-    canvas.drawLine(from, to, Paint()
-      ..color = color.withValues(alpha: 0.8 * fade)
-      ..strokeWidth = beam.width
-      ..strokeCap = StrokeCap.round);
-    canvas.drawLine(from, to, Paint()
-      ..color = const Color(0xFFFFFFFF).withValues(alpha: fade)
-      ..strokeWidth = beam.width * 0.35
-      ..strokeCap = StrokeCap.round);
+    canvas.drawLine(
+      from,
+      to,
+      Paint()
+        ..color = color.withValues(alpha: 0.25 * fade)
+        ..strokeWidth = beam.width * 3 * flicker
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawLine(
+      from,
+      to,
+      Paint()
+        ..color = color.withValues(alpha: 0.8 * fade)
+        ..strokeWidth = beam.width
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawLine(
+      from,
+      to,
+      Paint()
+        ..color = const Color(0xFFFFFFFF).withValues(alpha: fade)
+        ..strokeWidth = beam.width * 0.35
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
-  /// Мечи вокруг владельца в [center]: угол со снимка, довёрнутый на время от снимка
-  /// с той же скоростью, что на сервере (1 оборот в секунду, залипание к стику ×0,75).
-  /// Клинок — по радиусу от владельца; цвет — от серебра (цел) к красному (ранен).
+  /// Секции мечей (TASK-89) вокруг владельца в [center]: угол со снимка, довёрнутый
+  /// на время от снимка с той же скоростью, что на сервере (1 оборот в секунду,
+  /// залипание к стику ×0,75). В секции рисуется до [swordsPerSection] клинков веером,
+  /// из них раненых — по счётчику секции (красноватые). Клинок — по радиусу от владельца.
   void _renderSwords(Canvas canvas, BattleParticipant owner, Vec2 center, DateTime now) {
     final age = view.snapshotAge(now).clamp(0.0, 0.15);
     final stick = owner.fireDirection;
     final strength = math.min(1.0, stick.length);
     final heading = math.atan2(stick.y, stick.x);
+    final orbit = owner.swordOrbit;
+    final r = owner.swordRadius;
+    if (orbit <= 0 || r <= 0) return;
 
-    for (final sword in owner.swords) {
-      final orbit = (sword.position - owner.position).length;
-      final slow = strength > 0 ? swordSticky * strength * math.cos(sword.angle - heading) : 0.0;
-      final angle = sword.angle + swordSpin * (1 - slow) * age;
-      final dir = Offset(math.cos(angle), math.sin(angle));
-      final at = _o(center) + dir * orbit;
-      final r = sword.radius;
-      final color = Color.lerp(const Color(0xFFFF5252), const Color(0xFFE0F2F1), sword.healthRatio)!;
-      final blade = Paint()
-        ..color = color
-        ..strokeWidth = math.max(2.5, r * 0.45)
-        ..strokeCap = StrokeCap.round;
-      final guard = Paint()
-        ..color = const Color(0xFFFFC94D)
-        ..strokeWidth = math.max(2, r * 0.3)
-        ..strokeCap = StrokeCap.round;
-      final side = Offset(-dir.dy, dir.dx);
-      final hilt = at - dir * r * 1.1;
+    // Шаг веера: клинки рядом, но веер секции не шире её доли круга.
+    final step = math.min(r * 0.55 / orbit, 2 * math.pi / (swordSections * swordsPerSection));
+    final guard = Paint()
+      ..color = const Color(0xFFFFC94D)
+      ..strokeWidth = math.max(2, r * 0.3)
+      ..strokeCap = StrokeCap.round;
+    final whole = Paint()
+      ..color = _swordWhole
+      ..strokeWidth = math.max(2.5, r * 0.45)
+      ..strokeCap = StrokeCap.round;
+    final wounded = Paint()
+      ..color = _swordWounded
+      ..strokeWidth = whole.strokeWidth
+      ..strokeCap = StrokeCap.round;
 
-      canvas.drawLine(hilt, at + dir * r * 1.3, blade);
-      canvas.drawLine(hilt - side * r * 0.6, hilt + side * r * 0.6, guard);
+    for (final section in owner.swords) {
+      final slow = strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0;
+      final base = section.angle + swordSpin * (1 - slow) * age;
+      final (:shown, :hurt) = visibleSwords(section);
+
+      for (var i = 0; i < shown; i++) {
+        final angle = base + (i - (shown - 1) / 2) * step;
+        final dir = Offset(math.cos(angle), math.sin(angle));
+        final at = _o(center) + dir * orbit;
+        final side = Offset(-dir.dy, dir.dx);
+        final hilt = at - dir * r * 1.1;
+
+        canvas.drawLine(hilt, at + dir * r * 1.3, i < hurt ? wounded : whole);
+        canvas.drawLine(hilt - side * r * 0.6, hilt + side * r * 0.6, guard);
+      }
     }
   }
 
