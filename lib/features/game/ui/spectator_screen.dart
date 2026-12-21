@@ -18,6 +18,7 @@ import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
+import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
@@ -197,6 +198,11 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   lives: watched != null && watched.isActive ? watched.lives : 0,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
+                  timeLeft: battle.timeLeft,
+                  standing: ValueListenableBuilder<List<BattleRatingRow>>(
+                    valueListenable: _rating.rating,
+                    builder: (context, rows, _) => Standing(rows: rows, myId: _view.myId, profiles: _profiles),
+                  ),
                 ),
                 SpectatorBar(
                   name: _profiles.nicknameOf(_view.myId) ?? '',

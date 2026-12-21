@@ -22,6 +22,7 @@ import 'package:front/features/game/presentation/keyboard_bindings.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
+import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
@@ -388,6 +389,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     lives: me.lives,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
+                    timeLeft: battle.timeLeft,
+                    standing: ValueListenableBuilder<List<BattleRatingRow>>(
+                      valueListenable: _rating.rating,
+                      builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
+                    ),
                   ),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
                 ],
@@ -452,12 +458,13 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   bottom: zoneHeight / 2 - 11,
                   child: PrimaryWeaponBadge(weapon: primary, power: me.power),
                 ),
-              Positioned(
-                left: 12,
-                right: 12,
+              // Справа на этой высоте — место в рейтинге и лидер (TASK-122).
+              PositionedDirectional(
+                start: 12,
+                end: 180,
                 top: 52,
                 child: Align(
-                  alignment: Alignment.topCenter,
+                  alignment: AlignmentDirectional.topStart,
                   child: EffectsBar(effects: me.effects, now: DateTime.now()),
                 ),
               ),

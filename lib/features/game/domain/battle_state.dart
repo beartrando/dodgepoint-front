@@ -253,6 +253,9 @@ class BattleState {
   /// Радиус колонны в центре арены (TASK-98); 0 — колонны нет.
   final double columnRadius;
 
+  /// Сколько секунд осталось до конца боя (TASK-121); 0 — без ограничения.
+  final int timeLeft;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -266,6 +269,7 @@ class BattleState {
     this.worldTimeMs = 0,
     this.arenaRadius = 0,
     this.columnRadius = 0,
+    this.timeLeft = 0,
     this.beams = const [],
   });
 
