@@ -7,6 +7,7 @@ import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
@@ -35,6 +36,8 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   final NetworkTelemetry telemetry;
 
   Timer? _telemetryTimer;
+
+  final _pickups = KnownPickups();
 
   /// Номер последнего управляющего пакета по битве (BattleMove.seq): 1, 2, 3, …
   /// в рамках битвы. engine возвращает номер последнего принятого в снимке
@@ -89,7 +92,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       } else if (response.hasBattle()) {
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
-        safeAdd(BattleConverter.fromProto(response.battle, properties: properties[response.battle.id]));
+        safeAdd(
+          BattleConverter.fromProto(
+            response.battle,
+            properties: properties[response.battle.id],
+            pickups: _pickups.apply(response.battle),
+          ),
+        );
       } else if (response.hasStart()) {
         if (!_startResults.isClosed) {
           _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));
@@ -104,12 +113,16 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   /// Подключиться к сформированной битве. Ответ — в [startResults].
   void start(String battleId) {
-    _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()..battleId = battleId));
+    _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()
+      ..battleId = battleId
+      ..pickupChanges = true));
   }
 
   /// Смотреть битву, не участвуя (TASK-99): пойдут её снимки.
   void watch(String battleId) {
-    _send(streaming_proto.BattleRequest()..watch = (streaming_proto.BattleWatch()..battleId = battleId));
+    _send(streaming_proto.BattleRequest()..watch = (streaming_proto.BattleWatch()
+      ..battleId = battleId
+      ..pickupChanges = true));
   }
 
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод; пустое —

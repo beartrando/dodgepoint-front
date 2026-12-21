@@ -41,10 +41,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.person),
-          onPressed: () => Navigator.pushNamed(context, '/profile'),
-        ),
+        leading: IconButton(icon: const Icon(Icons.person), onPressed: () => Navigator.pushNamed(context, '/profile')),
         actions: [
           // TASK-59: история боёв
           IconButton(
@@ -66,22 +63,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     _handleLocaleChange(newValue);
                   }
                 },
-                items: options
-                    .map(
-                      (o) =>
-                          DropdownMenuItem(value: o.code, child: Text(o.emoji)),
-                    )
-                    .toList(),
+                items: options.map((o) => DropdownMenuItem(value: o.code, child: Text(o.emoji))).toList(),
               ),
             ),
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.menu),
             itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'settings',
-                child: Text('⚙️ ${S.of(context).settings}'),
-              ),
+              PopupMenuItem(value: 'settings', child: Text('⚙️ ${S.of(context).settings}')),
               // const PopupMenuDivider(),
               // const PopupMenuItem(
               //   value: 'google',
@@ -104,47 +93,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // TASK-108: список боёв — присоединиться, смотреть или создать свой
                 ElevatedButton(
-                  onPressed: () => Navigator.pushNamed(context, '/battle'),
-                  style: ElevatedButton.styleFrom(
-                    shape: const CircleBorder(),
-                    padding: const EdgeInsets.all(60),
-                  ),
-                  child: Text(
-                    S.of(context).play,
-                    style: const TextStyle(fontSize: 24),
-                  ),
+                  key: const Key('play'),
+                  onPressed: () => Navigator.pushNamed(context, '/battles'),
+                  style: ElevatedButton.styleFrom(shape: const CircleBorder(), padding: const EdgeInsets.all(60)),
+                  child: Text(S.of(context).play, style: const TextStyle(fontSize: 24)),
                 ),
                 const SizedBox(width: 16),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // TASK-2: личная арена с ботами, которые не стреляют
-                    _SmallPlayButton(
-                      key: const Key('playTraining'),
-                      icon: Icons.track_changes,
-                      label: S.of(context).playTraining,
-                      onPressed: () => Navigator.pushNamed(context, '/battle/training'),
-                    ),
-                    const SizedBox(height: 12),
-                    // TASK-21: своя арена без ботов
-                    _SmallPlayButton(
-                      key: const Key('playNoBots'),
-                      icon: Icons.person_outline,
-                      label: S.of(context).playNoBots,
-                      onPressed: () => Navigator.pushNamed(context, '/battle/no-bots'),
-                    ),
-                  ],
+                // TASK-2: личная арена с ботами, которые не стреляют
+                _SmallPlayButton(
+                  key: const Key('playTraining'),
+                  icon: Icons.track_changes,
+                  label: S.of(context).playTraining,
+                  onPressed: () => Navigator.pushNamed(context, '/battle/training'),
                 ),
               ],
-            ),
-            const SizedBox(height: 24),
-            // TASK-100: активные бои — смотреть, присоединиться, создать свой
-            OutlinedButton.icon(
-              key: const Key('battleList'),
-              icon: const Icon(Icons.list),
-              label: Text(S.of(context).battleListTitle),
-              onPressed: () => Navigator.pushNamed(context, '/battles'),
             ),
           ],
         ),
@@ -155,11 +119,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  'v$appVersion',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                child: Text('v$appVersion', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
               ),
             ),
     );

@@ -21,15 +21,7 @@ class NicknamePainter {
   /// Рисует [nickname] под кругом [center]/[radius] (мировые единицы). [zoom] —
   /// масштаб камеры (пикселей на единицу мира), [angle] — поворот как у аватарки.
   /// Без ника ничего не рисует и возвращает false.
-  bool paint(
-    Canvas canvas,
-    String? nickname,
-    Offset center,
-    double radius,
-    double angle,
-    double zoom,
-    Color color,
-  ) {
+  bool paint(Canvas canvas, String? nickname, Offset center, double radius, double angle, double zoom, Color color) {
     if (nickname == null || nickname.isEmpty || zoom <= 0) return false;
 
     final scale = 1 / zoom;

@@ -55,6 +55,8 @@ class DodgeGame extends FlameGame {
         profiles: profiles,
         cameraAngle: () => _angle,
         zoom: () => camera.viewfinder.zoom,
+        visibleRect: () => camera.visibleWorldRect,
+        pixelRatio: () => PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1,
         showEliminations: spectator,
       ),
       _cameraAnchor,

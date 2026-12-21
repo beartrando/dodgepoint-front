@@ -16,17 +16,17 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 /// значки паттернов и лутбоксы.
 void main() {
   BattleParticipant me(Vec2 position) => BattleParticipant(
-        profileId: 'me',
-        state: ParticipantState.active,
-        connected: true,
-        position: position,
-        velocity: Vec2.zero,
-        radius: 18,
-        lives: 5,
-        invulnerableUntil: null,
-        targetId: null,
-        aim: Vec2.zero,
-      );
+    profileId: 'me',
+    state: ParticipantState.active,
+    connected: true,
+    position: position,
+    velocity: Vec2.zero,
+    radius: 18,
+    lives: 5,
+    invulnerableUntil: null,
+    targetId: null,
+    aim: Vec2.zero,
+  );
 
   BattlePickup weapon(String id, Vec2 at, {WeaponRole role = WeaponRole.primary}) =>
       BattlePickup(id: id, position: at, radius: 14, weapon: WeaponPattern.laser, role: role, rarity: Rarity.epic);
@@ -35,9 +35,15 @@ void main() {
     Future<(int, List<Offset>)> gesture(WidgetTester tester, Future<void> Function(TestGesture g) act) async {
       var taps = 0;
       final moves = <Offset>[];
-      await tester.pumpWidget(MaterialApp(
-        home: SizedBox(width: 400, height: 400, child: VirtualJoystick(onChanged: moves.add, onTap: () => taps++)),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 400,
+            height: 400,
+            child: VirtualJoystick(onChanged: moves.add, onTap: () => taps++),
+          ),
+        ),
+      );
       final g = await tester.startGesture(const Offset(200, 200));
       await act(g);
       return (taps, moves);
@@ -85,12 +91,16 @@ void main() {
     });
 
     testWidgets('TASK-55: показывает название, описание и что взять — наступить', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        locale: const Locale('ru'),
-        localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: S.delegate.supportedLocales,
-        home: Scaffold(body: WeaponPickPrompt(pickup: weapon('w', Vec2.zero, role: WeaponRole.primary))),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+          supportedLocales: S.delegate.supportedLocales,
+          home: Scaffold(
+            body: WeaponPickPrompt(pickup: weapon('w', Vec2.zero, role: WeaponRole.primary)),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Лазер'), findsOneWidget);
@@ -99,13 +109,18 @@ void main() {
     });
 
     testWidgets('TASK-79: бонус — название, что даёт стрелку и мечнику, наступить', (tester) async {
-      await tester.pumpWidget(MaterialApp(
-        locale: const Locale('ru'),
-        localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: S.delegate.supportedLocales,
-        home: const Scaffold(
-            body: WeaponPickPrompt(pickup: BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.multishot))),
-      ));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+          supportedLocales: S.delegate.supportedLocales,
+          home: const Scaffold(
+            body: WeaponPickPrompt(
+              pickup: BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.multishot),
+            ),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Мультивыстрел'), findsOneWidget);
@@ -131,17 +146,23 @@ void main() {
 
     for (final pattern in WeaponPattern.values) {
       WeaponVisuals.paintGlyph(canvas, const Offset(20, 20), 24, pattern, Colors.white);
-      for (final role in WeaponRole.values) {
-        art.paint(canvas, const Offset(50, 50), 14,
-            BattlePickup(id: '$pattern$role', position: Vec2.zero, radius: 14, weapon: pattern, role: role), 1.5, angle: 0.7);
-      }
     }
-    for (final bonus in BonusKind.values) {
-      for (final rarity in Rarity.values) {
-        art.paint(canvas, const Offset(50, 50), 14,
-            BattlePickup(id: '$bonus$rarity', position: Vec2.zero, radius: 14, bonus: bonus, rarity: rarity), 2.5);
-      }
-    }
+
+    final all = [
+      for (final pattern in WeaponPattern.values)
+        for (final role in WeaponRole.values)
+          BattlePickup(id: '$pattern$role', position: Vec2.zero, radius: 14, weapon: pattern, role: role),
+      for (final role in WeaponRole.values)
+        BattlePickup(id: 'swords$role', position: Vec2.zero, radius: 14, role: role, weaponType: WeaponType.swords),
+      for (final bonus in BonusKind.values)
+        for (final rarity in Rarity.values)
+          BattlePickup(id: '$bonus$rarity', position: Vec2.zero, radius: 14, bonus: bonus, rarity: rarity),
+    ];
+    art.paint(canvas, [for (final p in all) (p, const Offset(50, 50))], 1.5, angle: 0.7, scale: 2);
+    // Другой масштаб экрана — картинка перерисовывается.
+    art.paint(canvas, [for (final p in all) (p, const Offset(50, 50))], 2.5, scale: 3);
+    art.paint(canvas, const [], 2.5);
+    art.dispose();
 
     // Поворот на угол камеры (низом вниз экрана) не оставляет холст повёрнутым.
     expect(canvas.getSaveCount(), 1);

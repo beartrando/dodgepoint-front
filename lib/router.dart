@@ -12,8 +12,6 @@ final appRouter = <String, WidgetBuilder>{
   '/': (context) => const HomeScreen(),
   '/settings': (context) => SettingsScreen(),
   '/profile': (context) => const ProfileScreen(),
-  '/battle': (context) => const GameScreen(),
-  '/battle/no-bots': (context) => const GameScreen(noBots: true),
   '/battle/training': (context) => const GameScreen(training: true),
   // TASK-100: список активных боёв, свой бой и вход в выбранный (аргумент — id боя).
   '/battles': (context) => const BattleListScreen(),

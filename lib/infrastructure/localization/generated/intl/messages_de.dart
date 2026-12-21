@@ -200,7 +200,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Gegner ist am Zug"),
     "play": MessageLookupByLibrary.simpleMessage("Spielen"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Nochmal spielen"),
-    "playNoBots": MessageLookupByLibrary.simpleMessage("Ohne Bots"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gegen KI spielen"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(

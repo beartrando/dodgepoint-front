@@ -64,11 +64,6 @@ class S {
     return Intl.message('Play', name: 'play', desc: '', args: []);
   }
 
-  /// `No bots`
-  String get playNoBots {
-    return Intl.message('No bots', name: 'playNoBots', desc: '', args: []);
-  }
-
   /// `Training`
   String get playTraining {
     return Intl.message('Training', name: 'playTraining', desc: '', args: []);

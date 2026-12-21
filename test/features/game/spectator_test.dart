@@ -123,6 +123,8 @@ void main() {
           profiles: ParticipantProfiles(),
           cameraAngle: () => 0,
           zoom: () => 1,
+          visibleRect: () => Rect.largest,
+          pixelRatio: () => 1,
           showEliminations: true,
         );
         await draw(entities.render);

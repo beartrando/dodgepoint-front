@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:front/features/battle_list/ui/arena_icon.dart';
 import 'package:front/features/battle_list/ui/battle_list_screen.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
@@ -34,19 +35,21 @@ void main() {
   Future<void> show(WidgetTester tester) async {
     http = _FakeHttp();
     opened = [];
-    await tester.pumpWidget(ProviderScope(
-      overrides: [battleClientProvider.overrideWithValue(BattleClient(http))],
-      child: MaterialApp(
-        locale: const Locale('ru'),
-        localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
-        supportedLocales: S.delegate.supportedLocales,
-        home: const BattleListScreen(),
-        onGenerateRoute: (settings) {
-          opened.add((settings.name, settings.arguments));
-          return MaterialPageRoute<void>(settings: settings, builder: (_) => const Scaffold());
-        },
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [battleClientProvider.overrideWithValue(BattleClient(http))],
+        child: MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+          supportedLocales: S.delegate.supportedLocales,
+          home: const BattleListScreen(),
+          onGenerateRoute: (settings) {
+            opened.add((settings.name, settings.arguments));
+            return MaterialPageRoute<void>(settings: settings, builder: (_) => const Scaffold());
+          },
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
   }
 
@@ -61,6 +64,8 @@ void main() {
     await show(tester);
 
     expect(find.text('Арена с колонной'), findsOneWidget);
+    // TASK-108: у каждого боя — карта его арены.
+    expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.hasColumn), [true, false]);
     expect(find.text('Игроков: 2 · ботов: 8 · мест: 20'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('join-full'))).onPressed, isNull);
 

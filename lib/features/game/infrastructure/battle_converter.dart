@@ -13,7 +13,13 @@ class BattleConverter {
   static const _timestamp = TimestampConverter();
 
   /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
-  static BattleState fromProto(battle_proto.BattleObject battle, {BattleProperties? properties, DateTime? receivedAt}) {
+  /// [pickups] — все бонусы, если в снимке только их изменения (KnownPickups).
+  static BattleState fromProto(
+    battle_proto.BattleObject battle, {
+    BattleProperties? properties,
+    DateTime? receivedAt,
+    List<BattlePickup>? pickups,
+  }) {
     final received = receivedAt ?? DateTime.now();
 
     return BattleState(
@@ -77,20 +83,7 @@ class BattleConverter {
             until: _timestamp.from(b.until),
           ),
       ],
-      pickups: [
-        for (final p in battle.pickups)
-          BattlePickup(
-            id: p.id,
-            position: _vec(p.position),
-            radius: p.radius,
-            rarity: _rarity(p.rarity),
-            velocity: _vec(p.velocity),
-            bonus: _bonus(p.bonus),
-            weapon: _pattern(p.weapon),
-            role: _role(p.role),
-            weaponType: _type(p.weaponType),
-          ),
-      ],
+      pickups: pickups ?? [for (final p in battle.pickups) pickupFromProto(p)],
       receivedAt: received,
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,
@@ -98,6 +91,18 @@ class BattleConverter {
       columnRadius: battle.columnRadius,
     );
   }
+
+  static BattlePickup pickupFromProto(battle_proto.BattlePickup p) => BattlePickup(
+    id: p.id,
+    position: _vec(p.position),
+    radius: p.radius,
+    rarity: _rarity(p.rarity),
+    velocity: _vec(p.velocity),
+    bonus: _bonus(p.bonus),
+    weapon: _pattern(p.weapon),
+    role: _role(p.role),
+    weaponType: _type(p.weaponType),
+  );
 
   static BattleProperties propertiesFromProto(battle_proto.BattleProperties properties) {
     return BattleProperties(

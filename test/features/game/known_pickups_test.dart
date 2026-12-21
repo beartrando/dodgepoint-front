@@ -1,0 +1,35 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:front/features/game/infrastructure/known_pickups.dart';
+
+/// Бонусы по снимкам с одними изменениями (TASK-89).
+void main() {
+  battle_proto.BattleObject snapshot(Map<String, double> pickups, {List<String>? removed, String id = 'b'}) {
+    final battle = battle_proto.BattleObject()
+      ..id = id
+      ..pickupChanges = removed != null
+      ..removedPickupIds.addAll(removed ?? const []);
+    pickups.forEach((id, x) {
+      battle.pickups.add(
+        battle_proto.BattlePickup()
+          ..id = id
+          ..position = (battle_proto.Vec2()..x = x),
+      );
+    });
+    return battle;
+  }
+
+  test('полный список — основа, дальше новые, сдвинувшиеся и исчезнувшие; другой бой — с нуля', () {
+    final known = KnownPickups();
+    Map<String, double> apply(battle_proto.BattleObject battle) => {
+      for (final p in known.apply(battle)) p.id: p.position.x,
+    };
+
+    expect(apply(snapshot({'1': 1, '2': 2})), {'1': 1, '2': 2});
+    expect(apply(snapshot({}, removed: [])), {'1': 1, '2': 2});
+    expect(apply(snapshot({'2': 7, '3': 3}, removed: ['1'])), {'2': 7, '3': 3});
+    // Старый сервер и первый снимок после переподключения — полный список.
+    expect(apply(snapshot({'9': 9})), {'9': 9});
+    expect(apply(snapshot({'5': 5}, removed: [], id: 'other')), {'5': 5});
+  });
+}

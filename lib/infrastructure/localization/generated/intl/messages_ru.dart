@@ -197,7 +197,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Ход соперника"),
     "play": MessageLookupByLibrary.simpleMessage("Играть"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
-    "playNoBots": MessageLookupByLibrary.simpleMessage("Без ботов"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренировка"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/features/battle_list/ui/arena_icon.dart';
 import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
@@ -152,27 +153,35 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
     return Padding(
       key: ValueKey('battle-${item.id}'),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(item.hasColumn ? s.arenaColumn : s.arenaOpen, style: Theme.of(context).textTheme.titleMedium),
-          Text(s.battleListSeats(item.players, item.bots, item.size)),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            children: [
-              OutlinedButton(
-                key: ValueKey('watch-${item.id}'),
-                onPressed: () => _open('/battle/watch', item.id),
-                child: Text(s.battleWatch),
-              ),
-              if (!_private)
-                FilledButton(
-                  key: ValueKey('join-${item.id}'),
-                  onPressed: item.isFull ? null : () => _open('/battle/join', item.id),
-                  child: Text(s.battleJoin),
+          ArenaIcon(hasColumn: item.hasColumn),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(item.hasColumn ? s.arenaColumn : s.arenaOpen, style: Theme.of(context).textTheme.titleMedium),
+                Text(s.battleListSeats(item.players, item.bots, item.size)),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    OutlinedButton(
+                      key: ValueKey('watch-${item.id}'),
+                      onPressed: () => _open('/battle/watch', item.id),
+                      child: Text(s.battleWatch),
+                    ),
+                    if (!_private)
+                      FilledButton(
+                        key: ValueKey('join-${item.id}'),
+                        onPressed: item.isFull ? null : () => _open('/battle/join', item.id),
+                        child: Text(s.battleJoin),
+                      ),
+                  ],
                 ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

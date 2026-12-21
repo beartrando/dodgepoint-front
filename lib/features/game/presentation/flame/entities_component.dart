@@ -34,6 +34,12 @@ class EntitiesComponent extends Component {
   /// Текущий зум камеры: ник рисуется постоянного размера на экране.
   final double Function() zoom;
 
+  /// Видимая часть мира: лутбоксы за экраном не рисуются (TASK-89).
+  final Rect Function() visibleRect;
+
+  /// Физических пикселей экрана в логическом.
+  final double Function() pixelRatio;
+
   /// Толщина цветного кольца вокруг аватарки — доля радиуса.
   static const double avatarRingWidth = 0.2;
 
@@ -114,6 +120,8 @@ class EntitiesComponent extends Component {
     required this.profiles,
     required this.cameraAngle,
     required this.zoom,
+    required this.visibleRect,
+    required this.pixelRatio,
     this.swordSpin = 2 * math.pi,
     this.swordSticky = 0.75,
     this.showEliminations = false,
@@ -167,10 +175,7 @@ class EntitiesComponent extends Component {
       _renderEliminations(canvas, now);
     }
 
-    for (final pickup in state.pickups) {
-      final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
-      _lootArt.paint(canvas, p, pickup.radius, pickup, _time, angle: cameraAngle());
-    }
+    _renderPickups(canvas, state, now);
 
     for (final p in state.participants) {
       if (!p.isActive || p.profileId == view.myId) continue;
@@ -203,6 +208,26 @@ class EntitiesComponent extends Component {
 
     _renderMe(canvas, now);
     _renderDamage(canvas, state, now);
+  }
+
+  /// Лутбоксы — только те, что на экране (TASK-89): к концу боя на арене их до 150.
+  void _renderPickups(Canvas canvas, BattleState state, DateTime now) {
+    final screen = visibleRect();
+    final visible = <(BattlePickup, Offset)>[];
+
+    for (final pickup in state.pickups) {
+      final at = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
+
+      if (screen.inflate(pickup.radius * LootArt.extent).contains(at)) visible.add((pickup, at));
+    }
+
+    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: zoom() * pixelRatio());
+  }
+
+  @override
+  void onRemove() {
+    _lootArt.dispose();
+    super.onRemove();
   }
 
   /// Попадания (TASK-66): вспышка и «−N» на месте участника, поверх всего.
