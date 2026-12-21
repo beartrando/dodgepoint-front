@@ -8,6 +8,7 @@ import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
+import 'package:front/features/game/infrastructure/known_projectiles.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
@@ -38,6 +39,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   Timer? _telemetryTimer;
 
   final _pickups = KnownPickups();
+  final _projectiles = KnownProjectiles();
 
   /// Номер последнего управляющего пакета по битве (BattleMove.seq): 1, 2, 3, …
   /// в рамках битвы. engine возвращает номер последнего принятого в снимке
@@ -97,6 +99,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
             response.battle,
             properties: properties[response.battle.id],
             pickups: _pickups.apply(response.battle),
+            projectiles: _projectiles.apply(response.battle),
           ),
         );
       } else if (response.hasStart()) {
@@ -115,14 +118,16 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   void start(String battleId) {
     _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()
       ..battleId = battleId
-      ..pickupChanges = true));
+      ..pickupChanges = true
+      ..projectileChanges = true));
   }
 
   /// Смотреть битву, не участвуя (TASK-99): пойдут её снимки.
   void watch(String battleId) {
     _send(streaming_proto.BattleRequest()..watch = (streaming_proto.BattleWatch()
       ..battleId = battleId
-      ..pickupChanges = true));
+      ..pickupChanges = true
+      ..projectileChanges = true));
   }
 
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод; пустое —

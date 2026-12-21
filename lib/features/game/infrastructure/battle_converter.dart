@@ -6,6 +6,7 @@ import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/infrastructure/projectile_flight.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 
 /// proto ↔ клиентская модель битвы.
@@ -15,12 +16,14 @@ class BattleConverter {
   static const _timestamp = TimestampConverter();
 
   /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
-  /// [pickups] — все бонусы, если в снимке только их изменения (KnownPickups).
+  /// [pickups] — все бонусы, если в снимке только их изменения (KnownPickups);
+  /// [projectiles] — так же все снаряды (KnownProjectiles).
   static BattleState fromProto(
     battle_proto.BattleObject battle, {
     BattleProperties? properties,
     DateTime? receivedAt,
     List<BattlePickup>? pickups,
+    List<BattleProjectile>? projectiles,
   }) {
     final received = receivedAt ?? DateTime.now();
 
@@ -63,18 +66,7 @@ class BattleConverter {
             skin: _skin(p.skin),
           ),
       ],
-      projectiles: [
-        for (final p in battle.projectiles)
-          BattleProjectile(
-            id: p.id,
-            ownerId: p.ownerId,
-            position: _vec(p.position),
-            velocity: _vec(p.velocity),
-            radius: p.radius,
-            pattern: _pattern(p.pattern),
-            damage: p.damage == 0 ? 1 : p.damage,
-          ),
-      ],
+      projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
       beams: [
         for (final b in battle.beams)
           BattleBeam(
@@ -207,6 +199,18 @@ class BattleConverter {
     battle_proto.ParticipantState.PARTICIPANT_LEFT => ParticipantState.left,
     _ => ParticipantState.unknown,
   };
+
+  /// [flight] — где снаряд сейчас, если прислан он раньше (TASK-126).
+  static BattleProjectile projectileFromProto(battle_proto.BattleProjectile p, {ProjectileFlight? flight}) =>
+      BattleProjectile(
+        id: p.id,
+        ownerId: p.ownerId,
+        position: flight?.position ?? _vec(p.position),
+        velocity: flight?.velocity ?? _vec(p.velocity),
+        radius: p.radius,
+        pattern: _pattern(p.pattern),
+        damage: p.damage == 0 ? 1 : p.damage,
+      );
 
   static SwordSkin _skin(battle_proto.SwordSkin skin) => switch (skin) {
     battle_proto.SwordSkin.SWORD_SKIN_SAW => SwordSkin.saw,
