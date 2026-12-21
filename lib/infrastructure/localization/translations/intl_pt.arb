@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Criar sem bots",
   "battleWatch": "Assistir",
   "battleJoin": "Entrar",
-  "battleListSeats": "Jogadores: {players} · bots: {bots} · vagas: {size}",
+  "battleListSeats": "Jogadores: {players} · vagas: {size}",
   "battleJoinFailed": "A batalha acabou ou está cheia",
   "watchUnavailable": "A batalha não está disponível",
   "watchPrevious": "Jogador anterior",

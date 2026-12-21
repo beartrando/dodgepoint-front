@@ -145,7 +145,7 @@
   "battleCreateNoBots": "创建（无机器人）",
   "battleWatch": "观战",
   "battleJoin": "加入",
-  "battleListSeats": "玩家：{players} · 机器人：{bots} · 席位：{size}",
+  "battleListSeats": "玩家：{players} · 席位：{size}",
   "battleJoinFailed": "战斗已结束或已满员",
   "watchUnavailable": "战斗不可用",
   "watchPrevious": "上一位玩家",

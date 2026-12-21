@@ -145,7 +145,7 @@
   "battleCreateNoBots": "สร้างแบบไม่มีบอต",
   "battleWatch": "รับชม",
   "battleJoin": "เข้าร่วม",
-  "battleListSeats": "ผู้เล่น: {players} · บอต: {bots} · ที่นั่ง: {size}",
+  "battleListSeats": "ผู้เล่น: {players} · ที่นั่ง: {size}",
   "battleJoinFailed": "การต่อสู้จบแล้วหรือเต็มแล้ว",
   "watchUnavailable": "การต่อสู้ไม่พร้อมใช้งาน",
   "watchPrevious": "ผู้เล่นก่อนหน้า",

@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Utwórz bez botów",
   "battleWatch": "Oglądaj",
   "battleJoin": "Dołącz",
-  "battleListSeats": "Gracze: {players} · boty: {bots} · miejsca: {size}",
+  "battleListSeats": "Gracze: {players} · miejsca: {size}",
   "battleJoinFailed": "Walka się skończyła lub jest pełna",
   "watchUnavailable": "Walka jest niedostępna",
   "watchPrevious": "Poprzedni gracz",

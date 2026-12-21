@@ -145,7 +145,7 @@
   "battleCreateNoBots": "إنشاء بدون بوتات",
   "battleWatch": "شاهد",
   "battleJoin": "انضم",
-  "battleListSeats": "اللاعبون: {players} · البوتات: {bots} · المقاعد: {size}",
+  "battleListSeats": "اللاعبون: {players} · المقاعد: {size}",
   "battleJoinFailed": "انتهت المعركة أو اكتملت",
   "watchUnavailable": "المعركة غير متاحة",
   "watchPrevious": "اللاعب السابق",

@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Tạo không bot",
   "battleWatch": "Xem",
   "battleJoin": "Tham gia",
-  "battleListSeats": "Người chơi: {players} · bot: {bots} · chỗ: {size}",
+  "battleListSeats": "Người chơi: {players} · chỗ: {size}",
   "battleJoinFailed": "Trận đấu đã kết thúc hoặc đã đầy",
   "watchUnavailable": "Trận đấu không khả dụng",
   "watchPrevious": "Người chơi trước",

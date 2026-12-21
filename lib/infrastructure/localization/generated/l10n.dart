@@ -1174,13 +1174,13 @@ class S {
     return Intl.message('Join', name: 'battleJoin', desc: '', args: []);
   }
 
-  /// `Players: {players} · bots: {bots} · seats: {size}`
-  String battleListSeats(Object players, Object bots, Object size) {
+  /// `Players: {players} · seats: {size}`
+  String battleListSeats(Object players, Object size) {
     return Intl.message(
-      'Players: $players · bots: $bots · seats: $size',
+      'Players: $players · seats: $size',
       name: 'battleListSeats',
       desc: '',
-      args: [players, bots, size],
+      args: [players, size],
     );
   }
 

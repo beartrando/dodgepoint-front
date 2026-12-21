@@ -20,8 +20,7 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'hi';
 
-  static String m0(players, bots, size) =>
-      "खिलाड़ी: ${players} · बॉट: ${bots} · जगह: ${size}";
+  static String m0(players, size) => "खिलाड़ी: ${players} · जगह: ${size}";
 
   static String m1(error) => "गड़बड़ी: ${error}";
 

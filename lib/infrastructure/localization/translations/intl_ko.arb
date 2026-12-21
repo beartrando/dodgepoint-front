@@ -145,7 +145,7 @@
   "battleCreateNoBots": "봇 없이 만들기",
   "battleWatch": "관전",
   "battleJoin": "참가",
-  "battleListSeats": "플레이어: {players} · 봇: {bots} · 자리: {size}",
+  "battleListSeats": "플레이어: {players} · 자리: {size}",
   "battleJoinFailed": "전투가 끝났거나 가득 찼습니다",
   "watchUnavailable": "전투를 이용할 수 없습니다",
   "watchPrevious": "이전 플레이어",

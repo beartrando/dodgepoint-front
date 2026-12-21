@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Botsuz oluştur",
   "battleWatch": "İzle",
   "battleJoin": "Katıl",
-  "battleListSeats": "Oyuncular: {players} · botlar: {bots} · yer: {size}",
+  "battleListSeats": "Oyuncular: {players} · yer: {size}",
   "battleJoinFailed": "Savaş bitti veya dolu",
   "watchUnavailable": "Savaşa ulaşılamıyor",
   "watchPrevious": "Önceki oyuncu",

@@ -145,7 +145,7 @@
   "battleCreateNoBots": "ボットなしで作成",
   "battleWatch": "観戦",
   "battleJoin": "参加",
-  "battleListSeats": "プレイヤー: {players} · ボット: {bots} · 定員: {size}",
+  "battleListSeats": "プレイヤー: {players} · 定員: {size}",
   "battleJoinFailed": "バトルが終了したか満員です",
   "watchUnavailable": "バトルを利用できません",
   "watchPrevious": "前のプレイヤー",

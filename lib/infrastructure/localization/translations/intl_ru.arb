@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Создать без ботов",
   "battleWatch": "Смотреть",
   "battleJoin": "Присоединиться",
-  "battleListSeats": "Игроков: {players} · ботов: {bots} · мест: {size}",
+  "battleListSeats": "Участников: {players} · мест: {size}",
   "battleJoinFailed": "Бой закончился или в нём нет мест",
   "watchUnavailable": "Бой недоступен",
   "watchPrevious": "Предыдущий игрок",

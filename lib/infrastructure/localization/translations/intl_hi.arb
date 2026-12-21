@@ -145,7 +145,7 @@
   "battleCreateNoBots": "बिना बॉट बनाएँ",
   "battleWatch": "देखें",
   "battleJoin": "शामिल हों",
-  "battleListSeats": "खिलाड़ी: {players} · बॉट: {bots} · जगह: {size}",
+  "battleListSeats": "खिलाड़ी: {players} · जगह: {size}",
   "battleJoinFailed": "मुकाबला खत्म हो गया या भर गया है",
   "watchUnavailable": "मुकाबला उपलब्ध नहीं है",
   "watchPrevious": "पिछला खिलाड़ी",

@@ -190,7 +190,7 @@
   "battleCreateNoBots": "Create without bots",
   "battleWatch": "Watch",
   "battleJoin": "Join",
-  "battleListSeats": "Players: {players} · bots: {bots} · seats: {size}",
+  "battleListSeats": "Players: {players} · seats: {size}",
   "battleJoinFailed": "The battle is over or full",
   "watchUnavailable": "The battle is unavailable",
   "watchPrevious": "Previous player",

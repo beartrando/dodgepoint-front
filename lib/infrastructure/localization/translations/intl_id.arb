@@ -145,7 +145,7 @@
   "battleCreateNoBots": "Buat tanpa bot",
   "battleWatch": "Tonton",
   "battleJoin": "Gabung",
-  "battleListSeats": "Pemain: {players} · bot: {bots} · tempat: {size}",
+  "battleListSeats": "Pemain: {players} · tempat: {size}",
   "battleJoinFailed": "Pertarungan sudah selesai atau penuh",
   "watchUnavailable": "Pertarungan tidak tersedia",
   "watchPrevious": "Pemain sebelumnya",

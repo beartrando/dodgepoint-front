@@ -18,5 +18,8 @@ class BattleListItem {
     required this.size,
   });
 
-  bool get isFull => players + bots >= size;
+  /// Все в бою: игроки и боты.
+  int get participants => players + bots;
+
+  bool get isFull => participants >= size;
 }

@@ -65,7 +65,7 @@ void main() {
 
     // TASK-108: арену показывает карта, без подписи.
     expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.hasColumn), [true, false]);
-    expect(find.text('Игроков: 2 · ботов: 8 · мест: 20'), findsOneWidget);
+    expect(find.text('Участников: 10 · мест: 20'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('join-full'))).onPressed, isNull);
 
     await tapAndBack(tester, const ValueKey('watch-b1'));
