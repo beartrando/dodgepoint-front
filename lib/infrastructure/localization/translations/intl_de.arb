@@ -8,6 +8,7 @@
   "sound": "Ton",
   "effects": "Effekte",
   "vibration": "Vibration",
+  "crashReports": "Absturzberichte senden",
   "profile": "Profil",
   "profileId": "ID: {id}",
   "profileNickname": "Nickname: {nickname}",
@@ -136,5 +137,19 @@
   "accountDeleteCancel": "Abbrechen",
   "accountDeleted": "Konto gelöscht",
   "privacyPolicy": "Datenschutzerklärung",
-  "linkOpenFailed": "Seite konnte nicht geöffnet werden"
+  "linkOpenFailed": "Seite konnte nicht geöffnet werden",
+  "battleListTitle": "Kämpfe",
+  "battleListPrivateTitle": "Private Kämpfe",
+  "battleListEmpty": "Derzeit keine Kämpfe",
+  "battleCreateWithBots": "Mit Bots erstellen",
+  "battleCreateNoBots": "Ohne Bots erstellen",
+  "battleWatch": "Zuschauen",
+  "battleJoin": "Beitreten",
+  "arenaOpen": "Arena ohne Säule",
+  "arenaColumn": "Arena mit Säule",
+  "battleListSeats": "Spieler: {players} · Bots: {bots} · Plätze: {size}",
+  "battleJoinFailed": "Der Kampf ist vorbei oder voll",
+  "watchUnavailable": "Der Kampf ist nicht verfügbar",
+  "watchPrevious": "Vorheriger Spieler",
+  "watchNext": "Nächster Spieler"
 }

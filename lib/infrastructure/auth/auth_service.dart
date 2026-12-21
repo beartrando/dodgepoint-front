@@ -66,7 +66,7 @@ class AuthService {
           return accessToken;
         }
       } catch (e) {
-        clearAccessToken();
+        await clearAccessToken();
         logger.i(e);
       }
     }
@@ -76,7 +76,7 @@ class AuthService {
       try {
         return await refreshTokens();
       } catch (e) {
-        clearRefreshToken();
+        await clearRefreshToken();
         logger.i(e);
       }
     }

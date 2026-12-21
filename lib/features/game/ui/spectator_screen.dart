@@ -1,0 +1,214 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/domain/profile/value_objects/profile_id.dart';
+import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/infrastructure/api/battle_client.dart';
+import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
+import 'package:front/features/game/infrastructure/battle_channel.dart';
+import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
+import 'package:front/features/game/presentation/battle_rating_poller.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
+import 'package:front/features/game/presentation/flame/dodge_game.dart';
+import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/watched_player.dart';
+import 'package:front/features/game/ui/widgets/arena_canvas.dart';
+import 'package:front/features/game/ui/widgets/game_hud.dart';
+import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/rating_table.dart';
+import 'package:front/features/game/ui/widgets/spectator_bar.dart';
+import 'package:front/features/profile/providers/profile_provider.dart';
+import 'package:front/infrastructure/localization/generated/l10n.dart';
+
+/// Экран зрителя (TASK-99): бой глазами выбранного участника, без управления.
+/// Зритель места в бою не занимает и в рейтинг не попадает.
+class SpectatorScreen extends ConsumerWidget {
+  final String battleId;
+
+  const SpectatorScreen({super.key, required this.battleId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = S.of(context);
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: ref.watch(battleChannelProvider).when(
+        data: (channel) => _Spectator(channel: channel, battleId: battleId),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => GameOverPanel(
+          title: s.watchUnavailable,
+          onRestart: null,
+          onExit: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
+  }
+}
+
+class _Spectator extends ConsumerStatefulWidget {
+  final BattleChannel channel;
+  final String battleId;
+
+  const _Spectator({required this.channel, required this.battleId});
+
+  @override
+  ConsumerState<_Spectator> createState() => _SpectatorState();
+}
+
+class _SpectatorState extends ConsumerState<_Spectator> {
+  /// Сколько ждать первого снимка, прежде чем сказать, что боя нет.
+  static const Duration waitLimit = Duration(seconds: 15);
+
+  final BattleView _view = BattleView('');
+  final ParticipantProfiles _profiles = ParticipantProfiles();
+  final WatchedPlayer _watched = WatchedPlayer();
+  late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
+  late final BattleClient _client;
+  late final BattleRatingPoller _rating;
+  StreamSubscription<BattleState>? _subscription;
+  Timer? _retry;
+  final Stopwatch _waiting = Stopwatch()..start();
+  bool _unavailable = false;
+  bool _showRating = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _client = ref.read(battleClientProvider);
+    _rating = BattleRatingPoller(getProperties: _client.getProperties);
+    _subscription = widget.channel.messages.listen(_onBattle);
+    widget.channel.onConnectionLost = _onConnectionLost;
+    unawaited(_connect());
+  }
+
+  @override
+  void dispose() {
+    _retry?.cancel();
+    _subscription?.cancel();
+    _rating.dispose();
+    widget.channel.onConnectionLost = null;
+    _view.dispose();
+    super.dispose();
+  }
+
+  /// Карта боя по HTTP (в снимках её нет) и подписка на снимки; раз в секунду, пока они не пойдут.
+  Future<void> _connect() async {
+    try {
+      final properties = await _client.getProperties(widget.battleId);
+      if (!mounted) return;
+      if (properties != null && properties.isTerminal) return setState(() => _unavailable = true);
+      if (properties != null && properties.hasMap) {
+        widget.channel.properties[widget.battleId] = properties;
+        widget.channel.watch(widget.battleId);
+      }
+    } catch (_) {
+      // Сеть или сервер: следующая попытка через секунду.
+    }
+    if (!mounted || _view.value != null) return;
+    if (_waiting.elapsed >= waitLimit) return setState(() => _unavailable = true);
+    _retry = Timer(const Duration(seconds: 1), () {
+      if (_view.value == null) unawaited(_connect());
+    });
+  }
+
+  void _onBattle(BattleState battle) {
+    if (battle.id != widget.battleId) return;
+
+    final id = _watched.update(battle.participants, DateTime.now());
+    if (id != null) _view.follow(id);
+    _view.value = battle;
+    _rating.watch(battle.id);
+    _loadProfiles(battle);
+  }
+
+  void _loadProfiles(BattleState battle) {
+    for (final participant in battle.participants) {
+      final profileId = participant.profileId;
+      if (!_profiles.markRequested(profileId)) continue;
+
+      unawaited(
+        ref
+            .read(profileProvider(ProfileId(profileId)).future)
+            .then((profile) => _profiles.set(profileId, avatar: profile.avatar, nickname: profile.nickname.value))
+            .catchError((Object _) => _profiles.markFailed(profileId)),
+      );
+    }
+  }
+
+  void _onConnectionLost() {
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final text = S.of(context).connectionLost;
+    _exit();
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  void _switch(String? id) {
+    if (id != null) _view.follow(id);
+  }
+
+  void _exit() => Navigator.of(context).maybePop();
+
+  Widget _ratingTable() => ValueListenableBuilder<List<BattleRatingRow>>(
+    valueListenable: _rating.rating,
+    builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ArenaCanvas(game: _game),
+        ValueListenableBuilder<BattleState?>(
+          valueListenable: _view,
+          builder: (context, battle, _) {
+            if (battle == null) {
+              return _unavailable
+                  ? GameOverPanel(title: s.watchUnavailable, onRestart: null, onExit: _exit)
+                  : Stack(
+                      children: [
+                        const Center(child: CircularProgressIndicator()),
+                        SafeArea(
+                          child: IconButton(
+                            icon: const Icon(Icons.arrow_back, color: Colors.white),
+                            onPressed: _exit,
+                          ),
+                        ),
+                      ],
+                    );
+            }
+
+            if (battle.isTerminal) {
+              return GameOverPanel(title: s.gameOver, onRestart: null, onExit: _exit, rating: _ratingTable());
+            }
+
+            final watched = _view.me;
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                GameHud(
+                  players: battle.activeCount,
+                  lives: watched != null && watched.isActive ? watched.lives : 0,
+                  onBack: _exit,
+                  onRating: () => setState(() => _showRating = !_showRating),
+                ),
+                SpectatorBar(
+                  name: _profiles.nicknameOf(_view.myId) ?? '',
+                  onPrevious: () => _switch(_watched.previous()),
+                  onNext: () => _switch(_watched.next()),
+                ),
+                if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}

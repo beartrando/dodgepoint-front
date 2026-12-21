@@ -20,27 +20,30 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'uk';
 
-  static String m0(error) => "Помилка: ${error}";
+  static String m0(players, bots, size) =>
+      "Гравців: ${players} · ботів: ${bots} · місць: ${size}";
 
-  static String m1(count) => "Гравців: ${count}";
+  static String m1(error) => "Помилка: ${error}";
 
-  static String m2(minutes, seconds) => "${minutes} хв ${seconds} с";
+  static String m2(count) => "Гравців: ${count}";
 
-  static String m3(count) => "Учасників: ${count}";
+  static String m3(minutes, seconds) => "${minutes} хв ${seconds} с";
 
-  static String m4(experience) => "Досвід: ${experience}";
+  static String m4(count) => "Учасників: ${count}";
 
-  static String m5(id) => "ID: ${id}";
+  static String m5(experience) => "Досвід: ${experience}";
 
-  static String m6(level) => "Рівень: ${level}";
+  static String m6(id) => "ID: ${id}";
 
-  static String m7(nickname) => "Нікнейм: ${nickname}";
+  static String m7(level) => "Рівень: ${level}";
 
-  static String m8(rating) => "Рейтинг: ${rating}";
+  static String m8(nickname) => "Нікнейм: ${nickname}";
 
-  static String m9(seconds) => "(${seconds} с)";
+  static String m9(rating) => "Рейтинг: ${rating}";
 
-  static String m10(eliminations) => "Найкращий бій: ${eliminations} вибивань";
+  static String m10(seconds) => "(${seconds} с)";
+
+  static String m11(eliminations) => "Найкращий бій: ${eliminations} вибивань";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -55,11 +58,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Акаунт видалено"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaColumn": MessageLookupByLibrary.simpleMessage("Арена з колоною"),
+    "arenaOpen": MessageLookupByLibrary.simpleMessage("Арена без колони"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Немає"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Вийти в меню"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч скасовано"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "Створити без ботів",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "Створити з ботами",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("Приєднатися"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "Бій закінчився або в ньому немає місць",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage("Зараз боїв немає"),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "Приватні бої",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("Бої"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Матч готовий, зачекайте мить.",
     ),
@@ -67,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Сервер не відповідає. Спробуйте ще раз",
     ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("Дивитися"),
     "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Арена ширша"),
     "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
       "Стіна арени відсувається",
@@ -112,6 +134,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "З\'єднання із сервером втрачено",
     ),
+    "crashReports": MessageLookupByLibrary.simpleMessage(
+      "Надсилати звіти про збої",
+    ),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Гравець"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Бій"),
     "draw": MessageLookupByLibrary.simpleMessage("Нічия"),
@@ -121,7 +146,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Введіть коректний email",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
-    "error": m0,
+    "error": m1,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Дожив до кінця",
     ),
@@ -137,17 +162,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
-    "gamePlayers": m1,
+    "gamePlayers": m2,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Наступи — зброя зміниться",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Завдав"),
-    "historyDuration": m2,
+    "historyDuration": m3,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Боїв поки немає"),
-    "historyParticipants": m3,
+    "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Історія боїв"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -175,13 +200,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Політика конфіденційності",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
-    "profileExperience": m4,
-    "profileId": m5,
+    "profileExperience": m5,
+    "profileId": m6,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопійовано"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопіювати ID"),
-    "profileLevel": m6,
-    "profileNickname": m7,
-    "profileRating": m8,
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профіль збережено"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Поки немає даних"),
@@ -191,11 +216,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Гравець"),
     "retry": MessageLookupByLibrary.simpleMessage("Повторити"),
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
-    "secondsRemaining": m9,
+    "secondsRemaining": m10,
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боїв"),
-    "statsBest": m10,
+    "statsBest": m11,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Вибивань"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Влучань завдав"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),
@@ -203,6 +228,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
     "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("Наступний гравець"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("Попередній гравець"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage("Бій недоступний"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Хрест"),
     "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
       "Вперед, назад і в обидва боки",

@@ -34,7 +34,10 @@ class DodgeGame extends FlameGame {
   /// держится, пока сервер не прислал новую цель взамен выбывшей.
   String? _focusId;
 
-  DodgeGame({required this.view, required this.profiles});
+  /// Экран зрителя (TASK-99): выбывшие разваливаются на половины.
+  final bool spectator;
+
+  DodgeGame({required this.view, required this.profiles, this.spectator = false});
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;
@@ -47,7 +50,13 @@ class DodgeGame extends FlameGame {
     _cameraAnchor = PositionComponent();
     world.addAll([
       ArenaComponent(view: view),
-      EntitiesComponent(view, profiles: profiles, cameraAngle: () => _angle, zoom: () => camera.viewfinder.zoom),
+      EntitiesComponent(
+        view,
+        profiles: profiles,
+        cameraAngle: () => _angle,
+        zoom: () => camera.viewfinder.zoom,
+        showEliminations: spectator,
+      ),
       _cameraAnchor,
     ]);
     camera.viewfinder.anchor = Anchor.center;

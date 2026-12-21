@@ -7,6 +7,9 @@ abstract final class GamePalette {
   /// Отрезанная сужением часть арены — за стеной.
   static const outside = Color(0xFF0A1219);
   static const grid = Color(0xFF1A2E44);
+
+  /// Колонна в центре арены (TASK-98).
+  static const column = Color(0xFF24506E);
   static const wall = Color(0xFF4FC3F7);
   static const player = Color(0xFF4CAF50);
   static const playerHeading = Color(0xFFC8E6C9);

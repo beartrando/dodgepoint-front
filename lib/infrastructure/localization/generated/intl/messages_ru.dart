@@ -20,27 +20,30 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ru';
 
-  static String m0(error) => "Ошибка: ${error}";
+  static String m0(players, bots, size) =>
+      "Игроков: ${players} · ботов: ${bots} · мест: ${size}";
 
-  static String m1(count) => "Игроков: ${count}";
+  static String m1(error) => "Ошибка: ${error}";
 
-  static String m2(minutes, seconds) => "${minutes} мин ${seconds} с";
+  static String m2(count) => "Игроков: ${count}";
 
-  static String m3(count) => "Участников: ${count}";
+  static String m3(minutes, seconds) => "${minutes} мин ${seconds} с";
 
-  static String m4(experience) => "Опыт: ${experience}";
+  static String m4(count) => "Участников: ${count}";
 
-  static String m5(id) => "ID: ${id}";
+  static String m5(experience) => "Опыт: ${experience}";
 
-  static String m6(level) => "Уровень: ${level}";
+  static String m6(id) => "ID: ${id}";
 
-  static String m7(nickname) => "Никнейм: ${nickname}";
+  static String m7(level) => "Уровень: ${level}";
 
-  static String m8(rating) => "Рейтинг: ${rating}";
+  static String m8(nickname) => "Никнейм: ${nickname}";
 
-  static String m9(seconds) => "(${seconds} с)";
+  static String m9(rating) => "Рейтинг: ${rating}";
 
-  static String m10(eliminations) => "Лучший бой: ${eliminations} выбиваний";
+  static String m10(seconds) => "(${seconds} с)";
+
+  static String m11(eliminations) => "Лучший бой: ${eliminations} выбиваний";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -55,11 +58,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Аккаунт удалён"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaColumn": MessageLookupByLibrary.simpleMessage("Арена с колонной"),
+    "arenaOpen": MessageLookupByLibrary.simpleMessage("Арена без колонны"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Нет"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Выйти в меню"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч отменён"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "Создать без ботов",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "Создать с ботами",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("Присоединиться"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "Бой закончился или в нём нет мест",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage("Сейчас боёв нет"),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "Приватные бои",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("Бои"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Матч готов, подождите секунду.",
     ),
@@ -67,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "Сервер не отвечает. Попробуйте ещё раз",
     ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("Смотреть"),
     "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Арена шире"),
     "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
       "Стена арены отодвигается",
@@ -114,6 +136,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Соединение с сервером потеряно",
     ),
+    "crashReports": MessageLookupByLibrary.simpleMessage(
+      "Отправлять отчёты о сбоях",
+    ),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Игрок"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Бой"),
     "draw": MessageLookupByLibrary.simpleMessage("Ничья"),
@@ -125,7 +150,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Введите корректный email",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
-    "error": m0,
+    "error": m1,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Дожил до конца",
     ),
@@ -141,17 +166,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Вы выбыли"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
-    "gamePlayers": m1,
+    "gamePlayers": m2,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Заново"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Наступи — оружие сменится",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Нанёс"),
-    "historyDuration": m2,
+    "historyDuration": m3,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Боёв пока нет"),
-    "historyParticipants": m3,
+    "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("История боёв"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -179,13 +204,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Политика конфиденциальности",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m4,
-    "profileId": m5,
+    "profileExperience": m5,
+    "profileId": m6,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопирован"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопировать ID"),
-    "profileLevel": m6,
-    "profileNickname": m7,
-    "profileRating": m8,
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профиль сохранён"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Пока нет данных"),
@@ -195,11 +220,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Игрок"),
     "retry": MessageLookupByLibrary.simpleMessage("Повторить"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
-    "secondsRemaining": m9,
+    "secondsRemaining": m10,
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боёв"),
-    "statsBest": m10,
+    "statsBest": m11,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Выбиваний"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Попаданий нанёс"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Попаданий получил"),
@@ -207,6 +232,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("Следующий игрок"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("Предыдущий игрок"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage("Бой недоступен"),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Крест"),
     "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
       "Вперёд, назад и в обе стороны",

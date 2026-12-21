@@ -138,6 +138,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 24),
+            // TASK-100: активные бои — смотреть, присоединиться, создать свой
+            OutlinedButton.icon(
+              key: const Key('battleList'),
+              icon: const Icon(Icons.list),
+              label: Text(S.of(context).battleListTitle),
+              onPressed: () => Navigator.pushNamed(context, '/battles'),
+            ),
           ],
         ),
       ),

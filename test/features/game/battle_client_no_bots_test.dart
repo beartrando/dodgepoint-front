@@ -47,6 +47,20 @@ void main() {
       ]);
     });
 
+    test('создать бой (TASK-100): create только в первом запросе; вход в выбранный — rejoin', () async {
+      final http = _CapturingClient();
+
+      await BattleClient(http).init(null, true, false, true);
+      await BattleClient(http).init('b1', true, false, true);
+      await BattleClient(http).init('b1', false, false, false, true);
+
+      expect(http.bodies, [
+        {'game': 'GAME_DODGEPOINT', 'noBots': true, 'create': true},
+        {'game': 'GAME_DODGEPOINT', 'battleId': 'b1'},
+        {'game': 'GAME_DODGEPOINT', 'battleId': 'b1', 'rejoin': true},
+      ]);
+    });
+
     test('обычный Play — без noBots', () async {
       final http = _CapturingClient();
 

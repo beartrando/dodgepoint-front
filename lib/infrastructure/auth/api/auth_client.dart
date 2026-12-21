@@ -23,7 +23,7 @@ class AuthClient {
   Future<SessionObject> refreshTokens(RefreshToken refreshToken) async {
     final response = await httpClient.post(
       '/auth/refreshTokens',
-      body: {'refreshToken': refreshToken.value},
+      body: {'token': refreshToken.value},
     );
 
     return SessionResponseConverter.fromString(response.body);

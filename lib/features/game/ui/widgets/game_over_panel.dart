@@ -5,7 +5,9 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 /// ([rating], если передан). «Заново» — подбор новой битвы.
 class GameOverPanel extends StatelessWidget {
   final String title;
-  final VoidCallback onRestart;
+
+  /// null — без кнопки «Заново».
+  final VoidCallback? onRestart;
   final VoidCallback onExit;
 
   /// Таблица рейтинга битвы (DODGEPOINT-19); null — без неё.
@@ -49,7 +51,7 @@ class GameOverPanel extends StatelessWidget {
                   runSpacing: 12,
                   alignment: WrapAlignment.center,
                   children: [
-                    ElevatedButton(onPressed: onRestart, child: Text(s.gameRestart)),
+                    if (onRestart != null) ElevatedButton(onPressed: onRestart, child: Text(s.gameRestart)),
                     OutlinedButton(onPressed: onExit, child: Text(s.gameBackToLobby)),
                   ],
                 ),

@@ -20,27 +20,30 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(error) => "Error: ${error}";
+  static String m0(players, bots, size) =>
+      "Players: ${players} · bots: ${bots} · seats: ${size}";
 
-  static String m1(count) => "Players: ${count}";
+  static String m1(error) => "Error: ${error}";
 
-  static String m2(minutes, seconds) => "${minutes} min ${seconds} s";
+  static String m2(count) => "Players: ${count}";
 
-  static String m3(count) => "Participants: ${count}";
+  static String m3(minutes, seconds) => "${minutes} min ${seconds} s";
 
-  static String m4(experience) => "Experience: ${experience}";
+  static String m4(count) => "Participants: ${count}";
 
-  static String m5(id) => "ID: ${id}";
+  static String m5(experience) => "Experience: ${experience}";
 
-  static String m6(level) => "Level: ${level}";
+  static String m6(id) => "ID: ${id}";
 
-  static String m7(nickname) => "Nickname: ${nickname}";
+  static String m7(level) => "Level: ${level}";
 
-  static String m8(rating) => "Rating: ${rating}";
+  static String m8(nickname) => "Nickname: ${nickname}";
 
-  static String m9(seconds) => "(${seconds} s)";
+  static String m9(rating) => "Rating: ${rating}";
 
-  static String m10(eliminations) =>
+  static String m10(seconds) => "(${seconds} s)";
+
+  static String m11(eliminations) =>
       "Best battle: ${eliminations} eliminations";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -56,11 +59,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Account deleted"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaColumn": MessageLookupByLibrary.simpleMessage("Arena with a column"),
+    "arenaOpen": MessageLookupByLibrary.simpleMessage("Arena without a column"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("None"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Back to menu"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Battle cancelled"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "Create without bots",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "Create with bots",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("Join"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "The battle is over or full",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage(
+      "No battles right now",
+    ),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "Private battles",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("Battles"),
     "battleReadyWait": MessageLookupByLibrary.simpleMessage(
       "Battle ready, wait a sec.",
     ),
@@ -68,6 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleUnavailable": MessageLookupByLibrary.simpleMessage(
       "The server is not responding. Please try again",
     ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("Watch"),
     "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Wider arena"),
     "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
       "The arena wall moves out",
@@ -111,6 +135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Connection to the server was lost",
     ),
+    "crashReports": MessageLookupByLibrary.simpleMessage("Send crash reports"),
     "detailsPlayer": MessageLookupByLibrary.simpleMessage("Player"),
     "detailsTitle": MessageLookupByLibrary.simpleMessage("Battle"),
     "draw": MessageLookupByLibrary.simpleMessage("Draw"),
@@ -118,7 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("Effects"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("Enter a valid email"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email for Gravatar"),
-    "error": m0,
+    "error": m1,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Survived to the end",
     ),
@@ -134,17 +159,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("You are out"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Game over"),
-    "gamePlayers": m1,
+    "gamePlayers": m2,
     "gameRating": MessageLookupByLibrary.simpleMessage("Rating"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Play again"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Step on it to switch weapons",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Dealt"),
-    "historyDuration": m2,
+    "historyDuration": m3,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Eliminated"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("No battles yet"),
-    "historyParticipants": m3,
+    "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Taken"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Battle history"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
@@ -170,13 +195,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
-    "profileExperience": m4,
-    "profileId": m5,
+    "profileExperience": m5,
+    "profileId": m6,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID copied"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Copy ID"),
-    "profileLevel": m6,
-    "profileNickname": m7,
-    "profileRating": m8,
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profile saved"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Kills"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("No data yet"),
@@ -186,11 +211,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Player"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
-    "secondsRemaining": m9,
+    "secondsRemaining": m10,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battles"),
-    "statsBest": m10,
+    "statsBest": m11,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminations"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Hits dealt"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Hits taken"),
@@ -198,6 +223,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistics"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("Next player"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("Previous player"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage(
+      "The battle is unavailable",
+    ),
     "weaponCross": MessageLookupByLibrary.simpleMessage("Cross"),
     "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
       "Forward, back and to both sides",

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:front/contracts/proto/matchmaking.pb.dart' as matchmaking_proto;
+import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/infrastructure/http/clients/authorized_http_client.dart';
@@ -19,8 +21,10 @@ class BattleClient {
   /// [noBots] — кнопка «без ботов» (TASK-21): новая битва, куда боты не заходят;
   /// [training] — тренировка (TASK-2): личная битва с ботами, которые не стреляют.
   /// Оба флага уходят только с первым запросом, пока битвы ещё нет.
+  /// [create] — создать свой бой (TASK-100), тоже только в первом запросе;
+  /// [rejoin] — войти в битву [battleId], даже если игрок раньше из неё вышел.
   /// Игра сборки (TASK-60) уходит всегда: битвы разных игр не смешиваются.
-  Future<BattleProperties?> init([String? battleId, bool noBots = false, bool training = false]) async {
+  Future<BattleProperties?> init([String? battleId, bool noBots = false, bool training = false, bool create = false, bool rejoin = false]) async {
     final response = await authorizedHttpClient.post(
       '/battle/init',
       body: {
@@ -28,10 +32,33 @@ class BattleClient {
         if (battleId != null) 'battleId': battleId,
         if (battleId == null && noBots) 'noBots': true,
         if (battleId == null && training) 'training': true,
+        if (battleId == null && create) 'create': true,
+        if (battleId != null && rejoin) 'rejoin': true,
       },
     );
 
     return _properties(response);
+  }
+
+  /// Активные бои игры (TASK-100): публичные или, отдельно, приватные.
+  Future<List<BattleListItem>> list({bool private = false}) async {
+    final response = await authorizedHttpClient.get('/battle/list', query: {
+      'game': game.wire,
+      if (private) 'private': '1',
+    });
+    final proto = matchmaking_proto.BattleListResponse()
+      ..mergeFromProto3Json(jsonDecode(response.body ?? '{}'), ignoreUnknownFields: true);
+
+    return [
+      for (final item in proto.items)
+        BattleListItem(
+          id: item.battleId,
+          hasColumn: item.arena == battle_proto.Arena.ARENA_COLUMN,
+          players: item.players,
+          bots: item.bots,
+          size: item.size,
+        ),
+    ];
   }
 
   Future<BattleProperties?> getProperties(String battleId) async {

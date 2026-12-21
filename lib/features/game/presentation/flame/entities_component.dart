@@ -7,6 +7,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/damage_marks.dart';
+import 'package:front/features/game/presentation/elimination_marks.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/damage_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
@@ -39,16 +40,64 @@ class EntitiesComponent extends Component {
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
 
   /// Сколько клинков рисовать в одной секции мечей, остальные не рисуются (TASK-89).
+  /// В широкой секции больше: по клинку на каждый её хитбокс (TASK-106).
   static const int swordsPerSection = 4;
 
-  /// Секций мечей на орбите — как на сервере (TASK-89).
-  static const int swordSections = 12;
+  /// С какого числа мечей секция — стопка, как на сервере (BATTLE_SWORD_STACK_UP).
+  static const int swordStack = 3;
 
-  /// Сколько клинков секции рисовать и сколько из них раненых (TASK-89).
-  static ({int shown, int hurt}) visibleSwords(BattleSwordSection section) {
-    final shown = math.min(section.count, swordsPerSection);
+  /// Углы клинков каждой секции — там же, где её хитбоксы на сервере (TASK-106,
+  /// SwordArena.layout). Дуга секции — от середины промежутка до предыдущей секции до
+  /// середины промежутка до следующей; стопка занимает из неё не больше n диаметров меча.
+  /// Клинки стоят по дуге равномерно. [angles] — текущие углы секций.
+  static List<List<double>> bladeAngles(
+    List<BattleSwordSection> sections,
+    List<double> angles, {
+    required double orbit,
+    required double radius,
+  }) {
+    const full = 2 * math.pi;
+    final order = List.generate(sections.length, (i) => i)
+      ..sort((a, b) => (angles[a] % full).compareTo(angles[b] % full));
+    final result = List.filled(sections.length, const <double>[]);
 
-    return (shown: shown, hurt: math.min(section.wounded, shown));
+    for (var k = 0; k < order.length; k++) {
+      final i = order[k];
+      final angle = angles[i];
+      final count = sections[i].count;
+
+      if (count < 2) {
+        result[i] = [if (count == 1) angle];
+        continue;
+      }
+
+      var width = full;
+      var mid = angle;
+
+      if (order.length > 1) {
+        final before = _gap(angles[order[(k - 1 + order.length) % order.length]], angle);
+        final after = _gap(angle, angles[order[(k + 1) % order.length]]);
+
+        width = (before + after) / 2;
+        mid = angle + (after - before) / 4;
+      }
+
+      final diameter = 2 * radius / orbit;
+      final arc = count < swordStack ? width : math.min(count * diameter, width);
+      final hitboxes = (arc / diameter - 1e-9).ceil();
+      final shown = math.min(count, math.max(swordsPerSection, hitboxes));
+
+      result[i] = [for (var b = 0; b < shown; b++) mid + (b - (shown - 1) / 2) * arc / shown];
+    }
+
+    return result;
+  }
+
+  /// Угол от [from] до [to] по ходу вращения; совпали — полный круг, как на сервере.
+  static double _gap(double from, double to) {
+    final gap = (to - from) % (2 * math.pi);
+
+    return gap == 0 ? 2 * math.pi : gap;
   }
 
   static const _swordWhole = Color(0xFFE0F2F1);
@@ -67,7 +116,13 @@ class EntitiesComponent extends Component {
     required this.zoom,
     this.swordSpin = 2 * math.pi,
     this.swordSticky = 0.75,
+    this.showEliminations = false,
   }) : super(priority: 1);
+
+  /// Разваливающийся кружок на месте выбывания (TASK-99) — у зрителя.
+  final bool showEliminations;
+
+  final _eliminations = EliminationMarks();
 
   final _avatarPainter = AvatarPainter();
   final _damageMarks = DamageMarks();
@@ -107,6 +162,10 @@ class EntitiesComponent extends Component {
     if (state == null) return;
     final now = DateTime.now();
     _damageMarks.observe(state, now);
+    if (showEliminations) {
+      _eliminations.observe(state, now);
+      _renderEliminations(canvas, now);
+    }
 
     for (final pickup in state.pickups) {
       final p = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
@@ -155,6 +214,46 @@ class EntitiesComponent extends Component {
       _damagePainter.paint(canvas, center, p.radius, mark.amount, mark.progress(now), cameraAngle(), zoom());
     }
   }
+
+  /// Разрезанный кружок (TASK-99): половины разъезжаются от разреза, поворачиваются и гаснут.
+  void _renderEliminations(Canvas canvas, DateTime now) {
+    for (final mark in _eliminations.active(now)) {
+      final p = mark.participant;
+      final t = mark.progress(now);
+      final apart = p.radius * 1.4 * (1 - (1 - t) * (1 - t));
+      final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 3);
+      final fade = Paint()..color = Color.fromRGBO(255, 255, 255, 1 - t * t);
+      final half = Rect.fromLTRB(-p.radius, 0, p.radius, p.radius);
+
+      canvas.save();
+      canvas.translate(p.position.x, p.position.y);
+      canvas.saveLayer(bounds, fade);
+      for (final side in const [1.0, -1.0]) {
+        canvas.save();
+        canvas.rotate(mark.cut + (side < 0 ? math.pi : 0));
+        canvas.translate(0, apart);
+        canvas.rotate(side * t * 0.7);
+        canvas.clipRect(half);
+        canvas.drawCircle(Offset.zero, p.radius, p.profileId == view.myId ? _me : _enemy);
+        // Аватарка стоит ровно относительно экрана, как у живого участника; повороты половины — поверх.
+        _avatarPainter.paint(
+          canvas,
+          profiles.avatarOf(p.profileId),
+          Offset.zero,
+          p.radius * (1 - avatarRingWidth),
+          cameraAngle() - mark.cut - (side < 0 ? math.pi : 0),
+        );
+        canvas.drawLine(Offset(-p.radius, 0), Offset(p.radius, 0), _cutEdge);
+        canvas.restore();
+      }
+      canvas.restore();
+      canvas.restore();
+    }
+  }
+
+  final _cutEdge = Paint()
+    ..color = const Color(0xFFFFFFFF)
+    ..strokeWidth = 3;
 
   void _renderTarget(Canvas canvas, DateTime now) {
     final target = view.target;
@@ -249,7 +348,7 @@ class EntitiesComponent extends Component {
 
   /// Секции мечей (TASK-89) вокруг владельца в [center]: угол со снимка, довёрнутый
   /// на время от снимка с той же скоростью, что на сервере (1 оборот в секунду,
-  /// залипание к стику ×0,75). В секции рисуется до [swordsPerSection] клинков веером,
+  /// залипание к стику ×0,75). Клинки стоят по всей ширине секции ([bladeAngles]),
   /// из них раненых — по счётчику секции (красноватые). Клинок — по радиусу от владельца.
   void _renderSwords(Canvas canvas, BattleParticipant owner, Vec2 center, DateTime now) {
     final age = view.snapshotAge(now).clamp(0.0, 0.15);
@@ -260,8 +359,6 @@ class EntitiesComponent extends Component {
     final r = owner.swordRadius;
     if (orbit <= 0 || r <= 0) return;
 
-    // Шаг веера: клинки рядом, но веер секции не шире её доли круга.
-    final step = math.min(r * 0.55 / orbit, 2 * math.pi / (swordSections * swordsPerSection));
     final guard = Paint()
       ..color = const Color(0xFFFFC94D)
       ..strokeWidth = math.max(2, r * 0.3)
@@ -275,13 +372,18 @@ class EntitiesComponent extends Component {
       ..strokeWidth = whole.strokeWidth
       ..strokeCap = StrokeCap.round;
 
-    for (final section in owner.swords) {
-      final slow = strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0;
-      final base = section.angle + swordSpin * (1 - slow) * age;
-      final (:shown, :hurt) = visibleSwords(section);
+    final angles = [
+      for (final section in owner.swords)
+        section.angle +
+            swordSpin * (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
+    ];
+    final blades = bladeAngles(owner.swords, angles, orbit: orbit, radius: r);
 
-      for (var i = 0; i < shown; i++) {
-        final angle = base + (i - (shown - 1) / 2) * step;
+    for (var s = 0; s < blades.length; s++) {
+      final hurt = owner.swords[s].wounded;
+
+      for (var i = 0; i < blades[s].length; i++) {
+        final angle = blades[s][i];
         final dir = Offset(math.cos(angle), math.sin(angle));
         final at = _o(center) + dir * orbit;
         final side = Offset(-dir.dy, dir.dx);

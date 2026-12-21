@@ -8,10 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/app.dart';
 import 'package:front/domain/setting/setting_domain.dart';
 import 'package:front/domain/setting/setting_domain_provider.dart';
+import 'package:front/domain/setting/value_objects/setting.dart';
 import 'package:front/features/setting/infrastructure/setting_storage.dart';
 import 'package:front/features/setting/infrastructure/setting_storage_provider.dart';
 import 'package:front/features/update/infrastructure/app_update_service.dart';
 import 'package:front/infrastructure/auth/auth_service_provider.dart';
+import 'package:front/infrastructure/error/crash_reports.dart';
 import 'package:front/infrastructure/error/error_reporter.dart';
 import 'package:front/infrastructure/error/sentry_error_reporter.dart';
 import 'package:logger/logger.dart';
@@ -19,7 +21,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final logger = Logger();
-ErrorReporter? _errorReporter;
+final _crashReports = CrashReports(start: _startSentry, stop: Sentry.close);
 
 /// Версия сборки из `--dart-define=APP_VERSION` (задаёт CI).
 const _appVersion = String.fromEnvironment('APP_VERSION');
@@ -36,9 +38,14 @@ Future<void> main() async {
 
   runZonedGuarded(() async {
     await _bootstrapFlutter();
-    await _initSentry();
 
-    final container = await _initRiverpodContainer();
+    final preferences = await SharedPreferences.getInstance();
+    final setting = await SettingStorage(preferences).load();
+
+    // Игрок отключил отчёты — Sentry не запускается (TASK-94).
+    await _crashReports.setEnabled(setting.crashReportsEnabled.value);
+
+    final container = await _initRiverpodContainer(preferences, setting);
 
     runApp(
       UncontrolledProviderScope(container: container, child: const MyApp()),
@@ -68,7 +75,7 @@ bool _handlePlatformError(Object error, StackTrace stack) {
 void _handleZoneError(Object error, StackTrace stack) {
   debugPrint('Uncaught async error: $error\n$stack');
   logger.e('Async error', error: error, stackTrace: stack);
-  _errorReporter?.fatal(error, stack);
+  _crashReports.fatal(error, stack);
 }
 
 Future<void> _bootstrapFlutter() async {
@@ -80,11 +87,11 @@ Future<void> _bootstrapFlutter() async {
 /// Инициализация Sentry. DSN и environment приходят из `.env`
 /// (`SENTRY_DSN`, `SENTRY_ENVIRONMENT`), поэтому одна конфигурация на все
 /// среды: dev, uat, prod.
-Future<void> _initSentry() async {
+Future<ErrorReporter?> _startSentry() async {
   final dsn = dotenv.env['SENTRY_DSN']?.trim();
   if (dsn == null || dsn.isEmpty) {
     logger.w('SENTRY_DSN is not set — Sentry is disabled');
-    return;
+    return null;
   }
 
   try {
@@ -93,10 +100,11 @@ Future<void> _initSentry() async {
       options.environment = dotenv.env['SENTRY_ENVIRONMENT']?.trim();
       options.release = _releaseName();
     });
-    _errorReporter = SentryErrorReporter();
+    return SentryErrorReporter();
   } catch (error, stack) {
     // Sentry не должно мешать запуску приложения.
     logger.w('Sentry initialization failed', error: error, stackTrace: stack);
+    return null;
   }
 }
 
@@ -106,11 +114,7 @@ String _releaseName() {
   return _gitSha.isEmpty ? 'front@$version' : 'front@$version+$_gitSha';
 }
 
-Future<ProviderContainer> _initRiverpodContainer() async {
-  final preferences = await SharedPreferences.getInstance();
-
-  final settingStorage = SettingStorage(preferences);
-  final setting = await settingStorage.load();
+Future<ProviderContainer> _initRiverpodContainer(SharedPreferences preferences, Setting setting) async {
   final settingDomain = SettingDomain(setting);
 
   final container = ProviderContainer(
@@ -118,6 +122,8 @@ Future<ProviderContainer> _initRiverpodContainer() async {
       sharedPreferencesProvider.overrideWithValue(preferences),
 
       settingDomainProvider.overrideWithValue(settingDomain),
+
+      crashReportsProvider.overrideWithValue(_crashReports),
     ],
   );
 

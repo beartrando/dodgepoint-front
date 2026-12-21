@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/flame/game_palette.dart';
 /// Пол, сетка и стена круглой арены в мировых координатах. Арена — круг,
 /// вписанный в mapWidth × mapHeight из снимка (так её считает сервер). Во время боя
 /// арена сужается: стена стоит на текущем радиусе из снимка, отрезанная часть
-/// круга остаётся тусклой — видно, сколько арены уже потеряно.
+/// круга остаётся тусклой — видно, сколько арены уже потеряно. В центре может стоять колонна.
 class ArenaComponent extends Component {
   final BattleView view;
   final double gridStep;
@@ -24,6 +24,8 @@ class ArenaComponent extends Component {
     ..color = GamePalette.wall
     ..style = PaintingStyle.stroke
     ..strokeWidth = 8;
+
+  final _columnPaint = Paint()..color = GamePalette.column;
 
   @override
   void render(Canvas canvas) {
@@ -54,5 +56,12 @@ class ArenaComponent extends Component {
     canvas.restore();
 
     canvas.drawCircle(center, radius, _wallPaint);
+
+    // Колонна (TASK-98): обводка — внутрь, чтобы видимый край был там же, где сервер считает стену.
+    final column = state.columnRadius;
+    if (column > 0) {
+      canvas.drawCircle(center, column, _columnPaint);
+      canvas.drawCircle(center, column - _wallPaint.strokeWidth / 2, _wallPaint);
+    }
   }
 }

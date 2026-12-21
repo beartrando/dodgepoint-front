@@ -8,6 +8,7 @@
   "sound": "Звук",
   "effects": "Ефекти",
   "vibration": "Вібрація",
+  "crashReports": "Надсилати звіти про збої",
   "profile": "Профіль",
   "profileId": "ID: {id}",
   "profileNickname": "Нікнейм: {nickname}",
@@ -136,5 +137,19 @@
   "accountDeleteCancel": "Скасувати",
   "accountDeleted": "Акаунт видалено",
   "privacyPolicy": "Політика конфіденційності",
-  "linkOpenFailed": "Не вдалося відкрити сторінку"
+  "linkOpenFailed": "Не вдалося відкрити сторінку",
+  "battleListTitle": "Бої",
+  "battleListPrivateTitle": "Приватні бої",
+  "battleListEmpty": "Зараз боїв немає",
+  "battleCreateWithBots": "Створити з ботами",
+  "battleCreateNoBots": "Створити без ботів",
+  "battleWatch": "Дивитися",
+  "battleJoin": "Приєднатися",
+  "arenaOpen": "Арена без колони",
+  "arenaColumn": "Арена з колоною",
+  "battleListSeats": "Гравців: {players} · ботів: {bots} · місць: {size}",
+  "battleJoinFailed": "Бій закінчився або в ньому немає місць",
+  "watchUnavailable": "Бій недоступний",
+  "watchPrevious": "Попередній гравець",
+  "watchNext": "Наступний гравець"
 }

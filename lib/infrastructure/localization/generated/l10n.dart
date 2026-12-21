@@ -94,6 +94,16 @@ class S {
     return Intl.message('Vibration', name: 'vibration', desc: '', args: []);
   }
 
+  /// `Send crash reports`
+  String get crashReports {
+    return Intl.message(
+      'Send crash reports',
+      name: 'crashReports',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Profile`
   String get profile {
     return Intl.message('Profile', name: 'profile', desc: '', args: []);
@@ -1097,6 +1107,126 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Battles`
+  String get battleListTitle {
+    return Intl.message('Battles', name: 'battleListTitle', desc: '', args: []);
+  }
+
+  /// `Private battles`
+  String get battleListPrivateTitle {
+    return Intl.message(
+      'Private battles',
+      name: 'battleListPrivateTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No battles right now`
+  String get battleListEmpty {
+    return Intl.message(
+      'No battles right now',
+      name: 'battleListEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create with bots`
+  String get battleCreateWithBots {
+    return Intl.message(
+      'Create with bots',
+      name: 'battleCreateWithBots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create without bots`
+  String get battleCreateNoBots {
+    return Intl.message(
+      'Create without bots',
+      name: 'battleCreateNoBots',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Watch`
+  String get battleWatch {
+    return Intl.message('Watch', name: 'battleWatch', desc: '', args: []);
+  }
+
+  /// `Join`
+  String get battleJoin {
+    return Intl.message('Join', name: 'battleJoin', desc: '', args: []);
+  }
+
+  /// `Arena without a column`
+  String get arenaOpen {
+    return Intl.message(
+      'Arena without a column',
+      name: 'arenaOpen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Arena with a column`
+  String get arenaColumn {
+    return Intl.message(
+      'Arena with a column',
+      name: 'arenaColumn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Players: {players} · bots: {bots} · seats: {size}`
+  String battleListSeats(Object players, Object bots, Object size) {
+    return Intl.message(
+      'Players: $players · bots: $bots · seats: $size',
+      name: 'battleListSeats',
+      desc: '',
+      args: [players, bots, size],
+    );
+  }
+
+  /// `The battle is over or full`
+  String get battleJoinFailed {
+    return Intl.message(
+      'The battle is over or full',
+      name: 'battleJoinFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The battle is unavailable`
+  String get watchUnavailable {
+    return Intl.message(
+      'The battle is unavailable',
+      name: 'watchUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previous player`
+  String get watchPrevious {
+    return Intl.message(
+      'Previous player',
+      name: 'watchPrevious',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next player`
+  String get watchNext {
+    return Intl.message('Next player', name: 'watchNext', desc: '', args: []);
   }
 }
 

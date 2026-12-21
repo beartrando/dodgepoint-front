@@ -39,11 +39,20 @@ class BattleViewTelemetry {
 /// (ответ на команду) часы не сбивает; смена битвы и большое расхождение
 /// ([resetThreshold]: пауза, сворачивание) сбрасывают часы на текущий снимок.
 class BattleView extends ValueNotifier<BattleState?> {
-  final String myId;
+  /// Чьими глазами показан бой: свой участник, у зрителя — тот, за кем он наблюдает (TASK-99).
+  String get myId => _myId;
+  String _myId;
 
   final BattleViewTelemetry? telemetry;
 
-  BattleView(this.myId, {this.telemetry}) : super(null);
+  BattleView(this._myId, {this.telemetry}) : super(null);
+
+  /// Зритель переключился на участника [profileId].
+  void follow(String profileId) {
+    if (_myId == profileId) return;
+    _myId = profileId;
+    notifyListeners();
+  }
 
   /// Дальше чем на столько секунд вперёд от снимка не дорисовываем: снимки
   /// перестали приходить — объекты не улетают.

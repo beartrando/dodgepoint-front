@@ -107,6 +107,11 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()..battleId = battleId));
   }
 
+  /// Смотреть битву, не участвуя (TASK-99): пойдут её снимки.
+  void watch(String battleId) {
+    _send(streaming_proto.BattleRequest()..watch = (streaming_proto.BattleWatch()..battleId = battleId));
+  }
+
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод; пустое —
   /// сигнал остановки. Возвращает номер пакета; 0 — не отправлено (нет соединения).
   int move(String battleId, BattleIntent intent) {

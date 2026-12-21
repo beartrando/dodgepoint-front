@@ -17,6 +17,6 @@ String? battleToLeave({
 
   return switch (stage) {
     BattleJoinStage.queued || BattleJoinStage.connecting || BattleJoinStage.joined || BattleJoinStage.unavailable => battleId,
-    BattleJoinStage.searching || BattleJoinStage.cancelled => null,
+    BattleJoinStage.searching || BattleJoinStage.cancelled || BattleJoinStage.rejected => null,
   };
 }

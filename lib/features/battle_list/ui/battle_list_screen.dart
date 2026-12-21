@@ -1,0 +1,181 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/features/game/domain/battle_list_item.dart';
+import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
+import 'package:front/infrastructure/localization/generated/l10n.dart';
+
+/// Активные бои (TASK-100): смотреть, присоединиться или создать свой — с ботами или без.
+/// Пасхалка: [secretTaps] быстрых нажатий на заголовок переключают список на приватные
+/// бои и обратно; приватный можно только смотреть.
+class BattleListScreen extends ConsumerStatefulWidget {
+  static const int secretTaps = 7;
+
+  /// Пауза между нажатиями дольше этой — счёт заново.
+  static const Duration tapGap = Duration(milliseconds: 600);
+
+  static const Duration refreshInterval = Duration(seconds: 3);
+
+  const BattleListScreen({super.key});
+
+  @override
+  ConsumerState<BattleListScreen> createState() => _BattleListScreenState();
+}
+
+class _BattleListScreenState extends ConsumerState<BattleListScreen> {
+  List<BattleListItem>? _items;
+  bool _failed = false;
+  bool _private = false;
+  int _taps = 0;
+  Timer? _tapReset;
+  Timer? _refresh;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+    _refresh = Timer.periodic(BattleListScreen.refreshInterval, (_) {
+      // Поверх открыт бой — список не нужен.
+      if (ModalRoute.of(context)?.isCurrent ?? true) unawaited(_load());
+    });
+  }
+
+  @override
+  void dispose() {
+    _refresh?.cancel();
+    _tapReset?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final private = _private;
+
+    try {
+      final items = await ref.read(battleClientProvider).list(private: private);
+      if (!mounted || private != _private) return;
+      setState(() {
+        _items = items;
+        _failed = false;
+      });
+    } catch (_) {
+      if (mounted && private == _private) setState(() => _failed = true);
+    }
+  }
+
+  void _onTitleTap() {
+    _tapReset?.cancel();
+
+    if (++_taps < BattleListScreen.secretTaps) {
+      _tapReset = Timer(BattleListScreen.tapGap, () => _taps = 0);
+      return;
+    }
+
+    _taps = 0;
+    setState(() {
+      _private = !_private;
+      _items = null;
+      _failed = false;
+    });
+    unawaited(_load());
+  }
+
+  Future<void> _open(String route, [String? battleId]) async {
+    await Navigator.pushNamed(context, route, arguments: battleId);
+    if (mounted) unawaited(_load());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: GestureDetector(
+          key: const Key('battleListTitle'),
+          behavior: HitTestBehavior.opaque,
+          onTap: _onTitleTap,
+          child: Text(_private ? s.battleListPrivateTitle : s.battleListTitle),
+        ),
+      ),
+      body: _body(s),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  key: const Key('createWithBots'),
+                  onPressed: () => _open('/battle/create'),
+                  child: Text(s.battleCreateWithBots, textAlign: TextAlign.center),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton(
+                  key: const Key('createNoBots'),
+                  onPressed: () => _open('/battle/create-no-bots'),
+                  child: Text(s.battleCreateNoBots, textAlign: TextAlign.center),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _body(S s) {
+    final items = _items;
+
+    if (items == null) {
+      return Center(
+        child: _failed
+            ? TextButton(key: const Key('battleListRetry'), onPressed: _load, child: Text(s.retry))
+            : const CircularProgressIndicator(),
+      );
+    }
+    if (items.isEmpty) return Center(child: Text(s.battleListEmpty, key: const Key('battleListEmpty')));
+
+    return RefreshIndicator(
+      onRefresh: _load,
+      child: ListView.separated(
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const Divider(height: 1),
+        itemBuilder: (context, i) => _tile(s, items[i]),
+      ),
+    );
+  }
+
+  Widget _tile(S s, BattleListItem item) {
+    return Padding(
+      key: ValueKey('battle-${item.id}'),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(item.hasColumn ? s.arenaColumn : s.arenaOpen, style: Theme.of(context).textTheme.titleMedium),
+          Text(s.battleListSeats(item.players, item.bots, item.size)),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                key: ValueKey('watch-${item.id}'),
+                onPressed: () => _open('/battle/watch', item.id),
+                child: Text(s.battleWatch),
+              ),
+              if (!_private)
+                FilledButton(
+                  key: ValueKey('join-${item.id}'),
+                  onPressed: item.isFull ? null : () => _open('/battle/join', item.id),
+                  child: Text(s.battleJoin),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

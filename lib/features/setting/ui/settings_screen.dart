@@ -30,6 +30,12 @@ class SettingsScreen extends ConsumerWidget {
             value: setting.vibrationEnabled.value,
             onChanged: notifier.setVibrationEnabled,
           ),
+          SwitchListTile(
+            key: const ValueKey('crashReports'),
+            title: Text(S.of(context).crashReports),
+            value: setting.crashReportsEnabled.value,
+            onChanged: notifier.setCrashReportsEnabled,
+          ),
         ],
       ),
     );

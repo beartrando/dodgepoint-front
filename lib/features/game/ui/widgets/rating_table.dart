@@ -106,3 +106,44 @@ class RatingTable extends StatelessWidget {
   Widget _number(String text, TextStyle? style) =>
       SizedBox(width: _numberWidth, child: Text(text, style: style, textAlign: TextAlign.end));
 }
+
+/// Рейтинг поверх арены во время боя: нажатие вне таблицы закрывает её.
+class RatingOverlay extends StatelessWidget {
+  final VoidCallback onClose;
+  final Widget child;
+
+  const RatingOverlay({super.key, required this.onClose, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      key: const ValueKey('ratingOverlay'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onClose,
+      child: ColoredBox(
+        color: Colors.black45,
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 440, maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+              child: Card(
+                margin: const EdgeInsets.all(16),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(S.of(context).gameRating, style: Theme.of(context).textTheme.titleLarge),
+                      const SizedBox(height: 8),
+                      Flexible(child: child),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

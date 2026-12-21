@@ -250,6 +250,9 @@ class BattleState {
   /// Текущий радиус стены арены (арена сужается во время боя); 0 — неизвестен.
   final double arenaRadius;
 
+  /// Радиус колонны в центре арены (TASK-98); 0 — колонны нет.
+  final double columnRadius;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -262,6 +265,7 @@ class BattleState {
     this.tick = 0,
     this.worldTimeMs = 0,
     this.arenaRadius = 0,
+    this.columnRadius = 0,
     this.beams = const [],
   });
 

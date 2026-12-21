@@ -8,6 +8,7 @@
   "sound": "Звук",
   "effects": "Эффекты",
   "vibration": "Вибрация",
+  "crashReports": "Отправлять отчёты о сбоях",
   "profile": "Профиль",
   "profileId": "ID: {id}",
   "profileNickname": "Никнейм: {nickname}",
@@ -136,5 +137,19 @@
   "accountDeleteCancel": "Отмена",
   "accountDeleted": "Аккаунт удалён",
   "privacyPolicy": "Политика конфиденциальности",
-  "linkOpenFailed": "Не удалось открыть страницу"
+  "linkOpenFailed": "Не удалось открыть страницу",
+  "battleListTitle": "Бои",
+  "battleListPrivateTitle": "Приватные бои",
+  "battleListEmpty": "Сейчас боёв нет",
+  "battleCreateWithBots": "Создать с ботами",
+  "battleCreateNoBots": "Создать без ботов",
+  "battleWatch": "Смотреть",
+  "battleJoin": "Присоединиться",
+  "arenaOpen": "Арена без колонны",
+  "arenaColumn": "Арена с колонной",
+  "battleListSeats": "Игроков: {players} · ботов: {bots} · мест: {size}",
+  "battleJoinFailed": "Бой закончился или в нём нет мест",
+  "watchUnavailable": "Бой недоступен",
+  "watchPrevious": "Предыдущий игрок",
+  "watchNext": "Следующий игрок"
 }

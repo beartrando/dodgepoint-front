@@ -8,6 +8,7 @@
   "sound": "Sound",
   "effects": "Effects",
   "vibration": "Vibration",
+  "crashReports": "Send crash reports",
   "profile": "Profile",
   "profileId": "ID: {id}",
   "@profileId": {
@@ -181,5 +182,19 @@
   "accountDeleteCancel": "Cancel",
   "accountDeleted": "Account deleted",
   "privacyPolicy": "Privacy policy",
-  "linkOpenFailed": "Could not open the page"
+  "linkOpenFailed": "Could not open the page",
+  "battleListTitle": "Battles",
+  "battleListPrivateTitle": "Private battles",
+  "battleListEmpty": "No battles right now",
+  "battleCreateWithBots": "Create with bots",
+  "battleCreateNoBots": "Create without bots",
+  "battleWatch": "Watch",
+  "battleJoin": "Join",
+  "arenaOpen": "Arena without a column",
+  "arenaColumn": "Arena with a column",
+  "battleListSeats": "Players: {players} · bots: {bots} · seats: {size}",
+  "battleJoinFailed": "The battle is over or full",
+  "watchUnavailable": "The battle is unavailable",
+  "watchPrevious": "Previous player",
+  "watchNext": "Next player"
 }

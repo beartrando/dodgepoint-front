@@ -95,6 +95,7 @@ class BattleConverter {
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,
       arenaRadius: battle.arenaRadius,
+      columnRadius: battle.columnRadius,
     );
   }
 

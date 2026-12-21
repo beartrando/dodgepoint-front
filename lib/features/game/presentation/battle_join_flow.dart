@@ -25,6 +25,9 @@ enum BattleJoinStage {
   /// Битва завершилась, не начавшись для игрока (отменена, истекла).
   cancelled,
 
+  /// В выбранный бой не войти (TASK-100): закончился или в нём нет мест.
+  rejected,
+
   /// Сервер не довёл вход до конца за [BattleJoinFlow.stallTimeout]: опрос остановлен,
   /// игроку предлагается повторить (TASK-17).
   unavailable,
@@ -72,6 +75,9 @@ class BattleJoinFlow {
   Timer? _propertiesTimer;
   Timer? _startTimer;
   bool _starting = false;
+
+  /// Входим в выбранную битву, и сервер ещё не пустил.
+  bool _entering = false;
   int _rejections = 0;
   bool _disposed = false;
 
@@ -98,13 +104,19 @@ class BattleJoinFlow {
 
   String? get battleId => _battleId;
 
+  /// Входим в выбранную битву, и сервер ещё не пустил: прежний выход из неё не мешает.
+  bool get isEntering => _entering;
+
   BattleProperties? get properties => _properties;
 
-  /// Первый вход или «Заново»: новая битва.
-  void begin() {
+  /// Первый вход или «Заново»: новая битва; [battleId] — именно эта (TASK-100):
+  /// не пустили — [BattleJoinStage.rejected], другая битва не ищется.
+  void begin({String? battleId}) {
     _stopAll();
     _generation++;
     _forgetBattle();
+    _battleId = battleId;
+    _entering = battleId != null;
     _trackStall(restart: true);
     _pollInit(_generation);
   }
@@ -197,6 +209,13 @@ class BattleJoinFlow {
 
     // Битвы с этим id больше нет (истекла в очереди, отменена): ищем новую.
     // Прочие ошибки (сеть, 5xx) — повтор с тем же id.
+    if (notFound && _entering) {
+      _stopAll();
+      _stalledSince = null;
+      stage.value = BattleJoinStage.rejected;
+      return;
+    }
+
     if (notFound && _battleId != null) {
       _forgetBattle();
     }
@@ -209,6 +228,7 @@ class BattleJoinFlow {
     }
 
     _battleId = properties.id;
+    _entering = false;
     _apply(properties);
 
     if (properties.isQueued) {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
@@ -10,17 +12,67 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 
 /// Вращающиеся мечи и сила оружия (TASK-56).
 void main() {
-  group('секции мечей (TASK-89)', () {
-    test('в секции рисуется не больше 4 клинков; раненых — по счётчику, не больше показанных', () {
-      expect(EntitiesComponent.visibleSwords(const BattleSwordSection(angle: 0, count: 2, wounded: 1)), (
-        shown: 2,
-        hurt: 1,
-      ));
-      expect(EntitiesComponent.visibleSwords(const BattleSwordSection(angle: 0, count: 30, wounded: 6)), (
-        shown: 4,
-        hurt: 4,
-      ));
-      expect(EntitiesComponent.visibleSwords(const BattleSwordSection(angle: 0, count: 3)), (shown: 3, hurt: 0));
+  group('мечи нарисованы там, где бьют (TASK-106)', () {
+    const orbit = 45.0;
+    const radius = 18.0;
+
+    List<List<double>> blades(List<double> angles, List<int> counts) => EntitiesComponent.bladeAngles(
+      [for (var i = 0; i < angles.length; i++) BattleSwordSection(angle: angles[i], count: counts[i])],
+      angles,
+      orbit: orbit,
+      radius: radius,
+    );
+
+    double apart(double a, double b) => math.atan2(math.sin(a - b), math.cos(a - b)).abs();
+
+    // Стик выжат вправо: углы секций и хитбоксы посчитаны сервером (SwordArena.hitboxes).
+    const pressed = [
+      5.9190, 0.1441, 0.4842, 0.7502, 0.9826, 1.2051, 1.4375, 1.7054, 2.0554, 2.5966, 3.5811, 4.9947, //
+    ];
+    const single = [-0.364, 0.144, 0.484, 0.750, 0.983, 1.205, 1.438, 1.705, 2.055, 2.597, -2.702, -1.289];
+    const pairs = [
+      -0.647, -0.289, -0.004, 0.208, 0.390, 0.541, 0.679, 0.804, 0.923, 1.037, 1.151, 1.264, //
+      1.384, 1.509, 1.649, 1.803, 1.992, 2.215, 2.517, 2.898, -2.895, -2.295, -1.703, -1.119,
+    ];
+    const stacks = [
+      -0.468, 0.102, 0.466, 0.742, 0.980, 1.208, 1.446, 1.726, 2.103, 2.707, -2.794, -2.395, -1.595, -1.226, //
+    ];
+
+    test('по одному и по два меча в секторе — каждый клинок ровно на своём хитбоксе', () {
+      for (final (count, server) in [(1, single), (2, pairs)]) {
+        final drawn = blades(pressed, List.filled(12, count)).expand((b) => b).toList();
+
+        expect(drawn, hasLength(server.length));
+        for (var i = 0; i < server.length; i++) {
+          expect(apart(drawn[i], server[i]), lessThan(0.002), reason: '$count в секторе, меч $i');
+        }
+      }
+    });
+
+    test('стопки: у каждого хитбокса есть клинок, и ни один клинок не вне хитбоксов', () {
+      for (final count in [3, 5]) {
+        final drawn = blades(pressed, List.filled(12, count)).expand((b) => b).toList();
+
+        for (final hit in stacks) {
+          expect(drawn.any((b) => apart(b, hit) < 0.21), isTrue, reason: 'хитбокс $hit, по $count');
+        }
+        for (final blade in drawn) {
+          expect(stacks.any((hit) => apart(blade, hit) <= radius / orbit), isTrue, reason: 'клинок $blade, по $count');
+        }
+      }
+    });
+
+    test('в растянутом секторе мечи по всей ширине, а не кучкой', () {
+      final wide = blades(pressed, List.filled(12, 4))[10];
+
+      expect(wide, hasLength(4));
+      expect(wide.last - wide.first, greaterThan(0.8));
+    });
+
+    test('единственный сектор: стопка вокруг своего угла, клинков по числу хитбоксов', () {
+      expect(blades([1], [1]).single, [1]);
+      expect(blades([1], [30]).single, hasLength(8));
+      expect(blades([], []), isEmpty);
     });
   });
 

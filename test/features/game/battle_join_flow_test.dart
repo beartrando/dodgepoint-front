@@ -289,4 +289,39 @@ void main() {
       expect(h.flow.stage.value, BattleJoinStage.queued);
     });
   });
+
+  group('Вход в выбранный бой (TASK-100)', () {
+    test('первый запрос — с его id; пустили — обычный вход', () async {
+      final h = _Harness(init: [_props(BattleStatus.started, id: 'chosen', map: true)]);
+
+      h.flow.begin(battleId: 'chosen');
+      expect(h.flow.isEntering, isTrue);
+      await pumpEventQueue();
+
+      expect(h.initCalls, ['chosen']);
+      expect(h.starts, ['chosen']);
+      expect(h.flow.isEntering, isFalse);
+    });
+
+    test('закончился или заполнен — отказ, другой бой не ищется', () async {
+      final h = _Harness(init: [_notFound(), _props(BattleStatus.started, id: 'other', map: true)]);
+
+      h.flow.begin(battleId: 'chosen');
+      await pumpEventQueue();
+      await h.tick();
+
+      expect(h.flow.stage.value, BattleJoinStage.rejected);
+      expect(h.initCalls, ['chosen']);
+    });
+
+    test('уже пустили, потом битвы не стало — как обычно, новая', () async {
+      final h = _Harness(init: [_props(BattleStatus.created, id: 'chosen'), _notFound()]);
+
+      h.flow.begin(battleId: 'chosen');
+      await pumpEventQueue();
+      await h.tick();
+
+      expect(h.flow.stage.value, BattleJoinStage.searching);
+    });
+  });
 }

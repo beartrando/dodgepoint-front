@@ -49,7 +49,13 @@ class GameScreen extends ConsumerWidget {
   /// Тренировка (TASK-2): личная арена с ботами, которые не стреляют.
   final bool training;
 
-  const GameScreen({super.key, this.noBots = false, this.training = false});
+  /// Создать свой бой (TASK-100), вместе с [noBots] — без ботов.
+  final bool create;
+
+  /// Войти именно в этот бой (TASK-100, «Присоединиться»); null — подбор.
+  final String? battleId;
+
+  const GameScreen({super.key, this.noBots = false, this.training = false, this.create = false, this.battleId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,7 +64,13 @@ class GameScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: channel.when(
-        data: (channel) => _BattleArena(channel: channel, noBots: noBots, training: training),
+        data: (channel) => _BattleArena(
+          channel: channel,
+          noBots: noBots,
+          training: training,
+          create: create,
+          battleId: battleId,
+        ),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(
           child: Column(
@@ -82,8 +94,16 @@ class _BattleArena extends ConsumerStatefulWidget {
   final BattleChannel channel;
   final bool noBots;
   final bool training;
+  final bool create;
+  final String? battleId;
 
-  const _BattleArena({required this.channel, this.noBots = false, this.training = false});
+  const _BattleArena({
+    required this.channel,
+    this.noBots = false,
+    this.training = false,
+    this.create = false,
+    this.battleId,
+  });
 
   @override
   ConsumerState<_BattleArena> createState() => _BattleArenaState();
@@ -147,7 +167,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
     _join = BattleJoinFlow(
-      init: (battleId) => _client.init(battleId, widget.noBots, widget.training),
+      init: (battleId) => _client.init(battleId, widget.noBots, widget.training, widget.create, _join.isEntering),
       getProperties: _client.getProperties,
       sendStart: _channel.start,
       onProperties: (properties) => _channel.properties[properties.id] = properties,
@@ -157,7 +177,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _startSubscription = _channel.startResults.listen(_join.onStartResult);
     _channel.onConnectionLost = _onConnectionLost;
     WidgetsBinding.instance.addObserver(this);
-    _join.begin();
+    _join.begin(battleId: widget.battleId);
   }
 
   /// Приложение свернули — ввод сброшен, серверу уходит сигнал остановки.
@@ -248,14 +268,22 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     if (battleId != null) unawaited(_client.leave(battleId).catchError((Object _) {}));
   }
 
+  /// Куда «Заново»: из выбранного или своего боя (TASK-100) — в него же, пока он идёт; иначе — подбор.
+  String? get _restartBattleId {
+    final battle = _view.value;
+    final chosen = widget.create || widget.battleId != null;
+    return chosen && battle != null && !battle.isTerminal ? battle.id : null;
+  }
+
   void _restart() {
+    final battleId = _restartBattleId;
     _leaveCurrent();
     _gate.begin();
     _controls.reset();
     _showRating = false;
     _lastLives = null;
     _view.value = null;
-    _join.begin();
+    _join.begin(battleId: battleId);
     _focusNode.requestFocus();
   }
 
@@ -316,9 +344,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     if (stage == BattleJoinStage.cancelled) {
                       return GameOverPanel(title: s.battleCancelled, onRestart: _restart, onExit: _exit);
                     }
+                    if (stage == BattleJoinStage.rejected) {
+                      return GameOverPanel(title: s.battleJoinFailed, onRestart: null, onExit: _exit);
+                    }
                     if (stage == BattleJoinStage.unavailable) {
                       // Из битвы не выходим: повторный вход заново отправит приём в engine (TASK-17).
-                      return GameOverPanel(title: s.battleUnavailable, onRestart: _join.begin, onExit: _exit);
+                      return GameOverPanel(title: s.battleUnavailable, onRestart: () => _join.begin(battleId: _join.isEntering ? _join.battleId : null), onExit: _exit);
                     }
                     return const Center(child: CircularProgressIndicator());
                   },
@@ -353,7 +384,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
                   ),
-                  if (_showRating) _ratingOverlay(),
+                  if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
                 ],
               );
             },
@@ -368,39 +399,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
       builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles),
-    );
-  }
-
-  /// Рейтинг поверх арены во время боя: нажатие вне таблицы закрывает её.
-  Widget _ratingOverlay() {
-    return GestureDetector(
-      key: const ValueKey('ratingOverlay'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () => setState(() => _showRating = false),
-      child: ColoredBox(
-        color: Colors.black45,
-        child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 440, maxHeight: MediaQuery.sizeOf(context).height * 0.7),
-              child: Card(
-                margin: const EdgeInsets.all(16),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(S.of(context).gameRating, style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 8),
-                      Flexible(child: _ratingTable()),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 
