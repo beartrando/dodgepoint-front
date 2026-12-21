@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
@@ -172,6 +173,41 @@ void main() {
 
       expect(tester.widget<WeaponGlyph>(find.byKey(const ValueKey('weaponPrimary'))).swords, isFalse);
       expect(find.text('1'), findsOneWidget);
+    });
+
+    test('число мечей на значке — по мечам на орбите, а не по силе (TASK-131)', () {
+      BattleParticipant swordsman(int power, List<int> sections) => BattleParticipant(
+        profileId: 'a',
+        state: ParticipantState.active,
+        connected: true,
+        position: Vec2.zero,
+        velocity: Vec2.zero,
+        radius: 18,
+        lives: 5,
+        invulnerableUntil: null,
+        targetId: null,
+        aim: Vec2.zero,
+        primary: const BattleWeapon(WeaponPattern.single, Rarity.common, WeaponType.swords),
+        power: power,
+        swords: [for (final count in sections) BattleSwordSection(angle: 0, count: count)],
+      );
+
+      expect(1 + swordsman(0, []).badgePower, 0);
+      expect(1 + swordsman(1, [1]).badgePower, 1);
+      expect(1 + swordsman(2, [1, 2]).badgePower, 3);
+    });
+
+    test('у стены клинки стоят на дуге от сервера, серединой в угле секции (TASK-131)', () {
+      final blades = EntitiesComponent.bladeAngles(
+        const [BattleSwordSection(angle: 3, count: 2, reversed: true, arc: 0.8), BattleSwordSection(angle: 4, count: 1)],
+        [3, 4],
+        orbit: 45,
+        radius: 18,
+      );
+
+      expect(blades[0].first, closeTo(2.8, 1e-9));
+      expect(blades[0].last, closeTo(3.2, 1e-9));
+      expect(blades[1], [4]);
     });
 
     test('бонус «усиление»: свой цвет и значок', () {

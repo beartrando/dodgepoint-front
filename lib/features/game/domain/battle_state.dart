@@ -59,7 +59,19 @@ class BattleSwordSection {
   final int count;
   final int wounded;
 
-  const BattleSwordSection({required this.angle, required this.count, this.wounded = 0});
+  /// Отскочил от стены и крутится в обратную сторону (TASK-131).
+  final bool reversed;
+
+  /// Дуга мечей секции у стены, рад, серединой в [angle]; 0 — стены рядом нет (TASK-131).
+  final double arc;
+
+  const BattleSwordSection({
+    required this.angle,
+    required this.count,
+    this.wounded = 0,
+    this.reversed = false,
+    this.arc = 0,
+  });
 }
 
 /// Действующий бонус участника.
@@ -141,6 +153,10 @@ class BattleParticipant {
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;
+
+  /// Сила для значка оружия (он показывает 1 + сила). У мечника — по мечам на орбите:
+  /// сила от их числа отстаёт, без мечей значок показывал бы 1 (TASK-131).
+  int get badgePower => isSwordsman ? swords.fold(0, (sum, s) => sum + s.count) - 1 : power;
 
   bool get isActive => state == ParticipantState.active;
 

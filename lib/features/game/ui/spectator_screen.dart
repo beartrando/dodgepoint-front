@@ -207,7 +207,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                 SpectatorBar(
                   name: _profiles.nicknameOf(_view.myId) ?? '',
                   weapon: watched != null && watched.isActive ? watched.primary : null,
-                  power: watched?.power ?? 0,
+                  power: watched?.badgePower ?? 0,
                   onPrevious: () => _switch(_watched.previous()),
                   onNext: () => _switch(_watched.next()),
                 ),

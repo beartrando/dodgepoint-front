@@ -80,7 +80,10 @@ class EntitiesComponent extends Component {
       var width = full;
       var mid = angle;
 
-      if (order.length > 1) {
+      if (sections[i].arc > 0) {
+        // У стены дугу задаёт сервер (TASK-131).
+        width = sections[i].arc;
+      } else if (order.length > 1) {
         final before = _gap(angles[order[(k - 1 + order.length) % order.length]], angle);
         final after = _gap(angle, angles[order[(k + 1) % order.length]]);
 
@@ -219,11 +222,15 @@ class EntitiesComponent extends Component {
     _renderDamage(canvas, state, screen, now);
   }
 
-  /// Лутбоксы — только те, что на экране (TASK-89): к концу боя на арене их до 150.
+  /// Лутбоксы — только те, что на экране (TASK-89): на большой арене их больше тысячи.
   void _renderPickups(Canvas canvas, BattleState state, Rect screen, DateTime now) {
     final visible = <(BattlePickup, Offset)>[];
 
+    // Сначала отсев по месту из снимка (TASK-131): на большой арене их больше тысячи.
+    final near = screen.inflate(200);
+
     for (final pickup in state.pickups) {
+      if (!near.contains(_o(pickup.position))) continue;
       final at = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
 
       if (screen.inflate(pickup.radius * LootArt.extent).contains(at)) visible.add((pickup, at));
@@ -408,7 +415,8 @@ class EntitiesComponent extends Component {
     final angles = [
       for (final section in owner.swords)
         section.angle +
-            spin * (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
+            (section.reversed ? -spin : spin) *
+                (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
     ];
     final blades = bladeAngles(owner.swords, angles, orbit: orbit, radius: r);
 
