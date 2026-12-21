@@ -155,6 +155,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m3,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Eingesteckt"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Kampfverlauf"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Seite konnte nicht geöffnet werden",
+    ),
     "loading": MessageLookupByLibrary.simpleMessage("Wird geladen..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Sprache konnte nicht geladen werden. Bitte versuche es später erneut.",
@@ -173,6 +176,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playNoBots": MessageLookupByLibrary.simpleMessage("Ohne Bots"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gegen KI spielen"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Datenschutzerklärung",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
     "profileExperience": m4,
     "profileId": m5,

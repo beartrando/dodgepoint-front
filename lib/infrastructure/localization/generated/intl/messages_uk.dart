@@ -150,6 +150,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m3,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Історія боїв"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Не вдалося відкрити сторінку",
+    ),
     "loading": MessageLookupByLibrary.simpleMessage("Завантаження..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
@@ -168,6 +171,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playNoBots": MessageLookupByLibrary.simpleMessage("Без ботів"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренування"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Грати з ШІ"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Політика конфіденційності",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
     "profileExperience": m4,
     "profileId": m5,

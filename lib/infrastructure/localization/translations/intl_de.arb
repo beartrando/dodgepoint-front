@@ -134,5 +134,7 @@
   "accountDeleteMessage": "Die Anmeldung auf diesem Gerät und deine E-Mail werden gelöscht. Das Spielprofil (Spitzname, Wertung, Kampfverlauf) bleibt, ist aber nicht mehr mit dir verknüpft. Das kann nicht rückgängig gemacht werden.",
   "accountDeleteConfirm": "Löschen",
   "accountDeleteCancel": "Abbrechen",
-  "accountDeleted": "Konto gelöscht"
+  "accountDeleted": "Konto gelöscht",
+  "privacyPolicy": "Datenschutzerklärung",
+  "linkOpenFailed": "Seite konnte nicht geöffnet werden"
 }

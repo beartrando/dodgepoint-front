@@ -179,5 +179,7 @@
   "accountDeleteMessage": "Your sign-in on this device and your email will be deleted. The game profile (nickname, rating, battle history) stays but will no longer be linked to you. This cannot be undone.",
   "accountDeleteConfirm": "Delete",
   "accountDeleteCancel": "Cancel",
-  "accountDeleted": "Account deleted"
+  "accountDeleted": "Account deleted",
+  "privacyPolicy": "Privacy policy",
+  "linkOpenFailed": "Could not open the page"
 }

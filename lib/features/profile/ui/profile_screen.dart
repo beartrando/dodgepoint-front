@@ -1,3 +1,4 @@
+import 'package:front/infrastructure/app/privacy_policy.dart';
 import 'package:front/features/history/ui/widgets/player_stats_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -234,6 +235,17 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   }
 
   /// Удаление аккаунта с подтверждением (TASK-74.15).
+  /// Политика на сайте, на языке приложения (TASK-74.2, требование Google Play).
+  Future<void> _openPrivacyPolicy() async {
+    final s = S.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final uri = privacyPolicyUri(Localizations.localeOf(context).languageCode);
+
+    if (!await ref.read(linkOpenerProvider)(uri)) {
+      messenger.showSnackBar(SnackBar(content: Text(s.linkOpenFailed)));
+    }
+  }
+
   Future<void> _deleteAccount() async {
     final s = S.of(context);
     final confirmed = await showDialog<bool>(
@@ -377,6 +389,11 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 : Text(s.save),
           ),
           const SizedBox(height: 32),
+          TextButton(
+            key: const ValueKey('privacyPolicy'),
+            onPressed: _openPrivacyPolicy,
+            child: Text(s.privacyPolicy),
+          ),
           TextButton(
             key: const ValueKey('accountDelete'),
             onPressed: busy ? null : _deleteAccount,

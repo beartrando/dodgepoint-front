@@ -14,6 +14,8 @@ import 'package:front/domain/profile/value_objects/profile_nickname.dart';
 import 'package:front/domain/profile/value_objects/profile_rating.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/ui/profile_screen.dart';
+import 'package:front/app_game.dart';
+import 'package:front/infrastructure/app/privacy_policy.dart';
 import 'package:front/infrastructure/auth/api/auth_client.dart';
 import 'package:front/infrastructure/auth/auth_service.dart';
 import 'package:front/infrastructure/auth/auth_service_provider.dart';
@@ -81,8 +83,14 @@ class _AuthService extends AuthService {
 
 void main() {
   late _AuthService auth;
+  late List<Uri> opened;
+  var opens = true;
 
-  setUp(() => auth = _AuthService());
+  setUp(() {
+    auth = _AuthService();
+    opened = [];
+    opens = true;
+  });
 
   Future<void> pump(WidgetTester tester) async {
     await tester.pumpWidget(ProviderScope(
@@ -90,6 +98,10 @@ void main() {
         profileRepositoryProvider.overrideWithValue(_Repository()),
         myProfileProvider.overrideWith((ref) async => _profile()),
         authServiceProvider.overrideWithValue(auth),
+        linkOpenerProvider.overrideWithValue((uri) async {
+          opened.add(uri);
+          return opens;
+        }),
       ],
       child: MaterialApp(
         localizationsDelegates: const [
@@ -171,5 +183,33 @@ void main() {
     expect(auth.deletes, 1);
     expect(find.byType(ProfileScreen), findsOneWidget);
     expect(find.textContaining('Service unavailable'), findsOneWidget);
+  });
+
+  testWidgets('политика конфиденциальности открывается на языке приложения (TASK-74.2)', (tester) async {
+    await pump(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('privacyPolicy')));
+    await tester.tap(find.byKey(const ValueKey('privacyPolicy')));
+    await tester.pump();
+
+    expect(opened, [privacyPolicyUri('ru')]);
+    expect(find.text('Не удалось открыть страницу'), findsNothing);
+  });
+
+  testWidgets('политика не открылась — сообщение (TASK-74.2)', (tester) async {
+    opens = false;
+    await pump(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('privacyPolicy')));
+    await tester.tap(find.byKey(const ValueKey('privacyPolicy')));
+    await tester.pump();
+
+    expect(find.text('Не удалось открыть страницу'), findsOneWidget);
+  });
+
+  test('адрес политики: игра и язык (TASK-74.2)', () {
+    expect(privacyPolicyUri('ru', game: AppGame.spinSword).toString(),
+        'https://beartrando.org/ru/privacy/?app=spin-sword-arena');
+    expect(privacyPolicyUri('en', game: AppGame.spinSword).toString(),
+        'https://beartrando.org/privacy/?app=spin-sword-arena');
+    expect(privacyPolicyUri('fr', game: AppGame.dodgepoint).toString(), 'https://beartrando.org/privacy/?app=dodgepoint');
   });
 }

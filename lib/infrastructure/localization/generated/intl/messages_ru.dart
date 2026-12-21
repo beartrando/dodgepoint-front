@@ -154,6 +154,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m3,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("История боёв"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Не удалось открыть страницу",
+    ),
     "loading": MessageLookupByLibrary.simpleMessage("Загрузка..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
@@ -172,6 +175,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playNoBots": MessageLookupByLibrary.simpleMessage("Без ботов"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренировка"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Политика конфиденциальности",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
     "profileExperience": m4,
     "profileId": m5,

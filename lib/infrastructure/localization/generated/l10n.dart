@@ -1078,6 +1078,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Privacy policy`
+  String get privacyPolicy {
+    return Intl.message(
+      'Privacy policy',
+      name: 'privacyPolicy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not open the page`
+  String get linkOpenFailed {
+    return Intl.message(
+      'Could not open the page',
+      name: 'linkOpenFailed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
