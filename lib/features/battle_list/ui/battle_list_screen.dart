@@ -161,7 +161,6 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.hasColumn ? s.arenaColumn : s.arenaOpen, style: Theme.of(context).textTheme.titleMedium),
                 Text(s.battleListSeats(item.players, item.bots, item.size)),
                 const SizedBox(height: 6),
                 Wrap(

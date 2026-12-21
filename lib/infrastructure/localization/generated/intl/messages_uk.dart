@@ -58,8 +58,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Акаунт видалено"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
-    "arenaColumn": MessageLookupByLibrary.simpleMessage("Арена з колоною"),
-    "arenaOpen": MessageLookupByLibrary.simpleMessage("Арена без колони"),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Немає"),

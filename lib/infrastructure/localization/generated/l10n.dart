@@ -1159,26 +1159,6 @@ class S {
     return Intl.message('Join', name: 'battleJoin', desc: '', args: []);
   }
 
-  /// `Arena without a column`
-  String get arenaOpen {
-    return Intl.message(
-      'Arena without a column',
-      name: 'arenaOpen',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Arena with a column`
-  String get arenaColumn {
-    return Intl.message(
-      'Arena with a column',
-      name: 'arenaColumn',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Players: {players} · bots: {bots} · seats: {size}`
   String battleListSeats(Object players, Object bots, Object size) {
     return Intl.message(

@@ -63,8 +63,7 @@ void main() {
   testWidgets('бой: арена, места; смотреть и присоединиться; в заполненный не войти', (tester) async {
     await show(tester);
 
-    expect(find.text('Арена с колонной'), findsOneWidget);
-    // TASK-108: у каждого боя — карта его арены.
+    // TASK-108: арену показывает карта, без подписи.
     expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.hasColumn), [true, false]);
     expect(find.text('Игроков: 2 · ботов: 8 · мест: 20'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('join-full'))).onPressed, isNull);

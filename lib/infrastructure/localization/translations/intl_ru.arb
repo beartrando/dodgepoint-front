@@ -144,8 +144,6 @@
   "battleCreateNoBots": "Создать без ботов",
   "battleWatch": "Смотреть",
   "battleJoin": "Присоединиться",
-  "arenaOpen": "Арена без колонны",
-  "arenaColumn": "Арена с колонной",
   "battleListSeats": "Игроков: {players} · ботов: {bots} · мест: {size}",
   "battleJoinFailed": "Бой закончился или в нём нет мест",
   "watchUnavailable": "Бой недоступен",

@@ -144,8 +144,6 @@
   "battleCreateNoBots": "Створити без ботів",
   "battleWatch": "Дивитися",
   "battleJoin": "Приєднатися",
-  "arenaOpen": "Арена без колони",
-  "arenaColumn": "Арена з колоною",
   "battleListSeats": "Гравців: {players} · ботів: {bots} · місць: {size}",
   "battleJoinFailed": "Бій закінчився або в ньому немає місць",
   "watchUnavailable": "Бій недоступний",

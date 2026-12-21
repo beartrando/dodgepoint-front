@@ -189,8 +189,6 @@
   "battleCreateNoBots": "Create without bots",
   "battleWatch": "Watch",
   "battleJoin": "Join",
-  "arenaOpen": "Arena without a column",
-  "arenaColumn": "Arena with a column",
   "battleListSeats": "Players: {players} · bots: {bots} · seats: {size}",
   "battleJoinFailed": "The battle is over or full",
   "watchUnavailable": "The battle is unavailable",

@@ -144,8 +144,6 @@
   "battleCreateNoBots": "Ohne Bots erstellen",
   "battleWatch": "Zuschauen",
   "battleJoin": "Beitreten",
-  "arenaOpen": "Arena ohne Säule",
-  "arenaColumn": "Arena mit Säule",
   "battleListSeats": "Spieler: {players} · Bots: {bots} · Plätze: {size}",
   "battleJoinFailed": "Der Kampf ist vorbei oder voll",
   "watchUnavailable": "Der Kampf ist nicht verfügbar",
