@@ -58,9 +58,15 @@ void main() {
     expect((await S.load(german.locale)).play, 'Spielen');
   });
 
-  ProviderContainer inCountry(String? country) {
+  ProviderContainer inCountry(
+    String? country, {
+    List<String> system = const [],
+  }) {
     final c = ProviderContainer(
-      overrides: [countryCodeProvider.overrideWithValue(country)],
+      overrides: [
+        countryCodeProvider.overrideWithValue(country),
+        systemLanguagesProvider.overrideWithValue(system),
+      ],
     );
     addTearDown(c.dispose);
     return c;
@@ -116,6 +122,20 @@ void main() {
       expect(c.read(localeStorageProvider).defaultLocale, opening);
     });
   }
+
+  test('первый запуск — на языке телефона, порядок списка — по стране', () {
+    final russianInUkraine = inCountry('UA', system: ['ru', 'uk']);
+    expect(russianInUkraine.read(openingLanguageProvider), 'ru');
+    expect(russianInUkraine.read(localeOptionsProvider).first.code, 'uk');
+
+    // Главного языка телефона в игре нет — запасной, нет и его — язык страны.
+    expect(
+      inCountry('CH', system: ['nl', 'fr']).read(openingLanguageProvider),
+      'fr',
+    );
+    expect(inCountry('CH', system: ['rm']).read(openingLanguageProvider), 'de');
+    expect(inCountry('NL', system: ['nl']).read(openingLanguageProvider), 'en');
+  });
 
   test('в таблице стран — только языки, которые есть в игре', () {
     final codes = options.map((o) => o.code).toSet();

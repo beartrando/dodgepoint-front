@@ -19,8 +19,20 @@ final countryCodeProvider = Provider<String?>(
       ?.toUpperCase(),
 );
 
-/// Язык первого запуска: язык страны, если он у нас есть, иначе английский (TASK-123).
+/// Языки телефона, от главного к запасным.
+final systemLanguagesProvider = Provider<List<String>>(
+  (ref) => [
+    for (final locale in WidgetsBinding.instance.platformDispatcher.locales)
+      locale.languageCode,
+  ],
+);
+
+/// Язык первого запуска (TASK-123): язык телефона; его в игре нет — язык страны; нет и его — английский.
 final openingLanguageProvider = Provider<String>((ref) {
+  for (final code in ref.watch(systemLanguagesProvider)) {
+    if (_options.any((o) => o.code == code)) return code;
+  }
+
   final country = countryLanguages[ref.watch(countryCodeProvider)];
   return country != null && country.home ? country.codes.first : 'en';
 });
