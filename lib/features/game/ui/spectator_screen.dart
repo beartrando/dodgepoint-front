@@ -89,7 +89,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _retry?.cancel();
     _subscription?.cancel();
     _rating.dispose();
-    widget.channel.onConnectionLost = null;
+    if (widget.channel.onConnectionLost == _onConnectionLost) widget.channel.onConnectionLost = null;
     _view.dispose();
     super.dispose();
   }

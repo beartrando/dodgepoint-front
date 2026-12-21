@@ -2,13 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Итог для игрока: выбыл или битва закончилась, под заголовком — рейтинг битвы
-/// ([rating], если передан). «Заново» — подбор новой битвы.
+/// ([rating], если передан). «Заново» — подбор новой битвы, «Смотреть» —
+/// наблюдать за идущей.
 class GameOverPanel extends StatelessWidget {
   final String title;
 
   /// null — без кнопки «Заново».
   final VoidCallback? onRestart;
   final VoidCallback onExit;
+
+  /// Смотреть бой дальше (TASK-113); null — без кнопки: бой закончился.
+  final VoidCallback? onWatch;
 
   /// Таблица рейтинга битвы (DODGEPOINT-19); null — без неё.
   final Widget? rating;
@@ -19,6 +23,7 @@ class GameOverPanel extends StatelessWidget {
     required this.onRestart,
     required this.onExit,
     this.rating,
+    this.onWatch,
   });
 
   @override
@@ -52,6 +57,7 @@ class GameOverPanel extends StatelessWidget {
                   alignment: WrapAlignment.center,
                   children: [
                     if (onRestart != null) ElevatedButton(onPressed: onRestart, child: Text(s.gameRestart)),
+                    if (onWatch != null) OutlinedButton(onPressed: onWatch, child: Text(s.battleWatch)),
                     OutlinedButton(onPressed: onExit, child: Text(s.gameBackToLobby)),
                   ],
                 ),

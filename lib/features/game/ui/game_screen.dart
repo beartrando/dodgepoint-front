@@ -196,7 +196,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _startSubscription?.cancel();
     _join.dispose();
     _rating.dispose();
-    _channel.onConnectionLost = null;
+    // Экран зрителя (TASK-113) открывается раньше, чем закрывается этот: чужой обработчик не трогаем.
+    if (_channel.onConnectionLost == _onConnectionLost) _channel.onConnectionLost = null;
     _music.stop();
     _view.dispose();
     _focusNode.dispose();
@@ -289,6 +290,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   void _exit() => Navigator.of(context).maybePop();
 
+  /// Игрок выбыл, а бой идёт — остаться зрителем (TASK-113); «назад» — туда, откуда пришёл в игру.
+  void _watch(String battleId) => Navigator.of(context).pushReplacementNamed('/battle/watch', arguments: battleId);
+
   /// Идёт бой и игрок в нём активен — работает управление.
   bool get _playing {
     final battle = _view.value;
@@ -371,6 +375,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   onRestart: _restart,
                   onExit: _exit,
                   rating: _ratingTable(),
+                  onWatch: battle.isTerminal ? null : () => _watch(battle.id),
                 );
               }
 
