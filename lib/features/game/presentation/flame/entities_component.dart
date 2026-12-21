@@ -106,8 +106,8 @@ class EntitiesComponent extends Component {
     return gap == 0 ? 2 * math.pi : gap;
   }
 
-  /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере (TASK-56).
-  final double swordSpin;
+  /// Скорость вращения мечей, рад/с (нет — из снимка, TASK-124), и залипание к стику — как на сервере (TASK-56).
+  final double? swordSpin;
   final double swordSticky;
 
   double _time = 0;
@@ -119,7 +119,7 @@ class EntitiesComponent extends Component {
     required this.zoom,
     required this.visibleRect,
     required this.pixelRatio,
-    this.swordSpin = 2 * math.pi,
+    this.swordSpin,
     this.swordSticky = 0.75,
     this.showEliminations = false,
   }) : super(priority: 1);
@@ -195,8 +195,9 @@ class EntitiesComponent extends Component {
     for (final p in state.participants) {
       if (!p.isActive || p.swords.isEmpty) continue;
       final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
-      if (!screen.inflate(p.swordOrbit + p.swordRadius * 2).contains(center)) continue;
-      _addSwords(p, center, now);
+      final extra = math.max(0.0, state.swordLength - p.swordRadius * 2);
+      if (!screen.inflate(p.swordOrbit + p.swordRadius * 2 + extra).contains(center)) continue;
+      _addSwords(p, center, now, extra: extra, spin: swordSpin ?? state.swordSpin);
     }
     _swordArt.flush(canvas);
 
@@ -385,10 +386,16 @@ class EntitiesComponent extends Component {
   }
 
   /// Секции мечей (TASK-89) вокруг владельца в [center]: угол со снимка, довёрнутый
-  /// на время от снимка с той же скоростью, что на сервере (1 оборот в секунду,
-  /// залипание к стику ×0,75). Клинки стоят по всей ширине секции ([bladeAngles]),
+  /// на время от снимка с той же скоростью [spin], что на сервере (залипание к стику ×0,75).
+  /// [extra] — насколько клинок длиннее двух радиусов меча (TASK-124). Клинки стоят по всей ширине секции ([bladeAngles]),
   /// из них раненых — по счётчику секции (красноватые). Клинок — по радиусу от владельца.
-  void _addSwords(BattleParticipant owner, Offset center, DateTime now) {
+  void _addSwords(
+    BattleParticipant owner,
+    Offset center,
+    DateTime now, {
+    required double extra,
+    required double spin,
+  }) {
     final age = view.snapshotAge(now).clamp(0.0, 0.15);
     final stick = owner.fireDirection;
     final strength = math.min(1.0, stick.length);
@@ -401,7 +408,7 @@ class EntitiesComponent extends Component {
     final angles = [
       for (final section in owner.swords)
         section.angle +
-            swordSpin * (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
+            spin * (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
     ];
     final blades = bladeAngles(owner.swords, angles, orbit: orbit, radius: r);
 
@@ -412,7 +419,7 @@ class EntitiesComponent extends Component {
         final angle = blades[s][i];
         final at = center + Offset(math.cos(angle), math.sin(angle)) * orbit;
 
-        _swordArt.add(at, angle, r, wounded: i < hurt, scale: scale);
+        _swordArt.add(at, angle, r, extra: extra, wounded: i < hurt, scale: scale);
       }
     }
   }

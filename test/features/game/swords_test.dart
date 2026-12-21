@@ -99,6 +99,8 @@ void main() {
               ..swordRadius = 18,
             battle_proto.BattleParticipant()..profileId = 'old',
           ])
+          ..swordLength = 100
+          ..swordSpin = 1.5
           ..projectiles.addAll([
             battle_proto.BattleProjectile()
               ..id = 'p1'
@@ -126,6 +128,10 @@ void main() {
       ]);
       expect(me.swordOrbit, 45);
       expect(me.swordRadius, 18);
+      // TASK-124: длина и скорость вращения — с сервера; старый сервер их не шлёт — прежние.
+      expect([state.swordLength, state.swordSpin], [100, 1.5]);
+      final before = BattleConverter.fromProto(battle_proto.BattleObject()..id = 'b');
+      expect([before.swordLength, before.swordSpin], [0, 2 * math.pi]);
 
       final old = state.participant('old')!;
       expect(old.isSwordsman, isFalse);

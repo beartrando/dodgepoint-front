@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
@@ -90,6 +92,8 @@ class BattleConverter {
       arenaRadius: battle.arenaRadius,
       columnRadius: battle.columnRadius,
       timeLeft: battle.timeLeft,
+      swordLength: battle.swordLength,
+      swordSpin: battle.swordSpin > 0 ? battle.swordSpin : 2 * math.pi,
     );
   }
 

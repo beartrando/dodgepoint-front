@@ -16,10 +16,10 @@ class SwordArt {
   _SwordAtlas? _atlas;
 
   /// Клинок в точке [at] под углом [angle] от владельца; [radius] — радиус меча,
-  /// [scale] — физических пикселей на единицу мира. Рисуется в [flush], порядок — порядок добавления.
-  void add(Offset at, double angle, double radius, {required bool wounded, required double scale}) {
+  /// [extra] — на сколько клинок длиннее двух радиусов; [scale] — физических пикселей на единицу мира. Рисуется в [flush], порядок — порядок добавления.
+  void add(Offset at, double angle, double radius, {double extra = 0, required bool wounded, required double scale}) {
     if (scale <= 0) return;
-    final atlas = _transforms.isEmpty ? _atlasFor(radius, scale) : _atlas!;
+    final atlas = _transforms.isEmpty ? _atlasFor(radius, extra, scale) : _atlas!;
 
     _transforms.add(
       RSTransform.fromComponents(
@@ -48,12 +48,12 @@ class SwordArt {
   }
 
   /// Картинка перерисовывается, только если сменился размер меча или масштаб экрана.
-  _SwordAtlas _atlasFor(double radius, double scale) {
+  _SwordAtlas _atlasFor(double radius, double extra, double scale) {
     final current = _atlas;
-    if (current != null && current.radius == radius && current.scale == scale) return current;
+    if (current != null && current.radius == radius && current.extra == extra && current.scale == scale) return current;
 
     current?.image.dispose();
-    return _atlas = _SwordAtlas(radius, scale);
+    return _atlas = _SwordAtlas(radius, extra, scale);
   }
 }
 
@@ -61,6 +61,7 @@ class SwordArt {
 /// к рисунку: прозрачные точки тоже стоят времени отрисовки.
 class _SwordAtlas {
   final double radius;
+  final double extra;
   final double scale;
 
   /// Размер клетки и положение точки меча от её левого края, пикселей.
@@ -68,9 +69,9 @@ class _SwordAtlas {
   final double anchorX;
   late final Image image;
 
-  _SwordAtlas(this.radius, this.scale)
+  _SwordAtlas(this.radius, this.extra, this.scale)
     : cell = Size(
-        ((radius * 2.4 + _blade(radius)) * scale).ceilToDouble() + 2,
+        ((radius * 2.4 + extra + _blade(radius)) * scale).ceilToDouble() + 2,
         ((radius * 1.2 + _guard(radius)) * scale).ceilToDouble() + 2,
       ),
       anchorX = (radius * 1.1 + _blade(radius) / 2) * scale + 1 {
@@ -82,7 +83,7 @@ class _SwordAtlas {
         ..save()
         ..translate(anchorX, cell.height * (i + 0.5))
         ..scale(scale);
-      _paintSword(canvas, radius, color);
+      _paintSword(canvas, radius, extra, color);
       canvas.restore();
     }
 
@@ -94,12 +95,12 @@ class _SwordAtlas {
   static double _blade(double r) => math.max(2.5, r * 0.45);
   static double _guard(double r) => math.max(2, r * 0.3);
 
-  static void _paintSword(Canvas canvas, double r, Color color) {
+  static void _paintSword(Canvas canvas, double r, double extra, Color color) {
     final hilt = Offset(-r * 1.1, 0);
 
     canvas.drawLine(
       hilt,
-      Offset(r * 1.3, 0),
+      Offset(r * 1.3 + extra, 0),
       Paint()
         ..color = color
         ..strokeWidth = _blade(r)

@@ -256,6 +256,12 @@ class BattleState {
   /// Сколько секунд осталось до конца боя (TASK-121); 0 — без ограничения.
   final int timeLeft;
 
+  /// Длина меча от рукояти до острия (TASK-124), ед; 0 — снимок старого сервера: два радиуса меча.
+  final double swordLength;
+
+  /// Скорость вращения мечей без стика, рад/с.
+  final double swordSpin;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -270,6 +276,8 @@ class BattleState {
     this.arenaRadius = 0,
     this.columnRadius = 0,
     this.timeLeft = 0,
+    this.swordLength = 0,
+    this.swordSpin = 2 * math.pi,
     this.beams = const [],
   });
 
