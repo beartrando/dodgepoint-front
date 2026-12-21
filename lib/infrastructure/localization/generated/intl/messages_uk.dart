@@ -97,11 +97,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Вибух"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрільцю — снаряди вибухають, мечнику — +1 меч",
+      "Зброя б’є сильніше",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Скорострільність"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Швидкість атаки"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрільцю — частіші постріли, мечнику — +1 меч",
+      "Зброя б’є частіше",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Серце"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 життя"),
@@ -109,9 +109,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Притягує бонуси до тебе на час",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультипостріл"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультиатака"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрільцю — більше снарядів, мечнику — +1 меч",
+      "Більше ударів за одну атаку",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -125,7 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Невідомий бонус"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Посилення"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрільцю — +1 постріл, мечнику — +1 меч",
+      "Сила зброї +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
@@ -173,6 +173,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Історія боїв"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage(
+      "Горизонтальний екран",
+    ),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Не вдалося відкрити сторінку",
     ),

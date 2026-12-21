@@ -106,11 +106,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Esplosione"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Tiratore: colpi esplosivi, spadaccino: +1 spada",
+      "La tua arma colpisce più forte",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Cadenza di tiro"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Velocità d’attacco"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Tiratore: colpi più rapidi, spadaccino: +1 spada",
+      "La tua arma colpisce più spesso",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Cuore"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 vita"),
@@ -118,9 +118,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Attira i bonus per un po’",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Colpo multiplo"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Attacco multiplo"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Tiratore: più proiettili, spadaccino: +1 spada",
+      "Più colpi per attacco",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Scudo"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Assorbe i colpi"),
@@ -134,7 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Potenziamento"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Tiratore: +1 colpo, spadaccino: +1 spada",
+      "Potenza dell’arma +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Annullata"),
     "close": MessageLookupByLibrary.simpleMessage("Chiudi"),
@@ -185,6 +185,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyTaken": MessageLookupByLibrary.simpleMessage("Subiti"),
     "historyTitle": MessageLookupByLibrary.simpleMessage(
       "Cronologia battaglie",
+    ),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage(
+      "Schermo orizzontale",
     ),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Impossibile aprire la pagina",

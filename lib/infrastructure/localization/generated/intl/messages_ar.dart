@@ -99,11 +99,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("انفجار"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "الرامي: طلقات متفجرة، المبارز: +1 سيف",
+      "سلاحك يضرب بقوة أكبر",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("معدل الإطلاق"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("سرعة الهجوم"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "الرامي: طلقات أسرع، المبارز: +1 سيف",
+      "سلاحك يضرب بوتيرة أسرع",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("قلب"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 حياة"),
@@ -111,9 +111,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "يجذب المكافآت إليك لفترة",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("طلقات متعددة"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("هجوم متعدد"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "الرامي: مقذوفات أكثر، المبارز: +1 سيف",
+      "ضربات أكثر في كل هجوم",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("يمتص الضربات"),
@@ -125,7 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("تعزيز"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "الرامي: +1 طلقة، المبارز: +1 سيف",
+      "قوة السلاح +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("أُلغيت"),
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
@@ -179,6 +179,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("المتلقاة"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("سجل المعارك"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("شاشة أفقية"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage("تعذّر فتح الصفحة"),
     "loading": MessageLookupByLibrary.simpleMessage("جارٍ التحميل..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(

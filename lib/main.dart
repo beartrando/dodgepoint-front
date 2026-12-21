@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/app.dart';
@@ -12,6 +11,7 @@ import 'package:front/domain/setting/value_objects/setting.dart';
 import 'package:front/features/setting/infrastructure/setting_storage.dart';
 import 'package:front/features/setting/infrastructure/setting_storage_provider.dart';
 import 'package:front/features/update/infrastructure/app_update_service.dart';
+import 'package:front/infrastructure/app/screen_orientation.dart';
 import 'package:front/infrastructure/auth/auth_service_provider.dart';
 import 'package:front/infrastructure/error/crash_reports.dart';
 import 'package:front/infrastructure/error/error_reporter.dart';
@@ -41,6 +41,8 @@ Future<void> main() async {
 
     final preferences = await SharedPreferences.getInstance();
     final setting = await SettingStorage(preferences).load();
+
+    await applyScreenOrientation(landscape: setting.landscapeEnabled.value);
 
     // Игрок отключил отчёты — Sentry не запускается (TASK-94).
     await _crashReports.setEnabled(setting.crashReportsEnabled.value);
@@ -80,7 +82,6 @@ void _handleZoneError(Object error, StackTrace stack) {
 
 Future<void> _bootstrapFlutter() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await dotenv.load(fileName: '.env');
 }
 

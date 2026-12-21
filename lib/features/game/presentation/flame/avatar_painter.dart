@@ -39,7 +39,6 @@ class AvatarPainter {
     final rect = Rect.fromCircle(center: center, radius: radius);
     canvas
       ..save()
-      ..clipPath(Path()..addOval(rect))
       ..translate(center.dx, center.dy)
       ..rotate(angle)
       ..translate(-center.dx, -center.dy);
@@ -79,6 +78,20 @@ class AvatarPainter {
     canvas.restore();
   }
 
+  /// Картинка, один раз обрезанная по кругу: в кадре обрезать уже не нужно (TASK-116).
+  static ui.Image _round(ui.Image image) {
+    final rect = Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble());
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder)
+      ..clipPath(Path()..addOval(rect))
+      ..drawImage(image, Offset.zero, Paint());
+    final picture = recorder.endRecording();
+    final result = picture.toImageSync(image.width, image.height);
+    picture.dispose();
+
+    return result;
+  }
+
   void _load(String url) {
     if (!_loading.add(url)) return;
 
@@ -86,7 +99,8 @@ class AvatarPainter {
     late final ImageStreamListener listener;
     listener = ImageStreamListener(
       (info, _) {
-        _images[url] = info.image;
+        _images[url] = _round(info.image);
+        info.dispose();
         stream.removeListener(listener);
       },
       // Ошибка загрузки: остаётся обычный кружок, повторно не грузим.

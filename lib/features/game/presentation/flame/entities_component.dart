@@ -9,10 +9,10 @@ import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/damage_marks.dart';
 import 'package:front/features/game/presentation/elimination_marks.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
-import 'package:front/features/game/presentation/flame/damage_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
+import 'package:front/features/game/presentation/flame/sword_art.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
@@ -34,7 +34,7 @@ class EntitiesComponent extends Component {
   /// Текущий зум камеры: ник рисуется постоянного размера на экране.
   final double Function() zoom;
 
-  /// Видимая часть мира: лутбоксы за экраном не рисуются (TASK-89).
+  /// Видимая часть мира: что за экраном, не рисуется (TASK-89, TASK-116).
   final Rect Function() visibleRect;
 
   /// Физических пикселей экрана в логическом.
@@ -106,9 +106,6 @@ class EntitiesComponent extends Component {
     return gap == 0 ? 2 * math.pi : gap;
   }
 
-  static const _swordWhole = Color(0xFFE0F2F1);
-  static const _swordWounded = Color(0xFFFF8A80);
-
   /// Скорость вращения мечей, рад/с, и залипание к стику — как на сервере (TASK-56).
   final double swordSpin;
   final double swordSticky;
@@ -134,7 +131,6 @@ class EntitiesComponent extends Component {
 
   final _avatarPainter = AvatarPainter();
   final _damageMarks = DamageMarks();
-  final _damagePainter = DamagePainter();
   final _nicknamePainter = NicknamePainter();
 
   static const _myNickname = GamePalette.playerHeading;
@@ -152,6 +148,7 @@ class EntitiesComponent extends Component {
   final _myShot = Paint()..color = GamePalette.playerShot;
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
   final _lootArt = LootArt();
+  final _swordArt = SwordArt();
   final _shield = Paint()
     ..color = BonusVisuals.bonus(BonusKind.shield)
     ..style = PaintingStyle.stroke
@@ -169,21 +166,25 @@ class EntitiesComponent extends Component {
     final state = view.value;
     if (state == null) return;
     final now = DateTime.now();
+    final screen = visibleRect();
     _damageMarks.observe(state, now);
     if (showEliminations) {
       _eliminations.observe(state, now);
-      _renderEliminations(canvas, now);
+      _renderEliminations(canvas, screen, now);
     }
 
-    _renderPickups(canvas, state, now);
+    _renderPickups(canvas, state, screen, now);
 
     for (final p in state.participants) {
       if (!p.isActive || p.profileId == view.myId) continue;
       if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
+      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
+      // Запас — на щит и ник под кружком.
+      if (!screen.inflate(p.radius + NicknamePainter.screenMaxWidth / zoom()).contains(center)) continue;
       _renderParticipant(
         canvas,
         p,
-        _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId)),
+        center,
         p.connected ? _enemy : _disconnected,
         shaded: !p.connected,
         nicknameColor: p.connected ? _nickname : _disconnectedNickname,
@@ -193,26 +194,32 @@ class EntitiesComponent extends Component {
     // Мечи (TASK-56) — и свои, и чужие, поверх участников.
     for (final p in state.participants) {
       if (!p.isActive || p.swords.isEmpty) continue;
-      _renderSwords(canvas, p, view.extrapolate(p.position, p.velocity, now, key: p.profileId), now);
+      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
+      if (!screen.inflate(p.swordOrbit + p.swordRadius * 2).contains(center)) continue;
+      _addSwords(p, center, now);
     }
+    _swordArt.flush(canvas);
 
     _renderTarget(canvas, now);
 
     for (final beam in state.beams) {
+      if (!Rect.fromPoints(_o(beam.from), _o(beam.to)).inflate(beam.width * 2).overlaps(screen)) continue;
       _renderBeam(canvas, beam, now);
     }
 
     for (final p in state.projectiles) {
-      _renderProjectile(canvas, p, now);
+      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.id));
+      // Запас — на след и выхлоп.
+      if (!screen.inflate(p.radius * 4).contains(center)) continue;
+      _renderProjectile(canvas, p, center);
     }
 
     _renderMe(canvas, now);
-    _renderDamage(canvas, state, now);
+    _renderDamage(canvas, state, screen, now);
   }
 
   /// Лутбоксы — только те, что на экране (TASK-89): к концу боя на арене их до 150.
-  void _renderPickups(Canvas canvas, BattleState state, DateTime now) {
-    final screen = visibleRect();
+  void _renderPickups(Canvas canvas, BattleState state, Rect screen, DateTime now) {
     final visible = <(BattlePickup, Offset)>[];
 
     for (final pickup in state.pickups) {
@@ -227,23 +234,30 @@ class EntitiesComponent extends Component {
   @override
   void onRemove() {
     _lootArt.dispose();
+    _swordArt.dispose();
     super.onRemove();
   }
 
-  /// Попадания (TASK-66): вспышка и «−N» на месте участника, поверх всего.
-  void _renderDamage(Canvas canvas, BattleState state, DateTime now) {
+  /// Попадания (TASK-116): раненый на миг краснеет, поверх всего.
+  void _renderDamage(Canvas canvas, BattleState state, Rect screen, DateTime now) {
     for (final mark in _damageMarks.active(now)) {
       final p = state.participant(mark.profileId);
       if (p == null) continue;
       final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
-      _damagePainter.paint(canvas, center, p.radius, mark.amount, mark.progress(now), cameraAngle(), zoom());
+      final radius = p.radius * 1.15;
+      if (!screen.inflate(radius).contains(center)) continue;
+      canvas.drawCircle(center, radius, _flash..color = _flashColor.withValues(alpha: 0.85 * (1 - mark.progress(now))));
     }
   }
 
+  static const _flashColor = Color(0xFFFF1744);
+  final _flash = Paint();
+
   /// Разрезанный кружок (TASK-99): половины разъезжаются от разреза, поворачиваются и гаснут.
-  void _renderEliminations(Canvas canvas, DateTime now) {
+  void _renderEliminations(Canvas canvas, Rect screen, DateTime now) {
     for (final mark in _eliminations.active(now)) {
       final p = mark.participant;
+      if (!screen.inflate(p.radius * 3).contains(_o(p.position))) continue;
       final t = mark.progress(now);
       final apart = p.radius * 1.4 * (1 - (1 - t) * (1 - t));
       final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 3);
@@ -300,8 +314,7 @@ class EntitiesComponent extends Component {
 
   /// Снаряд: ракета — вытянутый треугольник по ходу полёта с выхлопом; волна и
   /// спираль — с коротким следом; остальные — шарик.
-  void _renderProjectile(Canvas canvas, BattleProjectile p, DateTime now) {
-    final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.id));
+  void _renderProjectile(Canvas canvas, BattleProjectile p, Offset center) {
     final paint = p.ownerId == view.myId ? _myShot : _enemyShot;
     final speed = p.velocity.length;
     final dir = speed > 1e-6 ? Offset(p.velocity.x / speed, p.velocity.y / speed) : const Offset(0, -1);
@@ -375,7 +388,7 @@ class EntitiesComponent extends Component {
   /// на время от снимка с той же скоростью, что на сервере (1 оборот в секунду,
   /// залипание к стику ×0,75). Клинки стоят по всей ширине секции ([bladeAngles]),
   /// из них раненых — по счётчику секции (красноватые). Клинок — по радиусу от владельца.
-  void _renderSwords(Canvas canvas, BattleParticipant owner, Vec2 center, DateTime now) {
+  void _addSwords(BattleParticipant owner, Offset center, DateTime now) {
     final age = view.snapshotAge(now).clamp(0.0, 0.15);
     final stick = owner.fireDirection;
     final strength = math.min(1.0, stick.length);
@@ -383,19 +396,7 @@ class EntitiesComponent extends Component {
     final orbit = owner.swordOrbit;
     final r = owner.swordRadius;
     if (orbit <= 0 || r <= 0) return;
-
-    final guard = Paint()
-      ..color = const Color(0xFFFFC94D)
-      ..strokeWidth = math.max(2, r * 0.3)
-      ..strokeCap = StrokeCap.round;
-    final whole = Paint()
-      ..color = _swordWhole
-      ..strokeWidth = math.max(2.5, r * 0.45)
-      ..strokeCap = StrokeCap.round;
-    final wounded = Paint()
-      ..color = _swordWounded
-      ..strokeWidth = whole.strokeWidth
-      ..strokeCap = StrokeCap.round;
+    final scale = zoom() * pixelRatio();
 
     final angles = [
       for (final section in owner.swords)
@@ -409,13 +410,9 @@ class EntitiesComponent extends Component {
 
       for (var i = 0; i < blades[s].length; i++) {
         final angle = blades[s][i];
-        final dir = Offset(math.cos(angle), math.sin(angle));
-        final at = _o(center) + dir * orbit;
-        final side = Offset(-dir.dy, dir.dx);
-        final hilt = at - dir * r * 1.1;
+        final at = center + Offset(math.cos(angle), math.sin(angle)) * orbit;
 
-        canvas.drawLine(hilt, at + dir * r * 1.3, i < hurt ? wounded : whole);
-        canvas.drawLine(hilt - side * r * 0.6, hilt + side * r * 0.6, guard);
+        _swordArt.add(at, angle, r, wounded: i < hurt, scale: scale);
       }
     }
   }

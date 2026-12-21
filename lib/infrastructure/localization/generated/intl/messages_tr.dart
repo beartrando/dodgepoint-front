@@ -101,11 +101,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Patlama"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Nişancı: patlayan atışlar, kılıç ustası: +1 kılıç",
+      "Silahın daha sert vurur",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Atış hızı"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Saldırı hızı"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Nişancı: daha hızlı atış, kılıç ustası: +1 kılıç",
+      "Silahın daha sık vurur",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Kalp"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 can"),
@@ -113,9 +113,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süre bonusları sana çeker",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Çoklu atış"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Çoklu saldırı"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Nişancı: daha çok mermi, kılıç ustası: +1 kılıç",
+      "Saldırı başına daha çok vuruş",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Kalkan"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Darbeleri emer"),
@@ -129,7 +129,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Güçlendirme"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Nişancı: +1 atış, kılıç ustası: +1 kılıç",
+      "Silah gücü +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("İptal edildi"),
     "close": MessageLookupByLibrary.simpleMessage("Kapat"),
@@ -179,6 +179,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Alınan"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Savaş geçmişi"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Yatay ekran"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage("Sayfa açılamadı"),
     "loading": MessageLookupByLibrary.simpleMessage("Yükleniyor..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(

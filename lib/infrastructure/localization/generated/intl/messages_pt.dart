@@ -102,11 +102,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosão"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Atirador: tiros explosivos, espadachim: +1 espada",
+      "Sua arma bate mais forte",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Cadência"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage(
+      "Velocidade de ataque",
+    ),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Atirador: tiros mais rápidos, espadachim: +1 espada",
+      "Sua arma acerta com mais frequência",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Coração"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 vida"),
@@ -114,9 +116,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Atrai bônus por um tempo",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Tiro múltiplo"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiataque"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Atirador: mais projéteis, espadachim: +1 espada",
+      "Mais acertos por ataque",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Escudo"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorve golpes"),
@@ -130,7 +132,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Reforço"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Atirador: +1 tiro, espadachim: +1 espada",
+      "Poder da arma +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelada"),
     "close": MessageLookupByLibrary.simpleMessage("Fechar"),
@@ -185,6 +187,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyTaken": MessageLookupByLibrary.simpleMessage("Recebidos"),
     "historyTitle": MessageLookupByLibrary.simpleMessage(
       "Histórico de batalhas",
+    ),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage(
+      "Tela na horizontal",
     ),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Não foi possível abrir a página",

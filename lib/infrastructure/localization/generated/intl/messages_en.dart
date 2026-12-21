@@ -100,11 +100,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Blast"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Shooter: exploding shots, swordsman: +1 sword",
+      "Your weapon hits harder",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Fire rate"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Attack speed"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Shooter: faster shots, swordsman: +1 sword",
+      "Your weapon hits more often",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Heart"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 life"),
@@ -112,9 +112,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Pulls bonuses to you for a while",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multishot"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multi-attack"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Shooter: more projectiles, swordsman: +1 sword",
+      "More hits per attack",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Shield"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorbs hits"),
@@ -126,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Unknown bonus"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Boost"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Shooter: +1 shot, swordsman: +1 sword",
+      "Weapon power +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
@@ -170,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Taken"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Battle history"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Landscape screen"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Could not open the page",
     ),

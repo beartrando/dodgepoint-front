@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:front/domain/setting/value_objects/crash_reports_enabled.dart';
 import 'package:front/domain/setting/value_objects/effects_sound_enabled.dart';
+import 'package:front/domain/setting/value_objects/landscape_enabled.dart';
 import 'package:front/domain/setting/value_objects/setting.dart';
 import 'package:front/domain/setting/value_objects/sound_enabled.dart';
 import 'package:front/domain/setting/value_objects/vibration_enabled.dart';
@@ -29,6 +30,8 @@ class SettingStorage {
       vibrationEnabled: VibrationEnabled(json['vibrationEnabled'] as bool),
       // Нет в настройках, сохранённых до TASK-94.
       crashReportsEnabled: CrashReportsEnabled(json['crashReportsEnabled'] as bool? ?? true),
+      // Нет в настройках, сохранённых до TASK-117.
+      landscapeEnabled: LandscapeEnabled(json['landscapeEnabled'] as bool? ?? false),
     );
   }
 
@@ -40,6 +43,7 @@ class SettingStorage {
         'effectsSoundEnabled': setting.effectsSoundEnabled.value,
         'vibrationEnabled': setting.vibrationEnabled.value,
         'crashReportsEnabled': setting.crashReportsEnabled.value,
+        'landscapeEnabled': setting.landscapeEnabled.value,
       }),
     );
   }

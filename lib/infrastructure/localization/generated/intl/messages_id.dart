@@ -102,11 +102,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Ledakan"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Penembak: tembakan meledak, pendekar pedang: +1 pedang",
+      "Senjatamu menyerang lebih kuat",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Laju tembakan"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Kecepatan serangan"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Penembak: tembakan lebih cepat, pendekar pedang: +1 pedang",
+      "Senjatamu menyerang lebih sering",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Hati"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 nyawa"),
@@ -114,9 +114,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Menarik bonus untuk sementara",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multitembakan"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiserangan"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Penembak: lebih banyak proyektil, pendekar pedang: +1 pedang",
+      "Lebih banyak pukulan per serangan",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Perisai"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -132,7 +132,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Penguat"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Penembak: +1 tembakan, pendekar pedang: +1 pedang",
+      "Kekuatan senjata +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Dibatalkan"),
     "close": MessageLookupByLibrary.simpleMessage("Tutup"),
@@ -180,6 +180,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Diterima"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Riwayat pertarungan"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Layar mendatar"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Halaman tidak bisa dibuka",
     ),

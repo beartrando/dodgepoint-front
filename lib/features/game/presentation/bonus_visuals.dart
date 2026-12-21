@@ -19,11 +19,12 @@ abstract final class BonusVisuals {
   };
 
   /// Цвет категории — цвет кристалла на арене. Оружие — золото печати.
+  /// Жизнь и прочее для персонажа — красные, усиления оружия — зелёные (TASK-118).
   /// Отличаются от цветов редкости (серый, синий, фиолетовый — ореол и искры).
   static Color categoryColor(LootCategory category) => switch (category) {
     LootCategory.weapon => const Color(0xFFFFC94D),
-    LootCategory.weaponModifier => const Color(0xFFFF7043),
-    LootCategory.characterModifier => const Color(0xFF66BB6A),
+    LootCategory.weaponModifier => const Color(0xFF66BB6A),
+    LootCategory.characterModifier => const Color(0xFFF44336),
     LootCategory.arena => const Color(0xFFEC407A),
   };
 

@@ -99,6 +99,16 @@ class S {
     );
   }
 
+  /// `Landscape screen`
+  String get landscapeScreen {
+    return Intl.message(
+      'Landscape screen',
+      name: 'landscapeScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Profile`
   String get profile {
     return Intl.message('Profile', name: 'profile', desc: '', args: []);
@@ -849,15 +859,20 @@ class S {
     );
   }
 
-  /// `Fire rate`
+  /// `Attack speed`
   String get bonusFireRate {
-    return Intl.message('Fire rate', name: 'bonusFireRate', desc: '', args: []);
+    return Intl.message(
+      'Attack speed',
+      name: 'bonusFireRate',
+      desc: '',
+      args: [],
+    );
   }
 
-  /// `Shooter: faster shots, swordsman: +1 sword`
+  /// `Your weapon hits more often`
   String get bonusFireRateInfo {
     return Intl.message(
-      'Shooter: faster shots, swordsman: +1 sword',
+      'Your weapon hits more often',
       name: 'bonusFireRateInfo',
       desc: '',
       args: [],
@@ -879,20 +894,20 @@ class S {
     );
   }
 
-  /// `Multishot`
+  /// `Multi-attack`
   String get bonusMultishot {
     return Intl.message(
-      'Multishot',
+      'Multi-attack',
       name: 'bonusMultishot',
       desc: '',
       args: [],
     );
   }
 
-  /// `Shooter: more projectiles, swordsman: +1 sword`
+  /// `More hits per attack`
   String get bonusMultishotInfo {
     return Intl.message(
-      'Shooter: more projectiles, swordsman: +1 sword',
+      'More hits per attack',
       name: 'bonusMultishotInfo',
       desc: '',
       args: [],
@@ -904,10 +919,10 @@ class S {
     return Intl.message('Blast', name: 'bonusBlast', desc: '', args: []);
   }
 
-  /// `Shooter: exploding shots, swordsman: +1 sword`
+  /// `Your weapon hits harder`
   String get bonusBlastInfo {
     return Intl.message(
-      'Shooter: exploding shots, swordsman: +1 sword',
+      'Your weapon hits harder',
       name: 'bonusBlastInfo',
       desc: '',
       args: [],
@@ -974,10 +989,10 @@ class S {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
   }
 
-  /// `Shooter: +1 shot, swordsman: +1 sword`
+  /// `Weapon power +1`
   String get bonusWeaponBoostInfo {
     return Intl.message(
-      'Shooter: +1 shot, swordsman: +1 sword',
+      'Weapon power +1',
       name: 'bonusWeaponBoostInfo',
       desc: '',
       args: [],

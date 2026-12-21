@@ -1,3 +1,4 @@
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
@@ -28,5 +29,12 @@ void main() {
     expect(categories, hasLength(LootCategory.values.length));
     expect(categories.intersection(rarities), isEmpty);
     expect(BonusVisuals.categoryColor(LootCategory.weapon), WeaponVisuals.role(WeaponRole.primary));
+  });
+
+  test('жизнь — красная, усиления оружия — зелёные (TASK-118)', () {
+    Color of(BonusKind kind) => BonusVisuals.categoryColor(BonusVisuals.category(kind));
+
+    expect(of(BonusKind.heart).r, greaterThan(of(BonusKind.heart).g * 2));
+    expect(of(BonusKind.weaponBoost).g, greaterThan(of(BonusKind.weaponBoost).r));
   });
 }

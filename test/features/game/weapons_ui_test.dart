@@ -108,7 +108,7 @@ void main() {
       expect(find.textContaining('Наступи'), findsOneWidget);
     });
 
-    testWidgets('TASK-79: бонус — название, что даёт стрелку и мечнику, наступить', (tester) async {
+    testWidgets('TASK-79: бонус — название, что даёт, наступить', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           locale: const Locale('ru'),
@@ -123,8 +123,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Мультивыстрел'), findsOneWidget);
-      expect(find.text('Стрелку — больше снарядов, мечнику — +1 меч'), findsOneWidget);
+      expect(find.text('Мультиатака'), findsOneWidget);
+      expect(find.text('Больше ударов за одну атаку'), findsOneWidget);
       expect(find.text('Наступи — подберёшь'), findsOneWidget);
     });
 

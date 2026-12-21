@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -37,7 +38,6 @@ class ArenaComponent extends Component {
     final center = Offset(w / 2, h / 2);
     final fullRadius = math.min(w, h) / 2;
     final radius = state.wallRadius;
-    final circle = Rect.fromCircle(center: center, radius: radius);
 
     if (radius < fullRadius) {
       canvas.drawCircle(center, fullRadius, _outsidePaint);
@@ -45,15 +45,7 @@ class ArenaComponent extends Component {
     canvas.drawCircle(center, radius, _floorPaint);
 
     // Сетка — только внутри круга: по ней видно движение и поворот мира.
-    canvas.save();
-    canvas.clipPath(Path()..addOval(circle));
-    for (double v = gridStep; v < w; v += gridStep) {
-      canvas.drawLine(Offset(v, 0), Offset(v, h), _gridPaint);
-    }
-    for (double v = gridStep; v < h; v += gridStep) {
-      canvas.drawLine(Offset(0, v), Offset(w, v), _gridPaint);
-    }
-    canvas.restore();
+    canvas.drawRawPoints(PointMode.lines, _gridLines(w, h, center, radius), _gridPaint);
 
     canvas.drawCircle(center, radius, _wallPaint);
 
@@ -64,4 +56,23 @@ class ArenaComponent extends Component {
       canvas.drawCircle(center, column - _wallPaint.strokeWidth / 2, _wallPaint);
     }
   }
+
+  /// Линии сетки — сразу хордами круга, без обрезки в каждом кадре (TASK-116); концы — под стеной.
+  Float32List _gridLines(double w, double h, Offset center, double radius) {
+    final lines = <double>[];
+
+    for (double x = gridStep; x < w; x += gridStep) {
+      final half = _halfChord(radius, x - center.dx);
+      if (half > 0) lines.addAll([x, center.dy - half, x, center.dy + half]);
+    }
+    for (double y = gridStep; y < h; y += gridStep) {
+      final half = _halfChord(radius, y - center.dy);
+      if (half > 0) lines.addAll([center.dx - half, y, center.dx + half, y]);
+    }
+
+    return Float32List.fromList(lines);
+  }
+
+  static double _halfChord(double radius, double distance) =>
+      distance.abs() < radius ? math.sqrt(radius * radius - distance * distance) : 0;
 }

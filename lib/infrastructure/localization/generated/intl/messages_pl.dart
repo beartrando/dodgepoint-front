@@ -98,11 +98,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Wybuch"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Strzelec: wybuchające strzały, szermierz: +1 miecz",
+      "Broń uderza mocniej",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Szybkostrzelność"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Szybkość ataku"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Strzelec: szybsze strzały, szermierz: +1 miecz",
+      "Broń uderza częściej",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Serce"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 życie"),
@@ -110,9 +110,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Przez chwilę przyciąga bonusy",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multistrzał"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiatak"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Strzelec: więcej pocisków, szermierz: +1 miecz",
+      "Więcej uderzeń w jednym ataku",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Tarcza"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -126,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Nieznany bonus"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Wzmocnienie"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Strzelec: +1 strzał, szermierz: +1 miecz",
+      "Siła broni +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Anulowano"),
     "close": MessageLookupByLibrary.simpleMessage("Zamknij"),
@@ -176,6 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Otrzymane"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Historia walk"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Ekran poziomy"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Nie udało się otworzyć strony",
     ),

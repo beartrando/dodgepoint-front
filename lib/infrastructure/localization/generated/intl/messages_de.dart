@@ -102,11 +102,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosion"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Schütze: explodierende Schüsse, Schwertkämpfer: +1 Schwert",
+      "Deine Waffe trifft härter",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Feuerrate"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Angriffstempo"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Schütze: schnellere Schüsse, Schwertkämpfer: +1 Schwert",
+      "Deine Waffe trifft öfter",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Herz"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 Leben"),
@@ -114,9 +114,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Zieht eine Zeit lang Boni an",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Mehrfachschuss"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Mehrfachangriff"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Schütze: mehr Geschosse, Schwertkämpfer: +1 Schwert",
+      "Mehr Treffer pro Angriff",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Schild"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Fängt Treffer ab"),
@@ -130,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Verstärkung"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Schütze: +1 Schuss, Schwertkämpfer: +1 Schwert",
+      "Waffenstärke +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Abgebrochen"),
     "close": MessageLookupByLibrary.simpleMessage("Schließen"),
@@ -180,6 +180,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Eingesteckt"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Kampfverlauf"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Querformat"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Seite konnte nicht geöffnet werden",
     ),

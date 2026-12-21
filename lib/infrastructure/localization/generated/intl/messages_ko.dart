@@ -88,22 +88,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "경기장 벽이 안쪽으로 좁혀집니다",
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("폭발"),
-    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "사수: 폭발하는 탄, 검사: 검 +1",
-    ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("연사 속도"),
-    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "사수: 더 빠른 사격, 검사: 검 +1",
-    ),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("무기가 더 강하게 공격합니다"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("공격 속도"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage("무기가 더 자주 공격합니다"),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("하트"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("생명 +1"),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("자석"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "잠시 동안 보너스를 끌어당깁니다",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("멀티샷"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("다중 공격"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "사수: 발사체 증가, 검사: 검 +1",
+      "한 번에 더 많이 타격합니다",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("방패"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("공격을 흡수합니다"),
@@ -112,9 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("보너스"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("알 수 없는 보너스"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("강화"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "사수: 탄 +1, 검사: 검 +1",
-    ),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage("무기 위력 +1"),
     "cancelled": MessageLookupByLibrary.simpleMessage("취소됨"),
     "close": MessageLookupByLibrary.simpleMessage("닫기"),
     "connectionLost": MessageLookupByLibrary.simpleMessage("서버와의 연결이 끊어졌습니다"),
@@ -149,6 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("받은 공격"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("전투 기록"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("가로 화면"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage("페이지를 열 수 없습니다"),
     "loading": MessageLookupByLibrary.simpleMessage("불러오는 중..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(

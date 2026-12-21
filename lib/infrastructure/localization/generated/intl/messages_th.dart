@@ -101,12 +101,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "กำแพงสนามบีบเข้ามา",
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("ระเบิด"),
-    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "มือปืน: กระสุนระเบิด, นักดาบ: +1 ดาบ",
-    ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("อัตราการยิง"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("อาวุธโจมตีแรงขึ้น"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("ความเร็วโจมตี"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "มือปืน: ยิงเร็วขึ้น, นักดาบ: +1 ดาบ",
+      "อาวุธโจมตีถี่ขึ้น",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("หัวใจ"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 ชีวิต"),
@@ -114,9 +112,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "ดึงโบนัสเข้าหาคุณชั่วขณะ",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("ยิงหลายนัด"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("โจมตีหลายครั้ง"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "มือปืน: กระสุนมากขึ้น, นักดาบ: +1 ดาบ",
+      "โจมตีได้หลายครั้งขึ้นในคราวเดียว",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("โล่"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("ดูดซับการโจมตี"),
@@ -130,7 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("เสริมพลัง"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "มือปืน: +1 นัด, นักดาบ: +1 ดาบ",
+      "พลังอาวุธ +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("ยกเลิกแล้ว"),
     "close": MessageLookupByLibrary.simpleMessage("ปิด"),
@@ -172,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("ประวัติการต่อสู้"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("หน้าจอแนวนอน"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "เปิดหน้าเว็บไม่ได้",
     ),

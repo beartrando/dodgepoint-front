@@ -13,7 +13,7 @@ class SettingsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(S.of(context).settings)),
-      body: Column(
+      body: ListView(
         children: [
           SwitchListTile(
             title: Text(S.of(context).sound),
@@ -29,6 +29,12 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(S.of(context).vibration),
             value: setting.vibrationEnabled.value,
             onChanged: notifier.setVibrationEnabled,
+          ),
+          SwitchListTile(
+            key: const ValueKey('landscape'),
+            title: Text(S.of(context).landscapeScreen),
+            value: setting.landscapeEnabled.value,
+            onChanged: notifier.setLandscapeEnabled,
           ),
           SwitchListTile(
             key: const ValueKey('crashReports'),

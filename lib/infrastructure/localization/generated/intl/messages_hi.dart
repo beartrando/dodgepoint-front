@@ -99,11 +99,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("धमाका"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "शूटर: फटने वाले शॉट, तलवारबाज़: +1 तलवार",
+      "हथियार ज़्यादा ज़ोर से वार करता है",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("फ़ायर रेट"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("हमले की रफ़्तार"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "शूटर: तेज़ शॉट, तलवारबाज़: +1 तलवार",
+      "हथियार ज़्यादा बार वार करता है",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("दिल"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 जान"),
@@ -111,9 +111,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "कुछ देर बोनस आपकी ओर खींचता है",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("मल्टीशॉट"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("मल्टी-अटैक"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "शूटर: ज़्यादा गोलियाँ, तलवारबाज़: +1 तलवार",
+      "हर हमले में ज़्यादा वार",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("ढाल"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("वार झेलती है"),
@@ -125,7 +125,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("अनजान बोनस"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("बूस्ट"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "शूटर: +1 शॉट, तलवारबाज़: +1 तलवार",
+      "हथियार की ताकत +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("रद्द"),
     "close": MessageLookupByLibrary.simpleMessage("बंद करें"),
@@ -171,6 +171,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("झेले"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("मुकाबलों का इतिहास"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("आड़ी स्क्रीन"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage("पेज नहीं खुल सका"),
     "loading": MessageLookupByLibrary.simpleMessage("लोड हो रहा है..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage(

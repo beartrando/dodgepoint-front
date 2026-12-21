@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/domain/setting/setting_domain.dart';
 import 'package:front/domain/setting/value_objects/crash_reports_enabled.dart';
 import 'package:front/domain/setting/value_objects/effects_sound_enabled.dart';
+import 'package:front/domain/setting/value_objects/landscape_enabled.dart';
 import 'package:front/domain/setting/value_objects/setting.dart';
 import 'package:front/domain/setting/value_objects/sound_enabled.dart';
 import 'package:front/domain/setting/value_objects/vibration_enabled.dart';
 import 'package:front/features/setting/infrastructure/setting_storage.dart';
+import 'package:front/infrastructure/app/screen_orientation.dart';
 import 'package:front/infrastructure/error/crash_reports.dart';
 
 class SettingNotifier extends StateNotifier<Setting> {
@@ -39,5 +41,12 @@ class SettingNotifier extends StateNotifier<Setting> {
     state = _settingDomain.setting;
     await _settingStorage?.save(state);
     await _crashReports?.setEnabled(value);
+  }
+
+  Future<void> setLandscapeEnabled(bool value) async {
+    _settingDomain.setLandscapeEnabled(LandscapeEnabled(value));
+    state = _settingDomain.setting;
+    await _settingStorage?.save(state);
+    await applyScreenOrientation(landscape: value);
   }
 }

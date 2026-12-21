@@ -1,12 +1,11 @@
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Попадание по участнику (TASK-66): сколько жизней снято и когда это увидели.
+/// Попадание по участнику (TASK-66): кого и когда ранили.
 class DamageMark {
   final String profileId;
-  final int amount;
   final DateTime at;
 
-  const DamageMark(this.profileId, this.amount, this.at);
+  const DamageMark(this.profileId, this.at);
 
   /// Доля прожитого времени метки, 0..1.
   double progress(DateTime now) =>
@@ -14,13 +13,13 @@ class DamageMark {
 }
 
 /// Метки урона (TASK-66): по снимкам видно, у кого убыли жизни, — на месте
-/// участника вспышка и всплывающее «−N». Новый снимок сравнивается с прошлым;
-/// рост жизней (сердце, возвращение в бой) меток не даёт.
+/// участника красная вспышка (TASK-116). Новый снимок сравнивается с прошлым;
+/// рост жизней (сердце, возвращение в бой) меток не даёт. Новое попадание начинает вспышку заново.
 class DamageMarks {
-  static const Duration lifetime = Duration(milliseconds: 700);
+  static const Duration lifetime = Duration(milliseconds: 400);
 
   final Map<String, int> _lives = {};
-  final List<DamageMark> _marks = [];
+  final Map<String, DamageMark> _marks = {};
   BattleState? _seen;
 
   /// Учесть снимок [state] (тот же снимок повторно не учитывается).
@@ -32,7 +31,7 @@ class DamageMarks {
     for (final p in state.participants) {
       final before = _lives[p.profileId];
       if (before != null && p.lives < before) {
-        _marks.add(DamageMark(p.profileId, before - p.lives, now));
+        _marks[p.profileId] = DamageMark(p.profileId, now);
       }
       lives[p.profileId] = p.lives;
     }
@@ -43,7 +42,7 @@ class DamageMarks {
 
   /// Живые метки на момент [now]; устаревшие убираются.
   List<DamageMark> active(DateTime now) {
-    _marks.removeWhere((m) => now.difference(m.at) >= lifetime);
-    return List.unmodifiable(_marks);
+    _marks.removeWhere((_, m) => now.difference(m.at) >= lifetime);
+    return List.unmodifiable(_marks.values);
   }
 }

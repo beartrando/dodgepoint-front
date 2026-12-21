@@ -97,11 +97,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Взрыв"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрелку — снаряды взрываются, мечнику — +1 меч",
+      "Оружие бьёт сильнее",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Скорострельность"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Скорость атаки"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрелку — чаще выстрелы, мечнику — +1 меч",
+      "Оружие бьёт чаще",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Сердце"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 жизнь"),
@@ -109,9 +109,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Притягивает бонусы к тебе на время",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультивыстрел"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультиатака"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрелку — больше снарядов, мечнику — +1 меч",
+      "Больше ударов за одну атаку",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -127,7 +127,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Усиление"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Стрелку — +1 выстрел, мечнику — +1 меч",
+      "Сила оружия +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Отменено"),
     "close": MessageLookupByLibrary.simpleMessage("Закрыть"),
@@ -177,6 +177,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("История боёв"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage(
+      "Горизонтальный экран",
+    ),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось открыть страницу",
     ),

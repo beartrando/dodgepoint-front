@@ -102,11 +102,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Vụ nổ"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Xạ thủ: đạn nổ, kiếm sĩ: +1 kiếm",
+      "Vũ khí đánh mạnh hơn",
     ),
-    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Tốc độ bắn"),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Tốc độ tấn công"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
-      "Xạ thủ: bắn nhanh hơn, kiếm sĩ: +1 kiếm",
+      "Vũ khí tấn công thường xuyên hơn",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Trái tim"),
     "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 mạng"),
@@ -114,9 +114,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Hút phần thưởng trong một lúc",
     ),
-    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Bắn nhiều tia"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Đa đòn"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Xạ thủ: nhiều đạn hơn, kiếm sĩ: +1 kiếm",
+      "Nhiều đòn hơn mỗi lần tấn công",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Khiên"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Đỡ đòn"),
@@ -130,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Tăng cường"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Xạ thủ: +1 phát bắn, kiếm sĩ: +1 kiếm",
+      "Sức mạnh vũ khí +1",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Đã hủy"),
     "close": MessageLookupByLibrary.simpleMessage("Đóng"),
@@ -174,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "historyParticipants": m4,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Nhận vào"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Lịch sử trận đấu"),
+    "landscapeScreen": MessageLookupByLibrary.simpleMessage("Màn hình ngang"),
     "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
       "Không mở được trang",
     ),
