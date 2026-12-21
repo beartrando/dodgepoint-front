@@ -1,0 +1,282 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ar locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ar';
+
+  static String m0(players, bots, size) =>
+      "اللاعبون: ${players} · البوتات: ${bots} · المقاعد: ${size}";
+
+  static String m1(error) => "خطأ: ${error}";
+
+  static String m2(count) => "اللاعبون: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes} د ${seconds} ث";
+
+  static String m4(count) => "المشاركون: ${count}";
+
+  static String m5(experience) => "الخبرة: ${experience}";
+
+  static String m6(id) => "المعرّف: ${id}";
+
+  static String m7(level) => "المستوى: ${level}";
+
+  static String m8(nickname) => "اللقب: ${nickname}";
+
+  static String m9(rating) => "التقييم: ${rating}";
+
+  static String m10(seconds) => "(${seconds} ث)";
+
+  static String m11(eliminations) => "أفضل معركة، الإقصاءات: ${eliminations}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("حذف"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "سيُحذف تسجيل دخولك على هذا الجهاز وبريدك الإلكتروني. سيبقى ملف اللعبة (اللقب والتقييم وسجل المعارك) لكنه لن يعود مرتبطًا بك. لا يمكن التراجع عن هذا الإجراء.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "هل تريد حذف الحساب؟",
+    ),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("تم حذف الحساب"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("الصورة الرمزية"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("بدون"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("العودة إلى القائمة"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage("أُلغيت المعركة"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "إنشاء بدون بوتات",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "إنشاء مع بوتات",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("انضم"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "انتهت المعركة أو اكتملت",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage(
+      "لا توجد معارك الآن",
+    ),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "المعارك الخاصة",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("المعارك"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "المعركة جاهزة، انتظر لحظة.",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("المعركة: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "الخادم لا يستجيب. حاول مرة أخرى",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("شاهد"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("ساحة أوسع"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "يتراجع جدار الساحة إلى الخارج",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("ساحة أضيق"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "يتقدم جدار الساحة إلى الداخل",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("انفجار"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "الرامي: طلقات متفجرة، المبارز: +1 سيف",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("معدل الإطلاق"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "الرامي: طلقات أسرع، المبارز: +1 سيف",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("قلب"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 حياة"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("مغناطيس"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "يجذب المكافآت إليك لفترة",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("طلقات متعددة"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "الرامي: مقذوفات أكثر، المبارز: +1 سيف",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("يمتص الضربات"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("السرعة"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("اركض أسرع لفترة"),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("مكافأة"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
+      "مكافأة غير معروفة",
+    ),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("تعزيز"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "الرامي: +1 طلقة، المبارز: +1 سيف",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("أُلغيت"),
+    "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage(
+      "انقطع الاتصال بالخادم",
+    ),
+    "crashReports": MessageLookupByLibrary.simpleMessage(
+      "إرسال تقارير الأعطال",
+    ),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("اللاعب"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("المعركة"),
+    "draw": MessageLookupByLibrary.simpleMessage("تعادل"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("تعديل الملف الشخصي"),
+    "effects": MessageLookupByLibrary.simpleMessage("المؤثرات"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage(
+      "أدخل بريدًا إلكترونيًا صالحًا",
+    ),
+    "emailLabel": MessageLookupByLibrary.simpleMessage(
+      "البريد الإلكتروني لـ Gravatar",
+    ),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "نجا حتى النهاية",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("انقطع الاتصال"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("تم إقصاؤه"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("خامل"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("في المعركة"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("غادر"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("لم ينضم"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage(
+      "العودة إلى الردهة",
+    ),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage(
+      "قف عليها لالتقاطها",
+    ),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage(
+      "لقد خرجت من المعركة",
+    ),
+    "gameOver": MessageLookupByLibrary.simpleMessage("انتهت اللعبة"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("الترتيب"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("العب مجددًا"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "قف عليه لتبديل السلاح",
+    ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("الموجّهة"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("تم إقصاؤهم"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("لا توجد معارك بعد"),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("المتلقاة"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("سجل المعارك"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage("تعذّر فتح الصفحة"),
+    "loading": MessageLookupByLibrary.simpleMessage("جارٍ التحميل..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل اللغة. حاول لاحقًا.",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("انتهت المباراة"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 رمزًا: أحرف وأرقام و _ و -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يتكون اللقب من 3–16 رمزًا: أحرف وأرقام و _ و -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("اللقب"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("ليس دورك"),
+    "play": MessageLookupByLibrary.simpleMessage("العب"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("العب مجددًا"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("تدريب"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage(
+      "العب ضد الذكاء الاصطناعي",
+    ),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("تم نسخ المعرّف"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("نسخ المعرّف"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("تم حفظ الملف الشخصي"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("الإقصاءات"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("لا توجد بيانات بعد"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("الإصابات"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("المتلقاة"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("خرج"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("اللاعب"),
+    "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+    "save": MessageLookupByLibrary.simpleMessage("حفظ"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "sound": MessageLookupByLibrary.simpleMessage("الصوت"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("المعارك"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("الإقصاءات"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("الإصابات الموجّهة"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("الإصابات المتلقاة"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("النجاة"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("الإحصاءات"),
+    "versus": MessageLookupByLibrary.simpleMessage("ضد"),
+    "vibration": MessageLookupByLibrary.simpleMessage("الاهتزاز"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("اللاعب التالي"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("اللاعب السابق"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage(
+      "المعركة غير متاحة",
+    ),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("صليب"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "للأمام والخلف وإلى الجانبين",
+    ),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("مزدوج"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
+      "طلقتان متوازيتان",
+    ),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("ليزر"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "شعاع يصيب كل من على خطه",
+    ),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("وابل صواريخ"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "صواريخ موجّهة",
+    ),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("مفرد"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "طلقة واحدة مباشرة نحو الهدف",
+    ),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("حلزون"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "تنتشر الطلقات بشكل حلزوني",
+    ),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("مروحة"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "مروحة من خمس طلقات",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("سيوف"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "تدور السيوف حولك؛ وتحدد العصا اليمنى أين تتباطأ",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("ثلاثي"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "ثلاث طلقات في مروحة ضيقة",
+    ),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("موجة"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "تطير الطلقات على شكل موجة",
+    ),
+    "winner": MessageLookupByLibrary.simpleMessage("الفائز:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("لقد خسرت!"),
+    "youWon": MessageLookupByLibrary.simpleMessage("لقد فزت!"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("دورك"),
+  };
+}

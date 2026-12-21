@@ -1,0 +1,224 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ja locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ja';
+
+  static String m0(players, bots, size) =>
+      "プレイヤー: ${players} · ボット: ${bots} · 定員: ${size}";
+
+  static String m1(error) => "エラー: ${error}";
+
+  static String m2(count) => "プレイヤー: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes}分${seconds}秒";
+
+  static String m4(count) => "参加者: ${count}";
+
+  static String m5(experience) => "経験値: ${experience}";
+
+  static String m6(id) => "ID: ${id}";
+
+  static String m7(level) => "レベル: ${level}";
+
+  static String m8(nickname) => "ニックネーム: ${nickname}";
+
+  static String m9(rating) => "レーティング: ${rating}";
+
+  static String m10(seconds) => "（${seconds}秒）";
+
+  static String m11(eliminations) => "ベストバトル: ${eliminations}キル";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("アカウントを削除"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("キャンセル"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("削除"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "この端末のログイン情報とメールアドレスが削除されます。ゲームのプロフィール（ニックネーム、レーティング、バトル履歴）は残りますが、あなたとの紐付けはなくなります。この操作は取り消せません。",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("アカウントを削除しますか？"),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("アカウントを削除しました"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("アバター"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("なし"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("メニューに戻る"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage("バトルがキャンセルされました"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("ボットなしで作成"),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("ボットありで作成"),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("参加"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage("バトルが終了したか満員です"),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage("現在バトルはありません"),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage("プライベートバトル"),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("バトル"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "バトルの準備ができました。少々お待ちください。",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("バトル: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "サーバーが応答しません。もう一度お試しください",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("観戦"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("アリーナ拡大"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "アリーナの壁が外に広がります",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("アリーナ縮小"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "アリーナの壁が内側に迫ります",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("爆発"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "シューター：弾が爆発する、剣士：剣+1",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("連射速度"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "シューター：連射が速くなる、剣士：剣+1",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("ハート"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("ライフ+1"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("マグネット"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage("しばらくボーナスを引き寄せます"),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("マルチショット"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "シューター：弾が増える、剣士：剣+1",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("シールド"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("攻撃を防ぎます"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("スピード"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("しばらく速く走れます"),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("ボーナス"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("不明なボーナス"),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("強化"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "シューター：弾+1、剣士：剣+1",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("キャンセル済み"),
+    "close": MessageLookupByLibrary.simpleMessage("閉じる"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage("サーバーとの接続が切れました"),
+    "crashReports": MessageLookupByLibrary.simpleMessage("クラッシュレポートを送信"),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("プレイヤー"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("バトル"),
+    "draw": MessageLookupByLibrary.simpleMessage("引き分け"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("プロフィールを編集"),
+    "effects": MessageLookupByLibrary.simpleMessage("効果音"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("有効なメールアドレスを入力してください"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar用メールアドレス"),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage("最後まで生存"),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("切断"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("脱落"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("放置"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("バトル中"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("退出"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("不参加"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("ロビーに戻る"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("踏むと拾えます"),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("脱落しました"),
+    "gameOver": MessageLookupByLibrary.simpleMessage("ゲーム終了"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("ランキング"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("もう一度プレイ"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("踏むと武器が切り替わります"),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("与えた数"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("倒した数"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("まだバトルがありません"),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("受けた数"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("バトル履歴"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage("ページを開けませんでした"),
+    "loading": MessageLookupByLibrary.simpleMessage("読み込み中..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "言語を読み込めませんでした。後でもう一度お試しください。",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("試合終了"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage("3～16文字：文字、数字、_、-"),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "ニックネームは3～16文字で、文字、数字、_、- が使えます",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("ニックネーム"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("あなたの番ではありません"),
+    "play": MessageLookupByLibrary.simpleMessage("プレイ"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("もう一度プレイ"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("トレーニング"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage("AIと対戦"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
+    "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("IDをコピーしました"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("IDをコピー"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("プロフィールを保存しました"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("キル"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("まだデータがありません"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("ヒット"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("被弾"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("脱落"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("プレイヤー"),
+    "retry": MessageLookupByLibrary.simpleMessage("再試行"),
+    "save": MessageLookupByLibrary.simpleMessage("保存"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("設定"),
+    "sound": MessageLookupByLibrary.simpleMessage("サウンド"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("バトル"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("キル"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("与えたヒット"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("受けたヒット"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("生存"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("統計"),
+    "versus": MessageLookupByLibrary.simpleMessage("vs"),
+    "vibration": MessageLookupByLibrary.simpleMessage("バイブ"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("次のプレイヤー"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("前のプレイヤー"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage("バトルを利用できません"),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("クロス"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage("前後と左右に発射"),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("ダブル"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage("平行に2発"),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("レーザー"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage("直線上の全員に当たるビーム"),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("ロケット斉射"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage("追尾ロケット"),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("シングル"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage("標的に向かってまっすぐ1発"),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("スパイラル"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage("弾がらせん状に広がる"),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("拡散"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage("扇状に5発"),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("剣"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "剣が自分の周りを回転します。右スティックで減速する方向を決めます",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("トリプル"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage("狭い扇状に3発"),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("ウェーブ"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage("弾が波のように飛ぶ"),
+    "winner": MessageLookupByLibrary.simpleMessage("勝者:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("敗北！"),
+    "youWon": MessageLookupByLibrary.simpleMessage("勝利！"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("あなたの番です"),
+  };
+}

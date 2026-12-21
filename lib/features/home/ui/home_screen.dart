@@ -63,7 +63,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     _handleLocaleChange(newValue);
                   }
                 },
-                items: options.map((o) => DropdownMenuItem(value: o.code, child: Text(o.emoji))).toList(),
+                menuMaxHeight: 400,
+                // В шапке — только флаг, в списке — флаг и название языка
+                menuWidth: 200,
+                selectedItemBuilder: (context) => options.map((o) => Center(child: Text(o.emoji))).toList(),
+                items: options
+                    .map((o) => DropdownMenuItem(value: o.code, child: Text('${o.emoji}  ${o.name}')))
+                    .toList(),
               ),
             ),
           ),

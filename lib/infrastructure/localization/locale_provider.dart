@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/infrastructure/localization/locale_options_provider.dart';
 import 'package:front/infrastructure/localization/locale_storage_provider.dart';
 
 final localeProvider = FutureProvider<Locale>((ref) async {
   final localeStorage = ref.watch(localeStorageProvider);
+  final supported = ref.watch(localeOptionsProvider).map((o) => o.code).toSet();
   final storedLocale = await localeStorage.readLocale();
   final languageCode = switch (storedLocale) {
     'ua' => 'uk',
     'us' => 'en',
-    'ru' || 'uk' || 'en' || 'de' => storedLocale,
+    _ when supported.contains(storedLocale) => storedLocale,
     _ => 'en',
   };
 

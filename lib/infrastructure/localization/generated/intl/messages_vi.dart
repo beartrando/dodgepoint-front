@@ -1,0 +1,279 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a vi locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'vi';
+
+  static String m0(players, bots, size) =>
+      "Người chơi: ${players} · bot: ${bots} · chỗ: ${size}";
+
+  static String m1(error) => "Lỗi: ${error}";
+
+  static String m2(count) => "Người chơi: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes} phút ${seconds} giây";
+
+  static String m4(count) => "Người tham gia: ${count}";
+
+  static String m5(experience) => "Kinh nghiệm: ${experience}";
+
+  static String m6(id) => "ID: ${id}";
+
+  static String m7(level) => "Cấp: ${level}";
+
+  static String m8(nickname) => "Biệt danh: ${nickname}";
+
+  static String m9(rating) => "Điểm hạng: ${rating}";
+
+  static String m10(seconds) => "(${seconds} giây)";
+
+  static String m11(eliminations) =>
+      "Trận hay nhất: ${eliminations} lần hạ gục";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("Xóa tài khoản"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Hủy"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Xóa"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "Thông tin đăng nhập trên thiết bị này và email của bạn sẽ bị xóa. Hồ sơ trò chơi (biệt danh, điểm hạng, lịch sử trận đấu) vẫn còn nhưng không còn liên kết với bạn. Không thể hoàn tác thao tác này.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "Xóa tài khoản?",
+    ),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("Đã xóa tài khoản"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("Ảnh đại diện"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("Không có"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("Về menu"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage(
+      "Trận đấu đã bị hủy",
+    ),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("Tạo không bot"),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("Tạo có bot"),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("Tham gia"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "Trận đấu đã kết thúc hoặc đã đầy",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage(
+      "Hiện không có trận đấu nào",
+    ),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "Trận đấu riêng",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("Trận đấu"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "Trận đấu đã sẵn sàng, chờ một chút.",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("Trận đấu: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Máy chủ không phản hồi. Vui lòng thử lại",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("Xem"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage(
+      "Mở rộng đấu trường",
+    ),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Tường đấu trường lùi ra",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage(
+      "Thu hẹp đấu trường",
+    ),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "Tường đấu trường tiến vào",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("Vụ nổ"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "Xạ thủ: đạn nổ, kiếm sĩ: +1 kiếm",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Tốc độ bắn"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "Xạ thủ: bắn nhanh hơn, kiếm sĩ: +1 kiếm",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("Trái tim"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 mạng"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("Nam châm"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "Hút phần thưởng trong một lúc",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Bắn nhiều tia"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "Xạ thủ: nhiều đạn hơn, kiếm sĩ: +1 kiếm",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("Khiên"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Đỡ đòn"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("Tốc độ"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
+      "Chạy nhanh hơn trong một lúc",
+    ),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("Phần thưởng"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
+      "Phần thưởng không xác định",
+    ),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Tăng cường"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "Xạ thủ: +1 phát bắn, kiếm sĩ: +1 kiếm",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("Đã hủy"),
+    "close": MessageLookupByLibrary.simpleMessage("Đóng"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage(
+      "Mất kết nối với máy chủ",
+    ),
+    "crashReports": MessageLookupByLibrary.simpleMessage("Gửi báo cáo sự cố"),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("Người chơi"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("Trận đấu"),
+    "draw": MessageLookupByLibrary.simpleMessage("Hòa"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Sửa hồ sơ"),
+    "effects": MessageLookupByLibrary.simpleMessage("Hiệu ứng"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("Nhập email hợp lệ"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Email cho Gravatar"),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "Sống sót đến cuối",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("Mất kết nối"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("Bị loại"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("Không hoạt động"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("Đang đấu"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("Đã rời"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("Không tham gia"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Về sảnh"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("Bước lên để nhặt"),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("Bạn đã bị loại"),
+    "gameOver": MessageLookupByLibrary.simpleMessage("Kết thúc"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("Xếp hạng"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("Chơi lại"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "Bước lên để đổi vũ khí",
+    ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("Gây ra"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("Đã loại"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage(
+      "Chưa có trận đấu nào",
+    ),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("Nhận vào"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("Lịch sử trận đấu"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Không mở được trang",
+    ),
+    "loading": MessageLookupByLibrary.simpleMessage("Đang tải..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "Không tải được ngôn ngữ. Vui lòng thử lại sau.",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("Trận đấu kết thúc"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 ký tự: chữ cái, chữ số, _ và -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "Biệt danh phải có 3–16 ký tự: chữ cái, chữ số, _ và -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Biệt danh"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("Chưa đến lượt bạn"),
+    "play": MessageLookupByLibrary.simpleMessage("Chơi"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("Chơi lại"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("Luyện tập"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage("Chơi với AI"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Chính sách quyền riêng tư",
+    ),
+    "profile": MessageLookupByLibrary.simpleMessage("Hồ sơ"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("Đã sao chép ID"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("Sao chép ID"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("Đã lưu hồ sơ"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("Hạ gục"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("Chưa có dữ liệu"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("Đánh trúng"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Bị trúng"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("bị loại"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("Người chơi"),
+    "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
+    "save": MessageLookupByLibrary.simpleMessage("Lưu"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("Cài đặt"),
+    "sound": MessageLookupByLibrary.simpleMessage("Âm thanh"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("Trận đấu"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("Số lần hạ gục"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Số lần đánh trúng"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Số lần bị trúng"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("Sống sót"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("Thống kê"),
+    "versus": MessageLookupByLibrary.simpleMessage("vs"),
+    "vibration": MessageLookupByLibrary.simpleMessage("Rung"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("Người chơi tiếp theo"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("Người chơi trước"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Trận đấu không khả dụng",
+    ),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("Chữ thập"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "Phía trước, phía sau và hai bên",
+    ),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("Đôi"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
+      "Hai phát bắn song song",
+    ),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "Tia trúng mọi người trên đường thẳng",
+    ),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Loạt tên lửa"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "Tên lửa tự dẫn",
+    ),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("Đơn"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "Một phát bắn thẳng vào mục tiêu",
+    ),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("Xoắn ốc"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "Đạn bay xoắn ốc ra ngoài",
+    ),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("Hình quạt"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "Năm phát bắn hình quạt",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("Kiếm"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "Kiếm xoay quanh bạn; cần phải chọn nơi kiếm quay chậm lại",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("Ba tia"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "Ba phát bắn hình quạt hẹp",
+    ),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("Sóng"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "Đạn bay theo hình sóng",
+    ),
+    "winner": MessageLookupByLibrary.simpleMessage("Người thắng:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("Bạn đã thua!"),
+    "youWon": MessageLookupByLibrary.simpleMessage("Bạn đã thắng!"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("Lượt của bạn"),
+  };
+}

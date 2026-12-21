@@ -1,0 +1,270 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a hi locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'hi';
+
+  static String m0(players, bots, size) =>
+      "खिलाड़ी: ${players} · बॉट: ${bots} · जगह: ${size}";
+
+  static String m1(error) => "गड़बड़ी: ${error}";
+
+  static String m2(count) => "खिलाड़ी: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes} मि॰ ${seconds} से॰";
+
+  static String m4(count) => "प्रतिभागी: ${count}";
+
+  static String m5(experience) => "अनुभव: ${experience}";
+
+  static String m6(id) => "आईडी: ${id}";
+
+  static String m7(level) => "लेवल: ${level}";
+
+  static String m8(nickname) => "उपनाम: ${nickname}";
+
+  static String m9(rating) => "रेटिंग: ${rating}";
+
+  static String m10(seconds) => "(${seconds} से॰)";
+
+  static String m11(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("खाता मिटाएँ"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("रद्द करें"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("मिटाएँ"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "इस डिवाइस पर आपका साइन-इन और आपका ईमेल मिटा दिया जाएगा। गेम प्रोफ़ाइल (उपनाम, रेटिंग, मुकाबलों का इतिहास) बनी रहेगी, लेकिन आपसे जुड़ी नहीं रहेगी। इसे वापस नहीं लाया जा सकता।",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("खाता मिटाएँ?"),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage(
+      "खाता मिटा दिया गया",
+    ),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("अवतार"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("कोई नहीं"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("मेन्यू पर लौटें"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage("मुकाबला रद्द हुआ"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "बिना बॉट बनाएँ",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "बॉट के साथ बनाएँ",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("शामिल हों"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "मुकाबला खत्म हो गया या भर गया है",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage(
+      "अभी कोई मुकाबला नहीं चल रहा",
+    ),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "निजी मुकाबले",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("मुकाबले"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "मुकाबला तैयार है, थोड़ा इंतज़ार करें।",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("मुकाबला: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "सर्वर जवाब नहीं दे रहा है। फिर से कोशिश करें",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("देखें"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("बड़ा अखाड़ा"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "अखाड़े की दीवार बाहर खिसकती है",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("छोटा अखाड़ा"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "अखाड़े की दीवार अंदर खिसकती है",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("धमाका"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "शूटर: फटने वाले शॉट, तलवारबाज़: +1 तलवार",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("फ़ायर रेट"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "शूटर: तेज़ शॉट, तलवारबाज़: +1 तलवार",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("दिल"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 जान"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("चुंबक"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर बोनस आपकी ओर खींचता है",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("मल्टीशॉट"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "शूटर: ज़्यादा गोलियाँ, तलवारबाज़: +1 तलवार",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("ढाल"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("वार झेलती है"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("रफ़्तार"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर तेज़ दौड़ें",
+    ),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("बोनस"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("अनजान बोनस"),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("बूस्ट"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "शूटर: +1 शॉट, तलवारबाज़: +1 तलवार",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("रद्द"),
+    "close": MessageLookupByLibrary.simpleMessage("बंद करें"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage(
+      "सर्वर से कनेक्शन टूट गया",
+    ),
+    "crashReports": MessageLookupByLibrary.simpleMessage("क्रैश रिपोर्ट भेजें"),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("खिलाड़ी"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("मुकाबला"),
+    "draw": MessageLookupByLibrary.simpleMessage("ड्रॉ"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल बदलें"),
+    "effects": MessageLookupByLibrary.simpleMessage("इफ़ेक्ट"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("सही ईमेल डालें"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar के लिए ईमेल"),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "अंत तक टिके रहे",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("कनेक्शन टूटा"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("बाहर"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("निष्क्रिय"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("मुकाबले में"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("चले गए"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("शामिल नहीं हुए"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("लॉबी में लौटें"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage(
+      "उठाने के लिए इस पर चढ़ें",
+    ),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("आप बाहर हो गए"),
+    "gameOver": MessageLookupByLibrary.simpleMessage("खेल खत्म"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("रैंकिंग"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "हथियार बदलने के लिए इस पर चढ़ें",
+    ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("किए"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("बाहर किए"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage(
+      "अभी कोई मुकाबला नहीं",
+    ),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("झेले"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("मुकाबलों का इतिहास"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage("पेज नहीं खुल सका"),
+    "loading": MessageLookupByLibrary.simpleMessage("लोड हो रहा है..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "भाषा लोड नहीं हो सकी। बाद में फिर से कोशिश करें।",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("मैच खत्म"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 वर्ण: अक्षर, अंक, _ और -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "उपनाम में 3–16 वर्ण होने चाहिए: अक्षर, अंक, _ और -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("उपनाम"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("आपकी बारी नहीं है"),
+    "play": MessageLookupByLibrary.simpleMessage("खेलें"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("अभ्यास"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage("एआई के साथ खेलें"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
+    "profile": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("आईडी कॉपी हो गई"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("आईडी कॉपी करें"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल सेव हो गई"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("किल"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("अभी कोई डेटा नहीं"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("वार"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("झेले"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("बाहर"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("खिलाड़ी"),
+    "retry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
+    "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
+    "sound": MessageLookupByLibrary.simpleMessage("आवाज़"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("किल"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("किए गए वार"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("झेले गए वार"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("टिके रहे"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("आँकड़े"),
+    "versus": MessageLookupByLibrary.simpleMessage("vs"),
+    "vibration": MessageLookupByLibrary.simpleMessage("कंपन"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("अगला खिलाड़ी"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("पिछला खिलाड़ी"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage(
+      "मुकाबला उपलब्ध नहीं है",
+    ),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("क्रॉस"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "आगे, पीछे और दोनों तरफ़",
+    ),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("डबल"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage("दो समानांतर शॉट"),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("लेज़र"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "सीध में आने वाले सभी को लगने वाली किरण",
+    ),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("रॉकेट बौछार"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "पीछा करने वाले रॉकेट",
+    ),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("सिंगल"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "निशाने पर सीधा एक शॉट",
+    ),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("स्पाइरल"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "शॉट घूमते हुए बाहर फैलते हैं",
+    ),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("फैलाव"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "पंखे की तरह पाँच शॉट",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("तलवारें"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "तलवारें आपके चारों ओर घूमती हैं; दाईं स्टिक तय करती है कि वे कहाँ धीमी हों",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("ट्रिपल"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "संकरे फैलाव में तीन शॉट",
+    ),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("लहर"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "शॉट लहर की तरह उड़ते हैं",
+    ),
+    "winner": MessageLookupByLibrary.simpleMessage("विजेता:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("आप हार गए!"),
+    "youWon": MessageLookupByLibrary.simpleMessage("आप जीत गए!"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("आपकी बारी"),
+  };
+}

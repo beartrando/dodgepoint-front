@@ -1,0 +1,230 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ko locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ko';
+
+  static String m0(players, bots, size) =>
+      "플레이어: ${players} · 봇: ${bots} · 자리: ${size}";
+
+  static String m1(error) => "오류: ${error}";
+
+  static String m2(count) => "플레이어: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes}분 ${seconds}초";
+
+  static String m4(count) => "참가자: ${count}";
+
+  static String m5(experience) => "경험치: ${experience}";
+
+  static String m6(id) => "ID: ${id}";
+
+  static String m7(level) => "레벨: ${level}";
+
+  static String m8(nickname) => "닉네임: ${nickname}";
+
+  static String m9(rating) => "평점: ${rating}";
+
+  static String m10(seconds) => "(${seconds}초)";
+
+  static String m11(eliminations) => "최고의 전투: ${eliminations}명 처치";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("계정 삭제"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("취소"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("삭제"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "이 기기의 로그인 정보와 이메일이 삭제됩니다. 게임 프로필(닉네임, 평점, 전투 기록)은 남지만 더 이상 회원님과 연결되지 않습니다. 이 작업은 되돌릴 수 없습니다.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("계정을 삭제할까요?"),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("계정이 삭제되었습니다"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("아바타"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("없음"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("메뉴로 돌아가기"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage("전투가 취소되었습니다"),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("봇 없이 만들기"),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("봇과 함께 만들기"),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("참가"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "전투가 끝났거나 가득 찼습니다",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage("현재 전투가 없습니다"),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage("비공개 전투"),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("전투"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "전투 준비 완료, 잠시만 기다리세요.",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("전투: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "서버가 응답하지 않습니다. 다시 시도하세요",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("관전"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("경기장 확대"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "경기장 벽이 바깥으로 밀려납니다",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("경기장 축소"),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "경기장 벽이 안쪽으로 좁혀집니다",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("폭발"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "사수: 폭발하는 탄, 검사: 검 +1",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("연사 속도"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "사수: 더 빠른 사격, 검사: 검 +1",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("하트"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("생명 +1"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("자석"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "잠시 동안 보너스를 끌어당깁니다",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("멀티샷"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "사수: 발사체 증가, 검사: 검 +1",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("방패"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("공격을 흡수합니다"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("속도"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 더 빨리 달립니다"),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("보너스"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("알 수 없는 보너스"),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("강화"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "사수: 탄 +1, 검사: 검 +1",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("취소됨"),
+    "close": MessageLookupByLibrary.simpleMessage("닫기"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage("서버와의 연결이 끊어졌습니다"),
+    "crashReports": MessageLookupByLibrary.simpleMessage("오류 보고서 보내기"),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("플레이어"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("전투"),
+    "draw": MessageLookupByLibrary.simpleMessage("무승부"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("프로필 편집"),
+    "effects": MessageLookupByLibrary.simpleMessage("효과음"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("올바른 이메일을 입력하세요"),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar 이메일"),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage("끝까지 생존"),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("연결 끊김"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("탈락"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("자리 비움"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("전투 중"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("나감"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("참가하지 않음"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("로비로 돌아가기"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("밟으면 획득합니다"),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("탈락했습니다"),
+    "gameOver": MessageLookupByLibrary.simpleMessage("게임 종료"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("순위"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("다시 플레이"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("밟으면 무기가 바뀝니다"),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("가한 공격"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("처치"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("아직 전투가 없습니다"),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("받은 공격"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage("전투 기록"),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage("페이지를 열 수 없습니다"),
+    "loading": MessageLookupByLibrary.simpleMessage("불러오는 중..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "언어를 불러오지 못했습니다. 나중에 다시 시도하세요.",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("경기 종료"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3~16자: 문자, 숫자, _ 및 -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "닉네임은 3~16자의 문자, 숫자, _ 및 -만 사용할 수 있습니다",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("닉네임"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("내 차례가 아님"),
+    "play": MessageLookupByLibrary.simpleMessage("플레이"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("다시 플레이"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("훈련"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage("AI와 대결"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage("개인정보처리방침"),
+    "profile": MessageLookupByLibrary.simpleMessage("프로필"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID가 복사되었습니다"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("ID 복사"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("프로필이 저장되었습니다"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("처치"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("아직 데이터가 없습니다"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("적중"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("피격"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("탈락"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("플레이어"),
+    "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
+    "save": MessageLookupByLibrary.simpleMessage("저장"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("설정"),
+    "sound": MessageLookupByLibrary.simpleMessage("소리"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("전투"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("처치"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("가한 적중"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("받은 적중"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("생존"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("통계"),
+    "versus": MessageLookupByLibrary.simpleMessage("vs"),
+    "vibration": MessageLookupByLibrary.simpleMessage("진동"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("다음 플레이어"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("이전 플레이어"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage("전투를 이용할 수 없습니다"),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("십자"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage("앞, 뒤, 양옆으로 발사"),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("2연발"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage("나란히 두 발"),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("레이저"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage("일직선상의 모두를 맞히는 광선"),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("로켓 일제사격"),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage("유도 로켓"),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("단발"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage("목표를 향해 곧게 한 발"),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("나선"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage("탄이 나선형으로 퍼집니다"),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("부채꼴"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage("부채꼴로 다섯 발"),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("검"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "검이 주위를 회전합니다. 오른쪽 스틱으로 느려지는 방향을 정합니다",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("3연발"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage("좁은 부채꼴로 세 발"),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("파동"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage("탄이 물결치며 날아갑니다"),
+    "winner": MessageLookupByLibrary.simpleMessage("승자:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("패배했습니다!"),
+    "youWon": MessageLookupByLibrary.simpleMessage("승리했습니다!"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("내 차례"),
+  };
+}

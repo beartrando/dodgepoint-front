@@ -20,6 +20,8 @@ class SpectatorBar extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Row(
             mainAxisSize: MainAxisSize.min,
+            // Стрелки не отражаются в языках с письмом справа налево
+            textDirection: TextDirection.ltr,
             children: [
               IconButton.filledTonal(
                 key: const ValueKey('watchPrevious'),

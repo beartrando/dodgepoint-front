@@ -1,0 +1,289 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a es locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'es';
+
+  static String m0(players, bots, size) =>
+      "Jugadores: ${players} · bots: ${bots} · plazas: ${size}";
+
+  static String m1(error) => "Error: ${error}";
+
+  static String m2(count) => "Jugadores: ${count}";
+
+  static String m3(minutes, seconds) => "${minutes} min ${seconds} s";
+
+  static String m4(count) => "Participantes: ${count}";
+
+  static String m5(experience) => "Experiencia: ${experience}";
+
+  static String m6(id) => "ID: ${id}";
+
+  static String m7(level) => "Nivel: ${level}";
+
+  static String m8(nickname) => "Apodo: ${nickname}";
+
+  static String m9(rating) => "Puntuación: ${rating}";
+
+  static String m10(seconds) => "(${seconds} s)";
+
+  static String m11(eliminations) =>
+      "Mejor batalla: ${eliminations} eliminaciones";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "accountDelete": MessageLookupByLibrary.simpleMessage("Eliminar cuenta"),
+    "accountDeleteCancel": MessageLookupByLibrary.simpleMessage("Cancelar"),
+    "accountDeleteConfirm": MessageLookupByLibrary.simpleMessage("Eliminar"),
+    "accountDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "Se eliminarán tu acceso en este dispositivo y tu correo. El perfil de juego (apodo, puntuación, historial de batallas) se conserva, pero ya no estará vinculado a ti. Esta acción no se puede deshacer.",
+    ),
+    "accountDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Eliminar la cuenta?",
+    ),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage("Cuenta eliminada"),
+    "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
+    "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
+    "avatarNone": MessageLookupByLibrary.simpleMessage("Ninguno"),
+    "backToMenu": MessageLookupByLibrary.simpleMessage("Volver al menú"),
+    "battleCancelled": MessageLookupByLibrary.simpleMessage(
+      "Batalla cancelada",
+    ),
+    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
+      "Crear sin bots",
+    ),
+    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
+      "Crear con bots",
+    ),
+    "battleJoin": MessageLookupByLibrary.simpleMessage("Unirse"),
+    "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
+      "La batalla ha terminado o está llena",
+    ),
+    "battleListEmpty": MessageLookupByLibrary.simpleMessage(
+      "No hay batallas ahora",
+    ),
+    "battleListPrivateTitle": MessageLookupByLibrary.simpleMessage(
+      "Batallas privadas",
+    ),
+    "battleListSeats": m0,
+    "battleListTitle": MessageLookupByLibrary.simpleMessage("Batallas"),
+    "battleReadyWait": MessageLookupByLibrary.simpleMessage(
+      "Batalla lista, espera un segundo.",
+    ),
+    "battleTitle": MessageLookupByLibrary.simpleMessage("Batalla: Dodgepoint"),
+    "battleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "El servidor no responde. Inténtalo de nuevo",
+    ),
+    "battleWatch": MessageLookupByLibrary.simpleMessage("Ver"),
+    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Arena más grande"),
+    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "El muro de la arena se aleja",
+    ),
+    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage(
+      "Arena más pequeña",
+    ),
+    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
+      "El muro de la arena se acerca",
+    ),
+    "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosión"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "Tirador: disparos explosivos, espadachín: +1 espada",
+    ),
+    "bonusFireRate": MessageLookupByLibrary.simpleMessage("Cadencia"),
+    "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
+      "Tirador: disparos más rápidos, espadachín: +1 espada",
+    ),
+    "bonusHeart": MessageLookupByLibrary.simpleMessage("Corazón"),
+    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 vida"),
+    "bonusMagnet": MessageLookupByLibrary.simpleMessage("Imán"),
+    "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
+      "Atrae bonificaciones durante un tiempo",
+    ),
+    "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multidisparo"),
+    "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
+      "Tirador: más proyectiles, espadachín: +1 espada",
+    ),
+    "bonusShield": MessageLookupByLibrary.simpleMessage("Escudo"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorbe golpes"),
+    "bonusSpeed": MessageLookupByLibrary.simpleMessage("Velocidad"),
+    "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
+      "Corres más rápido durante un tiempo",
+    ),
+    "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonificación"),
+    "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
+      "Bonificación desconocida",
+    ),
+    "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Refuerzo"),
+    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
+      "Tirador: +1 disparo, espadachín: +1 espada",
+    ),
+    "cancelled": MessageLookupByLibrary.simpleMessage("Cancelada"),
+    "close": MessageLookupByLibrary.simpleMessage("Cerrar"),
+    "connectionLost": MessageLookupByLibrary.simpleMessage(
+      "Se perdió la conexión con el servidor",
+    ),
+    "crashReports": MessageLookupByLibrary.simpleMessage(
+      "Enviar informes de fallos",
+    ),
+    "detailsPlayer": MessageLookupByLibrary.simpleMessage("Jugador"),
+    "detailsTitle": MessageLookupByLibrary.simpleMessage("Batalla"),
+    "draw": MessageLookupByLibrary.simpleMessage("Empate"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Editar perfil"),
+    "effects": MessageLookupByLibrary.simpleMessage("Efectos"),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage(
+      "Introduce un correo válido",
+    ),
+    "emailLabel": MessageLookupByLibrary.simpleMessage("Correo para Gravatar"),
+    "error": m1,
+    "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
+      "Sobrevivió hasta el final",
+    ),
+    "exitDisconnected": MessageLookupByLibrary.simpleMessage("Desconectado"),
+    "exitEliminated": MessageLookupByLibrary.simpleMessage("Eliminado"),
+    "exitIdle": MessageLookupByLibrary.simpleMessage("Inactivo"),
+    "exitInBattle": MessageLookupByLibrary.simpleMessage("En batalla"),
+    "exitLeft": MessageLookupByLibrary.simpleMessage("Salió"),
+    "exitNotStarted": MessageLookupByLibrary.simpleMessage("No se unió"),
+    "gameBackToLobby": MessageLookupByLibrary.simpleMessage("Volver al inicio"),
+    "gameBonusStepOn": MessageLookupByLibrary.simpleMessage(
+      "Písala para recogerla",
+    ),
+    "gameEliminated": MessageLookupByLibrary.simpleMessage("Estás eliminado"),
+    "gameOver": MessageLookupByLibrary.simpleMessage("Fin de la partida"),
+    "gamePlayers": m2,
+    "gameRating": MessageLookupByLibrary.simpleMessage("Clasificación"),
+    "gameRestart": MessageLookupByLibrary.simpleMessage("Jugar de nuevo"),
+    "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
+      "Písala para cambiar de arma",
+    ),
+    "historyDealt": MessageLookupByLibrary.simpleMessage("Infligidos"),
+    "historyDuration": m3,
+    "historyEliminations": MessageLookupByLibrary.simpleMessage("Eliminados"),
+    "historyEmpty": MessageLookupByLibrary.simpleMessage("Aún no hay batallas"),
+    "historyParticipants": m4,
+    "historyTaken": MessageLookupByLibrary.simpleMessage("Recibidos"),
+    "historyTitle": MessageLookupByLibrary.simpleMessage(
+      "Historial de batallas",
+    ),
+    "linkOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "No se pudo abrir la página",
+    ),
+    "loading": MessageLookupByLibrary.simpleMessage("Cargando..."),
+    "localeLoadingError": MessageLookupByLibrary.simpleMessage(
+      "No se pudo cargar el idioma. Inténtalo más tarde.",
+    ),
+    "matchFinished": MessageLookupByLibrary.simpleMessage("Partida terminada"),
+    "nicknameHint": MessageLookupByLibrary.simpleMessage(
+      "3–16 caracteres: letras, números, _ y -",
+    ),
+    "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
+      "El apodo debe tener 3–16 caracteres: letras, números, _ y -",
+    ),
+    "nicknameLabel": MessageLookupByLibrary.simpleMessage("Apodo"),
+    "notYourTurn": MessageLookupByLibrary.simpleMessage("No es tu turno"),
+    "play": MessageLookupByLibrary.simpleMessage("Jugar"),
+    "playAgain": MessageLookupByLibrary.simpleMessage("Jugar de nuevo"),
+    "playTraining": MessageLookupByLibrary.simpleMessage("Entrenamiento"),
+    "playWithAi": MessageLookupByLibrary.simpleMessage("Jugar contra la IA"),
+    "privacyPolicy": MessageLookupByLibrary.simpleMessage(
+      "Política de privacidad",
+    ),
+    "profile": MessageLookupByLibrary.simpleMessage("Perfil"),
+    "profileExperience": m5,
+    "profileId": m6,
+    "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID copiado"),
+    "profileIdCopy": MessageLookupByLibrary.simpleMessage("Copiar ID"),
+    "profileLevel": m7,
+    "profileNickname": m8,
+    "profileRating": m9,
+    "profileSaved": MessageLookupByLibrary.simpleMessage("Perfil guardado"),
+    "ratingEliminations": MessageLookupByLibrary.simpleMessage("Bajas"),
+    "ratingEmpty": MessageLookupByLibrary.simpleMessage("Aún no hay datos"),
+    "ratingHitsDealt": MessageLookupByLibrary.simpleMessage("Golpes"),
+    "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Recibidos"),
+    "ratingOut": MessageLookupByLibrary.simpleMessage("fuera"),
+    "ratingPlayer": MessageLookupByLibrary.simpleMessage("Jugador"),
+    "retry": MessageLookupByLibrary.simpleMessage("Reintentar"),
+    "save": MessageLookupByLibrary.simpleMessage("Guardar"),
+    "secondsRemaining": m10,
+    "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
+    "sound": MessageLookupByLibrary.simpleMessage("Sonido"),
+    "statsBattles": MessageLookupByLibrary.simpleMessage("Batallas"),
+    "statsBest": m11,
+    "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminaciones"),
+    "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Golpes dados"),
+    "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Golpes recibidos"),
+    "statsSurvived": MessageLookupByLibrary.simpleMessage("Sobrevividas"),
+    "statsTitle": MessageLookupByLibrary.simpleMessage("Estadísticas"),
+    "versus": MessageLookupByLibrary.simpleMessage("vs"),
+    "vibration": MessageLookupByLibrary.simpleMessage("Vibración"),
+    "watchNext": MessageLookupByLibrary.simpleMessage("Jugador siguiente"),
+    "watchPrevious": MessageLookupByLibrary.simpleMessage("Jugador anterior"),
+    "watchUnavailable": MessageLookupByLibrary.simpleMessage(
+      "La batalla no está disponible",
+    ),
+    "weaponCross": MessageLookupByLibrary.simpleMessage("Cruz"),
+    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
+      "Adelante, atrás y a ambos lados",
+    ),
+    "weaponDouble": MessageLookupByLibrary.simpleMessage("Doble"),
+    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
+      "Dos disparos paralelos",
+    ),
+    "weaponLaser": MessageLookupByLibrary.simpleMessage("Láser"),
+    "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
+      "Un rayo que alcanza a todos en línea",
+    ),
+    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage(
+      "Salva de cohetes",
+    ),
+    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
+      "Cohetes teledirigidos",
+    ),
+    "weaponSingle": MessageLookupByLibrary.simpleMessage("Simple"),
+    "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
+      "Un disparo directo al objetivo",
+    ),
+    "weaponSpiral": MessageLookupByLibrary.simpleMessage("Espiral"),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
+      "Los disparos salen en espiral",
+    ),
+    "weaponSpread": MessageLookupByLibrary.simpleMessage("Abanico"),
+    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
+      "Un abanico de cinco disparos",
+    ),
+    "weaponSwords": MessageLookupByLibrary.simpleMessage("Espadas"),
+    "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
+      "Las espadas giran a tu alrededor; el stick derecho marca dónde se frenan",
+    ),
+    "weaponTriple": MessageLookupByLibrary.simpleMessage("Triple"),
+    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
+      "Tres disparos en abanico estrecho",
+    ),
+    "weaponWave": MessageLookupByLibrary.simpleMessage("Onda"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
+      "Los disparos vuelan en onda",
+    ),
+    "winner": MessageLookupByLibrary.simpleMessage("Ganador:"),
+    "youLost": MessageLookupByLibrary.simpleMessage("¡Has perdido!"),
+    "youWon": MessageLookupByLibrary.simpleMessage("¡Has ganado!"),
+    "yourTurn": MessageLookupByLibrary.simpleMessage("Tu turno"),
+  };
+}
