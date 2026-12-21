@@ -49,6 +49,9 @@ class BattleWeapon {
   bool get isSwords => type == WeaponType.swords;
 }
 
+/// Вид мечей (TASK-125): на бой не влияет.
+enum SwordSkin { sword, saw, dagger, cat }
+
 /// Секция мечей мечника (TASK-89): угол на орбите, мечей в секции и из них раненых.
 /// Центр — позиция владельца + (cos angle, sin angle) · [BattleParticipant.swordOrbit].
 class BattleSwordSection {
@@ -112,6 +115,9 @@ class BattleParticipant {
   final double swordOrbit;
   final double swordRadius;
 
+  /// Вид мечей (TASK-125).
+  final SwordSkin skin;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -131,6 +137,7 @@ class BattleParticipant {
     this.swords = const [],
     this.swordOrbit = 0,
     this.swordRadius = 0,
+    this.skin = SwordSkin.sword,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;

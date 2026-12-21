@@ -60,6 +60,7 @@ class BattleConverter {
             ],
             swordOrbit: p.swordOrbit,
             swordRadius: p.swordRadius,
+            skin: _skin(p.skin),
           ),
       ],
       projectiles: [
@@ -205,5 +206,12 @@ class BattleConverter {
     battle_proto.ParticipantState.PARTICIPANT_ELIMINATED => ParticipantState.eliminated,
     battle_proto.ParticipantState.PARTICIPANT_LEFT => ParticipantState.left,
     _ => ParticipantState.unknown,
+  };
+
+  static SwordSkin _skin(battle_proto.SwordSkin skin) => switch (skin) {
+    battle_proto.SwordSkin.SWORD_SKIN_SAW => SwordSkin.saw,
+    battle_proto.SwordSkin.SWORD_SKIN_DAGGER => SwordSkin.dagger,
+    battle_proto.SwordSkin.SWORD_SKIN_CAT => SwordSkin.cat,
+    _ => SwordSkin.sword,
   };
 }

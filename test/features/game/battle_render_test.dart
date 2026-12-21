@@ -82,8 +82,8 @@ void main() {
         );
       final pixel = await draw(view, entities(view));
 
-      expect(pixel(165, 100), isSameColorAs(const Color(0xFFE0F2F1), threshold: 0.02));
-      expect(pixel(35, 100), isSameColorAs(const Color(0xFFFF8A80), threshold: 0.02));
+      expect(pixel(165, 101), isSameColorAs(const Color(0xFFE0F2F1), threshold: 0.02));
+      expect(pixel(35, 101), isSameColorAs(const Color(0xFFFF8A80), threshold: 0.02));
       expect(pixel(165, 112).a, 0);
     });
   });

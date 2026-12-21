@@ -419,7 +419,7 @@ class EntitiesComponent extends Component {
         final angle = blades[s][i];
         final at = center + Offset(math.cos(angle), math.sin(angle)) * orbit;
 
-        _swordArt.add(at, angle, r, extra: extra, wounded: i < hurt, scale: scale);
+        _swordArt.add(at, angle, r, skin: owner.skin, extra: extra, wounded: i < hurt, scale: scale);
       }
     }
   }
