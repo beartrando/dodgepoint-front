@@ -1188,6 +1188,71 @@ class S {
       args: [],
     );
   }
+
+  /// `Rock`
+  String get skinRock {
+    return Intl.message('Rock', name: 'skinRock', desc: '', args: []);
+  }
+
+  /// `Scissors`
+  String get skinScissors {
+    return Intl.message('Scissors', name: 'skinScissors', desc: '', args: []);
+  }
+
+  /// `Paper`
+  String get skinPaper {
+    return Intl.message('Paper', name: 'skinPaper', desc: '', args: []);
+  }
+
+  /// `Beats scissors, loses to paper`
+  String get skinRockInfo {
+    return Intl.message(
+      'Beats scissors, loses to paper',
+      name: 'skinRockInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Beats paper, loses to rock`
+  String get skinScissorsInfo {
+    return Intl.message(
+      'Beats paper, loses to rock',
+      name: 'skinScissorsInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Beats rock, loses to scissors`
+  String get skinPaperInfo {
+    return Intl.message(
+      'Beats rock, loses to scissors',
+      name: 'skinPaperInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+1 rock`
+  String get plusRock {
+    return Intl.message('+1 rock', name: 'plusRock', desc: '', args: []);
+  }
+
+  /// `+1 scissors`
+  String get plusScissors {
+    return Intl.message(
+      '+1 scissors',
+      name: 'plusScissors',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+1 paper`
+  String get plusPaper {
+    return Intl.message('+1 paper', name: 'plusPaper', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

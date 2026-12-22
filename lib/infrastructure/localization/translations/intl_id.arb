@@ -146,5 +146,14 @@
   "watchUnavailable": "Pertarungan tidak tersedia",
   "watchPrevious": "Pemain sebelumnya",
   "watchNext": "Pemain berikutnya",
-  "serverRestartSoon": "Server akan segera dimulai ulang"
+  "serverRestartSoon": "Server akan segera dimulai ulang",
+  "skinRock": "Batu",
+  "skinScissors": "Gunting",
+  "skinPaper": "Kertas",
+  "skinRockInfo": "Mengalahkan gunting, kalah dari kertas",
+  "skinScissorsInfo": "Mengalahkan kertas, kalah dari batu",
+  "skinPaperInfo": "Mengalahkan batu, kalah dari gunting",
+  "plusRock": "+1 batu",
+  "plusScissors": "+1 gunting",
+  "plusPaper": "+1 kertas"
 }

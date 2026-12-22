@@ -146,5 +146,14 @@
   "watchUnavailable": "La battaglia non è disponibile",
   "watchPrevious": "Giocatore precedente",
   "watchNext": "Giocatore successivo",
-  "serverRestartSoon": "Il server verrà riavviato a breve"
+  "serverRestartSoon": "Il server verrà riavviato a breve",
+  "skinRock": "Sasso",
+  "skinScissors": "Forbici",
+  "skinPaper": "Carta",
+  "skinRockInfo": "Batte le forbici, perde contro la carta",
+  "skinScissorsInfo": "Battono la carta, perdono contro il sasso",
+  "skinPaperInfo": "Batte il sasso, perde contro le forbici",
+  "plusRock": "+1 sasso",
+  "plusScissors": "+1 forbici",
+  "plusPaper": "+1 carta"
 }

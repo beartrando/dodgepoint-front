@@ -191,6 +191,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренировка"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Играть с ИИ"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 бумага"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 камень"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 ножницы"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Политика конфиденциальности",
     ),
@@ -216,6 +219,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сервер будет скоро перезагружен",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Бумага"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильнее камня, слабее ножниц",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Камень"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильнее ножниц, слабее бумаги",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Ножницы"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильнее бумаги, слабее камня",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боёв"),
     "statsBest": m11,

@@ -191,6 +191,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playWithAi": MessageLookupByLibrary.simpleMessage(
       "Yapay zekâya karşı oyna",
     ),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 kâğıt"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 taş"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 makas"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Gizlilik politikası",
     ),
@@ -218,6 +221,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sunucu birazdan yeniden başlatılacak",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Kâğıt"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Taşı yener, makasa yenilir",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Taş"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Makası yener, kâğıda yenilir",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Makas"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Kâğıdı yener, taşa yenilir",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Ses"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Savaşlar"),
     "statsBest": m11,

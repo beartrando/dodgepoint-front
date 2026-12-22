@@ -146,5 +146,14 @@
   "watchUnavailable": "Бой недоступен",
   "watchPrevious": "Предыдущий игрок",
   "watchNext": "Следующий игрок",
-  "serverRestartSoon": "Сервер будет скоро перезагружен"
+  "serverRestartSoon": "Сервер будет скоро перезагружен",
+  "skinRock": "Камень",
+  "skinScissors": "Ножницы",
+  "skinPaper": "Бумага",
+  "skinRockInfo": "Сильнее ножниц, слабее бумаги",
+  "skinScissorsInfo": "Сильнее бумаги, слабее камня",
+  "skinPaperInfo": "Сильнее камня, слабее ножниц",
+  "plusRock": "+1 камень",
+  "plusScissors": "+1 ножницы",
+  "plusPaper": "+1 бумага"
 }

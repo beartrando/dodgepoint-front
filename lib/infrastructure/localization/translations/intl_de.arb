@@ -146,5 +146,14 @@
   "watchUnavailable": "Der Kampf ist nicht verfügbar",
   "watchPrevious": "Vorheriger Spieler",
   "watchNext": "Nächster Spieler",
-  "serverRestartSoon": "Der Server wird bald neu gestartet"
+  "serverRestartSoon": "Der Server wird bald neu gestartet",
+  "skinRock": "Stein",
+  "skinScissors": "Schere",
+  "skinPaper": "Papier",
+  "skinRockInfo": "Schlägt Schere, verliert gegen Papier",
+  "skinScissorsInfo": "Schlägt Papier, verliert gegen Stein",
+  "skinPaperInfo": "Schlägt Stein, verliert gegen Schere",
+  "plusRock": "+1 Stein",
+  "plusScissors": "+1 Schere",
+  "plusPaper": "+1 Papier"
 }

@@ -194,5 +194,14 @@
   "serverRestartSoon": "The server will restart soon",
   "@serverRestartSoon": {
     "description": "TASK-156: a service is being deployed"
-  }
+  },
+  "skinRock": "Rock",
+  "skinScissors": "Scissors",
+  "skinPaper": "Paper",
+  "skinRockInfo": "Beats scissors, loses to paper",
+  "skinScissorsInfo": "Beats paper, loses to rock",
+  "skinPaperInfo": "Beats rock, loses to scissors",
+  "plusRock": "+1 rock",
+  "plusScissors": "+1 scissors",
+  "plusPaper": "+1 paper"
 }

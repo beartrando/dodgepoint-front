@@ -128,6 +128,66 @@ void main() {
       expect(find.text('Наступи — подберёшь'), findsOneWidget);
     });
 
+    Future<void> prompt(WidgetTester tester, BattlePickup pickup, {BattleParticipant? who}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
+          supportedLocales: S.delegate.supportedLocales,
+          home: Scaffold(body: WeaponPickPrompt(pickup: pickup, me: who)),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final swordsman = BattleParticipant(
+      profileId: 'me',
+      state: ParticipantState.active,
+      connected: true,
+      position: Vec2.zero,
+      velocity: Vec2.zero,
+      radius: 18,
+      lives: 5,
+      invulnerableUntil: null,
+      targetId: null,
+      aim: Vec2.zero,
+      primary: const BattleWeapon(WeaponPattern.unknown, Rarity.common, WeaponType.swords),
+      skin: SwordSkin.paper,
+    );
+
+    testWidgets('TASK-170: мечи на лутбоксе — камень, ножницы, бумага и кого бьют', (tester) async {
+      await prompt(tester, const BattlePickup(id: 's', position: Vec2.zero, radius: 14, weaponType: WeaponType.swords, swordSkin: SwordSkin.scissors));
+
+      expect(find.text('Ножницы'), findsOneWidget);
+      expect(find.text('Сильнее бумаги, слабее камня'), findsOneWidget);
+    });
+
+    testWidgets('TASK-170: зелёный бонус мечнику — «+1» его вида; стрелку — как прежде', (tester) async {
+      const blast = BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.blast);
+
+      await prompt(tester, blast, who: swordsman);
+      expect(find.text('+1 бумага'), findsOneWidget);
+      expect(find.text('Сильнее камня, слабее ножниц'), findsOneWidget);
+
+      await prompt(tester, const BattlePickup(id: 'h', position: Vec2.zero, radius: 14, bonus: BonusKind.heart), who: swordsman);
+      expect(find.text('+1 бумага'), findsNothing);
+
+      await prompt(tester, blast, who: me(Vec2.zero));
+      expect(find.text('+1 бумага'), findsNothing);
+      expect(find.text('Взрыв'), findsOneWidget);
+    });
+
+    test('TASK-170: подписи камня, ножниц и бумаги есть на всех языках', () async {
+      for (final locale in S.delegate.supportedLocales) {
+        final s = await S.load(locale);
+        for (final skin in SwordSkin.values) {
+          expect(WeaponVisuals.skinName(s, skin), isNotEmpty);
+          expect(WeaponVisuals.skinInfo(s, skin), isNotEmpty);
+          expect(WeaponVisuals.plusOne(s, skin), startsWith('+1'));
+        }
+      }
+    });
+
     test('TASK-79: у каждого бонуса есть название и описание на всех языках', () async {
       for (final locale in S.delegate.supportedLocales) {
         final s = await S.load(locale);

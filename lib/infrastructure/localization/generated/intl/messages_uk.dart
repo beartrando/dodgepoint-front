@@ -187,6 +187,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Зіграти ще"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренування"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Грати з ШІ"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 папір"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 камінь"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 ножиці"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Політика конфіденційності",
     ),
@@ -212,6 +215,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сервер буде скоро перезавантажено",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Папір"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильніший за камінь, слабший за ножиці",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Камінь"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильніший за ножиці, слабший за папір",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Ножиці"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Сильніші за папір, слабші за камінь",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боїв"),
     "statsBest": m11,

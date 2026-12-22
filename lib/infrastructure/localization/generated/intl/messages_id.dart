@@ -194,6 +194,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Main lagi"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Latihan"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Main lawan AI"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 kertas"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 batu"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 gunting"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan privasi"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
     "profileExperience": m5,
@@ -217,6 +220,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Server akan segera dimulai ulang",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Pengaturan"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Kertas"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Mengalahkan batu, kalah dari gunting",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Batu"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Mengalahkan gunting, kalah dari kertas",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Gunting"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Mengalahkan kertas, kalah dari batu",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Suara"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Pertarungan"),
     "statsBest": m11,

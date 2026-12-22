@@ -191,6 +191,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playWithAi": MessageLookupByLibrary.simpleMessage(
       "العب ضد الذكاء الاصطناعي",
     ),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 ورقة"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 حجر"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 مقص"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "profileExperience": m5,
@@ -214,6 +217,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "سيُعاد تشغيل الخادم قريبًا",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("ورقة"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "تغلب الحجر وتخسر أمام المقص",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("حجر"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "يغلب المقص ويخسر أمام الورقة",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("مقص"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "يغلب الورقة ويخسر أمام الحجر",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("الصوت"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("المعارك"),
     "statsBest": m11,

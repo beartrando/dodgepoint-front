@@ -13,7 +13,13 @@ class WeaponPickPrompt extends StatelessWidget {
 
   final BattlePickup pickup;
 
-  const WeaponPickPrompt({super.key, required this.pickup});
+  /// Кто подошёл (TASK-170): мечнику зелёный бонус — «+1» его вида мечей; нет — как прежде.
+  final BattleParticipant? me;
+
+  /// Бонусы, которые мечнику дают меч (как loot-table engine: усиление и бонусы стрелка).
+  static const swordBonuses = {BonusKind.weaponBoost, BonusKind.fireRate, BonusKind.multishot, BonusKind.blast};
+
+  const WeaponPickPrompt({super.key, required this.pickup, this.me});
 
   /// Ближайший предмет в пределах [approach] от края [me]; null — такого нет.
   static BattlePickup? nearby(BattleParticipant me, List<BattlePickup> pickups) {
@@ -33,6 +39,23 @@ class WeaponPickPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final weapon = pickup.isWeapon;
+    final mine = me;
+    // Мечи — камень, ножницы или бумага (TASK-170); зелёный бонус мечнику — «+1» его вида.
+    final skin = pickup.isSwords
+        ? pickup.swordSkin
+        : (mine != null && mine.isSwordsman && swordBonuses.contains(pickup.bonus) ? mine.skin : null);
+    final title = pickup.isSwords
+        ? WeaponVisuals.skinName(s, pickup.swordSkin)
+        : skin != null
+            ? WeaponVisuals.plusOne(s, skin)
+            : weapon
+                ? WeaponVisuals.weaponName(s, pattern: pickup.weapon, swords: false)
+                : BonusVisuals.name(s, pickup.bonus);
+    final info = skin != null
+        ? WeaponVisuals.skinInfo(s, skin)
+        : weapon
+            ? WeaponVisuals.weaponInfo(s, pattern: pickup.weapon, swords: false)
+            : BonusVisuals.info(s, pickup.bonus);
     final color = weapon ? WeaponVisuals.role(pickup.role) : BonusVisuals.bonus(pickup.bonus);
 
     return IgnorePointer(
@@ -56,15 +79,11 @@ class WeaponPickPrompt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  weapon
-                      ? WeaponVisuals.weaponName(s, pattern: pickup.weapon, swords: pickup.isSwords)
-                      : BonusVisuals.name(s, pickup.bonus),
+                  title,
                   style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 14),
                 ),
                 Text(
-                  weapon
-                      ? WeaponVisuals.weaponInfo(s, pattern: pickup.weapon, swords: pickup.isSwords)
-                      : BonusVisuals.info(s, pickup.bonus),
+                  info,
                   style: const TextStyle(color: Colors.white, fontSize: 12),
                 ),
                 Text(

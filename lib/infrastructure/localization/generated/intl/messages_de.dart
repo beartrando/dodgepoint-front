@@ -192,6 +192,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Nochmal spielen"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gegen KI spielen"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 Papier"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 Stein"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 Schere"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Datenschutzerklärung",
     ),
@@ -217,6 +220,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Der Server wird bald neu gestartet",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Einstellungen"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Papier"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Schlägt Stein, verliert gegen Schere",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Stein"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Schlägt Schere, verliert gegen Papier",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Schere"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Schlägt Papier, verliert gegen Stein",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Ton"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Kämpfe"),
     "statsBest": m11,

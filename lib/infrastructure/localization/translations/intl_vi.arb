@@ -146,5 +146,14 @@
   "watchUnavailable": "Trận đấu không khả dụng",
   "watchPrevious": "Người chơi trước",
   "watchNext": "Người chơi tiếp theo",
-  "serverRestartSoon": "Máy chủ sẽ sớm khởi động lại"
+  "serverRestartSoon": "Máy chủ sẽ sớm khởi động lại",
+  "skinRock": "Búa",
+  "skinScissors": "Kéo",
+  "skinPaper": "Bao",
+  "skinRockInfo": "Thắng kéo, thua bao",
+  "skinScissorsInfo": "Thắng bao, thua búa",
+  "skinPaperInfo": "Thắng búa, thua kéo",
+  "plusRock": "+1 búa",
+  "plusScissors": "+1 kéo",
+  "plusPaper": "+1 bao"
 }

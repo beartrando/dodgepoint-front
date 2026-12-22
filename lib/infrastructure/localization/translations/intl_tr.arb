@@ -146,5 +146,14 @@
   "watchUnavailable": "Savaşa ulaşılamıyor",
   "watchPrevious": "Önceki oyuncu",
   "watchNext": "Sonraki oyuncu",
-  "serverRestartSoon": "Sunucu birazdan yeniden başlatılacak"
+  "serverRestartSoon": "Sunucu birazdan yeniden başlatılacak",
+  "skinRock": "Taş",
+  "skinScissors": "Makas",
+  "skinPaper": "Kâğıt",
+  "skinRockInfo": "Makası yener, kâğıda yenilir",
+  "skinScissorsInfo": "Kâğıdı yener, taşa yenilir",
+  "skinPaperInfo": "Taşı yener, makasa yenilir",
+  "plusRock": "+1 taş",
+  "plusScissors": "+1 makas",
+  "plusPaper": "+1 kâğıt"
 }

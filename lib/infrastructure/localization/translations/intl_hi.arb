@@ -146,5 +146,14 @@
   "watchUnavailable": "मुकाबला उपलब्ध नहीं है",
   "watchPrevious": "पिछला खिलाड़ी",
   "watchNext": "अगला खिलाड़ी",
-  "serverRestartSoon": "सर्वर जल्द ही रीस्टार्ट होगा"
+  "serverRestartSoon": "सर्वर जल्द ही रीस्टार्ट होगा",
+  "skinRock": "पत्थर",
+  "skinScissors": "कैंची",
+  "skinPaper": "कागज़",
+  "skinRockInfo": "कैंची को हराता है, कागज़ से हारता है",
+  "skinScissorsInfo": "कागज़ को हराती है, पत्थर से हारती है",
+  "skinPaperInfo": "पत्थर को हराता है, कैंची से हारता है",
+  "plusRock": "+1 पत्थर",
+  "plusScissors": "+1 कैंची",
+  "plusPaper": "+1 कागज़"
 }

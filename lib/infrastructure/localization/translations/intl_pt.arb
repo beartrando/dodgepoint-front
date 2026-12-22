@@ -146,5 +146,14 @@
   "watchUnavailable": "A batalha não está disponível",
   "watchPrevious": "Jogador anterior",
   "watchNext": "Próximo jogador",
-  "serverRestartSoon": "O servidor será reiniciado em breve"
+  "serverRestartSoon": "O servidor será reiniciado em breve",
+  "skinRock": "Pedra",
+  "skinScissors": "Tesoura",
+  "skinPaper": "Papel",
+  "skinRockInfo": "Vence a tesoura, perde para o papel",
+  "skinScissorsInfo": "Vence o papel, perde para a pedra",
+  "skinPaperInfo": "Vence a pedra, perde para a tesoura",
+  "plusRock": "+1 pedra",
+  "plusScissors": "+1 tesoura",
+  "plusPaper": "+1 papel"
 }

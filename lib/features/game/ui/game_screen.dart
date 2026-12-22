@@ -464,7 +464,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 Positioned(
                   right: 40,
                   bottom: zoneHeight + 8,
-                  child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon),
+                  child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon, me: me),
                 ),
               if (me.primary case final primary?)
                 Positioned(

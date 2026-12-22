@@ -198,6 +198,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Gioca ancora"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Allenamento"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gioca contro l’IA"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 carta"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 sasso"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 forbici"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Informativa sulla privacy",
     ),
@@ -223,6 +226,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Il server verrà riavviato a breve",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Impostazioni"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Carta"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Batte il sasso, perde contro le forbici",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Sasso"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Batte le forbici, perde contro la carta",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Forbici"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Battono la carta, perdono contro il sasso",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Suono"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battaglie"),
     "statsBest": m11,

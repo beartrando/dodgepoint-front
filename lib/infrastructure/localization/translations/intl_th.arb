@@ -146,5 +146,14 @@
   "watchUnavailable": "การต่อสู้ไม่พร้อมใช้งาน",
   "watchPrevious": "ผู้เล่นก่อนหน้า",
   "watchNext": "ผู้เล่นถัดไป",
-  "serverRestartSoon": "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้"
+  "serverRestartSoon": "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",
+  "skinRock": "ค้อน",
+  "skinScissors": "กรรไกร",
+  "skinPaper": "กระดาษ",
+  "skinRockInfo": "ชนะกรรไกร แพ้กระดาษ",
+  "skinScissorsInfo": "ชนะกระดาษ แพ้ค้อน",
+  "skinPaperInfo": "ชนะค้อน แพ้กรรไกร",
+  "plusRock": "+1 ค้อน",
+  "plusScissors": "+1 กรรไกร",
+  "plusPaper": "+1 กระดาษ"
 }

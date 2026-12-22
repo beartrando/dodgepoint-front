@@ -146,5 +146,14 @@
   "watchUnavailable": "المعركة غير متاحة",
   "watchPrevious": "اللاعب السابق",
   "watchNext": "اللاعب التالي",
-  "serverRestartSoon": "سيُعاد تشغيل الخادم قريبًا"
+  "serverRestartSoon": "سيُعاد تشغيل الخادم قريبًا",
+  "skinRock": "حجر",
+  "skinScissors": "مقص",
+  "skinPaper": "ورقة",
+  "skinRockInfo": "يغلب المقص ويخسر أمام الورقة",
+  "skinScissorsInfo": "يغلب الورقة ويخسر أمام الحجر",
+  "skinPaperInfo": "تغلب الحجر وتخسر أمام المقص",
+  "plusRock": "+1 حجر",
+  "plusScissors": "+1 مقص",
+  "plusPaper": "+1 ورقة"
 }

@@ -182,6 +182,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Chơi lại"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Luyện tập"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Chơi với AI"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 bao"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 búa"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 kéo"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Chính sách quyền riêng tư",
     ),
@@ -207,6 +210,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Máy chủ sẽ sớm khởi động lại",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Cài đặt"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Bao"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Thắng búa, thua kéo",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Búa"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage("Thắng kéo, thua bao"),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Kéo"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Thắng bao, thua búa",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Âm thanh"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Trận đấu"),
     "statsBest": m11,

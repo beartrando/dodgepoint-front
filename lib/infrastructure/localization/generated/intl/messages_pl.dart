@@ -188,6 +188,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Zagraj ponownie"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Trening"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Graj z SI"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 papier"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 kamień"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 nożyce"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Polityka prywatności",
     ),
@@ -213,6 +216,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Serwer zostanie wkrótce uruchomiony ponownie",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ustawienia"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Papier"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Wygrywa z kamieniem, przegrywa z nożycami",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Kamień"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Wygrywa z nożycami, przegrywa z papierem",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Nożyce"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Wygrywają z papierem, przegrywają z kamieniem",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Dźwięk"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Walki"),
     "statsBest": m11,

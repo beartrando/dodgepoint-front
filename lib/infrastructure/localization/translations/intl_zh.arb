@@ -146,5 +146,14 @@
   "watchUnavailable": "战斗不可用",
   "watchPrevious": "上一位玩家",
   "watchNext": "下一位玩家",
-  "serverRestartSoon": "服务器即将重启"
+  "serverRestartSoon": "服务器即将重启",
+  "skinRock": "石头",
+  "skinScissors": "剪刀",
+  "skinPaper": "布",
+  "skinRockInfo": "赢剪刀，输给布",
+  "skinScissorsInfo": "赢布，输给石头",
+  "skinPaperInfo": "赢石头，输给剪刀",
+  "plusRock": "+1 石头",
+  "plusScissors": "+1 剪刀",
+  "plusPaper": "+1 布"
 }

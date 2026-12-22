@@ -181,6 +181,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
     "playTraining": MessageLookupByLibrary.simpleMessage("अभ्यास"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("एआई के साथ खेलें"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 कागज़"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 पत्थर"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 कैंची"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
     "profile": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल"),
     "profileExperience": m5,
@@ -204,6 +207,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "सर्वर जल्द ही रीस्टार्ट होगा",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("कागज़"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "पत्थर को हराता है, कैंची से हारता है",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("पत्थर"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "कैंची को हराता है, कागज़ से हारता है",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("कैंची"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "कागज़ को हराती है, पत्थर से हारती है",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("आवाज़"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),
     "statsBest": m11,

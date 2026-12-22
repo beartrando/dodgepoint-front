@@ -202,6 +202,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Jogar de novo"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Treino"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Jogar contra a IA"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 papel"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 pedra"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 tesoura"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Política de privacidade",
     ),
@@ -227,6 +230,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "O servidor será reiniciado em breve",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Configurações"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Papel"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Vence a pedra, perde para a tesoura",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Pedra"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Vence a tesoura, perde para o papel",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Tesoura"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Vence o papel, perde para a pedra",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Som"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Batalhas"),
     "statsBest": m11,

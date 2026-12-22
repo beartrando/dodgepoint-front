@@ -146,5 +146,14 @@
   "watchUnavailable": "Бій недоступний",
   "watchPrevious": "Попередній гравець",
   "watchNext": "Наступний гравець",
-  "serverRestartSoon": "Сервер буде скоро перезавантажено"
+  "serverRestartSoon": "Сервер буде скоро перезавантажено",
+  "skinRock": "Камінь",
+  "skinScissors": "Ножиці",
+  "skinPaper": "Папір",
+  "skinRockInfo": "Сильніший за ножиці, слабший за папір",
+  "skinScissorsInfo": "Сильніші за папір, слабші за камінь",
+  "skinPaperInfo": "Сильніший за камінь, слабший за ножиці",
+  "plusRock": "+1 камінь",
+  "plusScissors": "+1 ножиці",
+  "plusPaper": "+1 папір"
 }

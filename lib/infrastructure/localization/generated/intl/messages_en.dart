@@ -182,6 +182,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Training"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Play with AI"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 paper"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 rock"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 scissors"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy policy"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "profileExperience": m5,
@@ -205,6 +208,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "The server will restart soon",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Paper"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Beats rock, loses to scissors",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Rock"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Beats scissors, loses to paper",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Scissors"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Beats paper, loses to rock",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battles"),
     "statsBest": m11,

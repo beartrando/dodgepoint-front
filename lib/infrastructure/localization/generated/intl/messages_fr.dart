@@ -198,6 +198,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Rejouer"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Entraînement"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Jouer contre l’IA"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 papier"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 pierre"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 ciseaux"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Politique de confidentialité",
     ),
@@ -225,6 +228,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Le serveur va bientôt redémarrer",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Paramètres"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Papier"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Bat la pierre, perd contre les ciseaux",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Pierre"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Bat les ciseaux, perd contre le papier",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Ciseaux"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Battent le papier, perdent contre la pierre",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Son"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Combats"),
     "statsBest": m11,

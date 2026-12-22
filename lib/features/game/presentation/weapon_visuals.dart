@@ -40,6 +40,26 @@ abstract final class WeaponVisuals {
     WeaponPattern.unknown => '',
   };
 
+  /// Вид мечей (TASK-170): камень, ножницы, бумага — и кого бьёт.
+  static String skinName(S s, SwordSkin skin) => switch (skin) {
+        SwordSkin.rock => s.skinRock,
+        SwordSkin.scissors => s.skinScissors,
+        SwordSkin.paper => s.skinPaper,
+      };
+
+  static String skinInfo(S s, SwordSkin skin) => switch (skin) {
+        SwordSkin.rock => s.skinRockInfo,
+        SwordSkin.scissors => s.skinScissorsInfo,
+        SwordSkin.paper => s.skinPaperInfo,
+      };
+
+  /// Зелёный бонус мечнику (TASK-170): +1 меч его вида.
+  static String plusOne(S s, SwordSkin skin) => switch (skin) {
+        SwordSkin.rock => s.plusRock,
+        SwordSkin.scissors => s.plusScissors,
+        SwordSkin.paper => s.plusPaper,
+      };
+
   /// Название оружия (TASK-56: у мечей паттерна нет).
   static String weaponName(S s, {required WeaponPattern pattern, required bool swords}) =>
       swords ? s.weaponSwords : name(s, pattern);

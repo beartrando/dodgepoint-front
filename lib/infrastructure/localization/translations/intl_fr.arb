@@ -146,5 +146,14 @@
   "watchUnavailable": "Le combat n’est pas disponible",
   "watchPrevious": "Joueur précédent",
   "watchNext": "Joueur suivant",
-  "serverRestartSoon": "Le serveur va bientôt redémarrer"
+  "serverRestartSoon": "Le serveur va bientôt redémarrer",
+  "skinRock": "Pierre",
+  "skinScissors": "Ciseaux",
+  "skinPaper": "Papier",
+  "skinRockInfo": "Bat les ciseaux, perd contre le papier",
+  "skinScissorsInfo": "Battent le papier, perdent contre la pierre",
+  "skinPaperInfo": "Bat la pierre, perd contre les ciseaux",
+  "plusRock": "+1 pierre",
+  "plusScissors": "+1 ciseaux",
+  "plusPaper": "+1 papier"
 }

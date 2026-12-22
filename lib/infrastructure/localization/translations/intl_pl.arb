@@ -146,5 +146,14 @@
   "watchUnavailable": "Walka jest niedostępna",
   "watchPrevious": "Poprzedni gracz",
   "watchNext": "Następny gracz",
-  "serverRestartSoon": "Serwer zostanie wkrótce uruchomiony ponownie"
+  "serverRestartSoon": "Serwer zostanie wkrótce uruchomiony ponownie",
+  "skinRock": "Kamień",
+  "skinScissors": "Nożyce",
+  "skinPaper": "Papier",
+  "skinRockInfo": "Wygrywa z nożycami, przegrywa z papierem",
+  "skinScissorsInfo": "Wygrywają z papierem, przegrywają z kamieniem",
+  "skinPaperInfo": "Wygrywa z kamieniem, przegrywa z nożycami",
+  "plusRock": "+1 kamień",
+  "plusScissors": "+1 nożyce",
+  "plusPaper": "+1 papier"
 }

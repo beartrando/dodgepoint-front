@@ -196,6 +196,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Jugar de nuevo"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Entrenamiento"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Jugar contra la IA"),
+    "plusPaper": MessageLookupByLibrary.simpleMessage("+1 papel"),
+    "plusRock": MessageLookupByLibrary.simpleMessage("+1 piedra"),
+    "plusScissors": MessageLookupByLibrary.simpleMessage("+1 tijeras"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage(
       "Política de privacidad",
     ),
@@ -221,6 +224,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "El servidor se reiniciará pronto",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
+    "skinPaper": MessageLookupByLibrary.simpleMessage("Papel"),
+    "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
+      "Vence a la piedra, pierde contra las tijeras",
+    ),
+    "skinRock": MessageLookupByLibrary.simpleMessage("Piedra"),
+    "skinRockInfo": MessageLookupByLibrary.simpleMessage(
+      "Vence a las tijeras, pierde contra el papel",
+    ),
+    "skinScissors": MessageLookupByLibrary.simpleMessage("Tijeras"),
+    "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
+      "Vencen al papel, pierden contra la piedra",
+    ),
     "sound": MessageLookupByLibrary.simpleMessage("Sonido"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Batallas"),
     "statsBest": m11,
