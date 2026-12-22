@@ -24,11 +24,8 @@ class GameHud extends StatelessWidget {
     this.standing,
   });
 
-  /// Жизни (TASK-146): целые — как есть, дробные — до десятых вверх: 9⅔ → 9.7, живой с крохой — 0.1.
-  static String livesText(double lives) {
-    final tenths = (lives * 10 - 1e-6).ceil().clamp(0, 1 << 31);
-    return tenths % 10 == 0 ? '${tenths ~/ 10}' : '${tenths ~/ 10}.${tenths % 10}';
-  }
+  /// Жизни (TASK-146) — целым числом, вверх (TASK-159): 9⅔ → 10, живой с крохой — 1, как BattleParticipant.lives на сервере.
+  static String livesText(double lives) => '${(lives - 1e-6).ceil().clamp(0, 1 << 31)}';
 
   @override
   Widget build(BuildContext context) {
