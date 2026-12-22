@@ -73,7 +73,6 @@ class DodgeGame extends FlameGame {
         zoom: () => camera.viewfinder.zoom,
         visibleRect: () => camera.visibleWorldRect,
         pixelRatio: () => PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1,
-        showEliminations: spectator,
       ),
       _cameraAnchor,
     ]);

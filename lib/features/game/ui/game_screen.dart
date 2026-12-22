@@ -402,14 +402,14 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
               );
             },
           ),
-          // Идёт выкладка сервиса (TASK-156) — поверх боя, под верхней панелью.
+          // Идёт выкладка сервиса (TASK-156) — маленьким текстом в самом верху.
           ValueListenableBuilder<BattleState?>(
             valueListenable: _view,
             builder: (context, battle, _) => battle?.maintenance ?? false
                 ? const SafeArea(
                     child: Align(
                       alignment: Alignment.topCenter,
-                      child: Padding(padding: EdgeInsets.only(top: 64), child: MaintenanceBanner()),
+                      child: Padding(padding: EdgeInsets.only(top: 2), child: MaintenanceBanner(color: Colors.white70)),
                     ),
                   )
                 : const SizedBox.shrink(),

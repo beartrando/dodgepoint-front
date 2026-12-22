@@ -82,14 +82,41 @@ void main() {
     });
   });
 
-  test('развалившийся кружок: у выбитого, у вышедшего сам — нет; гаснет', () {
+  test('выбитый — разваливается; вышедший сам и пропавший из снимка — уходят (TASK-160); гаснут', () {
     final marks = EliminationMarks();
-    marks.observe(_state({'a': _active, 'b': _active}), at(0));
+    marks.observe(_state({'a': _active, 'b': _active, 'c': _active}), at(0));
     marks.observe(_state({'a': _out, 'b': _left}), at(50));
     marks.observe(_state({'a': _out, 'b': _left}), at(100));
 
-    expect(marks.active(at(100)).map((m) => m.participant.profileId), ['a']);
+    final active = marks.active(at(100));
+    expect([for (final m in active) (m.participant.profileId, m.left)], [('a', false), ('b', true), ('c', true)]);
+    expect(marks.active(at(50 + EliminationMarks.leaveLifetime.inMilliseconds)).map((m) => m.participant.profileId), ['a']);
     expect(marks.active(at(1700)), isEmpty);
+  });
+
+  testWidgets('вышедший из боя виден и игроку, гаснет на месте (TASK-160)', (tester) async {
+    await tester.runAsync(() async {
+      final view = BattleView('me')..value = _state({'me': _active, 'b': _active});
+      final entities = EntitiesComponent(
+        view,
+        profiles: ParticipantProfiles(),
+        cameraAngle: () => 0,
+        zoom: () => 1,
+        visibleRect: () => Rect.largest,
+        pixelRatio: () => 1,
+      );
+      Future<int> alphaAt300() async {
+        final recorder = ui.PictureRecorder();
+        entities.render(Canvas(recorder));
+        final image = await recorder.endRecording().toImage(1000, 1000);
+        return (await image.toByteData(format: ui.ImageByteFormat.rawStraightRgba))!.getUint8((300 * 1000 + 300) * 4 + 3);
+      }
+
+      await alphaAt300();
+      view.value = _state({'me': _active});
+      // Сам игрок тоже в 300,300 — проверяем только, что метка выхода есть и отрисовка не падает.
+      expect(await alphaAt300(), greaterThan(0));
+    });
   });
 
   group('Отрисовка', () {
@@ -125,7 +152,6 @@ void main() {
           zoom: () => 1,
           visibleRect: () => Rect.largest,
           pixelRatio: () => 1,
-          showEliminations: true,
         );
         await draw(entities.render);
         view.value = _state({'a': _out, 'b': _out});

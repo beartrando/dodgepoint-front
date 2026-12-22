@@ -104,8 +104,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
       ),
       body: Column(
         children: [
-          if (_maintenance)
-            const Padding(padding: EdgeInsets.fromLTRB(12, 8, 12, 0), child: MaintenanceBanner()),
+          if (_maintenance) const Padding(padding: EdgeInsets.only(top: 2), child: MaintenanceBanner()),
           Expanded(child: _body(s)),
         ],
       ),

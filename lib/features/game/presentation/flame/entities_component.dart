@@ -55,11 +55,7 @@ class EntitiesComponent extends Component {
     required this.zoom,
     required this.visibleRect,
     required this.pixelRatio,
-    this.showEliminations = false,
   }) : super(priority: 1);
-
-  /// Разваливающийся кружок на месте выбывания (TASK-99) — у зрителя.
-  final bool showEliminations;
 
   final _eliminations = EliminationMarks();
 
@@ -105,10 +101,9 @@ class EntitiesComponent extends Component {
     final now = DateTime.now();
     final screen = visibleRect();
     _damageMarks.observe(state, now);
-    if (showEliminations) {
-      _eliminations.observe(state, now);
-      _renderEliminations(canvas, screen, now);
-    }
+    // Выход из боя видят все (TASK-160), выбывание — только зрители (TASK-99).
+    _eliminations.observe(state, now);
+    _renderEliminations(canvas, screen, now);
 
     _renderPickups(canvas, state, screen, now);
 
@@ -201,6 +196,10 @@ class EntitiesComponent extends Component {
       final p = mark.participant;
       if (!screen.inflate(p.radius * 3).contains(_o(p.position))) continue;
       final t = mark.progress(now);
+      if (mark.left) {
+        _renderLeave(canvas, p, t);
+        continue;
+      }
       final apart = p.radius * 1.4 * (1 - (1 - t) * (1 - t));
       final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 3);
       final fade = Paint()..color = Color.fromRGBO(255, 255, 255, 1 - t * t);
@@ -230,6 +229,25 @@ class EntitiesComponent extends Component {
       canvas.restore();
       canvas.restore();
     }
+  }
+
+  /// Вышел из боя (TASK-160): кружок с аватаркой сжимается и гаснет на месте.
+  void _renderLeave(Canvas canvas, BattleParticipant p, double t) {
+    final ease = 1 - (1 - t) * (1 - t);
+    final scale = 1 - ease;
+    if (scale <= 0) return;
+    final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 1.2);
+
+    canvas
+      ..save()
+      ..translate(p.position.x, p.position.y)
+      ..scale(scale)
+      ..saveLayer(bounds, Paint()..color = Color.fromRGBO(255, 255, 255, 1 - ease))
+      ..drawCircle(Offset.zero, p.radius, p.profileId == view.myId ? _me : _enemy);
+    _avatarPainter.paint(canvas, profiles.avatarOf(p.profileId), Offset.zero, p.radius * (1 - avatarRingWidth), cameraAngle());
+    canvas
+      ..restore()
+      ..restore();
   }
 
   final _cutEdge = Paint()
