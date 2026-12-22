@@ -9,6 +9,7 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
+import 'package:front/features/game/presentation/flame/magnet_indicator.dart';
 import 'package:front/features/game/presentation/flame/offscreen_target_indicator.dart';
 import 'package:front/features/game/presentation/flame/smooth_shift.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
@@ -88,6 +89,18 @@ class DodgeGame extends FlameGame {
         viewportSize: () => camera.viewport.virtualSize,
       ),
     );
+    if (!spectator) {
+      camera.viewport.add(
+        MagnetIndicator(
+          view: view,
+          zoom: () => camera.viewfinder.zoom,
+          angle: () => _angle,
+          anchor: () => camera.viewfinder.anchor,
+          shift: () => cameraShift,
+          viewportSize: () => camera.viewport.virtualSize,
+        ),
+      );
+    }
   }
 
   @override
