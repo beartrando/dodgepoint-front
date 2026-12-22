@@ -391,7 +391,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     lives: me.lives,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
-                    timeLeft: battle.timeLeft,
                     standing: ValueListenableBuilder<List<BattleRatingRow>>(
                       valueListenable: _rating.rating,
                       builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),

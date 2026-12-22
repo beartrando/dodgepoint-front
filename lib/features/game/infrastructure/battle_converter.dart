@@ -92,7 +92,6 @@ class BattleConverter {
       worldTimeMs: battle.worldTimeMs,
       arenaRadius: battle.arenaRadius,
       columnRadius: battle.columnRadius,
-      timeLeft: battle.timeLeft,
       swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
     );
   }

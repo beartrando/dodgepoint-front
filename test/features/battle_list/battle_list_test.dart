@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/battle_list/ui/arena_icon.dart';
 import 'package:front/features/battle_list/ui/battle_list_screen.dart';
+import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/infrastructure/http/clients/authorized_http_client.dart';
@@ -14,7 +15,7 @@ class _FakeHttp implements AuthorizedHttpClient {
   final List<Object?> queries = [];
 
   static const _public =
-      '{"items":[{"battleId":"b1","arena":"ARENA_COLUMN","players":2,"bots":8,"size":20},'
+      '{"items":[{"battleId":"b1","arena":"ARENA_COLUMN","players":2,"bots":8,"size":20,"createdAt":"2020-01-01T00:00:00Z"},'
       '{"battleId":"full","players":2,"size":2}]}';
   static const _private = '{"items":[{"battleId":"p1","bots":6,"size":8,"private":true}]}';
 
@@ -67,6 +68,9 @@ void main() {
     expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.hasColumn), [true, false]);
     expect(find.text('Участников: 10 · мест: 20'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('join-full'))).onPressed, isNull);
+    // TASK-147: сколько бой идёт; без времени создания — не пишем.
+    expect(find.byKey(const ValueKey('elapsed-b1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('elapsed-full')), findsNothing);
 
     await tapAndBack(tester, const ValueKey('watch-b1'));
     await tapAndBack(tester, const ValueKey('join-b1'));
@@ -112,5 +116,17 @@ void main() {
 
     await secret();
     expect(find.byKey(const ValueKey('join-b1')), findsOneWidget);
+  });
+
+  test('сколько идёт бой: м:сс, с часа — ч:мм:сс; часы клиента отстают — 0:00 (TASK-147)', () {
+    final created = DateTime.utc(2026, 1, 1, 12);
+    final item = BattleListItem(id: 'b', hasColumn: false, players: 1, bots: 0, size: 2, createdAt: created);
+    String at(Duration d) => BattleListItem.clock(item.elapsed(created.add(d))!);
+
+    expect(at(const Duration(seconds: 7)), '0:07');
+    expect(at(const Duration(minutes: 14, seconds: 5)), '14:05');
+    expect(at(const Duration(hours: 1, minutes: 2, seconds: 5)), '1:02:05');
+    expect(at(const Duration(seconds: -30)), '0:00');
+    expect(const BattleListItem(id: 'b', hasColumn: false, players: 1, bots: 0, size: 2).elapsed(created), isNull);
   });
 }

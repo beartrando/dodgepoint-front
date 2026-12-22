@@ -19,7 +19,7 @@ void main() {
     ..set('a', avatar: ProfileAvatar.none(), nickname: 'Очень длинное имя лидера арены')
     ..set('me', avatar: ProfileAvatar.none(), nickname: 'Я');
 
-  Future<void> show(WidgetTester tester, List<BattleRatingRow> rows, {int timeLeft = 0, Locale locale = const Locale('ru')}) async {
+  Future<void> show(WidgetTester tester, List<BattleRatingRow> rows, {Locale locale = const Locale('ru')}) async {
     tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -34,7 +34,6 @@ void main() {
             lives: 100,
             onBack: () {},
             onRating: () {},
-            timeLeft: timeLeft,
             standing: Standing(rows: rows, myId: 'me', profiles: profiles),
           ),
         ),
@@ -61,18 +60,9 @@ void main() {
     expect(find.byKey(const ValueKey('standingMe')), findsNothing);
   });
 
-  testWidgets('счётчик — минуты и секунды; бой без ограничения — счётчика нет', (tester) async {
-    await show(tester, rows, timeLeft: 845);
-    expect(find.text('14:05'), findsOneWidget);
-    await show(tester, rows, timeLeft: 9);
-    expect(find.text('0:09'), findsOneWidget);
-    await show(tester, rows);
-    expect(find.byKey(const ValueKey('timeLeft')), findsNothing);
-  });
-
   testWidgets('верхняя строка помещается на узком телефоне на всех языках', (tester) async {
     for (final locale in S.delegate.supportedLocales) {
-      await show(tester, rows, timeLeft: 900, locale: locale);
+      await show(tester, rows, locale: locale);
       expect(tester.takeException(), isNull, reason: '$locale');
     }
   });

@@ -198,7 +198,6 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   lives: watched != null && watched.isActive ? watched.lives : 0,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
-                  timeLeft: battle.timeLeft,
                   standing: ValueListenableBuilder<List<BattleRatingRow>>(
                     valueListenable: _rating.rating,
                     builder: (context, rows, _) => Standing(rows: rows, myId: _view.myId, profiles: _profiles),

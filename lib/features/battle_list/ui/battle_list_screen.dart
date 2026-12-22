@@ -150,6 +150,8 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
   }
 
   Widget _tile(S s, BattleListItem item) {
+    final elapsed = item.elapsed(DateTime.now());
+
     return Padding(
       key: ValueKey('battle-${item.id}'),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -161,7 +163,22 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.battleListSeats(item.participants, item.size)),
+                Row(
+                  children: [
+                    Flexible(child: Text(s.battleListSeats(item.participants, item.size))),
+                    // Сколько бой идёт (TASK-147); обновляется вместе со списком.
+                    if (elapsed != null) ...[
+                      const SizedBox(width: 12),
+                      const Icon(Icons.schedule, size: 16),
+                      const SizedBox(width: 4),
+                      Text(
+                        BattleListItem.clock(elapsed),
+                        key: ValueKey('elapsed-${item.id}'),
+                        style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+                      ),
+                    ],
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 8,

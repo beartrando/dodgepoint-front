@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Верхняя панель: назад, число игроков на арене, сколько осталось до конца боя
-/// (TASK-121), рейтинг, жизни; под ней справа — [standing].
+/// Верхняя панель: назад, число игроков на арене, рейтинг, жизни; под ней справа —
+/// [standing]. Таймера до конца боя нет (TASK-147).
 class GameHud extends StatelessWidget {
   final int players;
   final int lives;
@@ -11,9 +11,6 @@ class GameHud extends StatelessWidget {
 
   /// Показать/скрыть таблицу рейтинга (DODGEPOINT-19).
   final VoidCallback onRating;
-
-  /// Секунд до конца боя; 0 — бой без ограничения, счётчика нет.
-  final int timeLeft;
 
   /// Место в рейтинге и лидер (TASK-122).
   final Widget? standing;
@@ -24,13 +21,8 @@ class GameHud extends StatelessWidget {
     required this.lives,
     required this.onBack,
     required this.onRating,
-    this.timeLeft = 0,
     this.standing,
   });
-
-  /// 14:05
-  static String clock(int seconds) =>
-      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -64,15 +56,6 @@ class GameHud extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (timeLeft > 0)
-                    Text(
-                      clock(timeLeft),
-                      key: const ValueKey('timeLeft'),
-                      style: style.copyWith(
-                        color: timeLeft <= 30 ? GamePalette.pickup : null,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
                   const SizedBox(width: 4),
                   IconButton(
                     key: const ValueKey('ratingButton'),
@@ -90,10 +73,7 @@ class GameHud extends StatelessWidget {
               if (standing case final standing?)
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 12),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: standing,
-                  ),
+                  child: Align(alignment: AlignmentDirectional.centerEnd, child: standing),
                 ),
             ],
           ),
