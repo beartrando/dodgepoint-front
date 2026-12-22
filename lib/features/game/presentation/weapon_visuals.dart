@@ -63,6 +63,56 @@ abstract final class WeaponVisuals {
     }
   }
 
+  /// Значок вида мечей (TASK-141) в круге диаметром [size]: камень, ножницы, бумага.
+  static void paintSwordKindGlyph(Canvas canvas, Offset center, double size, SwordSkin skin, Color color) {
+    final r = size / 2;
+    final fill = Paint()..color = color;
+    final line = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.2, size * 0.09)
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    switch (skin) {
+      case SwordSkin.rock:
+        canvas.drawPath(
+          Path()
+            ..moveTo(center.dx - r * 0.75, center.dy + r * 0.35)
+            ..lineTo(center.dx - r * 0.55, center.dy - r * 0.35)
+            ..lineTo(center.dx - r * 0.05, center.dy - r * 0.6)
+            ..lineTo(center.dx + r * 0.6, center.dy - r * 0.3)
+            ..lineTo(center.dx + r * 0.75, center.dy + r * 0.3)
+            ..lineTo(center.dx + r * 0.2, center.dy + r * 0.6)
+            ..lineTo(center.dx - r * 0.4, center.dy + r * 0.6)
+            ..close(),
+          fill,
+        );
+      case SwordSkin.scissors:
+        for (final side in const [-1.0, 1.0]) {
+          canvas
+            ..drawCircle(center + Offset(-r * 0.5, side * r * 0.42), r * 0.22, line)
+            ..drawLine(center + Offset(-r * 0.32, side * r * 0.3), center + Offset(r * 0.8, -side * r * 0.35), line);
+        }
+      case SwordSkin.paper:
+        final fold = r * 0.35;
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(center.dx - r * 0.5, center.dy - r * 0.7)
+              ..lineTo(center.dx + r * 0.5 - fold, center.dy - r * 0.7)
+              ..lineTo(center.dx + r * 0.5, center.dy - r * 0.7 + fold)
+              ..lineTo(center.dx + r * 0.5, center.dy + r * 0.7)
+              ..lineTo(center.dx - r * 0.5, center.dy + r * 0.7)
+              ..close(),
+            line,
+          );
+        for (final y in const [-0.2, 0.15, 0.45]) {
+          canvas.drawLine(center + Offset(-r * 0.28, y * r), center + Offset(r * 0.28, y * r), line..strokeWidth = math.max(1, size * 0.06));
+        }
+    }
+  }
+
   /// Значок паттерна в круге диаметром [size] с центром [center].
   static void paintGlyph(Canvas canvas, Offset center, double size, WeaponPattern pattern, Color color) {
     final r = size / 2;

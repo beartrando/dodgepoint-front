@@ -50,7 +50,8 @@ class BattleWeapon {
 }
 
 /// Вид мечей (TASK-125): на бой не влияет.
-enum SwordSkin { sword, saw, dagger, cat }
+/// Вид «мечей» (TASK-141): камень бьёт ножницы, ножницы — бумагу, бумага — камень.
+enum SwordSkin { rock, scissors, paper }
 
 /// Ряд мечей мечника (TASK-135), как прислал сервер. Мечи стоят поровну по кругу от
 /// [phase] (у стены — по свободным дугам, считает клиент, как сервер); меч — по радиусу
@@ -162,7 +163,7 @@ class BattleParticipant {
     this.swords = const [],
     this.swordRadius = 0,
     this.swordReach = 0,
-    this.skin = SwordSkin.sword,
+    this.skin = SwordSkin.rock,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;
@@ -243,6 +244,9 @@ class BattlePickup {
   /// Оружие-мечи (TASK-56).
   final WeaponType weaponType;
 
+  /// Мечи: камень, ножницы или бумага (TASK-141).
+  final SwordSkin swordSkin;
+
   const BattlePickup({
     required this.id,
     required this.position,
@@ -253,6 +257,7 @@ class BattlePickup {
     this.weapon = WeaponPattern.unknown,
     this.role = WeaponRole.unknown,
     this.weaponType = WeaponType.shooting,
+    this.swordSkin = SwordSkin.rock,
   });
 
   bool get isWeapon => weapon != WeaponPattern.unknown || isSwords;

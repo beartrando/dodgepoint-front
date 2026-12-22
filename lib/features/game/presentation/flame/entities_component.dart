@@ -343,8 +343,17 @@ class EntitiesComponent extends Component {
       final to = row.hilt + row.length - half;
       final arcs = SwordRowsLayout.freeArcs(position, from, to, r,
           center: mapCenter, wall: state.wallRadius, column: state.columnRadius);
-      final angles = SwordRowsLayout.angles(row.count, row.phase + row.spin * age, arcs);
+      final phase = row.phase + row.spin * age;
       final size = base > 0 ? row.length / base : 1.0;
+
+      // Полный целый ряд без стены рядом — одной картинкой (TASK-142).
+      if ((arcs == null || arcs.isEmpty) && row.count == row.capacity && row.wounded == 0) {
+        _swordArt.addRing(center, phase,
+            count: row.count, hilt: row.hilt, radius: r, skin: owner.skin, extra: extra, size: size, scale: scale);
+        continue;
+      }
+
+      final angles = SwordRowsLayout.angles(row.count, phase, arcs);
 
       for (var i = 0; i < angles.length; i++) {
         final angle = angles[i];

@@ -107,6 +107,7 @@ class BattleConverter {
     weapon: _pattern(p.weapon),
     role: _role(p.role),
     weaponType: _type(p.weaponType),
+    swordSkin: _skin(p.swordSkin),
   );
 
   static BattleProperties propertiesFromProto(battle_proto.BattleProperties properties) {
@@ -219,10 +220,10 @@ class BattleConverter {
         damage: p.damage == 0 ? 1 : p.damage,
       );
 
+  /// Вид мечей (TASK-141); скины до него — камень.
   static SwordSkin _skin(battle_proto.SwordSkin skin) => switch (skin) {
-    battle_proto.SwordSkin.SWORD_SKIN_SAW => SwordSkin.saw,
-    battle_proto.SwordSkin.SWORD_SKIN_DAGGER => SwordSkin.dagger,
-    battle_proto.SwordSkin.SWORD_SKIN_CAT => SwordSkin.cat,
-    _ => SwordSkin.sword,
+    battle_proto.SwordSkin.SWORD_SKIN_SCISSORS => SwordSkin.scissors,
+    battle_proto.SwordSkin.SWORD_SKIN_PAPER => SwordSkin.paper,
+    _ => SwordSkin.rock,
   };
 }

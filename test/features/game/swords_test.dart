@@ -43,7 +43,7 @@ void main() {
               ..swordOrbit = 45
               ..swordRadius = 18
               ..swordReach = 187
-              ..skin = battle_proto.SwordSkin.SWORD_SKIN_CAT,
+              ..skin = battle_proto.SwordSkin.SWORD_SKIN_PAPER,
             battle_proto.BattleParticipant()..profileId = 'old',
           ])
           ..swordLength = 100
@@ -77,10 +77,10 @@ void main() {
       expect(state.swordLength, 100);
       expect(BattleConverter.fromProto(battle_proto.BattleObject()..id = 'b').swordLength, 100);
 
-      expect(me.skin, SwordSkin.cat);
+      expect(me.skin, SwordSkin.paper);
 
       final old = state.participant('old')!;
-      expect(old.skin, SwordSkin.sword);
+      expect(old.skin, SwordSkin.rock);
       expect(old.isSwordsman, isFalse);
       expect(old.power, 0);
       expect(old.swords, isEmpty);

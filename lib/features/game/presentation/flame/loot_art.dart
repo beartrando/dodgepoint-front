@@ -186,7 +186,7 @@ class _LootAtlas {
       for (final bonus in BonusKind.values)
         bonus: (c) => bonus == BonusKind.magnet ? _magnet(c, radius) : _crystal(c, radius, bonus),
       for (final role in WeaponRole.values) ...{
-        (role, null): (c) => _sigil(c, radius, role, null),
+        for (final skin in SwordSkin.values) (role, skin): (c) => _sigil(c, radius, role, null, skin),
         for (final pattern in WeaponPattern.values)
           if (pattern != WeaponPattern.unknown) (role, pattern): (c) => _sigil(c, radius, role, pattern),
       },
@@ -217,7 +217,7 @@ class _LootAtlas {
   Rect rect(Object part) => _rects[part]!;
 
   /// Печать оружия; мечи — без паттерна.
-  static Object weaponKey(BattlePickup pickup) => (pickup.role, pickup.isSwords ? null : pickup.weapon);
+  static Object weaponKey(BattlePickup pickup) => pickup.isSwords ? (pickup.role, pickup.swordSkin) : (pickup.role, pickup.weapon);
 
   /// Кристалл бонуса: вытянутый шестигранник с гранями и бликом, знак бонуса внутри.
   /// Цвет кристалла — категория бонуса (TASK-16), знак — белый.
@@ -281,7 +281,7 @@ class _LootAtlas {
   );
 
   /// Печать оружия: щит роли и схема паттерна, у мечей ([pattern] нет) — их знак.
-  static void _sigil(Canvas canvas, double r, WeaponRole role, WeaponPattern? pattern) {
+  static void _sigil(Canvas canvas, double r, WeaponRole role, WeaponPattern? pattern, [SwordSkin skin = SwordSkin.rock]) {
     final primary = role == WeaponRole.primary;
     final roleColor = WeaponVisuals.role(role);
     final shape = Path();
@@ -304,7 +304,8 @@ class _LootAtlas {
         ..strokeWidth = 2.2,
     );
     if (pattern == null) {
-      WeaponVisuals.paintSwordsGlyph(canvas, Offset.zero, r * 1.25, roleColor);
+      // Мечи — камень, ножницы или бумага (TASK-141).
+      WeaponVisuals.paintSwordKindGlyph(canvas, Offset.zero, r * 1.25, skin, roleColor);
     } else {
       WeaponVisuals.paintGlyph(canvas, Offset.zero, r * 1.25, pattern, roleColor);
     }

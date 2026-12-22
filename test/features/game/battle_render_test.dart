@@ -81,9 +81,37 @@ void main() {
       final pixel = await draw(view, entities(view));
 
       // Ряд (TASK-135): раненые — первые по счёту, первый меч — по углу ряда (вправо).
-      expect(pixel(165, 101), isSameColorAs(const Color(0xFFFF8A80), threshold: 0.02));
-      expect(pixel(35, 101), isSameColorAs(const Color(0xFFE0F2F1), threshold: 0.02));
-      expect(pixel(165, 112).a, 0);
+      // Камень (TASK-141): раненый — красноватый, целый — серый.
+      final wounded = pixel(165, 101);
+      final whole = pixel(35, 101);
+
+      expect(wounded.r - wounded.g, greaterThan(0.2));
+      expect([(whole.r - whole.g).abs(), (whole.g - whole.b).abs()], everyElement(lessThan(0.05)));
+      expect(whole.a, 1);
+      expect(pixel(165, 125).a, 0);
+    });
+  });
+
+  testWidgets('TASK-142: полный ряд — одной картинкой, мечи там же, где рисуются по одному', (tester) async {
+    await tester.runAsync(() async {
+      Future<List<Color>> at(BattleSwordRow row) async {
+        final view = BattleView('me')..value = _state(swords: [row]);
+        final pixel = await draw(view, entities(view));
+
+        return [pixel(165, 101), pixel(35, 101), pixel(100, 36), pixel(165, 125)];
+      }
+
+      // Полный ряд из двух — картинкой; тот же ряд с раненым — по одному (раненый не рисуется картинкой).
+      final ring = await at(const BattleSwordRow(count: 2, capacity: 2));
+      final single = await at(const BattleSwordRow(count: 2, capacity: 3));
+
+      expect(ring[0].a, 1);
+      expect(ring[1].a, 1);
+      expect(ring[3].a, 0);
+      for (final c in ring.take(2)) {
+        expect((c.r - c.g).abs() + (c.g - c.b).abs(), lessThan(0.05));
+      }
+      expect(single[0].a, 1);
     });
   });
 
