@@ -367,8 +367,6 @@ class EntitiesComponent extends Component {
       final half = math.min(r, row.length / 2);
       final from = row.hilt + half;
       final to = row.hilt + row.length - half;
-      final arcs = _arcs.of(owner.profileId, index, position, from, to, r,
-          center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
       final phase = row.phase + row.spin * age;
       final size = base > 0 ? row.length / base : 1.0;
       final orbit = row.hilt + r * size;
@@ -383,6 +381,20 @@ class EntitiesComponent extends Component {
       }
 
       final key = '${owner.profileId}:$index';
+
+      // Сервер прислал углы мечей (TASK-169): меч идёт со своей скоростью от угла снимка;
+      // поправка нового снимка — плавно (SwordAngleSmoother).
+      if (row.angles.length == row.count) {
+        final target = [for (var i = 0; i < row.count; i++) row.angles[i] + row.velocities[i] * age];
+        final angles = _smooth.apply(key, target, row.spin.abs() * 2, now);
+        for (var i = 0; i < angles.length; i++) {
+          put(i, math.cos(angles[i]), math.sin(angles[i]));
+        }
+        continue;
+      }
+
+      final arcs = _arcs.of(owner.profileId, index, position, from, to, r,
+          center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
       final uniform = arcs == null || arcs.isEmpty;
 
       if (uniform && !_smooth.has(key)) {

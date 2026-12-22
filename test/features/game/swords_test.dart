@@ -13,6 +13,25 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 
 /// Вращающиеся мечи и сила оружия (TASK-56).
 void main() {
+  test('TASK-169: углы и скорости мечей внешнего ряда со снимка; несовпадение длин — без углов', () {
+    BattleSwordRow row(List<double> angles, List<double> velocities) => BattleConverter.fromProto(
+          battle_proto.BattleObject()
+            ..id = 'b1'
+            ..participants.add(battle_proto.BattleParticipant()
+              ..profileId = 'me'
+              ..swordRows.add(battle_proto.BattleSwordRow()
+                ..count = 2
+                ..capacity = 6
+                ..angles.addAll(angles)
+                ..velocities.addAll(velocities))),
+        ).participants.first.swords.first;
+
+    final ok = row([0.5, 2], [1.5, -1.5]);
+    expect(ok.angles, [0.5, 2]);
+    expect(ok.velocities, [1.5, -1.5]);
+    expect(row([0.5, 2], [1.5]).angles, isEmpty);
+  });
+
   group('снимок', () {
     test('мечник: тип оружия, сила, мечи; урон снаряда; лутбоксы с мечами и усилением', () {
       final state = BattleConverter.fromProto(

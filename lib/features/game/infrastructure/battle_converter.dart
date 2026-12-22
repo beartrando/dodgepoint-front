@@ -67,6 +67,8 @@ class BattleConverter {
                   hilt: r.hilt,
                   length: r.length,
                   wounded: r.wounded,
+                  angles: r.velocities.length == r.angles.length ? List.of(r.angles) : const [],
+                  velocities: r.velocities.length == r.angles.length ? List.of(r.velocities) : const [],
                 ),
             ],
             swordRadius: p.swordRadius,

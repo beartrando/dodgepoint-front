@@ -72,6 +72,12 @@ class BattleSwordRow {
   /// Раненых мечей.
   final int wounded;
 
+  /// Внешний ряд, который сервер считает поштучно (TASK-169): угол каждого меча на момент
+  /// снимка, рад, и его скорость, рад/с (у стены меч отскакивает). Раненые — первые [wounded].
+  /// Пусто — мечи поровну по кругу от [phase].
+  final List<double> angles;
+  final List<double> velocities;
+
   const BattleSwordRow({
     required this.count,
     this.capacity = 0,
@@ -80,6 +86,8 @@ class BattleSwordRow {
     this.hilt = 27,
     this.length = 100,
     this.wounded = 0,
+    this.angles = const [],
+    this.velocities = const [],
   });
 }
 
