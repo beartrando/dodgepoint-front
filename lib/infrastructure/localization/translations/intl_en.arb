@@ -190,5 +190,9 @@
   "battleJoinFailed": "The battle is over or full",
   "watchUnavailable": "The battle is unavailable",
   "watchPrevious": "Previous player",
-  "watchNext": "Next player"
+  "watchNext": "Next player",
+  "serverRestartSoon": "The server will restart soon",
+  "@serverRestartSoon": {
+    "description": "TASK-156: a service is being deployed"
+  }
 }

@@ -160,6 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("重试"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage("服务器即将重启"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
     "sound": MessageLookupByLibrary.simpleMessage("声音"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("战斗"),

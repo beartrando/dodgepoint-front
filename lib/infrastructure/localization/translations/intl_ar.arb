@@ -145,5 +145,6 @@
   "battleJoinFailed": "انتهت المعركة أو اكتملت",
   "watchUnavailable": "المعركة غير متاحة",
   "watchPrevious": "اللاعب السابق",
-  "watchNext": "اللاعب التالي"
+  "watchNext": "اللاعب التالي",
+  "serverRestartSoon": "سيُعاد تشغيل الخادم قريبًا"
 }

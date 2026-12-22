@@ -19,12 +19,19 @@ class _FakeHttp implements AuthorizedHttpClient {
       '{"battleId":"full","arena":"ARENA_COLUMNS","players":2,"size":2}]}';
   static const _private = '{"items":[{"battleId":"p1","bots":6,"size":8,"private":true}]}';
 
+  /// Идёт выкладка (TASK-156).
+  bool maintenance = false;
+
   @override
   dynamic noSuchMethod(Invocation invocation) {
     expect(invocation.positionalArguments.first, '/battle/list');
     final query = invocation.namedArguments[#query] as Map;
     queries.add(query);
-    return Future.value(HttpResponse(statusCode: 200, body: query['private'] == '1' ? _private : _public));
+    final body = query['private'] == '1' ? _private : _public;
+    return Future.value(HttpResponse(
+      statusCode: 200,
+      body: maintenance ? '${body.substring(0, body.length - 1)},"maintenance":true}' : body,
+    ));
   }
 }
 
@@ -128,5 +135,23 @@ void main() {
     expect(at(const Duration(hours: 1, minutes: 2, seconds: 5)), '1:02:05');
     expect(at(const Duration(seconds: -30)), '0:00');
     expect(const BattleListItem(id: 'b', arena: ArenaKind.open, players: 1, bots: 0, size: 2).elapsed(created), isNull);
+  });
+
+  testWidgets('идёт выкладка — «Сервер будет скоро перезагружен», закончилась — пропадает (TASK-156)', (tester) async {
+    await show(tester);
+    expect(find.byKey(const Key('maintenanceBanner')), findsNothing);
+
+    http.maintenance = true;
+    await tester.pump(BattleListScreen.refreshInterval);
+    await tester.pumpAndSettle();
+    expect(find.text('Сервер будет скоро перезагружен'), findsOneWidget);
+    // Список и кнопки на месте: новые бои можно начинать.
+    expect(find.byKey(const ValueKey('battle-b1')), findsOneWidget);
+    expect(find.byKey(const Key('createWithBots')), findsOneWidget);
+
+    http.maintenance = false;
+    await tester.pump(BattleListScreen.refreshInterval);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('maintenanceBanner')), findsNothing);
   });
 }

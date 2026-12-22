@@ -307,6 +307,9 @@ class BattleState {
   /// Колонны вразброс (TASK-150).
   final List<BattleColumn> columns;
 
+  /// Идёт выкладка сервиса (TASK-156): «Сервер будет скоро перезагружен».
+  final bool maintenance;
+
   /// Длина меча первого ряда (TASK-124), ед: по ней размер мечей рядов (TASK-135).
   final double swordLength;
 
@@ -324,6 +327,7 @@ class BattleState {
     this.arenaRadius = 0,
     this.columnRadius = 0,
     this.columns = const [],
+    this.maintenance = false,
     this.swordLength = 100,
     this.beams = const [],
   });

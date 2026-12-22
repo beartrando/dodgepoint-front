@@ -145,5 +145,6 @@
   "battleJoinFailed": "Бой закончился или в нём нет мест",
   "watchUnavailable": "Бой недоступен",
   "watchPrevious": "Предыдущий игрок",
-  "watchNext": "Следующий игрок"
+  "watchNext": "Следующий игрок",
+  "serverRestartSoon": "Сервер будет скоро перезагружен"
 }

@@ -145,5 +145,6 @@
   "battleJoinFailed": "バトルが終了したか満員です",
   "watchUnavailable": "バトルを利用できません",
   "watchPrevious": "前のプレイヤー",
-  "watchNext": "次のプレイヤー"
+  "watchNext": "次のプレイヤー",
+  "serverRestartSoon": "まもなくサーバーを再起動します"
 }

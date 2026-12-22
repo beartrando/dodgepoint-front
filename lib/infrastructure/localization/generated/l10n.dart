@@ -1178,6 +1178,16 @@ class S {
   String get watchNext {
     return Intl.message('Next player', name: 'watchNext', desc: '', args: []);
   }
+
+  /// `The server will restart soon`
+  String get serverRestartSoon {
+    return Intl.message(
+      'The server will restart soon',
+      name: 'serverRestartSoon',
+      desc: 'TASK-156: a service is being deployed',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

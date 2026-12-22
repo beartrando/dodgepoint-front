@@ -172,6 +172,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage("곧 서버가 재시작됩니다"),
     "settings": MessageLookupByLibrary.simpleMessage("설정"),
     "sound": MessageLookupByLibrary.simpleMessage("소리"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("전투"),

@@ -317,6 +317,15 @@ void main() {
       expect(state.worldTimeMs, 0);
       expect(state.participant('me')!.lastIntentSeq, 0);
       expect(state.arenaRadius, 0);
+      expect(state.maintenance, isFalse);
+    });
+
+    test('снимок: идёт выкладка сервиса (TASK-156)', () {
+      final state = BattleConverter.fromProto(battle_proto.BattleObject()
+        ..id = 'b1'
+        ..maintenance = true);
+
+      expect(state.maintenance, isTrue);
     });
 
     test('сужение арены (DODGEPOINT-34): стена на текущем радиусе из снимка', () {

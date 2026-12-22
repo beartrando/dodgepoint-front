@@ -40,8 +40,8 @@ class BattleClient {
     return _properties(response);
   }
 
-  /// Активные бои игры (TASK-100): публичные или, отдельно, приватные.
-  Future<List<BattleListItem>> list({bool private = false}) async {
+  /// Активные бои игры (TASK-100): публичные или, отдельно, приватные; идёт ли выкладка (TASK-156).
+  Future<BattleList> list({bool private = false}) async {
     final response = await authorizedHttpClient.get('/battle/list', query: {
       'game': game.wire,
       if (private) 'private': '1',
@@ -49,7 +49,7 @@ class BattleClient {
     final proto = matchmaking_proto.BattleListResponse()
       ..mergeFromProto3Json(jsonDecode(response.body ?? '{}'), ignoreUnknownFields: true);
 
-    return [
+    return BattleList(maintenance: proto.maintenance, [
       for (final item in proto.items)
         BattleListItem(
           id: item.battleId,
@@ -63,7 +63,7 @@ class BattleClient {
           size: item.size,
           createdAt: item.hasCreatedAt() ? item.createdAt.toDateTime() : null,
         ),
-    ];
+    ]);
   }
 
   Future<BattleProperties?> getProperties(String battleId) async {

@@ -203,6 +203,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("ลองใหม่"),
     "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("ตั้งค่า"),
     "sound": MessageLookupByLibrary.simpleMessage("เสียง"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("การต่อสู้"),

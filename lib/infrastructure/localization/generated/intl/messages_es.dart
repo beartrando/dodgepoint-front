@@ -217,6 +217,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("Reintentar"),
     "save": MessageLookupByLibrary.simpleMessage("Guardar"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "El servidor se reiniciará pronto",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
     "sound": MessageLookupByLibrary.simpleMessage("Sonido"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Batallas"),

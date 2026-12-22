@@ -145,5 +145,6 @@
   "battleJoinFailed": "A batalha acabou ou está cheia",
   "watchUnavailable": "A batalha não está disponível",
   "watchPrevious": "Jogador anterior",
-  "watchNext": "Próximo jogador"
+  "watchNext": "Próximo jogador",
+  "serverRestartSoon": "O servidor será reiniciado em breve"
 }

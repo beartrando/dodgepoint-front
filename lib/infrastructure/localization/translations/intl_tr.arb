@@ -145,5 +145,6 @@
   "battleJoinFailed": "Savaş bitti veya dolu",
   "watchUnavailable": "Savaşa ulaşılamıyor",
   "watchPrevious": "Önceki oyuncu",
-  "watchNext": "Sonraki oyuncu"
+  "watchNext": "Sonraki oyuncu",
+  "serverRestartSoon": "Sunucu birazdan yeniden başlatılacak"
 }

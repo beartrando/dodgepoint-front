@@ -45,3 +45,11 @@ class BattleListItem {
     return s >= 3600 ? '${s ~/ 3600}:${two(s ~/ 60 % 60)}:${two(s % 60)}' : '${s ~/ 60}:${two(s % 60)}';
   }
 }
+
+/// Список боёв (TASK-100) и идёт ли выкладка сервиса (TASK-156).
+class BattleList {
+  final List<BattleListItem> items;
+  final bool maintenance;
+
+  const BattleList(this.items, {this.maintenance = false});
+}

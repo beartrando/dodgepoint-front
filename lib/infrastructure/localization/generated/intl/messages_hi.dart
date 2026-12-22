@@ -200,6 +200,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "सर्वर जल्द ही रीस्टार्ट होगा",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
     "sound": MessageLookupByLibrary.simpleMessage("आवाज़"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),

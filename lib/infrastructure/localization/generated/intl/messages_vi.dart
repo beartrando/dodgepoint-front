@@ -203,6 +203,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
     "save": MessageLookupByLibrary.simpleMessage("Lưu"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "Máy chủ sẽ sớm khởi động lại",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("Cài đặt"),
     "sound": MessageLookupByLibrary.simpleMessage("Âm thanh"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Trận đấu"),

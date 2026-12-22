@@ -94,6 +94,7 @@ class BattleConverter {
       arenaRadius: battle.arenaRadius,
       columnRadius: battle.columnRadius,
       columns: [for (final c in battle.columns) BattleColumn(_vec(c.center), c.radius)],
+      maintenance: battle.maintenance,
       swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
     );
   }

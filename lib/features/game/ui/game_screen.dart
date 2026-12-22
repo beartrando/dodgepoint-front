@@ -21,6 +21,7 @@ import 'package:front/features/game/presentation/intent_sender.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
+import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
@@ -401,6 +402,18 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 ],
               );
             },
+          ),
+          // Идёт выкладка сервиса (TASK-156) — поверх боя, под верхней панелью.
+          ValueListenableBuilder<BattleState?>(
+            valueListenable: _view,
+            builder: (context, battle, _) => battle?.maintenance ?? false
+                ? const SafeArea(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: Padding(padding: EdgeInsets.only(top: 64), child: MaintenanceBanner()),
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
         ],
       ),

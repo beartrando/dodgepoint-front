@@ -166,6 +166,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "まもなくサーバーを再起動します",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
     "sound": MessageLookupByLibrary.simpleMessage("サウンド"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("バトル"),

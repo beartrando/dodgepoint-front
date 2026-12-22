@@ -145,5 +145,6 @@
   "battleJoinFailed": "मुकाबला खत्म हो गया या भर गया है",
   "watchUnavailable": "मुकाबला उपलब्ध नहीं है",
   "watchPrevious": "पिछला खिलाड़ी",
-  "watchNext": "अगला खिलाड़ी"
+  "watchNext": "अगला खिलाड़ी",
+  "serverRestartSoon": "सर्वर जल्द ही रीस्टार्ट होगा"
 }

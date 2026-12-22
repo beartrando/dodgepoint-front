@@ -145,5 +145,6 @@
   "battleJoinFailed": "Pertarungan sudah selesai atau penuh",
   "watchUnavailable": "Pertarungan tidak tersedia",
   "watchPrevious": "Pemain sebelumnya",
-  "watchNext": "Pemain berikutnya"
+  "watchNext": "Pemain berikutnya",
+  "serverRestartSoon": "Server akan segera dimulai ulang"
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/features/battle_list/ui/arena_icon.dart';
 import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
+import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Активные бои (TASK-100): смотреть, присоединиться или создать свой — с ботами или без.
@@ -26,6 +27,7 @@ class BattleListScreen extends ConsumerStatefulWidget {
 
 class _BattleListScreenState extends ConsumerState<BattleListScreen> {
   List<BattleListItem>? _items;
+  bool _maintenance = false;
   bool _failed = false;
   bool _private = false;
   int _taps = 0;
@@ -53,10 +55,11 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
     final private = _private;
 
     try {
-      final items = await ref.read(battleClientProvider).list(private: private);
+      final list = await ref.read(battleClientProvider).list(private: private);
       if (!mounted || private != _private) return;
       setState(() {
-        _items = items;
+        _items = list.items;
+        _maintenance = list.maintenance;
         _failed = false;
       });
     } catch (_) {
@@ -99,7 +102,13 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
           child: Text(_private ? s.battleListPrivateTitle : s.battleListTitle),
         ),
       ),
-      body: _body(s),
+      body: Column(
+        children: [
+          if (_maintenance)
+            const Padding(padding: EdgeInsets.fromLTRB(12, 8, 12, 0), child: MaintenanceBanner()),
+          Expanded(child: _body(s)),
+        ],
+      ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),

@@ -214,6 +214,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("Tekrar dene"),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "Sunucu birazdan yeniden başlatılacak",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
     "sound": MessageLookupByLibrary.simpleMessage("Ses"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Savaşlar"),

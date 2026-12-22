@@ -210,6 +210,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "secondsRemaining": m10,
+    "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
+      "سيُعاد تشغيل الخادم قريبًا",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "sound": MessageLookupByLibrary.simpleMessage("الصوت"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("المعارك"),

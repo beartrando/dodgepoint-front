@@ -145,5 +145,6 @@
   "battleJoinFailed": "Walka się skończyła lub jest pełna",
   "watchUnavailable": "Walka jest niedostępna",
   "watchPrevious": "Poprzedni gracz",
-  "watchNext": "Następny gracz"
+  "watchNext": "Następny gracz",
+  "serverRestartSoon": "Serwer zostanie wkrótce uruchomiony ponownie"
 }
