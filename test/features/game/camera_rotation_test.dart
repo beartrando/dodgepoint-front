@@ -75,8 +75,13 @@ void main() {
       return t;
     }
 
-    test('первый угол — сразу', () {
-      expect(CameraTurn().update('a', 1.0, step), 1.0);
+    test('TASK-167: к первому сопернику — плавно, как к новому, без прыжка', () {
+      final first = CameraTurn();
+      final fast = CameraTurn()..update('a', 0, step);
+
+      expect(first.update('a', 1.0, step), lessThan(0.05));
+      expect(first.isSwitching, isTrue);
+      expect(turnTime(CameraTurn(), 'a'), greaterThanOrEqualTo(turnTime(fast, 'a') * 10));
     });
 
     test('та же цель — быстрое слежение (≈ 0.26 с)', () {
@@ -108,9 +113,10 @@ void main() {
     });
 
     test('врагов нет — угол сохраняется', () {
-      final turn = CameraTurn()..update('a', 0.5, step);
+      final turn = CameraTurn();
+      final angle = turn.update('a', 0.5, step);
 
-      expect(turn.update(null, null, step), 0.5);
+      expect(turn.update(null, null, step), angle);
     });
   });
 

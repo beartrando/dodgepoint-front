@@ -154,3 +154,73 @@ class _ArcsEntry {
 
   const _ArcsEntry(this.owner, this.from, this.to, this.wall, this.column, this.columns, this.arcs);
 }
+
+/// Плавные перестановки мечей (TASK-167). Мечи ряда у стены раскладываются по свободным
+/// дугам; дуги меняются (подошёл к стене, отошёл, повернул) — новые углы отличаются от
+/// прежних скачком. Скачок, больший, чем меч проходит за кадр вращением, становится сдвигом:
+/// меч рисуется там, где был, и за ~[settle] с доезжает до нового места. Обычное вращение
+/// и отскок туда-обратно не сглаживаются — не отстают.
+class SwordAngleSmoother {
+  /// Время затухания сдвига, с.
+  static const double settle = 0.15;
+  static const int maxEntries = 512;
+
+  final _rows = <String, _SmoothRow>{};
+
+  /// Сглаживается ли ряд [key] сейчас (сдвиг ещё не погас).
+  bool has(String key) => _rows.containsKey(key);
+
+  static double _signed(double a) {
+    final w = ((a % (2 * math.pi)) + 2 * math.pi) % (2 * math.pi);
+    return w > math.pi ? w - 2 * math.pi : w;
+  }
+
+  /// Углы для отрисовки ряда [key]: [target] — где мечи должны быть сейчас, [spin] — скорость
+  /// ряда, рад/с; [uniform] — мечи поровну по кругу (без стены): погасший сдвиг больше не
+  /// отслеживается.
+  List<double> apply(String key, List<double> target, double spin, DateTime now, {bool uniform = false}) {
+    final row = _rows[key];
+    if (row == null) {
+      if (!uniform) {
+        if (_rows.length >= maxEntries) _rows.clear();
+        _rows[key] = _SmoothRow(List.of(target), List.filled(target.length, 0.0), now);
+      }
+      return target;
+    }
+
+    final dt = (now.difference(row.at).inMicroseconds / 1e6).clamp(0.0, 0.25);
+    final maxStep = spin.abs() * dt * 2 + 0.02;
+    final decay = math.exp(-dt / settle);
+    final offsets = List<double>.filled(target.length, 0.0);
+    final result = List<double>.filled(target.length, 0.0);
+    var moving = false;
+
+    for (var i = 0; i < target.length; i++) {
+      final prev = i < row.target.length ? row.target[i] : target[i];
+      var offset = i < row.offsets.length ? row.offsets[i] : 0.0;
+      final jump = _signed(target[i] - prev);
+      if (jump.abs() > maxStep) offset -= jump;
+      offset = _signed(offset) * decay;
+      // Остаток меньше ~0.3° глазу не виден — сдвиг погас.
+      if (offset.abs() < 0.005) offset = 0;
+      if (offset != 0) moving = true;
+      offsets[i] = offset;
+      result[i] = target[i] + offset;
+    }
+
+    if (uniform && !moving) {
+      _rows.remove(key);
+    } else {
+      _rows[key] = _SmoothRow(List.of(target), offsets, now);
+    }
+    return result;
+  }
+}
+
+class _SmoothRow {
+  _SmoothRow(this.target, this.offsets, this.at);
+
+  final List<double> target;
+  final List<double> offsets;
+  final DateTime at;
+}

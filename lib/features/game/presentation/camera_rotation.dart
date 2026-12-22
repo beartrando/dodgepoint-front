@@ -81,7 +81,8 @@ class CameraRotation {
 /// быстро ([trackOmega], ≈ 0.26 с) — враг не уходит из верха экрана. Сменился
 /// соперник — маркер цели переходит мгновенно, а камера поворачивается к новому
 /// в 10 раз плавнее ([switchOmega], ≈ 2.6 с); довернулась до [settled] рад —
-/// снова быстрое слежение. Первый угол ставится сразу.
+/// снова быстрое слежение. К первому сопернику после входа камера тоже поворачивается
+/// плавно, как к новому (TASK-167), а не прыжком.
 class CameraTurn {
   static const double trackOmega = 18;
   static const double switchOmega = 1.8;
@@ -101,17 +102,13 @@ class CameraTurn {
   double update(String? focusId, double? desired, double dt) {
     if (desired == null) return angle;
 
-    if (!_hasAngle) {
-      angle = desired;
-      _velocity = 0;
-      _hasAngle = true;
-    } else {
-      if (focusId != _focusId && _focusId != null) _switching = true;
-      final (a, v) = CameraRotation.spring(angle, _velocity, desired, dt, _switching ? switchOmega : trackOmega);
-      angle = a;
-      _velocity = v;
-      if (_switching && CameraRotation.normalize(desired - angle).abs() < settled) _switching = false;
-    }
+    if (!_hasAngle || (focusId != _focusId && _focusId != null)) _switching = true;
+    _hasAngle = true;
+
+    final (a, v) = CameraRotation.spring(angle, _velocity, desired, dt, _switching ? switchOmega : trackOmega);
+    angle = a;
+    _velocity = v;
+    if (_switching && CameraRotation.normalize(desired - angle).abs() < settled) _switching = false;
     _focusId = focusId;
     return angle;
   }

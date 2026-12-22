@@ -82,6 +82,7 @@ class EntitiesComponent extends Component {
 
   /// Свободные дуги рядов у стен и колонн между кадрами (TASK-155).
   final _arcs = SwordArcsCache();
+  final _smooth = SwordAngleSmoother();
   final _shield = Paint()
     ..color = BonusVisuals.bonus(BonusKind.shield)
     ..style = PaintingStyle.stroke
@@ -381,7 +382,10 @@ class EntitiesComponent extends Component {
             skin: owner.skin, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
       }
 
-      if (arcs == null || arcs.isEmpty) {
+      final key = '${owner.profileId}:$index';
+      final uniform = arcs == null || arcs.isEmpty;
+
+      if (uniform && !_smooth.has(key)) {
         // Поровну по кругу (TASK-155): направление следующего меча — поворот предыдущего на шаг.
         final step = 2 * math.pi / row.count;
         final stepCos = math.cos(step);
@@ -398,7 +402,8 @@ class EntitiesComponent extends Component {
         continue;
       }
 
-      final angles = SwordRowsLayout.angles(row.count, phase, arcs);
+      // У стены и сразу после неё — со сглаживанием скачков (TASK-167).
+      final angles = _smooth.apply(key, SwordRowsLayout.angles(row.count, phase, arcs), row.spin, now, uniform: uniform);
       for (var i = 0; i < angles.length; i++) {
         put(i, math.cos(angles[i]), math.sin(angles[i]));
       }
