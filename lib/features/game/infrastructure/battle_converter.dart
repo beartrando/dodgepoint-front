@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
@@ -59,11 +58,19 @@ class BattleConverter {
             primary: p.hasPrimary() ? _weapon(p.primary) : null,
             power: p.power,
             swords: [
-              for (final s in p.swordSections)
-                BattleSwordSection(angle: s.angle, count: s.count, wounded: s.wounded, reversed: s.reversed, arc: s.arc),
+              for (final r in p.swordRows)
+                BattleSwordRow(
+                  count: r.count,
+                  capacity: r.capacity,
+                  phase: r.phase,
+                  spin: r.spin,
+                  hilt: r.hilt,
+                  length: r.length,
+                  wounded: r.wounded,
+                ),
             ],
-            swordOrbit: p.swordOrbit,
             swordRadius: p.swordRadius,
+            swordReach: p.swordReach,
             skin: _skin(p.skin),
           ),
       ],
@@ -86,8 +93,7 @@ class BattleConverter {
       arenaRadius: battle.arenaRadius,
       columnRadius: battle.columnRadius,
       timeLeft: battle.timeLeft,
-      swordLength: battle.swordLength,
-      swordSpin: battle.swordSpin > 0 ? battle.swordSpin : 2 * math.pi,
+      swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
     );
   }
 

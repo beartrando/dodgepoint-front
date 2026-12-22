@@ -52,25 +52,36 @@ class BattleWeapon {
 /// Вид мечей (TASK-125): на бой не влияет.
 enum SwordSkin { sword, saw, dagger, cat }
 
-/// Секция мечей мечника (TASK-89): угол на орбите, мечей в секции и из них раненых.
-/// Центр — позиция владельца + (cos angle, sin angle) · [BattleParticipant.swordOrbit].
-class BattleSwordSection {
-  final double angle;
+/// Ряд мечей мечника (TASK-135), как прислал сервер. Мечи стоят поровну по кругу от
+/// [phase] (у стены — по свободным дугам, считает клиент, как сервер); меч — по радиусу
+/// от [hilt] до [hilt] + [length].
+class BattleSwordRow {
   final int count;
+
+  /// Мест в ряду; [count] меньше — внешний неполный ряд.
+  final int capacity;
+
+  /// Угол ряда на момент снимка, рад.
+  final double phase;
+
+  /// Угловая скорость, рад/с; знак — направление.
+  final double spin;
+
+  /// Рукоять и длина меча, ед.
+  final double hilt;
+  final double length;
+
+  /// Раненых мечей.
   final int wounded;
 
-  /// Отскочил от стены и крутится в обратную сторону (TASK-131).
-  final bool reversed;
-
-  /// Дуга мечей секции у стены, рад, серединой в [angle]; 0 — стены рядом нет (TASK-131).
-  final double arc;
-
-  const BattleSwordSection({
-    required this.angle,
+  const BattleSwordRow({
     required this.count,
+    this.capacity = 0,
+    this.phase = 0,
+    this.spin = 0,
+    this.hilt = 27,
+    this.length = 100,
     this.wounded = 0,
-    this.reversed = false,
-    this.arc = 0,
   });
 }
 
@@ -120,12 +131,14 @@ class BattleParticipant {
   /// Сила оружия (TASK-56): стрелок — урон снаряда 1 + power, мечник — мечей 1 + power.
   final int power;
 
-  /// Секции мечей мечника (TASK-89); у стрелка пусто.
-  final List<BattleSwordSection> swords;
+  /// Ряды мечей мечника от внутреннего к внешнему (TASK-135); у стрелка пусто.
+  final List<BattleSwordRow> swords;
 
-  /// Радиус орбиты мечей и хитбокс меча (TASK-89); у стрелка 0.
-  final double swordOrbit;
+  /// Половина толщины хитбокса меча; у стрелка 0.
   final double swordRadius;
+
+  /// Докуда достают мечи от центра (TASK-135); у стрелка 0.
+  final double swordReach;
 
   /// Вид мечей (TASK-125).
   final SwordSkin skin;
@@ -147,14 +160,14 @@ class BattleParticipant {
     this.primary,
     this.power = 0,
     this.swords = const [],
-    this.swordOrbit = 0,
     this.swordRadius = 0,
+    this.swordReach = 0,
     this.skin = SwordSkin.sword,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;
 
-  /// Сила для значка оружия (он показывает 1 + сила). У мечника — по мечам на орбите:
+  /// Сила для значка оружия (он показывает 1 + сила). У мечника — по мечам в рядах:
   /// сила от их числа отстаёт, без мечей значок показывал бы 1 (TASK-131).
   int get badgePower => isSwordsman ? swords.fold(0, (sum, s) => sum + s.count) - 1 : power;
 
@@ -279,11 +292,8 @@ class BattleState {
   /// Сколько секунд осталось до конца боя (TASK-121); 0 — без ограничения.
   final int timeLeft;
 
-  /// Длина меча от рукояти до острия (TASK-124), ед; 0 — снимок старого сервера: два радиуса меча.
+  /// Длина меча первого ряда (TASK-124), ед: по ней размер мечей рядов (TASK-135).
   final double swordLength;
-
-  /// Скорость вращения мечей без стика, рад/с.
-  final double swordSpin;
 
   const BattleState({
     required this.id,
@@ -299,8 +309,7 @@ class BattleState {
     this.arenaRadius = 0,
     this.columnRadius = 0,
     this.timeLeft = 0,
-    this.swordLength = 0,
-    this.swordSpin = 2 * math.pi,
+    this.swordLength = 100,
     this.beams = const [],
   });
 

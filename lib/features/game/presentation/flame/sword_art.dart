@@ -17,13 +17,15 @@ class SwordArt {
 
   /// Клинок в точке [at] под углом [angle] от владельца; [radius] — радиус меча,
   /// [extra] — на сколько клинок длиннее двух радиусов; [scale] — физических пикселей
-  /// на единицу мира. Рисуется в [flush], порядок — порядок добавления.
+  /// на единицу мира; [size] — во сколько раз меч меньше (ряды мечей, TASK-135).
+  /// Рисуется в [flush], порядок — порядок добавления.
   void add(
     Offset at,
     double angle,
     double radius, {
     SwordSkin skin = SwordSkin.sword,
     double extra = 0,
+    double size = 1,
     required bool wounded,
     required double scale,
   }) {
@@ -36,7 +38,7 @@ class SwordArt {
     _transforms.add(
       RSTransform.fromComponents(
         rotation: angle,
-        scale: radius / atlas.radius / atlas.scale,
+        scale: radius * size / atlas.radius / atlas.scale,
         anchorX: atlas.anchorX,
         anchorY: cell.height / 2,
         translateX: at.dx,

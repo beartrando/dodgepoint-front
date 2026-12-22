@@ -13,6 +13,7 @@ import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
 import 'package:front/features/game/presentation/flame/sword_art.dart';
+import 'package:front/features/game/presentation/sword_rows_layout.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
@@ -45,74 +46,6 @@ class EntitiesComponent extends Component {
 
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
 
-  /// Сколько клинков рисовать в одной секции мечей, остальные не рисуются (TASK-89).
-  /// В широкой секции больше: по клинку на каждый её хитбокс (TASK-106).
-  static const int swordsPerSection = 4;
-
-  /// С какого числа мечей секция — стопка, как на сервере (BATTLE_SWORD_STACK_UP).
-  static const int swordStack = 3;
-
-  /// Углы клинков каждой секции — там же, где её хитбоксы на сервере (TASK-106,
-  /// SwordArena.layout). Дуга секции — от середины промежутка до предыдущей секции до
-  /// середины промежутка до следующей; стопка занимает из неё не больше n диаметров меча.
-  /// Клинки стоят по дуге равномерно. [angles] — текущие углы секций.
-  static List<List<double>> bladeAngles(
-    List<BattleSwordSection> sections,
-    List<double> angles, {
-    required double orbit,
-    required double radius,
-  }) {
-    const full = 2 * math.pi;
-    final order = List.generate(sections.length, (i) => i)
-      ..sort((a, b) => (angles[a] % full).compareTo(angles[b] % full));
-    final result = List.filled(sections.length, const <double>[]);
-
-    for (var k = 0; k < order.length; k++) {
-      final i = order[k];
-      final angle = angles[i];
-      final count = sections[i].count;
-
-      if (count < 2) {
-        result[i] = [if (count == 1) angle];
-        continue;
-      }
-
-      var width = full;
-      var mid = angle;
-
-      if (sections[i].arc > 0) {
-        // У стены дугу задаёт сервер (TASK-131).
-        width = sections[i].arc;
-      } else if (order.length > 1) {
-        final before = _gap(angles[order[(k - 1 + order.length) % order.length]], angle);
-        final after = _gap(angle, angles[order[(k + 1) % order.length]]);
-
-        width = (before + after) / 2;
-        mid = angle + (after - before) / 4;
-      }
-
-      final diameter = 2 * radius / orbit;
-      final arc = count < swordStack ? width : math.min(count * diameter, width);
-      final hitboxes = (arc / diameter - 1e-9).ceil();
-      final shown = math.min(count, math.max(swordsPerSection, hitboxes));
-
-      result[i] = [for (var b = 0; b < shown; b++) mid + (b - (shown - 1) / 2) * arc / shown];
-    }
-
-    return result;
-  }
-
-  /// Угол от [from] до [to] по ходу вращения; совпали — полный круг, как на сервере.
-  static double _gap(double from, double to) {
-    final gap = (to - from) % (2 * math.pi);
-
-    return gap == 0 ? 2 * math.pi : gap;
-  }
-
-  /// Скорость вращения мечей, рад/с (нет — из снимка, TASK-124), и залипание к стику — как на сервере (TASK-56).
-  final double? swordSpin;
-  final double swordSticky;
-
   double _time = 0;
 
   EntitiesComponent(
@@ -122,8 +55,6 @@ class EntitiesComponent extends Component {
     required this.zoom,
     required this.visibleRect,
     required this.pixelRatio,
-    this.swordSpin,
-    this.swordSticky = 0.75,
     this.showEliminations = false,
   }) : super(priority: 1);
 
@@ -194,13 +125,13 @@ class EntitiesComponent extends Component {
       );
     }
 
-    // Мечи (TASK-56) — и свои, и чужие, поверх участников.
+    // Мечи (TASK-56) рядами (TASK-135) — и свои, и чужие, поверх участников.
     for (final p in state.participants) {
       if (!p.isActive || p.swords.isEmpty) continue;
-      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
-      final extra = math.max(0.0, state.swordLength - p.swordRadius * 2);
-      if (!screen.inflate(p.swordOrbit + p.swordRadius * 2 + extra).contains(center)) continue;
-      _addSwords(p, center, now, extra: extra, spin: swordSpin ?? state.swordSpin);
+      final position = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
+      final center = _o(position);
+      if (!screen.inflate(p.swordReach + p.swordRadius).contains(center)) continue;
+      _addSwords(p, position, center, state, now);
     }
     _swordArt.flush(canvas);
 
@@ -392,42 +323,34 @@ class EntitiesComponent extends Component {
     );
   }
 
-  /// Секции мечей (TASK-89) вокруг владельца в [center]: угол со снимка, довёрнутый
-  /// на время от снимка с той же скоростью [spin], что на сервере (залипание к стику ×0,75).
-  /// [extra] — насколько клинок длиннее двух радиусов меча (TASK-124). Клинки стоят по всей ширине секции ([bladeAngles]),
-  /// из них раненых — по счётчику секции (красноватые). Клинок — по радиусу от владельца.
-  void _addSwords(
-    BattleParticipant owner,
-    Offset center,
-    DateTime now, {
-    required double extra,
-    required double spin,
-  }) {
-    final age = view.snapshotAge(now).clamp(0.0, 0.15);
-    final stick = owner.fireDirection;
-    final strength = math.min(1.0, stick.length);
-    final heading = math.atan2(stick.y, stick.x);
-    final orbit = owner.swordOrbit;
+  /// Ряды мечей (TASK-135) вокруг владельца в [center] ([position] — в мире): угол ряда
+  /// со снимка, довёрнутый на время от снимка. Мечи ряда поровну по кругу, у стены — по
+  /// свободным дугам туда и обратно, как на сервере. Меч ряда меньше первого во столько
+  /// раз, во сколько короче; раненые — первые по счётчику ряда (красноватые).
+  void _addSwords(BattleParticipant owner, Vec2 position, Offset center, BattleState state, DateTime now) {
     final r = owner.swordRadius;
-    if (orbit <= 0 || r <= 0) return;
+    if (r <= 0) return;
+    final age = view.snapshotAge(now).clamp(0.0, 0.15);
     final scale = zoom() * pixelRatio();
+    final base = state.swordLength;
+    final extra = math.max(0.0, base - r * 2);
+    final mapCenter = Vec2(state.mapWidth / 2, state.mapHeight / 2);
 
-    final angles = [
-      for (final section in owner.swords)
-        section.angle +
-            (section.reversed ? -spin : spin) *
-                (1 - (strength > 0 ? swordSticky * strength * math.cos(section.angle - heading) : 0.0)) * age,
-    ];
-    final blades = bladeAngles(owner.swords, angles, orbit: orbit, radius: r);
+    for (final row in owner.swords) {
+      if (row.count <= 0) continue;
+      final half = math.min(r, row.length / 2);
+      final from = row.hilt + half;
+      final to = row.hilt + row.length - half;
+      final arcs = SwordRowsLayout.freeArcs(position, from, to, r,
+          center: mapCenter, wall: state.wallRadius, column: state.columnRadius);
+      final angles = SwordRowsLayout.angles(row.count, row.phase + row.spin * age, arcs);
+      final size = base > 0 ? row.length / base : 1.0;
 
-    for (var s = 0; s < blades.length; s++) {
-      final hurt = owner.swords[s].wounded;
+      for (var i = 0; i < angles.length; i++) {
+        final angle = angles[i];
+        final at = center + Offset(math.cos(angle), math.sin(angle)) * (row.hilt + r * size);
 
-      for (var i = 0; i < blades[s].length; i++) {
-        final angle = blades[s][i];
-        final at = center + Offset(math.cos(angle), math.sin(angle)) * orbit;
-
-        _swordArt.add(at, angle, r, skin: owner.skin, extra: extra, wounded: i < hurt, scale: scale);
+        _swordArt.add(at, angle, r, skin: owner.skin, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
       }
     }
   }

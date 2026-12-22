@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
-BattleState _state({int lives = 5, List<BattleSwordSection> swords = const []}) => BattleState(
+BattleState _state({int lives = 5, List<BattleSwordRow> swords = const []}) => BattleState(
   id: 'b',
   status: BattleStatus.started,
   mapWidth: 200,
@@ -29,7 +29,6 @@ BattleState _state({int lives = 5, List<BattleSwordSection> swords = const []}) 
       targetId: null,
       aim: Vec2.zero,
       swords: swords,
-      swordOrbit: 60,
       swordRadius: 12,
     ),
   ],
@@ -55,7 +54,6 @@ void main() {
     zoom: () => 1,
     visibleRect: () => screen,
     pixelRatio: () => 1,
-    swordSpin: 0,
   );
 
   testWidgets('раненый краснеет, вокруг и над ним ничего не рисуется', (tester) async {
@@ -78,19 +76,20 @@ void main() {
     await tester.runAsync(() async {
       final view = BattleView('me')
         ..value = _state(
-          swords: const [BattleSwordSection(angle: 0, count: 1), BattleSwordSection(angle: 3.14159265, count: 1, wounded: 1)],
+          swords: const [BattleSwordRow(count: 2, capacity: 12, wounded: 1)],
         );
       final pixel = await draw(view, entities(view));
 
-      expect(pixel(165, 101), isSameColorAs(const Color(0xFFE0F2F1), threshold: 0.02));
-      expect(pixel(35, 101), isSameColorAs(const Color(0xFFFF8A80), threshold: 0.02));
+      // Ряд (TASK-135): раненые — первые по счёту, первый меч — по углу ряда (вправо).
+      expect(pixel(165, 101), isSameColorAs(const Color(0xFFFF8A80), threshold: 0.02));
+      expect(pixel(35, 101), isSameColorAs(const Color(0xFFE0F2F1), threshold: 0.02));
       expect(pixel(165, 112).a, 0);
     });
   });
 
   testWidgets('за экраном не рисуется ни боец, ни его мечи', (tester) async {
     await tester.runAsync(() async {
-      final view = BattleView('me')..value = _state(swords: const [BattleSwordSection(angle: 0, count: 1)]);
+      final view = BattleView('me')..value = _state(swords: const [BattleSwordRow(count: 1, capacity: 12)]);
       final pixel = await draw(view, entities(view, screen: const Rect.fromLTWH(500, 500, 100, 100)));
 
       expect(pixel(100, 100).a, 0);
