@@ -105,3 +105,52 @@ class SwordRowsLayout {
     return 0;
   }
 }
+
+/// Свободные дуги рядов между кадрами (TASK-155): считаются заново, только если владелец
+/// сдвинулся больше [moveTolerance] или сменилась стена; в расчёт идут только колонны рядом.
+class SwordArcsCache {
+  /// Сдвиг владельца, ед, на который дуги не пересчитываются: на глаз не видно.
+  static const double moveTolerance = 1.0;
+
+  /// Больше записей — кэш очищается (участники ушли, бои сменились).
+  static const int maxEntries = 512;
+
+  final Map<(String, int), _ArcsEntry> _entries = {};
+
+  List<SwordArc>? of(String id, int row, Vec2 owner, double from, double to, double radius,
+      {required Vec2 center, required double wall, double column = 0, List<BattleColumn> columns = const []}) {
+    final key = (id, row);
+    final cached = _entries[key];
+    if (cached != null &&
+        (cached.owner - owner).lengthSquared < moveTolerance * moveTolerance &&
+        cached.from == from &&
+        cached.to == to &&
+        cached.wall == wall &&
+        cached.column == column &&
+        cached.columns == columns.length) {
+      return cached.arcs;
+    }
+
+    final near = [
+      for (final c in columns)
+        if ((c.center - owner).length - c.radius <= to + radius) c,
+    ];
+    final arcs = SwordRowsLayout.freeArcs(owner, from, to, radius, center: center, wall: wall, column: column, columns: near);
+
+    if (_entries.length >= maxEntries) _entries.clear();
+    _entries[key] = _ArcsEntry(owner, from, to, wall, column, columns.length, arcs);
+    return arcs;
+  }
+}
+
+class _ArcsEntry {
+  final Vec2 owner;
+  final double from;
+  final double to;
+  final double wall;
+  final double column;
+  final int columns;
+  final List<SwordArc>? arcs;
+
+  const _ArcsEntry(this.owner, this.from, this.to, this.wall, this.column, this.columns, this.arcs);
+}

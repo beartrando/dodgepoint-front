@@ -124,4 +124,17 @@ void main() {
       expect(pixel(165, 100).a, 0);
     });
   });
+
+  testWidgets('мечи за краем экрана не рисуются, на экране — рисуются (TASK-155)', (tester) async {
+    await tester.runAsync(() async {
+      BattleView view() => BattleView('me')
+        ..value = _state(swords: const [BattleSwordRow(count: 12, capacity: 12, hilt: 27, length: 100)]);
+      // Правый меч ряда (камень — в середине клинка) — около (170, 100), дальше кружка бойца; экран — полоса слева.
+      final all = await draw(view(), entities(view()));
+      final left = await draw(view(), entities(view(), screen: const Rect.fromLTWH(0, 0, 20, 200)));
+
+      expect(all(170, 100).a, greaterThan(0));
+      expect(left(170, 100).a, 0);
+    });
+  });
 }

@@ -150,12 +150,19 @@ class BattleView extends ValueNotifier<BattleState?> {
     super.value = state;
   }
 
-  /// Сколько секунд прошло от снимка по часам воспроизведения (с ограничениями
-  /// экстраполяции); снимка нет — 0. Для вращения мечей (TASK-56).
-  double snapshotAge(DateTime now) {
+  /// Дальше чем на столько секунд от снимка вращение мечей не доворачивается: снимки перестали приходить.
+  static const double maxSpinExtrapolation = 1.0;
+
+  /// Время от снимка для вращения мечей (TASK-56): вращение равномерное, его можно считать
+  /// и назад (снимок пришёл раньше часов), и дальше вперёд — без остановок на краях.
+  /// Иначе мечи замирали, пока часы не догонят снимок или пока не придёт следующий.
+  double spinAge(DateTime now) {
     final state = value;
     if (state == null) return 0;
-    return _age(_snapshotWorld, state.receivedAt, _seconds(now));
+    final offset = _offset;
+    final nowSeconds = _seconds(now);
+    final age = offset == null ? nowSeconds - _seconds(state.receivedAt) : nowSeconds + offset - _snapshotWorld;
+    return age.clamp(-maxRewind, maxSpinExtrapolation);
   }
 
   /// Визуальная позиция объекта на часах воспроизведения: позиция + скорость ×

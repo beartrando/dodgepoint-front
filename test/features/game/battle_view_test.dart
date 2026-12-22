@@ -100,6 +100,15 @@ void main() {
     expect(smoothX(0.85) - smoothX(0.8), closeTo(speed * 0.05, 0.5));
   });
 
+  test('вращение мечей: время по часам мира без остановок — снимок раньше часов и пауза до 1 с', () {
+    steady(10);
+
+    // Часы: мир = локальное − 0.1. Вращение равномерно в обе стороны от снимка, без «плато».
+    final ages = [for (final t in [0.55, 0.57, 0.6, 0.7, 0.8, 1.0]) view.spinAge(at(t))];
+    expect(ages, [for (final a in [-0.05, -0.03, 0.0, 0.1, 0.2, 0.4]) closeTo(a, 1e-6)]);
+    expect(view.spinAge(at(10)), BattleView.maxSpinExtrapolation);
+  });
+
   test('снимки перестали приходить — дорисовка ограничена', () {
     steady(10);
 

@@ -160,6 +160,24 @@ void main() {
       expect(SwordRowsLayout.freeArcs(center, 45, 109, 18, center: center, wall: 1000), isNull);
     });
 
+    test('дуги между кадрами (TASK-155): стоит на месте — те же, сдвинулся — заново; дальние колонны не мешают', () {
+      const center = Vec2(1000, 1000);
+      const near = BattleColumn(Vec2(1400, 1000), 50);
+      const far = BattleColumn(Vec2(600, 600), 80);
+      final cache = SwordArcsCache();
+      List<SwordArc>? arcs(Vec2 owner) =>
+          cache.of('p', 0, owner, 45, 109, 18, center: center, wall: 1000, columns: const [near, far]);
+
+      final first = arcs(const Vec2(1300, 1000));
+      expect(first, isNotEmpty);
+      expect(identical(arcs(const Vec2(1300.5, 1000)), first), isTrue);
+      expect(identical(arcs(const Vec2(1310, 1000)), first), isFalse);
+      expect(
+        SwordRowsLayout.freeArcs(const Vec2(1300, 1000), 45, 109, 18, center: center, wall: 1000, columns: const [near]),
+        first,
+      );
+    });
+
     test('у колонны вразброс — мечи тоже только на свободной дуге (TASK-150)', () {
       const center = Vec2(1000, 1000);
       const owner = Vec2(1300, 1000);

@@ -83,6 +83,9 @@ class EntitiesComponent extends Component {
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
   final _lootArt = LootArt();
   final _swordArt = SwordArt();
+
+  /// Свободные дуги рядов у стен и колонн между кадрами (TASK-155).
+  final _arcs = SwordArcsCache();
   final _shield = Paint()
     ..color = BonusVisuals.bonus(BonusKind.shield)
     ..style = PaintingStyle.stroke
@@ -131,7 +134,7 @@ class EntitiesComponent extends Component {
       final position = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
       final center = _o(position);
       if (!screen.inflate(p.swordReach + p.swordRadius).contains(center)) continue;
-      _addSwords(p, position, center, state, now);
+      _addSwords(p, position, center, state, now, screen);
     }
     _swordArt.flush(canvas);
 
@@ -327,39 +330,59 @@ class EntitiesComponent extends Component {
   /// со снимка, довёрнутый на время от снимка. Мечи ряда поровну по кругу, у стены — по
   /// свободным дугам туда и обратно, как на сервере. Меч ряда меньше первого во столько
   /// раз, во сколько короче; раненые — первые по счётчику ряда (красноватые).
-  void _addSwords(BattleParticipant owner, Vec2 position, Offset center, BattleState state, DateTime now) {
+  /// Мечи за краем экрана [screen] не рисуются (TASK-155).
+  void _addSwords(BattleParticipant owner, Vec2 position, Offset center, BattleState state, DateTime now, Rect screen) {
     final r = owner.swordRadius;
     if (r <= 0) return;
-    final age = view.snapshotAge(now).clamp(0.0, 0.15);
+    final age = view.spinAge(now);
     final scale = zoom() * pixelRatio();
     final base = state.swordLength;
     final extra = math.max(0.0, base - r * 2);
     final mapCenter = Vec2(state.mapWidth / 2, state.mapHeight / 2);
+    final whole = screen.contains(center - Offset(owner.swordReach, owner.swordReach)) &&
+        screen.contains(center + Offset(owner.swordReach, owner.swordReach));
 
-    for (final row in owner.swords) {
+    for (var index = 0; index < owner.swords.length; index++) {
+      final row = owner.swords[index];
       if (row.count <= 0) continue;
       final half = math.min(r, row.length / 2);
       final from = row.hilt + half;
       final to = row.hilt + row.length - half;
-      final arcs = SwordRowsLayout.freeArcs(position, from, to, r,
+      final arcs = _arcs.of(owner.profileId, index, position, from, to, r,
           center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
       final phase = row.phase + row.spin * age;
       final size = base > 0 ? row.length / base : 1.0;
+      final orbit = row.hilt + r * size;
+      // Запас на клинок за точкой меча: рукоять к центру, острие наружу.
+      final margin = row.length + r;
 
-      // Полный целый ряд без стены рядом — одной картинкой (TASK-142).
-      if ((arcs == null || arcs.isEmpty) && row.count == row.capacity && row.wounded == 0) {
-        _swordArt.addRing(center, phase,
-            count: row.count, hilt: row.hilt, radius: r, skin: owner.skin, extra: extra, size: size, scale: scale);
+      void put(int i, double cos, double sin) {
+        final at = center + Offset(cos * orbit, sin * orbit);
+        if (!whole && !screen.inflate(margin).contains(at)) return;
+        _swordArt.addDirected(at, cos, sin, r,
+            skin: owner.skin, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
+      }
+
+      if (arcs == null || arcs.isEmpty) {
+        // Поровну по кругу (TASK-155): направление следующего меча — поворот предыдущего на шаг.
+        final step = 2 * math.pi / row.count;
+        final stepCos = math.cos(step);
+        final stepSin = math.sin(step);
+        var cos = math.cos(phase);
+        var sin = math.sin(phase);
+
+        for (var i = 0; i < row.count; i++) {
+          put(i, cos, sin);
+          final next = cos * stepCos - sin * stepSin;
+          sin = sin * stepCos + cos * stepSin;
+          cos = next;
+        }
         continue;
       }
 
       final angles = SwordRowsLayout.angles(row.count, phase, arcs);
-
       for (var i = 0; i < angles.length; i++) {
-        final angle = angles[i];
-        final at = center + Offset(math.cos(angle), math.sin(angle)) * (row.hilt + r * size);
-
-        _swordArt.add(at, angle, r, skin: owner.skin, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
+        put(i, math.cos(angles[i]), math.sin(angles[i]));
       }
     }
   }
