@@ -6,7 +6,7 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 /// [standing]. Таймера до конца боя нет (TASK-147).
 class GameHud extends StatelessWidget {
   final int players;
-  final int lives;
+  final double lives;
   final VoidCallback onBack;
 
   /// Показать/скрыть таблицу рейтинга (DODGEPOINT-19).
@@ -23,6 +23,12 @@ class GameHud extends StatelessWidget {
     required this.onRating,
     this.standing,
   });
+
+  /// Жизни (TASK-146): целые — как есть, дробные — до десятых вверх: 9⅔ → 9.7, живой с крохой — 0.1.
+  static String livesText(double lives) {
+    final tenths = (lives * 10 - 1e-6).ceil().clamp(0, 1 << 31);
+    return tenths % 10 == 0 ? '${tenths ~/ 10}' : '${tenths ~/ 10}.${tenths % 10}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +72,7 @@ class GameHud extends StatelessWidget {
                   const SizedBox(width: 8),
                   const Icon(Icons.favorite, color: GamePalette.pickup),
                   const SizedBox(width: 6),
-                  Text('$lives', style: style),
+                  Text(livesText(lives), key: const ValueKey('lives'), style: style),
                   const SizedBox(width: 12),
                 ],
               ),

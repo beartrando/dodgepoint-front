@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
-BattleState _state({int lives = 5, List<BattleSwordRow> swords = const []}) => BattleState(
+BattleState _state({double lives = 5, List<BattleSwordRow> swords = const []}) => BattleState(
   id: 'b',
   status: BattleStatus.started,
   mapWidth: 200,

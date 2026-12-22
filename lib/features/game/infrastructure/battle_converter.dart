@@ -1,4 +1,3 @@
-
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
@@ -40,7 +39,8 @@ class BattleConverter {
             position: _vec(p.position),
             velocity: _vec(p.velocity),
             radius: p.radius,
-            lives: p.lives,
+            // Дробные жизни (TASK-146); старый engine шлёт только целые.
+            lives: p.livesExact > 0 ? p.livesExact : p.lives.toDouble(),
             invulnerableUntil: p.hasInvulnerableUntil() ? _timestamp.from(p.invulnerableUntil) : null,
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),

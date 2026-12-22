@@ -102,6 +102,10 @@ void main() {
       final me = state.participant('me')!;
       expect(me.position, const Vec2(10, 20));
       expect(me.lives, 4);
+
+      // TASK-146: дробные жизни — из lives_exact, если engine их прислал.
+      proto.participants.first.livesExact = 3.5;
+      expect(BattleConverter.fromProto(proto).participant('me')!.lives, 3.5);
       expect(me.targetId, 'enemy');
       expect(me.invulnerableUntil, isNotNull);
 

@@ -18,7 +18,7 @@ class DamageMark {
 class DamageMarks {
   static const Duration lifetime = Duration(milliseconds: 400);
 
-  final Map<String, int> _lives = {};
+  final Map<String, double> _lives = {};
   final Map<String, DamageMark> _marks = {};
   BattleState? _seen;
 
@@ -27,7 +27,7 @@ class DamageMarks {
     if (identical(state, _seen)) return;
     _seen = state;
 
-    final lives = <String, int>{};
+    final lives = <String, double>{};
     for (final p in state.participants) {
       final before = _lives[p.profileId];
       if (before != null && p.lives < before) {

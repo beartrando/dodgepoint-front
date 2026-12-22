@@ -131,7 +131,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   /// Какие снимки показывать: «Заново» может вернуть в ту же битву (TASK-34).
   late final BattleSnapshotGate _gate;
 
-  int? _lastLives;
+  double? _lastLives;
 
   BattleChannel get _channel => widget.channel;
 

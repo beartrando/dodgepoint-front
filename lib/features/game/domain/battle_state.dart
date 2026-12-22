@@ -108,7 +108,8 @@ class BattleParticipant {
   final Vec2 position;
   final Vec2 velocity;
   final double radius;
-  final int lives;
+  /// Жизни; дробные (TASK-146): дальние ряды мечей ранят на доли.
+  final double lives;
   final DateTime? invulnerableUntil;
   final String? targetId;
   final Vec2 aim;

@@ -66,4 +66,12 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$locale');
     }
   });
+
+  test('жизни: целые как есть, дробные — до десятых вверх (TASK-146)', () {
+    expect(GameHud.livesText(5), '5');
+    expect(GameHud.livesText(9 + 2 / 3), '9.7');
+    expect(GameHud.livesText(1 - 1 / 3 - 1 / 3 - 1 / 3 + 1), '1');
+    expect(GameHud.livesText(0.04), '0.1');
+    expect(GameHud.livesText(0), '0');
+  });
 }

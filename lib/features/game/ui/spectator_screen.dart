@@ -195,7 +195,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
               children: [
                 GameHud(
                   players: battle.activeCount,
-                  lives: watched != null && watched.isActive ? watched.lives : 0,
+                  lives: watched != null && watched.isActive ? watched.lives : 0.0,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
                   standing: ValueListenableBuilder<List<BattleRatingRow>>(
