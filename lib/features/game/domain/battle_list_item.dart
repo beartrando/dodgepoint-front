@@ -1,9 +1,12 @@
+/// Арена боя: без колонн, колонна в центре (TASK-98), колонны вразброс (TASK-150).
+enum ArenaKind { open, column, columns }
+
 /// Активный бой в списке (TASK-100).
 class BattleListItem {
   final String id;
 
-  /// Арена с колонной в центре (TASK-98).
-  final bool hasColumn;
+  /// Арена (TASK-98, TASK-150).
+  final ArenaKind arena;
   final int players;
   final int bots;
 
@@ -15,7 +18,7 @@ class BattleListItem {
 
   const BattleListItem({
     required this.id,
-    required this.hasColumn,
+    required this.arena,
     required this.players,
     required this.bots,
     required this.size,

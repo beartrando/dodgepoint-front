@@ -106,6 +106,20 @@ void main() {
       // TASK-146: дробные жизни — из lives_exact, если engine их прислал.
       proto.participants.first.livesExact = 3.5;
       expect(BattleConverter.fromProto(proto).participant('me')!.lives, 3.5);
+
+      // TASK-149, 150: сдвиг обзора участника и колонны вразброс.
+      proto.participants.first.look = _v(120, -80);
+      proto.columns.add(battle_proto.BattleColumn()
+        ..center = _v(300, 400)
+        ..radius = 90);
+      final next = BattleConverter.fromProto(proto);
+      expect(next.participant('me')!.look, const Vec2(120, -80));
+      expect(next.columns.single.center, const Vec2(300, 400));
+      expect(next.columns.single.radius, 90);
+      final intent = BattleConverter.intentToProto(const BattleIntent(look: Vec2(30, 40)));
+      expect([intent.look.x, intent.look.y], [30, 40]);
+      expect(const BattleIntent(look: Vec2(30, 40)).isIdle, isFalse);
+      expect(const BattleIntent(look: Vec2(0.1, 0)).isIdle, isTrue);
       expect(me.targetId, 'enemy');
       expect(me.invulnerableUntil, isNotNull);
 

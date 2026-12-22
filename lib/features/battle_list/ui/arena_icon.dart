@@ -1,26 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
-/// Карта арены в миниатюре (TASK-108): круг со стеной и сеткой, у арены с колонной —
-/// колонна в центре. Цвета — как в бою.
+/// Карта арены в миниатюре (TASK-108): круг со стеной и сеткой; у арены с колонной —
+/// колонна в центре, у арены с колоннами вразброс (TASK-150) — несколько колонн. Цвета — как в бою.
 class ArenaIcon extends StatelessWidget {
-  final bool hasColumn;
+  final ArenaKind arena;
   final double size;
 
-  const ArenaIcon({super.key, required this.hasColumn, this.size = 64});
+  const ArenaIcon({super.key, required this.arena, this.size = 64});
 
   @override
-  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _ArenaPainter(hasColumn));
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(size), painter: _ArenaPainter(arena));
 }
 
 class _ArenaPainter extends CustomPainter {
   /// Доля радиуса арены. В бою колонна вдвое меньше, на иконке её было бы плохо видно.
   static const double _column = 0.22;
+
+  /// Колонны вразброс на иконке: всегда одни и те же места (в бою расстановка своя), доли радиуса.
+  static const List<(double, double, double)> _scattered = [
+    (-0.45, -0.35, 0.13),
+    (0.4, -0.45, 0.11),
+    (0.05, 0.05, 0.12),
+    (-0.4, 0.42, 0.1),
+    (0.48, 0.35, 0.13),
+  ];
   static const int _cells = 6;
 
-  final bool hasColumn;
+  final ArenaKind arena;
 
-  const _ArenaPainter(this.hasColumn);
+  const _ArenaPainter(this.arena);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -34,6 +44,7 @@ class _ArenaPainter extends CustomPainter {
     final grid = Paint()
       ..color = GamePalette.grid
       ..strokeWidth = 1;
+    final column = Paint()..color = GamePalette.column;
 
     canvas.drawCircle(center, radius, Paint()..color = GamePalette.floor);
     canvas.save();
@@ -48,12 +59,25 @@ class _ArenaPainter extends CustomPainter {
     canvas.restore();
     canvas.drawCircle(center, radius, wall);
 
-    if (hasColumn) {
-      canvas.drawCircle(center, radius * _column, Paint()..color = GamePalette.column);
-      canvas.drawCircle(center, radius * _column, wall);
+    switch (arena) {
+      case ArenaKind.open:
+        break;
+      case ArenaKind.column:
+        canvas.drawCircle(center, radius * _column, column);
+        canvas.drawCircle(center, radius * _column, wall);
+      case ArenaKind.columns:
+        final thin = Paint()
+          ..color = GamePalette.wall
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = stroke / 2;
+        for (final (x, y, r) in _scattered) {
+          final at = center + Offset(x, y) * radius;
+          canvas.drawCircle(at, radius * r, column);
+          canvas.drawCircle(at, radius * r, thin);
+        }
     }
   }
 
   @override
-  bool shouldRepaint(_ArenaPainter old) => old.hasColumn != hasColumn;
+  bool shouldRepaint(_ArenaPainter old) => old.arena != arena;
 }

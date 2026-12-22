@@ -3,8 +3,9 @@ import 'dart:ui';
 
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Рисунки «мечей» (TASK-141): камень, ножницы, бумага вытянутой длинной формы. Предмет
-/// смотрит вправо, владелец — слева. Все виды одной длины: по бойцу бьют одинаково.
+/// Рисунки «мечей» (TASK-141): камень, ножницы, бумага. Предмет смотрит вправо, владелец — слева.
+/// Ножницы — во всю длину меча; камень и бумага (TASK-150) — короче, в половину длины, посередине
+/// меча и не такие вытянутые. Бьёт меч по-прежнему всей длиной: это только картинка.
 class SwordShape {
   static const Color woundedColor = Color(0xFFFF8A80);
 
@@ -22,11 +23,19 @@ class SwordShape {
   double get tip => r * 1.3 + extra + width / 2;
   double get length => tip - start;
 
+  /// Камень и бумага — в половину длины меча, посередине (TASK-150).
+  double get _halfFrom => start + length / 4;
+  double get _halfTo => tip - length / 4;
+
+  /// Половина высоты камня и бумаги: не такие вытянутые, как меч.
+  double get _rockH => length / 2 * 0.42;
+  double get _paperH => length / 2 * 0.36;
+
   /// Высота рисунка.
   double height(SwordSkin skin) => switch (skin) {
-    SwordSkin.rock => r * 1.25,
+    SwordSkin.rock => _rockH * 2 + r * 0.1,
     SwordSkin.scissors => r * 1.35,
-    SwordSkin.paper => r * 1.15,
+    SwordSkin.paper => _paperH * 2 + r * 0.1,
   };
 
   void paint(Canvas canvas, SwordSkin skin, {required bool wounded}) => switch (skin) {
@@ -49,41 +58,45 @@ class SwordShape {
   static Color _shade(Color color, double amount) =>
       Color.lerp(color, amount < 0 ? const Color(0xFF000000) : const Color(0xFFFFFFFF), amount.abs())!;
 
-  /// Камень: вытянутая глыба с гранями, светлым верхом и тёмным низом.
+  /// Камень: глыба с гранями, светлым верхом и тёмным низом; в половину длины меча.
   void _rock(Canvas canvas, Color color) {
-    final h = r * 0.58;
+    final h = _rockH;
+    final from = _halfFrom;
+    final to = _halfTo;
+    double x(double share) => from + (to - from) * share;
+
     final outline = Path()
-      ..moveTo(start, h * 0.1)
-      ..lineTo(_x(0.06), -h * 0.7)
-      ..lineTo(_x(0.3), -h * 0.95)
-      ..lineTo(_x(0.58), -h * 0.8)
-      ..lineTo(_x(0.82), -h * 0.62)
-      ..lineTo(tip, -h * 0.05)
-      ..lineTo(_x(0.88), h * 0.6)
-      ..lineTo(_x(0.6), h * 0.9)
-      ..lineTo(_x(0.28), h * 0.82)
-      ..lineTo(_x(0.05), h * 0.62)
+      ..moveTo(from, h * 0.1)
+      ..lineTo(x(0.06), -h * 0.7)
+      ..lineTo(x(0.3), -h * 0.95)
+      ..lineTo(x(0.58), -h * 0.8)
+      ..lineTo(x(0.82), -h * 0.62)
+      ..lineTo(to, -h * 0.05)
+      ..lineTo(x(0.88), h * 0.6)
+      ..lineTo(x(0.6), h * 0.9)
+      ..lineTo(x(0.28), h * 0.82)
+      ..lineTo(x(0.05), h * 0.62)
       ..close();
 
     canvas
       ..drawPath(outline, _fill(_shade(color, -0.25)))
       ..drawPath(
         Path()
-          ..moveTo(_x(0.06), -h * 0.7)
-          ..lineTo(_x(0.3), -h * 0.95)
-          ..lineTo(_x(0.58), -h * 0.8)
-          ..lineTo(_x(0.82), -h * 0.62)
-          ..lineTo(_x(0.7), h * 0.05)
-          ..lineTo(_x(0.35), h * 0.15)
-          ..lineTo(_x(0.1), 0)
+          ..moveTo(x(0.06), -h * 0.7)
+          ..lineTo(x(0.3), -h * 0.95)
+          ..lineTo(x(0.58), -h * 0.8)
+          ..lineTo(x(0.82), -h * 0.62)
+          ..lineTo(x(0.7), h * 0.05)
+          ..lineTo(x(0.35), h * 0.15)
+          ..lineTo(x(0.1), 0)
           ..close(),
         _fill(color),
       )
       ..drawPath(
         Path()
-          ..moveTo(_x(0.3), -h * 0.95)
-          ..lineTo(_x(0.58), -h * 0.8)
-          ..lineTo(_x(0.42), -h * 0.45)
+          ..moveTo(x(0.3), -h * 0.95)
+          ..lineTo(x(0.58), -h * 0.8)
+          ..lineTo(x(0.42), -h * 0.45)
           ..close(),
         _fill(_shade(color, 0.35)),
       )
@@ -119,37 +132,40 @@ class SwordShape {
       ..drawCircle(pivot, r * 0.04, _fill(const Color(0xFFECEFF1)));
   }
 
-  /// Бумага: вытянутый лист с загнутым уголком у острия и строчками.
+  /// Бумага: лист с загнутым уголком у острия и строчками; в половину длины меча.
   void _paper(Canvas canvas, Color color) {
-    final h = r * 0.5;
-    final fold = r * 0.4;
+    final h = _paperH;
+    final fold = h * 0.6;
+    final from = _halfFrom;
+    final to = _halfTo;
+    double x(double share) => from + (to - from) * share;
 
     canvas
       ..drawPath(
         Path()
-          ..moveTo(start, -h)
-          ..lineTo(tip - fold, -h)
-          ..lineTo(tip, -h + fold)
-          ..lineTo(tip, h)
-          ..lineTo(start, h)
+          ..moveTo(from, -h)
+          ..lineTo(to - fold, -h)
+          ..lineTo(to, -h + fold)
+          ..lineTo(to, h)
+          ..lineTo(from, h)
           ..close(),
         _fill(color),
       )
       ..drawPath(
         Path()
-          ..moveTo(tip - fold, -h)
-          ..lineTo(tip - fold, -h + fold)
-          ..lineTo(tip, -h + fold)
+          ..moveTo(to - fold, -h)
+          ..lineTo(to - fold, -h + fold)
+          ..lineTo(to, -h + fold)
           ..close(),
         _fill(_shade(color, -0.2)),
       );
     for (final y in const [-0.45, 0.0, 0.45]) {
       canvas.drawLine(
-        Offset(_x(0.08), y * h),
-        Offset(tip - fold * (y < 0 ? 1.3 : 0.5), y * h),
+        Offset(x(0.08), y * h),
+        Offset(to - fold * (y < 0 ? 1.3 : 0.5), y * h),
         _line(const Color(0xFF90A4AE), r * 0.07),
       );
     }
-    canvas.drawRect(Rect.fromLTRB(start, -h, tip, h), _line(_shade(color, -0.35), r * 0.05));
+    canvas.drawRect(Rect.fromLTRB(from, -h, to, h), _line(_shade(color, -0.35), r * 0.05));
   }
 }

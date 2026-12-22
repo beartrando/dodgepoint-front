@@ -117,6 +117,9 @@ class BattleParticipant {
   /// Направление стрельбы правым стиком (TASK-57), координаты арены; ноль — автоприцел.
   final Vec2 fireDirection;
 
+  /// Сдвиг обзора участника (TASK-149): от него до центра его экрана, ед. Зритель сдвигает камеру так же.
+  final Vec2 look;
+
   /// Номер последнего принятого сервером управляющего пакета этого участника
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
@@ -154,6 +157,7 @@ class BattleParticipant {
     required this.targetId,
     required this.aim,
     this.fireDirection = Vec2.zero,
+    this.look = Vec2.zero,
     this.lastIntentSeq = 0,
     this.effects = const [],
     this.primary,
@@ -264,6 +268,14 @@ class BattlePickup {
 }
 
 /// Снимок битвы от сервера. Клиент его не изменяет и ничего в мире не рассчитывает:
+/// Колонна вразброс (TASK-150): круг, через который не пройти.
+class BattleColumn {
+  final Vec2 center;
+  final double radius;
+
+  const BattleColumn(this.center, this.radius);
+}
+
 /// он только отображает снимок и отправляет намерения.
 class BattleState {
   final String id;
@@ -292,6 +304,9 @@ class BattleState {
   /// Радиус колонны в центре арены (TASK-98); 0 — колонны нет.
   final double columnRadius;
 
+  /// Колонны вразброс (TASK-150).
+  final List<BattleColumn> columns;
+
   /// Длина меча первого ряда (TASK-124), ед: по ней размер мечей рядов (TASK-135).
   final double swordLength;
 
@@ -308,6 +323,7 @@ class BattleState {
     this.worldTimeMs = 0,
     this.arenaRadius = 0,
     this.columnRadius = 0,
+    this.columns = const [],
     this.swordLength = 100,
     this.beams = const [],
   });

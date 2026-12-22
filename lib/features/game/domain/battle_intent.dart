@@ -16,8 +16,13 @@ class BattleIntent {
   /// касается игрок. Уходит в одном пакете.
   final bool pick;
 
-  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false});
+  /// Сдвиг обзора правым стиком с мечами (TASK-134, TASK-149): от игрока до центра экрана
+  /// в координатах арены, ед. Сервер передаёт его зрителям. Уходит в BattleIntent.look.
+  final Vec2 look;
+
+  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false, this.look = Vec2.zero});
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
-  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick;
+  /// Сдвиг обзора меньше единицы — его нет.
+  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick && look.lengthSquared < 1;
 }

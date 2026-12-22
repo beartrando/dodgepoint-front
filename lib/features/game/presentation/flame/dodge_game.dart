@@ -52,8 +52,14 @@ class DodgeGame extends FlameGame {
   /// Текущий плавный сдвиг обзора, экранные оси, 0..1 (TASK-140).
   final _shift = SmoothShift();
 
-  /// Сдвиг обзора в мире, ед: от игрока до центра экрана.
-  Vec2 get cameraShift => CameraRotation.screenToWorld(_shift.value, _angle) * maxViewShift;
+  /// Зритель (TASK-149): сдвиг обзора наблюдаемого из снимков, плавно, ед в мире.
+  Vec2 _watchedLook = Vec2.zero;
+
+  /// Как быстро камера зрителя догоняет сдвиг наблюдаемого, с.
+  static const double watchedLookLag = 0.15;
+
+  /// Сдвиг обзора в мире, ед: от игрока до центра экрана. У зрителя — как у наблюдаемого (TASK-149).
+  Vec2 get cameraShift => spectator ? _watchedLook : CameraRotation.screenToWorld(_shift.value, _angle) * maxViewShift;
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;
@@ -119,6 +125,10 @@ class DodgeGame extends FlameGame {
       final now = DateTime.now();
       final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
       _shift.update(viewShift(), dt);
+      if (spectator) {
+        final k = 1 - math.exp(-dt / watchedLookLag);
+        _watchedLook = _watchedLook + (me.look - _watchedLook) * k;
+      }
 
       // Текущая цель — вверху; цели нет — прежний враг камеры или ближайший.
       final enemy = CameraRotation.focusEnemy(

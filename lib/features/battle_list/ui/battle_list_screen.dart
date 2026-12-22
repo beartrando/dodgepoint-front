@@ -157,7 +157,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          ArenaIcon(hasColumn: item.hasColumn),
+          ArenaIcon(arena: item.arena),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

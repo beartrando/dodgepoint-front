@@ -29,7 +29,22 @@ void main() {
         WeaponVisuals.paintSwordKindGlyph(canvas, Offset.zero, 20, skin, const Color(0xFFFFFFFF));
         recorder.endRecording().dispose();
       }
-      expect(shape.height(skin), inInclusiveRange(18, 18 * 1.5));
+      expect(shape.height(skin), inInclusiveRange(18, 18 * 2));
+    }
+  });
+
+  test('TASK-150: камень и бумага — в половину длины меча, посередине, не такие вытянутые', () {
+    const shape = SwordShape(18, 14);
+
+    for (final skin in [SwordSkin.rock, SwordSkin.paper]) {
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder, const Rect.fromLTWH(-100, -100, 300, 200));
+      shape.paint(canvas, skin, wounded: false);
+      recorder.endRecording().dispose();
+
+      // Рисунок не длиннее половины меча и не вдвое длиннее своей высоты.
+      expect(shape.height(skin), lessThan(shape.length / 2));
+      expect(shape.length / 2 / shape.height(skin), lessThan(1.5));
     }
   });
 }

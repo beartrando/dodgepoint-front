@@ -53,7 +53,11 @@ class BattleClient {
       for (final item in proto.items)
         BattleListItem(
           id: item.battleId,
-          hasColumn: item.arena == battle_proto.Arena.ARENA_COLUMN,
+          arena: switch (item.arena) {
+            battle_proto.Arena.ARENA_COLUMN => ArenaKind.column,
+            battle_proto.Arena.ARENA_COLUMNS => ArenaKind.columns,
+            _ => ArenaKind.open,
+          },
           players: item.players,
           bots: item.bots,
           size: item.size,

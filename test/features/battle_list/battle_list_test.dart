@@ -16,7 +16,7 @@ class _FakeHttp implements AuthorizedHttpClient {
 
   static const _public =
       '{"items":[{"battleId":"b1","arena":"ARENA_COLUMN","players":2,"bots":8,"size":20,"createdAt":"2020-01-01T00:00:00Z"},'
-      '{"battleId":"full","players":2,"size":2}]}';
+      '{"battleId":"full","arena":"ARENA_COLUMNS","players":2,"size":2}]}';
   static const _private = '{"items":[{"battleId":"p1","bots":6,"size":8,"private":true}]}';
 
   @override
@@ -65,7 +65,7 @@ void main() {
     await show(tester);
 
     // TASK-108: арену показывает карта, без подписи.
-    expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.hasColumn), [true, false]);
+    expect(tester.widgetList<ArenaIcon>(find.byType(ArenaIcon)).map((i) => i.arena), [ArenaKind.column, ArenaKind.columns]);
     expect(find.text('Участников: 10 · мест: 20'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('join-full'))).onPressed, isNull);
     // TASK-147: сколько бой идёт; без времени создания — не пишем.
@@ -120,13 +120,13 @@ void main() {
 
   test('сколько идёт бой: м:сс, с часа — ч:мм:сс; часы клиента отстают — 0:00 (TASK-147)', () {
     final created = DateTime.utc(2026, 1, 1, 12);
-    final item = BattleListItem(id: 'b', hasColumn: false, players: 1, bots: 0, size: 2, createdAt: created);
+    final item = BattleListItem(id: 'b', arena: ArenaKind.open, players: 1, bots: 0, size: 2, createdAt: created);
     String at(Duration d) => BattleListItem.clock(item.elapsed(created.add(d))!);
 
     expect(at(const Duration(seconds: 7)), '0:07');
     expect(at(const Duration(minutes: 14, seconds: 5)), '14:05');
     expect(at(const Duration(hours: 1, minutes: 2, seconds: 5)), '1:02:05');
     expect(at(const Duration(seconds: -30)), '0:00');
-    expect(const BattleListItem(id: 'b', hasColumn: false, players: 1, bots: 0, size: 2).elapsed(created), isNull);
+    expect(const BattleListItem(id: 'b', arena: ArenaKind.open, players: 1, bots: 0, size: 2).elapsed(created), isNull);
   });
 }

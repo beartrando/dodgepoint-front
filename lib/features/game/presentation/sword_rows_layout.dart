@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
 /// Свободная дуга углов вокруг владельца: от [from] шириной [width], рад.
@@ -18,10 +19,15 @@ class SwordRowsLayout {
   static double _wrap(double a) => ((a % _full) + _full) % _full;
 
   /// Касается ли стены отрезок от [a] до [b] толщиной [radius]: стена арены радиуса
-  /// [wall] вокруг [center] и колонна радиуса [column] в центре (0 — нет).
-  static bool touchesWall(Vec2 center, double wall, double column, Vec2 a, Vec2 b, double radius) {
+  /// [wall] вокруг [center], колонна радиуса [column] в центре (0 — нет) и колонны вразброс [columns] (TASK-150).
+  static bool touchesWall(Vec2 center, double wall, double column, Vec2 a, Vec2 b, double radius,
+      {List<BattleColumn> columns = const []}) {
     if (math.max((a - center).length, (b - center).length) + radius >= wall) return true;
-    return column > 0 && _toSegment(center, a, b) - radius <= column;
+    if (column > 0 && _toSegment(center, a, b) - radius <= column) return true;
+    for (final c in columns) {
+      if (_toSegment(c.center, a, b) - radius <= c.radius) return true;
+    }
+    return false;
   }
 
   static double _toSegment(Vec2 p, Vec2 a, Vec2 b) {
@@ -34,12 +40,12 @@ class SwordRowsLayout {
 
   /// Свободные дуги для меча по радиусу от [from] до [to] вокруг [owner]; null — стен рядом нет.
   static List<SwordArc>? freeArcs(Vec2 owner, double from, double to, double radius,
-      {required Vec2 center, required double wall, double column = 0}) {
-    if (!touchesWall(center, wall, column, owner, owner, to + radius)) return null;
+      {required Vec2 center, required double wall, double column = 0, List<BattleColumn> columns = const []}) {
+    if (!touchesWall(center, wall, column, owner, owner, to + radius, columns: columns)) return null;
 
     bool isFree(double angle) {
       final d = Vec2(math.cos(angle), math.sin(angle));
-      return !touchesWall(center, wall, column, owner + d * from, owner + d * to, radius);
+      return !touchesWall(center, wall, column, owner + d * from, owner + d * to, radius, columns: columns);
     }
 
     const step = _full / _samples;

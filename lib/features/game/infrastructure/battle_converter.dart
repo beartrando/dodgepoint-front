@@ -45,6 +45,7 @@ class BattleConverter {
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
             fireDirection: _vec(p.fireDirection),
+            look: _vec(p.look),
             lastIntentSeq: p.lastIntentSeq,
             effects: [
               for (final e in p.effects)
@@ -92,6 +93,7 @@ class BattleConverter {
       worldTimeMs: battle.worldTimeMs,
       arenaRadius: battle.arenaRadius,
       columnRadius: battle.columnRadius,
+      columns: [for (final c in battle.columns) BattleColumn(_vec(c.center), c.radius)],
       swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
     );
   }
@@ -139,7 +141,11 @@ class BattleConverter {
       ..fireDirection = (battle_proto.Vec2()
         ..x = intent.aim.x
         ..y = intent.aim.y)
-      ..pick = intent.pick;
+      ..pick = intent.pick
+      // Сдвиг обзора (TASK-149): зритель видит экран игрока.
+      ..look = (battle_proto.Vec2()
+        ..x = intent.look.x
+        ..y = intent.look.y);
   }
 
   static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>

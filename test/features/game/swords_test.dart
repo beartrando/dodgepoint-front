@@ -160,6 +160,20 @@ void main() {
       expect(SwordRowsLayout.freeArcs(center, 45, 109, 18, center: center, wall: 1000), isNull);
     });
 
+    test('у колонны вразброс — мечи тоже только на свободной дуге (TASK-150)', () {
+      const center = Vec2(1000, 1000);
+      const owner = Vec2(1300, 1000);
+      const columns = [BattleColumn(Vec2(1400, 1000), 50)];
+      final arcs = SwordRowsLayout.freeArcs(owner, 45, 109, 18, center: center, wall: 1000, columns: columns)!;
+
+      expect(arcs, isNotEmpty);
+      for (final angle in SwordRowsLayout.angles(12, 0.3, arcs)) {
+        final d = Vec2(math.cos(angle), math.sin(angle));
+        expect(SwordRowsLayout.touchesWall(center, 1000, 0, owner + d * 45, owner + d * 109, 18 - 1e-3, columns: columns), isFalse);
+      }
+      expect(SwordRowsLayout.freeArcs(owner, 45, 109, 18, center: center, wall: 1000), isNull);
+    });
+
     test('бонус «усиление»: свой цвет и значок', () {
       expect(BonusVisuals.icon(BonusKind.weaponBoost), Icons.upgrade);
       expect(BonusVisuals.bonus(BonusKind.weaponBoost), isNot(Colors.white));

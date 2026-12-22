@@ -342,7 +342,7 @@ class EntitiesComponent extends Component {
       final from = row.hilt + half;
       final to = row.hilt + row.length - half;
       final arcs = SwordRowsLayout.freeArcs(position, from, to, r,
-          center: mapCenter, wall: state.wallRadius, column: state.columnRadius);
+          center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
       final phase = row.phase + row.spin * age;
       final size = base > 0 ? row.length / base : 1.0;
 
