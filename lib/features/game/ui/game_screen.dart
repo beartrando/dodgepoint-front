@@ -163,6 +163,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _gate = BattleSnapshotGate(_channel.profileId);
     _game = DodgeGame(view: _view, profiles: _profiles);
     _controls.cameraAngle = () => _game.cameraAngle;
+    _controls.swordsman = () => _view.me?.isSwordsman ?? false;
+    _game.viewShift = () => _controls.viewShift;
     _music = ref.read(musicControllerProvider)..play();
 
     _client = ref.read(battleClientProvider);

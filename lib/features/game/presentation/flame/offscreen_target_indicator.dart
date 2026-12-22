@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
@@ -13,6 +14,9 @@ class OffscreenTargetIndicator extends Component {
   final double Function() zoom;
   final double Function() angle;
   final Anchor Function() anchor;
+
+  /// Сдвиг обзора от игрока, ед (TASK-134): центр экрана — игрок плюс сдвиг.
+  final Vec2 Function() shift;
   final Vector2 Function() viewportSize;
 
   static const double _edgeInset = 28;
@@ -23,8 +27,11 @@ class OffscreenTargetIndicator extends Component {
     required this.zoom,
     required this.angle,
     required this.anchor,
+    this.shift = _noShift,
     required this.viewportSize,
   });
+
+  static Vec2 _noShift() => Vec2.zero;
 
   final _paint = Paint()..color = GamePalette.target;
 
@@ -39,7 +46,8 @@ class OffscreenTargetIndicator extends Component {
     final origin = Offset(size.x * anchor().x, size.y * anchor().y);
     final rel = CameraRotation.worldToScreen(
       view.extrapolate(target.position, target.velocity, now, key: target.profileId) -
-          view.extrapolate(me.position, me.velocity, now, key: me.profileId),
+          view.extrapolate(me.position, me.velocity, now, key: me.profileId) -
+          shift(),
       angle(),
     );
     final dir = Offset(rel.x, rel.y) * zoom();

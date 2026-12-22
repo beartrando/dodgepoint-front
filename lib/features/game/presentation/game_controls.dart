@@ -10,6 +10,9 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// отпущен — автоприцел по ближайшей цели (выбирает сервер). Разовое действие
 /// одно — тап по правому стику «взять оружие» (DODGEPOINT-38, [requestPick]).
 ///
+/// С мечами (TASK-134) правый стик и стрелки не управляют мечами, а сдвигают
+/// обзор ([viewShift]); на сервер прицел не уходит.
+///
 /// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
 /// доводит отклонение до упора за [keyboardAimRampUp] с; отпускание возвращает
 /// в центр за [keyboardAimRampDown] с.
@@ -36,6 +39,9 @@ class GameControls {
 
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
+
+  /// Оружие игрока — мечи: правый стик сдвигает обзор (TASK-134).
+  bool Function() swordsman = () => false;
 
   Vec2 _leftStick = Vec2.zero;
   Vec2 _rightStick = Vec2.zero;
@@ -111,19 +117,28 @@ class GameControls {
     onPick?.call();
   }
 
-  /// Намерение на ближайший срок; тап «взять» забирается.
-  BattleIntent takeIntent() {
+  /// Отклонение правого стика (или стрелок), экранные оси, длина 0..1.
+  Vec2 _aim() {
     final keyboard = _smoothKeyboardAim();
     // Мёртвая зона — только у экранного стика: у стрелок дрожания нет, разгон плавный.
     final stick = _rightStick.length < fireDeadZone ? Vec2.zero : _rightStick;
-    final aim = _rightStick != Vec2.zero ? stick : keyboard;
+    return (_rightStick != Vec2.zero ? stick : keyboard).clampLength(1);
+  }
+
+  /// Сдвиг обзора от игрока (TASK-134): экранные оси, длина 0..1 (1 — до упора).
+  /// Только с мечами; иначе ноль.
+  Vec2 get viewShift => swordsman() ? _aim() : Vec2.zero;
+
+  /// Намерение на ближайший срок; тап «взять» забирается.
+  BattleIntent takeIntent() {
+    final aim = swordsman() ? Vec2.zero : _aim();
     final pick = _pick;
     _pick = false;
 
     return BattleIntent(
       pick: pick,
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
-      aim: CameraRotation.screenToWorld(aim.clampLength(1), cameraAngle()),
+      aim: CameraRotation.screenToWorld(aim, cameraAngle()),
     );
   }
 

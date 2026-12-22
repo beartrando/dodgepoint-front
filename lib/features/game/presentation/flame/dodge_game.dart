@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
@@ -12,7 +13,8 @@ import 'package:front/features/game/presentation/flame/offscreen_target_indicato
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
 /// Flame-хост арены: рисует последний снимок битвы. Камера следует за игроком.
-/// Игрок всегда в центре экрана, мир вращается так, что выбранная цель — вверху.
+/// Игрок в центре экрана, мир вращается так, что выбранная цель — вверху.
+/// С мечами правый стик сдвигает обзор от игрока ([viewShift], TASK-134).
 /// Мир не симулирует — только отображает состояние от сервера.
 class DodgeGame extends FlameGame {
   final BattleView view;
@@ -38,6 +40,21 @@ class DodgeGame extends FlameGame {
   final bool spectator;
 
   DodgeGame({required this.view, required this.profiles, this.spectator = false});
+
+  /// Насколько правый стик сдвигает обзор (TASK-134): экранные оси, длина 0..1.
+  Vec2 Function() viewShift = () => Vec2.zero;
+
+  /// Сдвиг до упора — на половину короткой стороны экрана: игрок у её края.
+  static const double maxViewShift = visibleWorldSize / 2;
+
+  /// Обзор догоняет стик примерно за столько секунд.
+  static const double viewShiftLag = 0.15;
+
+  /// Текущий плавный сдвиг обзора, экранные оси, 0..1.
+  Vec2 _shift = Vec2.zero;
+
+  /// Сдвиг обзора в мире, ед: от игрока до центра экрана.
+  Vec2 get cameraShift => CameraRotation.screenToWorld(_shift, _angle) * maxViewShift;
 
   /// Текущий угол камеры: им ввод относительно экрана переводится в мировой.
   double get cameraAngle => _angle;
@@ -69,6 +86,7 @@ class DodgeGame extends FlameGame {
         zoom: () => camera.viewfinder.zoom,
         angle: () => _angle,
         anchor: () => camera.viewfinder.anchor,
+        shift: () => cameraShift,
         viewportSize: () => camera.viewport.virtualSize,
       ),
     );
@@ -89,7 +107,8 @@ class DodgeGame extends FlameGame {
     if (me != null) {
       final now = DateTime.now();
       final p = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
-      _cameraAnchor.position.setValues(p.x, p.y);
+      final k = 1 - math.exp(-dt / viewShiftLag);
+      _shift = Vec2.lerp(_shift, viewShift(), k);
 
       // Текущая цель — вверху; цели нет — прежний враг камеры или ближайший.
       final enemy = CameraRotation.focusEnemy(
@@ -111,6 +130,8 @@ class DodgeGame extends FlameGame {
       _angle = _turn.update(_focusId, desired, dt);
 
       camera.viewfinder.angle = _angle;
+      final c = p + cameraShift;
+      _cameraAnchor.position.setValues(c.x, c.y);
     }
     super.update(dt);
   }
