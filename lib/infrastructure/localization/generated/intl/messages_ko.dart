@@ -78,14 +78,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "서버가 응답하지 않습니다. 다시 시도하세요",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("관전"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("경기장 확대"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "경기장 벽이 바깥으로 밀려납니다",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("경기장 축소"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "경기장 벽이 안쪽으로 좁혀집니다",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("폭발"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("무기가 더 강하게 공격합니다"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("공격 속도"),

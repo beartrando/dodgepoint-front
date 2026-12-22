@@ -91,16 +91,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "El servidor no responde. Inténtalo de nuevo",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Ver"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Arena más grande"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "El muro de la arena se aleja",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage(
-      "Arena más pequeña",
-    ),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "El muro de la arena se acerca",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosión"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Tu arma golpea más fuerte",

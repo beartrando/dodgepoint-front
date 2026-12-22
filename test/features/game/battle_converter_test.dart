@@ -261,8 +261,8 @@ void main() {
               .pickups
               .single
               .bonus;
-      expect(bonus(battle_proto.BonusKind.BONUS_ARENA_GROW), BonusKind.arenaGrow);
-      expect(bonus(battle_proto.BonusKind.BONUS_ARENA_SHRINK), BonusKind.arenaShrink);
+      // Лутбоксов арены нет (TASK-145).
+      expect(bonus(battle_proto.BonusKind.BONUS_ARENA_GROW), BonusKind.unknown);
 
       expect(BattleConverter.intentToProto(const BattleIntent(pick: true)).pick, isTrue);
       expect(BattleConverter.intentToProto(const BattleIntent(move: Vec2(1, 0))).pick, isFalse);

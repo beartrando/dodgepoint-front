@@ -90,14 +90,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sunucu yanıt vermiyor. Lütfen tekrar dene",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("İzle"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Geniş arena"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "Arena duvarı uzaklaşır",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("Dar arena"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "Arena duvarı yaklaşır",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Patlama"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Silahın daha sert vurur",

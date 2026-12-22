@@ -944,46 +944,6 @@ class S {
     );
   }
 
-  /// `Wider arena`
-  String get bonusArenaGrow {
-    return Intl.message(
-      'Wider arena',
-      name: 'bonusArenaGrow',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `The arena wall moves out`
-  String get bonusArenaGrowInfo {
-    return Intl.message(
-      'The arena wall moves out',
-      name: 'bonusArenaGrowInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Narrower arena`
-  String get bonusArenaShrink {
-    return Intl.message(
-      'Narrower arena',
-      name: 'bonusArenaShrink',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `The arena wall moves in`
-  String get bonusArenaShrinkInfo {
-    return Intl.message(
-      'The arena wall moves in',
-      name: 'bonusArenaShrinkInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Boost`
   String get bonusWeaponBoost {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);

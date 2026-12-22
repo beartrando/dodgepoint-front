@@ -175,8 +175,6 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_MULTISHOT => BonusKind.multishot,
     battle_proto.BonusKind.BONUS_BLAST => BonusKind.blast,
     battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
-    battle_proto.BonusKind.BONUS_ARENA_GROW => BonusKind.arenaGrow,
-    battle_proto.BonusKind.BONUS_ARENA_SHRINK => BonusKind.arenaShrink,
     battle_proto.BonusKind.BONUS_WEAPON_BOOST => BonusKind.weaponBoost,
     _ => BonusKind.unknown,
   };

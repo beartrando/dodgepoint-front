@@ -88,14 +88,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "सर्वर जवाब नहीं दे रहा है। फिर से कोशिश करें",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("देखें"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("बड़ा अखाड़ा"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "अखाड़े की दीवार बाहर खिसकती है",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("छोटा अखाड़ा"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "अखाड़े की दीवार अंदर खिसकती है",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("धमाका"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "हथियार ज़्यादा ज़ोर से वार करता है",

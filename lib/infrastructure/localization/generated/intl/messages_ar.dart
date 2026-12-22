@@ -88,14 +88,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "الخادم لا يستجيب. حاول مرة أخرى",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("شاهد"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("ساحة أوسع"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "يتراجع جدار الساحة إلى الخارج",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("ساحة أضيق"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "يتقدم جدار الساحة إلى الداخل",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("انفجار"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "سلاحك يضرب بقوة أكبر",

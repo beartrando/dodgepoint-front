@@ -76,14 +76,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "サーバーが応答しません。もう一度お試しください",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("観戦"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("アリーナ拡大"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "アリーナの壁が外に広がります",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("アリーナ縮小"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "アリーナの壁が内側に迫ります",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("爆発"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("武器の攻撃が強くなります"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("攻撃速度"),

@@ -16,7 +16,6 @@ enum WeaponPattern { unknown, single, spread, triple, laser, rocketSalvo, double
 enum WeaponRole { unknown, primary }
 
 /// Бонус из лутбокса.
-/// arenaGrow / arenaShrink (DODGEPOINT-39) — стена арены шире / уже, сразу для всех.
 /// weaponBoost (TASK-56) — усиление оружия: +1 сила (стрелку +1 урон снаряда, мечнику +1 меч).
 enum BonusKind {
   unknown,
@@ -27,8 +26,6 @@ enum BonusKind {
   multishot,
   blast,
   magnet,
-  arenaGrow,
-  arenaShrink,
   weaponBoost,
 }
 

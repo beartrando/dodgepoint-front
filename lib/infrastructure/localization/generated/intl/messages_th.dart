@@ -91,14 +91,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "เซิร์ฟเวอร์ไม่ตอบสนอง โปรดลองอีกครั้ง",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("รับชม"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("สนามกว้างขึ้น"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "กำแพงสนามขยายออก",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("สนามแคบลง"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "กำแพงสนามบีบเข้ามา",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("ระเบิด"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("อาวุธโจมตีแรงขึ้น"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("ความเร็วโจมตี"),

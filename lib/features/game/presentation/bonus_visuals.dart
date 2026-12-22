@@ -3,18 +3,17 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Категория лутбокса (TASK-16). Оружие — печать ([WeaponVisuals]), остальные — кристаллы.
-enum LootCategory { weapon, weaponModifier, characterModifier, arena }
+enum LootCategory { weapon, weaponModifier, characterModifier }
 
 /// Цвета и значки способностей, бонусов и редкостей (DODGEPOINT-37). Свои
 /// ассеты: Material-значки и нарисованный магнит, без внешних картинок.
 abstract final class BonusVisuals {
-  /// Категория бонуса (TASK-16): модификаторы оружия, персонажа, арены.
+  /// Категория бонуса (TASK-16): модификаторы оружия и персонажа.
   static LootCategory category(BonusKind kind) => switch (kind) {
     BonusKind.fireRate ||
     BonusKind.multishot ||
     BonusKind.blast ||
     BonusKind.weaponBoost => LootCategory.weaponModifier,
-    BonusKind.arenaGrow || BonusKind.arenaShrink => LootCategory.arena,
     _ => LootCategory.characterModifier,
   };
 
@@ -25,7 +24,6 @@ abstract final class BonusVisuals {
     LootCategory.weapon => const Color(0xFFFFC94D),
     LootCategory.weaponModifier => const Color(0xFF66BB6A),
     LootCategory.characterModifier => const Color(0xFFF44336),
-    LootCategory.arena => const Color(0xFFEC407A),
   };
 
   static Color rarity(Rarity rarity) => switch (rarity) {
@@ -42,8 +40,6 @@ abstract final class BonusVisuals {
     BonusKind.multishot => const Color(0xFF9CCC65),
     BonusKind.blast => const Color(0xFFFF7043),
     BonusKind.magnet => const Color(0xFFEF5350),
-    BonusKind.arenaGrow => const Color(0xFF66BB6A),
-    BonusKind.arenaShrink => const Color(0xFFE53935),
     BonusKind.weaponBoost => const Color(0xFFFFD54F),
     BonusKind.unknown => Colors.white,
   };
@@ -57,8 +53,6 @@ abstract final class BonusVisuals {
     BonusKind.multishot => s.bonusMultishot,
     BonusKind.blast => s.bonusBlast,
     BonusKind.magnet => s.bonusMagnet,
-    BonusKind.arenaGrow => s.bonusArenaGrow,
-    BonusKind.arenaShrink => s.bonusArenaShrink,
     BonusKind.weaponBoost => s.bonusWeaponBoost,
     BonusKind.unknown => s.bonusUnknown,
   };
@@ -72,8 +66,6 @@ abstract final class BonusVisuals {
     BonusKind.multishot => s.bonusMultishotInfo,
     BonusKind.blast => s.bonusBlastInfo,
     BonusKind.magnet => s.bonusMagnetInfo,
-    BonusKind.arenaGrow => s.bonusArenaGrowInfo,
-    BonusKind.arenaShrink => s.bonusArenaShrinkInfo,
     BonusKind.weaponBoost => s.bonusWeaponBoostInfo,
     BonusKind.unknown => s.bonusUnknownInfo,
   };
@@ -87,8 +79,6 @@ abstract final class BonusVisuals {
     BonusKind.multishot => Icons.call_split,
     BonusKind.blast => Icons.flare,
     BonusKind.magnet => null,
-    BonusKind.arenaGrow => Icons.open_in_full,
-    BonusKind.arenaShrink => Icons.close_fullscreen,
     BonusKind.weaponBoost => Icons.upgrade,
     BonusKind.unknown => Icons.help_outline,
   };

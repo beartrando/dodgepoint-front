@@ -87,18 +87,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Máy chủ không phản hồi. Vui lòng thử lại",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Xem"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage(
-      "Mở rộng đấu trường",
-    ),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "Tường đấu trường lùi ra",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage(
-      "Thu hẹp đấu trường",
-    ),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "Tường đấu trường tiến vào",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Vụ nổ"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Vũ khí đánh mạnh hơn",

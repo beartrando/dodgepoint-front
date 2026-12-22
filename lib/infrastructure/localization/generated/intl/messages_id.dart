@@ -91,14 +91,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Server tidak merespons. Coba lagi",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Tonton"),
-    "bonusArenaGrow": MessageLookupByLibrary.simpleMessage("Arena melebar"),
-    "bonusArenaGrowInfo": MessageLookupByLibrary.simpleMessage(
-      "Dinding arena menjauh",
-    ),
-    "bonusArenaShrink": MessageLookupByLibrary.simpleMessage("Arena menyempit"),
-    "bonusArenaShrinkInfo": MessageLookupByLibrary.simpleMessage(
-      "Dinding arena mendekat",
-    ),
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Ledakan"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Senjatamu menyerang lebih kuat",
