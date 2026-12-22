@@ -22,7 +22,10 @@ FLOOR = (16, 30, 45)        # GamePalette.floor
 GRID = (26, 46, 68)         # GamePalette.grid
 WALL = (79, 195, 247)       # GamePalette.wall
 PLAYER = (76, 175, 80)      # GamePalette.player
-ENEMY = (229, 57, 53)       # GamePalette.enemy
+ENEMY = (229, 57, 53)       # GamePalette.enemy (на иконке не используется)
+# Соперники на иконке — не красные (TASK-158): синий и фиолетовый.
+RIVAL_BLUE = (30, 136, 229)    # Material blue 600
+RIVAL_PURPLE = (142, 36, 170)  # Material purple 600
 HEADING = (200, 230, 201)   # GamePalette.playerHeading
 BLADE = (224, 242, 241)     # надпись лого
 GUARD = (255, 201, 77)      # надпись лого
@@ -50,8 +53,8 @@ SWORDS = 6
 # Треугольник неравносторонний, ни одна сторона и ни один предмет не идут по горизонтали или вертикали.
 FANS = [
     (math.radians(-95), 104, math.radians(20), PLAYER, "scissors"),
-    (math.radians(55), 104, math.radians(47), ENEMY, "paper"),
-    (math.radians(158), 92, math.radians(40), ENEMY, "rock"),
+    (math.radians(55), 104, math.radians(47), RIVAL_BLUE, "paper"),
+    (math.radians(158), 92, math.radians(40), RIVAL_PURPLE, "rock"),
 ]
 
 
