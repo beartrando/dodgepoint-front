@@ -45,7 +45,6 @@ class BattleConverter {
             targetId: p.targetId.isEmpty ? null : p.targetId,
             aim: _vec(p.aim),
             fireDirection: _vec(p.fireDirection),
-            look: _vec(p.look),
             lastIntentSeq: p.lastIntentSeq,
             effects: [
               for (final e in p.effects)
@@ -142,11 +141,7 @@ class BattleConverter {
       ..fireDirection = (battle_proto.Vec2()
         ..x = intent.aim.x
         ..y = intent.aim.y)
-      ..pick = intent.pick
-      // Сдвиг обзора (TASK-149): зритель видит экран игрока.
-      ..look = (battle_proto.Vec2()
-        ..x = intent.look.x
-        ..y = intent.look.y);
+      ..pick = intent.pick;
   }
 
   static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>

@@ -40,9 +40,6 @@ class GameControls {
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
 
-  /// Сдвиг обзора в мире сейчас, ед (TASK-149): уходит на сервер с намерением.
-  Vec2 Function() look = () => Vec2.zero;
-
   /// Оружие игрока — мечи: правый стик сдвигает обзор (TASK-134).
   bool Function() swordsman = () => false;
 
@@ -142,7 +139,6 @@ class GameControls {
       pick: pick,
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
       aim: CameraRotation.screenToWorld(aim, cameraAngle()),
-      look: look(),
     );
   }
 

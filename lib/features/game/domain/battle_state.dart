@@ -117,9 +117,6 @@ class BattleParticipant {
   /// Направление стрельбы правым стиком (TASK-57), координаты арены; ноль — автоприцел.
   final Vec2 fireDirection;
 
-  /// Сдвиг обзора участника (TASK-149): от него до центра его экрана, ед. Зритель сдвигает камеру так же.
-  final Vec2 look;
-
   /// Номер последнего принятого сервером управляющего пакета этого участника
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
@@ -157,7 +154,6 @@ class BattleParticipant {
     required this.targetId,
     required this.aim,
     this.fireDirection = Vec2.zero,
-    this.look = Vec2.zero,
     this.lastIntentSeq = 0,
     this.effects = const [],
     this.primary,
