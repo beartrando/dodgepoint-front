@@ -6,7 +6,6 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/infrastructure/projectile_flight.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
-import 'package:front/features/game/infrastructure/compressed_pickups.dart';
 
 /// proto ↔ клиентская модель битвы.
 class BattleConverter {
@@ -89,7 +88,7 @@ class BattleConverter {
             until: _timestamp.from(b.until),
           ),
       ],
-      pickups: pickups ?? [for (final p in pickupsOf(battle)) pickupFromProto(p)],
+      pickups: pickups ?? [for (final p in battle.pickups) pickupFromProto(p)],
       receivedAt: received,
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,

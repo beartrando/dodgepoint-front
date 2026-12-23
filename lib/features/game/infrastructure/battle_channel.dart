@@ -12,6 +12,7 @@ import 'package:front/features/game/infrastructure/known_projectiles.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
+import 'package:front/features/game/infrastructure/wire_battle.dart';
 
 /// Ответ streaming на BattleStart: принят — пойдут снимки битвы; нет — engine
 /// игрока ещё не принял, start повторяется.
@@ -92,6 +93,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       if (response.hasPong()) {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
+        unwireBattle(response.battle);
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
         safeAdd(
