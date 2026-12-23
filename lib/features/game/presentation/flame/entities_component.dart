@@ -166,7 +166,7 @@ class EntitiesComponent extends Component {
       if (screen.inflate(pickup.radius * LootArt.extent).contains(at)) visible.add((pickup, at));
     }
 
-    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: zoom() * pixelRatio());
+    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: zoom() * pixelRatio(), swordsman: view.me?.isSwordsman ?? false);
   }
 
   @override

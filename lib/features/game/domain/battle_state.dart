@@ -27,6 +27,9 @@ enum BonusKind {
   blast,
   magnet,
   weaponBoost,
+
+  /// «+1» со сломанного меча (TASK-178).
+  sword,
 }
 
 /// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
@@ -46,9 +49,9 @@ class BattleWeapon {
   bool get isSwords => type == WeaponType.swords;
 }
 
-/// Вид мечей (TASK-125): на бой не влияет.
-/// Вид «мечей» (TASK-141): камень бьёт ножницы, ножницы — бумагу, бумага — камень.
-enum SwordSkin { rock, scissors, paper }
+/// Вид «мечей» (TASK-141): камень бьёт ножницы, ножницы — бумагу, бумага — камень;
+/// blade — «мечи» (TASK-178): вдвое сильнее всех трёх.
+enum SwordSkin { rock, scissors, paper, blade }
 
 /// Ряд мечей мечника (TASK-135), как прислал сервер. Мечи стоят поровну по кругу от
 /// [phase] (у стены — по свободным дугам, считает клиент, как сервер); меч — по радиусу
@@ -150,6 +153,9 @@ class BattleParticipant {
   /// Вид мечей (TASK-125).
   final SwordSkin skin;
 
+  /// Можно сделать апгрейд (TASK-179): показать кнопку.
+  final bool canUpgrade;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -170,6 +176,7 @@ class BattleParticipant {
     this.swordRadius = 0,
     this.swordReach = 0,
     this.skin = SwordSkin.rock,
+    this.canUpgrade = false,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;
@@ -317,6 +324,9 @@ class BattleState {
   /// Длина меча первого ряда (TASK-124), ед: по ней размер мечей рядов (TASK-135).
   final double swordLength;
 
+  /// Победитель (TASK-179): бой закончен; null — победителя нет.
+  final String? championId;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -333,6 +343,7 @@ class BattleState {
     this.columns = const [],
     this.maintenance = false,
     this.swordLength = 100,
+    this.championId,
     this.beams = const [],
   });
 

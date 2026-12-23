@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "Учасників: ${players} · місць: ${size}";
 
-  static String m1(error) => "Помилка: ${error}";
+  static String m1(name) => "Переможець: ${name}";
 
-  static String m2(count) => "Гравців: ${count}";
+  static String m2(error) => "Помилка: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} хв ${seconds} с";
+  static String m3(count) => "Гравців: ${count}";
 
-  static String m4(count) => "Учасників: ${count}";
+  static String m4(minutes, seconds) => "${minutes} хв ${seconds} с";
 
-  static String m5(experience) => "Досвід: ${experience}";
+  static String m5(count) => "Учасників: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "Досвід: ${experience}";
 
-  static String m7(level) => "Рівень: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "Нікнейм: ${nickname}";
+  static String m8(level) => "Рівень: ${level}";
 
-  static String m9(rating) => "Рейтинг: ${rating}";
+  static String m9(nickname) => "Нікнейм: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} с)";
+  static String m10(rating) => "Рейтинг: ${rating}";
 
-  static String m11(eliminations) => "Найкращий бій: ${eliminations} вибивань";
+  static String m11(seconds) => "(${seconds} с)";
+
+  static String m12(eliminations) => "Найкращий бій: ${eliminations} вибивань";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -86,6 +88,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сервер не відповідає. Спробуйте ще раз",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Дивитися"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Вибух"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Зброя б’є сильніше",
@@ -135,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Введіть коректний email",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email для Gravatar"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Дожив до кінця",
     ),
@@ -151,17 +154,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("Апгрейд"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Наступи — зброя зміниться",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Завдав"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Боїв поки немає"),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Історія боїв"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage(
@@ -187,6 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Зіграти ще"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Тренування"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Грати з ШІ"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 меч"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 папір"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 камінь"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 ножиці"),
@@ -194,13 +199,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Політика конфіденційності",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопійовано"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопіювати ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профіль збережено"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Поки немає даних"),
@@ -210,11 +215,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Гравець"),
     "retry": MessageLookupByLibrary.simpleMessage("Повторити"),
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Сервер буде скоро перезавантажено",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "Удвічі сильніші за камінь, ножиці та папір",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("Папір"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
       "Сильніший за камінь, слабший за ножиці",
@@ -229,7 +237,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боїв"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Вибивань"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Влучань завдав"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),

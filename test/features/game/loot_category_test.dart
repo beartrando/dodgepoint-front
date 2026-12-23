@@ -17,6 +17,7 @@ void main() {
       BonusKind.multishot: LootCategory.weaponModifier,
       BonusKind.blast: LootCategory.weaponModifier,
       BonusKind.weaponBoost: LootCategory.weaponModifier,
+      BonusKind.sword: LootCategory.weaponModifier,
     });
   });
 

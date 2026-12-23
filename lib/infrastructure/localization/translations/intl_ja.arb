@@ -155,5 +155,14 @@
   "skinPaperInfo": "グーに勝ち、チョキに負ける",
   "plusRock": "+1 グー",
   "plusScissors": "+1 チョキ",
-  "plusPaper": "+1 パー"
+  "plusPaper": "+1 パー",
+  "skinBladeInfo": "グー・チョキ・パーの2倍の強さ",
+  "plusBlade": "+1 剣",
+  "gameUpgrade": "アップグレード",
+  "battleWinner": "勝者: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

@@ -155,5 +155,14 @@
   "skinPaperInfo": "ชนะค้อน แพ้กรรไกร",
   "plusRock": "+1 ค้อน",
   "plusScissors": "+1 กรรไกร",
-  "plusPaper": "+1 กระดาษ"
+  "plusPaper": "+1 กระดาษ",
+  "skinBladeInfo": "แรงกว่าค้อน กรรไกร และกระดาษสองเท่า",
+  "plusBlade": "+1 ดาบ",
+  "gameUpgrade": "อัปเกรด",
+  "battleWinner": "ผู้ชนะ: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

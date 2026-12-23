@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Рисунки «мечей» (TASK-141): камень, ножницы, бумага. Предмет смотрит вправо, владелец — слева.
-/// Ножницы — во всю длину меча; камень и бумага (TASK-150) — короче, в половину длины, посередине
+/// Рисунки «мечей» (TASK-141): камень, ножницы, бумага и сами «мечи» (TASK-178). Предмет смотрит вправо, владелец — слева.
+/// Ножницы и меч — во всю длину меча; камень и бумага (TASK-150) — короче, в половину длины, посередине
 /// меча и не такие вытянутые. Бьёт меч по-прежнему всей длиной: это только картинка.
 class SwordShape {
   static const Color woundedColor = Color(0xFFFF8A80);
@@ -34,7 +34,7 @@ class SwordShape {
   /// Высота рисунка.
   double height(SwordSkin skin) => switch (skin) {
     SwordSkin.rock => _rockH * 2 + r * 0.1,
-    SwordSkin.scissors => r * 1.35,
+    SwordSkin.scissors || SwordSkin.blade => r * 1.35,
     SwordSkin.paper => _paperH * 2 + r * 0.1,
   };
 
@@ -42,6 +42,7 @@ class SwordShape {
     SwordSkin.rock => _rock(canvas, wounded ? woundedColor : const Color(0xFF9E9E9E)),
     SwordSkin.scissors => _scissors(canvas, wounded ? woundedColor : const Color(0xFFCFD8DC)),
     SwordSkin.paper => _paper(canvas, wounded ? woundedColor : const Color(0xFFFAFAFA)),
+    SwordSkin.blade => _blade(canvas, wounded ? woundedColor : const Color(0xFFE3F2FD)),
   };
 
   double _x(double share) => start + length * share;
@@ -57,6 +58,37 @@ class SwordShape {
 
   static Color _shade(Color color, double amount) =>
       Color.lerp(color, amount < 0 ? const Color(0xFF000000) : const Color(0xFFFFFFFF), amount.abs())!;
+
+  /// Меч (TASK-178): рукоять с навершием и гарда у владельца, клинок с долом наружу.
+  void _blade(Canvas canvas, Color color) {
+    const gold = Color(0xFFFFC94D);
+    final guard = _x(0.26);
+    final point = _x(0.86);
+    final h = r * 0.24;
+    final blade = Path()
+      ..moveTo(guard, -h)
+      ..lineTo(point, -h * 0.85)
+      ..lineTo(tip, 0)
+      ..lineTo(point, h * 0.85)
+      ..lineTo(guard, h)
+      ..close();
+
+    canvas
+      ..drawPath(blade, _fill(color))
+      ..drawPath(
+        Path()
+          ..moveTo(guard, 0)
+          ..lineTo(tip, 0)
+          ..lineTo(point, h * 0.85)
+          ..lineTo(guard, h)
+          ..close(),
+        _fill(_shade(color, -0.25)),
+      )
+      ..drawPath(blade, _line(_shade(color, -0.55), r * 0.06))
+      ..drawLine(Offset(_x(0.08), 0), Offset(guard, 0), _line(const Color(0xFF6D4C41), r * 0.2))
+      ..drawCircle(Offset(_x(0.07), 0), r * 0.14, _fill(gold))
+      ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
+  }
 
   /// Камень: глыба с гранями, светлым верхом и тёмным низом; в половину длины меча.
   void _rock(Canvas canvas, Color color) {

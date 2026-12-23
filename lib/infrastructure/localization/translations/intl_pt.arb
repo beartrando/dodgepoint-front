@@ -155,5 +155,14 @@
   "skinPaperInfo": "Vence a pedra, perde para a tesoura",
   "plusRock": "+1 pedra",
   "plusScissors": "+1 tesoura",
-  "plusPaper": "+1 papel"
+  "plusPaper": "+1 papel",
+  "skinBladeInfo": "Duas vezes mais fortes que pedra, papel e tesoura",
+  "plusBlade": "+1 espada",
+  "gameUpgrade": "Melhorar",
+  "battleWinner": "Vencedor: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

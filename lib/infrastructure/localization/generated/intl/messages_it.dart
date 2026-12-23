@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "Giocatori: ${players} · posti: ${size}";
 
-  static String m1(error) => "Errore: ${error}";
+  static String m1(name) => "Vincitore: ${name}";
 
-  static String m2(count) => "Giocatori: ${count}";
+  static String m2(error) => "Errore: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} min ${seconds} s";
+  static String m3(count) => "Giocatori: ${count}";
 
-  static String m4(count) => "Partecipanti: ${count}";
+  static String m4(minutes, seconds) => "${minutes} min ${seconds} s";
 
-  static String m5(experience) => "Esperienza: ${experience}";
+  static String m5(count) => "Partecipanti: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "Esperienza: ${experience}";
 
-  static String m7(level) => "Livello: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "Nickname: ${nickname}";
+  static String m8(level) => "Livello: ${level}";
 
-  static String m9(rating) => "Punteggio: ${rating}";
+  static String m9(nickname) => "Nickname: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} s)";
+  static String m10(rating) => "Punteggio: ${rating}";
 
-  static String m11(eliminations) =>
+  static String m11(seconds) => "(${seconds} s)";
+
+  static String m12(eliminations) =>
       "Migliore battaglia: ${eliminations} eliminazioni";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -93,6 +95,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Il server non risponde. Riprova",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Guarda"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Esplosione"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "La tua arma colpisce più forte",
@@ -142,7 +145,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Inserisci un’e-mail valida",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("E-mail per Gravatar"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Sopravvissuto fino alla fine",
     ),
@@ -158,19 +161,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Sei eliminato"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Fine partita"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("Classifica"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Gioca ancora"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("Potenzia"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Passaci sopra per cambiare arma",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Inflitti"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Eliminati"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "Ancora nessuna battaglia",
     ),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Subiti"),
     "historyTitle": MessageLookupByLibrary.simpleMessage(
       "Cronologia battaglie",
@@ -198,6 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Gioca ancora"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Allenamento"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Gioca contro l’IA"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 spada"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 carta"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 sasso"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 forbici"),
@@ -205,13 +210,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Informativa sulla privacy",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profilo"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID copiato"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Copia ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profilo salvato"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Uccisioni"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Ancora nessun dato"),
@@ -221,11 +226,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Giocatore"),
     "retry": MessageLookupByLibrary.simpleMessage("Riprova"),
     "save": MessageLookupByLibrary.simpleMessage("Salva"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Il server verrà riavviato a breve",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Impostazioni"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "Forti il doppio di sasso, carta e forbici",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("Carta"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
       "Batte il sasso, perde contro le forbici",
@@ -240,7 +248,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Suono"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battaglie"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminazioni"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Colpi inflitti"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Colpi subiti"),

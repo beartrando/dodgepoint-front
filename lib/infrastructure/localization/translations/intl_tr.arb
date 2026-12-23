@@ -155,5 +155,14 @@
   "skinPaperInfo": "Taşı yener, makasa yenilir",
   "plusRock": "+1 taş",
   "plusScissors": "+1 makas",
-  "plusPaper": "+1 kâğıt"
+  "plusPaper": "+1 kâğıt",
+  "skinBladeInfo": "Taş, kâğıt ve makastan iki kat güçlü",
+  "plusBlade": "+1 kılıç",
+  "gameUpgrade": "Yükselt",
+  "battleWinner": "Kazanan: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

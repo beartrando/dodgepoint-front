@@ -203,5 +203,14 @@
   "skinPaperInfo": "Beats rock, loses to scissors",
   "plusRock": "+1 rock",
   "plusScissors": "+1 scissors",
-  "plusPaper": "+1 paper"
+  "plusPaper": "+1 paper",
+  "skinBladeInfo": "Twice as strong as rock, paper and scissors",
+  "plusBlade": "+1 sword",
+  "gameUpgrade": "Upgrade",
+  "battleWinner": "Winner: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

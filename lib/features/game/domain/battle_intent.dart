@@ -16,8 +16,11 @@ class BattleIntent {
   /// касается игрок. Уходит в одном пакете.
   final bool pick;
 
-  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false});
+  /// Нажата кнопка апгрейда (TASK-179). Уходит в одном пакете.
+  final bool upgrade;
+
+  const BattleIntent({this.move = Vec2.zero, this.aim = Vec2.zero, this.pick = false, this.upgrade = false});
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
-  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick;
+  bool get isIdle => move.lengthSquared < 1e-6 && aim.lengthSquared < 1e-6 && !pick && !upgrade;
 }

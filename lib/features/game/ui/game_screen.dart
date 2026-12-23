@@ -30,7 +30,9 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/upgrade_button.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
+import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
@@ -316,6 +318,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
           if (_playing) setState(() => _showRating = !_showRating);
         case GameKeyAction.pick:
           if (_playing) _controls.requestPick();
+        case GameKeyAction.upgrade:
+          if (_playing && (_view.me?.canUpgrade ?? false)) _controls.requestUpgrade();
         case null:
           break;
       }
@@ -370,6 +374,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
               if (!battle.isStarted && !battle.isTerminal) {
                 return const Center(child: CircularProgressIndicator());
+              }
+
+              // Победа (TASK-179): имя победителя — всем, и в лобби.
+              if (battle.championId case final champion?) {
+                return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable());
               }
 
               final me = _view.me;
@@ -460,6 +469,13 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   onTap: _controls.requestPick,
                 ),
               ),
+              if (me.canUpgrade)
+                Positioned(
+                  right: 0,
+                  width: constraints.maxWidth / 2,
+                  bottom: UpgradeButton.bottom(zoneHeight),
+                  child: Center(child: UpgradeButton(onPressed: _controls.requestUpgrade)),
+                ),
               if (weapon != null)
                 Positioned(
                   right: 40,
@@ -479,7 +495,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 top: 52,
                 child: Align(
                   alignment: AlignmentDirectional.topStart,
-                  child: EffectsBar(effects: me.effects, now: DateTime.now()),
+                  child: EffectsBar(effects: me.effects, now: DateTime.now(), swordsman: me.isSwordsman),
                 ),
               ),
             ],

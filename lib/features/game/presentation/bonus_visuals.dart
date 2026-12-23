@@ -13,7 +13,8 @@ abstract final class BonusVisuals {
     BonusKind.fireRate ||
     BonusKind.multishot ||
     BonusKind.blast ||
-    BonusKind.weaponBoost => LootCategory.weaponModifier,
+    BonusKind.weaponBoost ||
+    BonusKind.sword => LootCategory.weaponModifier,
     _ => LootCategory.characterModifier,
   };
 
@@ -41,6 +42,7 @@ abstract final class BonusVisuals {
     BonusKind.blast => const Color(0xFFFF7043),
     BonusKind.magnet => const Color(0xFFEF5350),
     BonusKind.weaponBoost => const Color(0xFFFFD54F),
+    BonusKind.sword => const Color(0xFFCFD8DC),
     BonusKind.unknown => Colors.white,
   };
 
@@ -54,6 +56,7 @@ abstract final class BonusVisuals {
     BonusKind.blast => s.bonusBlast,
     BonusKind.magnet => s.bonusMagnet,
     BonusKind.weaponBoost => s.bonusWeaponBoost,
+    BonusKind.sword => '+1',
     BonusKind.unknown => s.bonusUnknown,
   };
 
@@ -67,6 +70,7 @@ abstract final class BonusVisuals {
     BonusKind.blast => s.bonusBlastInfo,
     BonusKind.magnet => s.bonusMagnetInfo,
     BonusKind.weaponBoost => s.bonusWeaponBoostInfo,
+    BonusKind.sword => s.bonusWeaponBoostInfo,
     BonusKind.unknown => s.bonusUnknownInfo,
   };
 
@@ -80,6 +84,7 @@ abstract final class BonusVisuals {
     BonusKind.blast => Icons.flare,
     BonusKind.magnet => null,
     BonusKind.weaponBoost => Icons.upgrade,
+    BonusKind.sword => Icons.exposure_plus_1,
     BonusKind.unknown => Icons.help_outline,
   };
 

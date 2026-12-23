@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "Gracze: ${players} · miejsca: ${size}";
 
-  static String m1(error) => "Błąd: ${error}";
+  static String m1(name) => "Zwycięzca: ${name}";
 
-  static String m2(count) => "Gracze: ${count}";
+  static String m2(error) => "Błąd: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} min ${seconds} s";
+  static String m3(count) => "Gracze: ${count}";
 
-  static String m4(count) => "Uczestnicy: ${count}";
+  static String m4(minutes, seconds) => "${minutes} min ${seconds} s";
 
-  static String m5(experience) => "Doświadczenie: ${experience}";
+  static String m5(count) => "Uczestnicy: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "Doświadczenie: ${experience}";
 
-  static String m7(level) => "Poziom: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "Nick: ${nickname}";
+  static String m8(level) => "Poziom: ${level}";
 
-  static String m9(rating) => "Ranking: ${rating}";
+  static String m9(nickname) => "Nick: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} s)";
+  static String m10(rating) => "Ranking: ${rating}";
 
-  static String m11(eliminations) =>
+  static String m11(seconds) => "(${seconds} s)";
+
+  static String m12(eliminations) =>
       "Najlepsza walka, eliminacje: ${eliminations}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -87,6 +89,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Serwer nie odpowiada. Spróbuj ponownie",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Oglądaj"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Wybuch"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Broń uderza mocniej",
@@ -136,7 +139,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Podaj poprawny e-mail",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("E-mail dla Gravatara"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Przetrwanie do końca",
     ),
@@ -152,19 +155,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Odpadasz z gry"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Koniec gry"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("Ranking"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Zagraj ponownie"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("Ulepsz"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Wejdź na nią, by zmienić broń",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Zadane"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage(
       "Wyeliminowani",
     ),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Brak walk"),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Otrzymane"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Historia walk"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Ekran poziomy"),
@@ -188,6 +192,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Zagraj ponownie"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Trening"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Graj z SI"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 miecz"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 papier"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 kamień"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 nożyce"),
@@ -195,13 +200,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Polityka prywatności",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("Skopiowano ID"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Kopiuj ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil zapisany"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Eliminacje"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Brak danych"),
@@ -211,11 +216,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Gracz"),
     "retry": MessageLookupByLibrary.simpleMessage("Ponów"),
     "save": MessageLookupByLibrary.simpleMessage("Zapisz"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Serwer zostanie wkrótce uruchomiony ponownie",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ustawienia"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "Dwa razy silniejsze niż kamień, papier i nożyce",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("Papier"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
       "Wygrywa z kamieniem, przegrywa z nożycami",
@@ -230,7 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Dźwięk"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Walki"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminacje"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Zadane trafienia"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage(

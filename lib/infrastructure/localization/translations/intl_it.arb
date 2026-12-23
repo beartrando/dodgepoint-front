@@ -155,5 +155,14 @@
   "skinPaperInfo": "Batte il sasso, perde contro le forbici",
   "plusRock": "+1 sasso",
   "plusScissors": "+1 forbici",
-  "plusPaper": "+1 carta"
+  "plusPaper": "+1 carta",
+  "skinBladeInfo": "Forti il doppio di sasso, carta e forbici",
+  "plusBlade": "+1 spada",
+  "gameUpgrade": "Potenzia",
+  "battleWinner": "Vincitore: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

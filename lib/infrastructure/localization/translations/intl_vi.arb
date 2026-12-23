@@ -155,5 +155,14 @@
   "skinPaperInfo": "Thắng búa, thua kéo",
   "plusRock": "+1 búa",
   "plusScissors": "+1 kéo",
-  "plusPaper": "+1 bao"
+  "plusPaper": "+1 bao",
+  "skinBladeInfo": "Mạnh gấp đôi búa, bao và kéo",
+  "plusBlade": "+1 kiếm",
+  "gameUpgrade": "Nâng cấp",
+  "battleWinner": "Người thắng: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

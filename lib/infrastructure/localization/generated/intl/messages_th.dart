@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "ผู้เล่น: ${players} · ที่นั่ง: ${size}";
 
-  static String m1(error) => "ข้อผิดพลาด: ${error}";
+  static String m1(name) => "ผู้ชนะ: ${name}";
 
-  static String m2(count) => "ผู้เล่น: ${count}";
+  static String m2(error) => "ข้อผิดพลาด: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} นาที ${seconds} วิ";
+  static String m3(count) => "ผู้เล่น: ${count}";
 
-  static String m4(count) => "ผู้เข้าร่วม: ${count}";
+  static String m4(minutes, seconds) => "${minutes} นาที ${seconds} วิ";
 
-  static String m5(experience) => "ประสบการณ์: ${experience}";
+  static String m5(count) => "ผู้เข้าร่วม: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "ประสบการณ์: ${experience}";
 
-  static String m7(level) => "เลเวล: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "ชื่อเล่น: ${nickname}";
+  static String m8(level) => "เลเวล: ${level}";
 
-  static String m9(rating) => "เรตติ้ง: ${rating}";
+  static String m9(nickname) => "ชื่อเล่น: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} วิ)";
+  static String m10(rating) => "เรตติ้ง: ${rating}";
 
-  static String m11(eliminations) =>
+  static String m11(seconds) => "(${seconds} วิ)";
+
+  static String m12(eliminations) =>
       "การต่อสู้ที่ดีที่สุด: กำจัด ${eliminations} คน";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -91,6 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "เซิร์ฟเวอร์ไม่ตอบสนอง โปรดลองอีกครั้ง",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("รับชม"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("ระเบิด"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("อาวุธโจมตีแรงขึ้น"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("ความเร็วโจมตี"),
@@ -134,7 +137,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("เอฟเฟกต์"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("กรอกอีเมลที่ถูกต้อง"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("อีเมลสำหรับ Gravatar"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("รอดจนจบ"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage(
       "หลุดการเชื่อมต่อ",
@@ -148,17 +151,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("เหยียบเพื่อเก็บ"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("คุณตกรอบแล้ว"),
     "gameOver": MessageLookupByLibrary.simpleMessage("จบเกม"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("อันดับ"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("เล่นอีกครั้ง"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("อัปเกรด"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "เหยียบเพื่อเปลี่ยนอาวุธ",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("โจมตีโดน"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("กำจัดได้"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("ยังไม่มีการต่อสู้"),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("ประวัติการต่อสู้"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("หน้าจอแนวนอน"),
@@ -182,6 +186,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("เล่นอีกครั้ง"),
     "playTraining": MessageLookupByLibrary.simpleMessage("ฝึกซ้อม"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("เล่นกับ AI"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 ดาบ"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 กระดาษ"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 ค้อน"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 กรรไกร"),
@@ -189,13 +194,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "นโยบายความเป็นส่วนตัว",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("โปรไฟล์"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("คัดลอก ID แล้ว"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("คัดลอก ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("บันทึกโปรไฟล์แล้ว"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("กำจัด"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("ยังไม่มีข้อมูล"),
@@ -205,11 +210,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("ผู้เล่น"),
     "retry": MessageLookupByLibrary.simpleMessage("ลองใหม่"),
     "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("ตั้งค่า"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "แรงกว่าค้อน กรรไกร และกระดาษสองเท่า",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("กระดาษ"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage("ชนะค้อน แพ้กรรไกร"),
     "skinRock": MessageLookupByLibrary.simpleMessage("ค้อน"),
@@ -220,7 +228,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("เสียง"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("การต่อสู้"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("การกำจัด"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("โจมตีโดน"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),

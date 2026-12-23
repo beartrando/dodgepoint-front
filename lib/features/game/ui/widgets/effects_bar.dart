@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Действующие бонусы игрока (DODGEPOINT-37): значок, оставшиеся секунды,
 /// у щита — сколько попаданий ещё поглотит. Цвет рамки — редкость.
@@ -8,7 +9,10 @@ class EffectsBar extends StatelessWidget {
   final List<BattleEffect> effects;
   final DateTime now;
 
-  const EffectsBar({super.key, required this.effects, required this.now});
+  /// Мечнику «взрыв» — временные «мечи» (TASK-178).
+  final bool swordsman;
+
+  const EffectsBar({super.key, required this.effects, required this.now, this.swordsman = false});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +37,10 @@ class EffectsBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  BonusIcon(effect.kind, size: 16),
+                  if (swordsman && effect.kind == BonusKind.blast)
+                    WeaponGlyph(WeaponPattern.unknown, color: WeaponVisuals.role(WeaponRole.primary), size: 16, swords: true)
+                  else
+                    BonusIcon(effect.kind, size: 16),
                   const SizedBox(width: 4),
                   Text(
                     effect.kind == BonusKind.shield

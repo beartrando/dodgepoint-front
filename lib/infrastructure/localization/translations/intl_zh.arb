@@ -155,5 +155,14 @@
   "skinPaperInfo": "赢石头，输给剪刀",
   "plusRock": "+1 石头",
   "plusScissors": "+1 剪刀",
-  "plusPaper": "+1 布"
+  "plusPaper": "+1 布",
+  "skinBladeInfo": "威力是石头、剪刀、布的两倍",
+  "plusBlade": "+1 剑",
+  "gameUpgrade": "升级",
+  "battleWinner": "获胜者：{name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

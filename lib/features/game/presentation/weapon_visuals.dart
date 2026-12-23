@@ -45,12 +45,14 @@ abstract final class WeaponVisuals {
         SwordSkin.rock => s.skinRock,
         SwordSkin.scissors => s.skinScissors,
         SwordSkin.paper => s.skinPaper,
+        SwordSkin.blade => s.weaponSwords,
       };
 
   static String skinInfo(S s, SwordSkin skin) => switch (skin) {
         SwordSkin.rock => s.skinRockInfo,
         SwordSkin.scissors => s.skinScissorsInfo,
         SwordSkin.paper => s.skinPaperInfo,
+        SwordSkin.blade => s.skinBladeInfo,
       };
 
   /// Зелёный бонус мечнику (TASK-170): +1 меч его вида.
@@ -58,6 +60,7 @@ abstract final class WeaponVisuals {
         SwordSkin.rock => s.plusRock,
         SwordSkin.scissors => s.plusScissors,
         SwordSkin.paper => s.plusPaper,
+        SwordSkin.blade => s.plusBlade,
       };
 
   /// Название оружия (TASK-56: у мечей паттерна нет).
@@ -95,6 +98,8 @@ abstract final class WeaponVisuals {
       ..strokeJoin = StrokeJoin.round;
 
     switch (skin) {
+      case SwordSkin.blade:
+        paintSwordsGlyph(canvas, center, size, color);
       case SwordSkin.rock:
         canvas.drawPath(
           Path()

@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "玩家：${players} · 席位：${size}";
 
-  static String m1(error) => "错误：${error}";
+  static String m1(name) => "获胜者：${name}";
 
-  static String m2(count) => "玩家：${count}";
+  static String m2(error) => "错误：${error}";
 
-  static String m3(minutes, seconds) => "${minutes} 分 ${seconds} 秒";
+  static String m3(count) => "玩家：${count}";
 
-  static String m4(count) => "参与者：${count}";
+  static String m4(minutes, seconds) => "${minutes} 分 ${seconds} 秒";
 
-  static String m5(experience) => "经验：${experience}";
+  static String m5(count) => "参与者：${count}";
 
-  static String m6(id) => "ID：${id}";
+  static String m6(experience) => "经验：${experience}";
 
-  static String m7(level) => "等级：${level}";
+  static String m7(id) => "ID：${id}";
 
-  static String m8(nickname) => "昵称：${nickname}";
+  static String m8(level) => "等级：${level}";
 
-  static String m9(rating) => "评分：${rating}";
+  static String m9(nickname) => "昵称：${nickname}";
 
-  static String m10(seconds) => "（${seconds} 秒）";
+  static String m10(rating) => "评分：${rating}";
 
-  static String m11(eliminations) => "最佳战斗：${eliminations} 次击杀";
+  static String m11(seconds) => "（${seconds} 秒）";
+
+  static String m12(eliminations) => "最佳战斗：${eliminations} 次击杀";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -72,6 +74,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleTitle": MessageLookupByLibrary.simpleMessage("战斗：Dodgepoint"),
     "battleUnavailable": MessageLookupByLibrary.simpleMessage("服务器无响应，请重试"),
     "battleWatch": MessageLookupByLibrary.simpleMessage("观战"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("爆炸"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("武器攻击更强"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("攻击速度"),
@@ -101,7 +104,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("音效"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("请输入有效的邮箱"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar 邮箱"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("存活到最后"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage("已断线"),
     "exitEliminated": MessageLookupByLibrary.simpleMessage("已淘汰"),
@@ -113,15 +116,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("踩上去即可拾取"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("你已出局"),
     "gameOver": MessageLookupByLibrary.simpleMessage("游戏结束"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("排名"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("再玩一次"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("升级"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("踩上去即可更换武器"),
     "historyDealt": MessageLookupByLibrary.simpleMessage("造成"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("淘汰"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("还没有战斗"),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("承受"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("战斗记录"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("横屏"),
@@ -141,18 +145,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("再玩一次"),
     "playTraining": MessageLookupByLibrary.simpleMessage("训练"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("与 AI 对战"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 剑"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 布"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 石头"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 剪刀"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
     "profile": MessageLookupByLibrary.simpleMessage("个人资料"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID 已复制"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("复制 ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("资料已保存"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("击杀"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("暂无数据"),
@@ -162,9 +167,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("玩家"),
     "retry": MessageLookupByLibrary.simpleMessage("重试"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage("服务器即将重启"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage("威力是石头、剪刀、布的两倍"),
     "skinPaper": MessageLookupByLibrary.simpleMessage("布"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage("赢石头，输给剪刀"),
     "skinRock": MessageLookupByLibrary.simpleMessage("石头"),
@@ -173,7 +179,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("赢布，输给石头"),
     "sound": MessageLookupByLibrary.simpleMessage("声音"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("战斗"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("击杀"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("命中次数"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("被击中次数"),

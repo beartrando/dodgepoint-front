@@ -74,6 +74,7 @@ class BattleConverter {
             swordRadius: p.swordRadius,
             swordReach: p.swordReach,
             skin: _skin(p.skin),
+            canUpgrade: p.canUpgrade,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
@@ -97,6 +98,7 @@ class BattleConverter {
       columns: [for (final c in battle.columns) BattleColumn(_vec(c.center), c.radius)],
       maintenance: battle.maintenance,
       swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
+      championId: battle.championId.isEmpty ? null : battle.championId,
     );
   }
 
@@ -143,7 +145,8 @@ class BattleConverter {
       ..fireDirection = (battle_proto.Vec2()
         ..x = intent.aim.x
         ..y = intent.aim.y)
-      ..pick = intent.pick;
+      ..pick = intent.pick
+      ..upgrade = intent.upgrade;
   }
 
   static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>
@@ -179,6 +182,7 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_BLAST => BonusKind.blast,
     battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
     battle_proto.BonusKind.BONUS_WEAPON_BOOST => BonusKind.weaponBoost,
+    battle_proto.BonusKind.BONUS_SWORD => BonusKind.sword,
     _ => BonusKind.unknown,
   };
 
@@ -225,6 +229,7 @@ class BattleConverter {
   static SwordSkin _skin(battle_proto.SwordSkin skin) => switch (skin) {
     battle_proto.SwordSkin.SWORD_SKIN_SCISSORS => SwordSkin.scissors,
     battle_proto.SwordSkin.SWORD_SKIN_PAPER => SwordSkin.paper,
+    battle_proto.SwordSkin.SWORD_SKIN_BLADE => SwordSkin.blade,
     _ => SwordSkin.rock,
   };
 }

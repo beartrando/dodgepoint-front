@@ -155,5 +155,14 @@
   "skinPaperInfo": "Mengalahkan batu, kalah dari gunting",
   "plusRock": "+1 batu",
   "plusScissors": "+1 gunting",
-  "plusPaper": "+1 kertas"
+  "plusPaper": "+1 kertas",
+  "skinBladeInfo": "Dua kali lebih kuat dari batu, kertas, dan gunting",
+  "plusBlade": "+1 pedang",
+  "gameUpgrade": "Tingkatkan",
+  "battleWinner": "Pemenang: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

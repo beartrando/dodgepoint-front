@@ -155,5 +155,14 @@
   "skinPaperInfo": "Wygrywa z kamieniem, przegrywa z nożycami",
   "plusRock": "+1 kamień",
   "plusScissors": "+1 nożyce",
-  "plusPaper": "+1 papier"
+  "plusPaper": "+1 papier",
+  "skinBladeInfo": "Dwa razy silniejsze niż kamień, papier i nożyce",
+  "plusBlade": "+1 miecz",
+  "gameUpgrade": "Ulepsz",
+  "battleWinner": "Zwycięzca: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

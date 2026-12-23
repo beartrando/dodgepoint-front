@@ -163,18 +163,18 @@ void main() {
     });
 
     testWidgets('TASK-170: зелёный бонус мечнику — «+1» его вида; стрелку — как прежде', (tester) async {
-      const blast = BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.blast);
+      const multishot = BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.multishot);
 
-      await prompt(tester, blast, who: swordsman);
+      await prompt(tester, multishot, who: swordsman);
       expect(find.text('+1 бумага'), findsOneWidget);
       expect(find.text('Сильнее камня, слабее ножниц'), findsOneWidget);
 
       await prompt(tester, const BattlePickup(id: 'h', position: Vec2.zero, radius: 14, bonus: BonusKind.heart), who: swordsman);
       expect(find.text('+1 бумага'), findsNothing);
 
-      await prompt(tester, blast, who: me(Vec2.zero));
+      await prompt(tester, multishot, who: me(Vec2.zero));
       expect(find.text('+1 бумага'), findsNothing);
-      expect(find.text('Взрыв'), findsOneWidget);
+      expect(find.text('Мультиатака'), findsOneWidget);
     });
 
     test('TASK-170: подписи камня, ножниц и бумаги есть на всех языках', () async {

@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "플레이어: ${players} · 자리: ${size}";
 
-  static String m1(error) => "오류: ${error}";
+  static String m1(name) => "승자: ${name}";
 
-  static String m2(count) => "플레이어: ${count}";
+  static String m2(error) => "오류: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes}분 ${seconds}초";
+  static String m3(count) => "플레이어: ${count}";
 
-  static String m4(count) => "참가자: ${count}";
+  static String m4(minutes, seconds) => "${minutes}분 ${seconds}초";
 
-  static String m5(experience) => "경험치: ${experience}";
+  static String m5(count) => "참가자: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "경험치: ${experience}";
 
-  static String m7(level) => "레벨: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "닉네임: ${nickname}";
+  static String m8(level) => "레벨: ${level}";
 
-  static String m9(rating) => "평점: ${rating}";
+  static String m9(nickname) => "닉네임: ${nickname}";
 
-  static String m10(seconds) => "(${seconds}초)";
+  static String m10(rating) => "평점: ${rating}";
 
-  static String m11(eliminations) => "최고의 전투: ${eliminations}명 처치";
+  static String m11(seconds) => "(${seconds}초)";
+
+  static String m12(eliminations) => "최고의 전투: ${eliminations}명 처치";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -78,6 +80,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "서버가 응답하지 않습니다. 다시 시도하세요",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("관전"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("폭발"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("무기가 더 강하게 공격합니다"),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("공격 속도"),
@@ -111,7 +114,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("효과음"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("올바른 이메일을 입력하세요"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar 이메일"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("끝까지 생존"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage("연결 끊김"),
     "exitEliminated": MessageLookupByLibrary.simpleMessage("탈락"),
@@ -123,15 +126,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("밟으면 획득합니다"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("탈락했습니다"),
     "gameOver": MessageLookupByLibrary.simpleMessage("게임 종료"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("순위"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("다시 플레이"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("업그레이드"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("밟으면 무기가 바뀝니다"),
     "historyDealt": MessageLookupByLibrary.simpleMessage("가한 공격"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("아직 전투가 없습니다"),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("받은 공격"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("전투 기록"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("가로 화면"),
@@ -153,18 +157,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("다시 플레이"),
     "playTraining": MessageLookupByLibrary.simpleMessage("훈련"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("AI와 대결"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 검"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 보"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 바위"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 가위"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("개인정보처리방침"),
     "profile": MessageLookupByLibrary.simpleMessage("프로필"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID가 복사되었습니다"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("ID 복사"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("프로필이 저장되었습니다"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("아직 데이터가 없습니다"),
@@ -174,9 +179,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("플레이어"),
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage("곧 서버가 재시작됩니다"),
     "settings": MessageLookupByLibrary.simpleMessage("설정"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "바위, 보, 가위보다 두 배 강하다",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("보"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage("바위를 이기고 가위에 진다"),
     "skinRock": MessageLookupByLibrary.simpleMessage("바위"),
@@ -185,7 +193,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("보를 이기고 바위에 진다"),
     "sound": MessageLookupByLibrary.simpleMessage("소리"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("전투"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("가한 적중"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("받은 적중"),

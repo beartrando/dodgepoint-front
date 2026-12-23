@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "Pemain: ${players} · tempat: ${size}";
 
-  static String m1(error) => "Error: ${error}";
+  static String m1(name) => "Pemenang: ${name}";
 
-  static String m2(count) => "Pemain: ${count}";
+  static String m2(error) => "Error: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} mnt ${seconds} dtk";
+  static String m3(count) => "Pemain: ${count}";
 
-  static String m4(count) => "Peserta: ${count}";
+  static String m4(minutes, seconds) => "${minutes} mnt ${seconds} dtk";
 
-  static String m5(experience) => "Pengalaman: ${experience}";
+  static String m5(count) => "Peserta: ${count}";
 
-  static String m6(id) => "ID: ${id}";
+  static String m6(experience) => "Pengalaman: ${experience}";
 
-  static String m7(level) => "Level: ${level}";
+  static String m7(id) => "ID: ${id}";
 
-  static String m8(nickname) => "Nama panggilan: ${nickname}";
+  static String m8(level) => "Level: ${level}";
 
-  static String m9(rating) => "Peringkat: ${rating}";
+  static String m9(nickname) => "Nama panggilan: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} dtk)";
+  static String m10(rating) => "Peringkat: ${rating}";
 
-  static String m11(eliminations) =>
+  static String m11(seconds) => "(${seconds} dtk)";
+
+  static String m12(eliminations) =>
       "Pertarungan terbaik: ${eliminations} eliminasi";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -91,6 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Server tidak merespons. Coba lagi",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("Tonton"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Ledakan"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Senjatamu menyerang lebih kuat",
@@ -140,7 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Masukkan email yang valid",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email untuk Gravatar"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Bertahan sampai akhir",
     ),
@@ -156,19 +159,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Kamu tersingkir"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Permainan selesai"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("Peringkat"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Main lagi"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("Tingkatkan"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "Injak untuk ganti senjata",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Diberikan"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Dieliminasi"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "Belum ada pertarungan",
     ),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Diterima"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Riwayat pertarungan"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Layar mendatar"),
@@ -194,18 +198,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("Main lagi"),
     "playTraining": MessageLookupByLibrary.simpleMessage("Latihan"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("Main lawan AI"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 pedang"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 kertas"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 batu"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 gunting"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan privasi"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID disalin"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Salin ID"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil disimpan"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Eliminasi"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Belum ada data"),
@@ -215,11 +220,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Pemain"),
     "retry": MessageLookupByLibrary.simpleMessage("Coba lagi"),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Server akan segera dimulai ulang",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Pengaturan"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "Dua kali lebih kuat dari batu, kertas, dan gunting",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("Kertas"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
       "Mengalahkan batu, kalah dari gunting",
@@ -234,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Suara"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Pertarungan"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminasi"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage(
       "Serangan diberikan",

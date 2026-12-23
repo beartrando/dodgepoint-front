@@ -20,6 +20,7 @@ import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
+import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
@@ -183,6 +184,10 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                         ),
                       ],
                     );
+            }
+
+            if (battle.championId case final champion?) {
+              return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable());
             }
 
             if (battle.isTerminal) {

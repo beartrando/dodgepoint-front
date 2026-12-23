@@ -155,5 +155,14 @@
   "skinPaperInfo": "पत्थर को हराता है, कैंची से हारता है",
   "plusRock": "+1 पत्थर",
   "plusScissors": "+1 कैंची",
-  "plusPaper": "+1 कागज़"
+  "plusPaper": "+1 कागज़",
+  "skinBladeInfo": "पत्थर, कागज़ और कैंची से दोगुनी ताकतवर",
+  "plusBlade": "+1 तलवार",
+  "gameUpgrade": "अपग्रेड",
+  "battleWinner": "विजेता: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

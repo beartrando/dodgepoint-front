@@ -155,5 +155,14 @@
   "skinPaperInfo": "Bat la pierre, perd contre les ciseaux",
   "plusRock": "+1 pierre",
   "plusScissors": "+1 ciseaux",
-  "plusPaper": "+1 papier"
+  "plusPaper": "+1 papier",
+  "skinBladeInfo": "Deux fois plus fortes que pierre, papier et ciseaux",
+  "plusBlade": "+1 épée",
+  "gameUpgrade": "Améliorer",
+  "battleWinner": "Vainqueur : {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

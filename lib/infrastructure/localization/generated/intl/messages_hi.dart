@@ -22,27 +22,29 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(players, size) => "खिलाड़ी: ${players} · जगह: ${size}";
 
-  static String m1(error) => "गड़बड़ी: ${error}";
+  static String m1(name) => "विजेता: ${name}";
 
-  static String m2(count) => "खिलाड़ी: ${count}";
+  static String m2(error) => "गड़बड़ी: ${error}";
 
-  static String m3(minutes, seconds) => "${minutes} मि॰ ${seconds} से॰";
+  static String m3(count) => "खिलाड़ी: ${count}";
 
-  static String m4(count) => "प्रतिभागी: ${count}";
+  static String m4(minutes, seconds) => "${minutes} मि॰ ${seconds} से॰";
 
-  static String m5(experience) => "अनुभव: ${experience}";
+  static String m5(count) => "प्रतिभागी: ${count}";
 
-  static String m6(id) => "आईडी: ${id}";
+  static String m6(experience) => "अनुभव: ${experience}";
 
-  static String m7(level) => "लेवल: ${level}";
+  static String m7(id) => "आईडी: ${id}";
 
-  static String m8(nickname) => "उपनाम: ${nickname}";
+  static String m8(level) => "लेवल: ${level}";
 
-  static String m9(rating) => "रेटिंग: ${rating}";
+  static String m9(nickname) => "उपनाम: ${nickname}";
 
-  static String m10(seconds) => "(${seconds} से॰)";
+  static String m10(rating) => "रेटिंग: ${rating}";
 
-  static String m11(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
+  static String m11(seconds) => "(${seconds} से॰)";
+
+  static String m12(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -88,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "सर्वर जवाब नहीं दे रहा है। फिर से कोशिश करें",
     ),
     "battleWatch": MessageLookupByLibrary.simpleMessage("देखें"),
+    "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("धमाका"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "हथियार ज़्यादा ज़ोर से वार करता है",
@@ -131,7 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("इफ़ेक्ट"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("सही ईमेल डालें"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar के लिए ईमेल"),
-    "error": m1,
+    "error": m2,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "अंत तक टिके रहे",
     ),
@@ -147,19 +150,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("आप बाहर हो गए"),
     "gameOver": MessageLookupByLibrary.simpleMessage("खेल खत्म"),
-    "gamePlayers": m2,
+    "gamePlayers": m3,
     "gameRating": MessageLookupByLibrary.simpleMessage("रैंकिंग"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
+    "gameUpgrade": MessageLookupByLibrary.simpleMessage("अपग्रेड"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage(
       "हथियार बदलने के लिए इस पर चढ़ें",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("किए"),
-    "historyDuration": m3,
+    "historyDuration": m4,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("बाहर किए"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "अभी कोई मुकाबला नहीं",
     ),
-    "historyParticipants": m4,
+    "historyParticipants": m5,
     "historyTaken": MessageLookupByLibrary.simpleMessage("झेले"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("मुकाबलों का इतिहास"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("आड़ी स्क्रीन"),
@@ -181,18 +185,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "playAgain": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
     "playTraining": MessageLookupByLibrary.simpleMessage("अभ्यास"),
     "playWithAi": MessageLookupByLibrary.simpleMessage("एआई के साथ खेलें"),
+    "plusBlade": MessageLookupByLibrary.simpleMessage("+1 तलवार"),
     "plusPaper": MessageLookupByLibrary.simpleMessage("+1 कागज़"),
     "plusRock": MessageLookupByLibrary.simpleMessage("+1 पत्थर"),
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 कैंची"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
     "profile": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल"),
-    "profileExperience": m5,
-    "profileId": m6,
+    "profileExperience": m6,
+    "profileId": m7,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("आईडी कॉपी हो गई"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("आईडी कॉपी करें"),
-    "profileLevel": m7,
-    "profileNickname": m8,
-    "profileRating": m9,
+    "profileLevel": m8,
+    "profileNickname": m9,
+    "profileRating": m10,
     "profileSaved": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल सेव हो गई"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("किल"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("अभी कोई डेटा नहीं"),
@@ -202,11 +207,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("खिलाड़ी"),
     "retry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
-    "secondsRemaining": m10,
+    "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "सर्वर जल्द ही रीस्टार्ट होगा",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
+    "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
+      "पत्थर, कागज़ और कैंची से दोगुनी ताकतवर",
+    ),
     "skinPaper": MessageLookupByLibrary.simpleMessage("कागज़"),
     "skinPaperInfo": MessageLookupByLibrary.simpleMessage(
       "पत्थर को हराता है, कैंची से हारता है",
@@ -221,7 +229,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("आवाज़"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),
-    "statsBest": m11,
+    "statsBest": m12,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("किल"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("किए गए वार"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("झेले गए वार"),

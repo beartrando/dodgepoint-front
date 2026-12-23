@@ -155,5 +155,14 @@
   "skinPaperInfo": "Schlägt Stein, verliert gegen Schere",
   "plusRock": "+1 Stein",
   "plusScissors": "+1 Schere",
-  "plusPaper": "+1 Papier"
+  "plusPaper": "+1 Papier",
+  "skinBladeInfo": "Doppelt so stark wie Stein, Schere und Papier",
+  "plusBlade": "+1 Schwert",
+  "gameUpgrade": "Upgrade",
+  "battleWinner": "Sieger: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

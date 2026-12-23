@@ -155,5 +155,14 @@
   "skinPaperInfo": "Сильніший за камінь, слабший за ножиці",
   "plusRock": "+1 камінь",
   "plusScissors": "+1 ножиці",
-  "plusPaper": "+1 папір"
+  "plusPaper": "+1 папір",
+  "skinBladeInfo": "Удвічі сильніші за камінь, ножиці та папір",
+  "plusBlade": "+1 меч",
+  "gameUpgrade": "Апгрейд",
+  "battleWinner": "Переможець: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

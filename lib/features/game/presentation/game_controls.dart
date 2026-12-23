@@ -32,10 +32,11 @@ class GameControls {
 
   GameControls({int Function()? nowMs}) : _nowMs = nowMs ?? (() => _clock.elapsedMilliseconds);
 
-  /// Вызывается при тапе «взять»: отправитель шлёт пакет сразу, не дожидаясь таймера.
+  /// Вызывается при тапе «взять» и апгрейде: отправитель шлёт пакет сразу, не дожидаясь таймера.
   void Function()? onPick;
 
   bool _pick = false;
+  bool _upgrade = false;
 
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
@@ -117,6 +118,13 @@ class GameControls {
     onPick?.call();
   }
 
+  /// Нажата кнопка апгрейда (TASK-179): уходит в ближайшем намерении один раз.
+  void requestUpgrade() {
+    if (_idle) _inputStarted();
+    _upgrade = true;
+    onPick?.call();
+  }
+
   /// Отклонение правого стика (или стрелок), экранные оси, длина 0..1.
   Vec2 _aim() {
     final keyboard = _smoothKeyboardAim();
@@ -129,14 +137,17 @@ class GameControls {
   /// Только с мечами; иначе ноль.
   Vec2 get viewShift => swordsman() ? _aim() : Vec2.zero;
 
-  /// Намерение на ближайший срок; тап «взять» забирается.
+  /// Намерение на ближайший срок; тап «взять» и апгрейд забираются.
   BattleIntent takeIntent() {
     final aim = swordsman() ? Vec2.zero : _aim();
     final pick = _pick;
+    final upgrade = _upgrade;
     _pick = false;
+    _upgrade = false;
 
     return BattleIntent(
       pick: pick,
+      upgrade: upgrade,
       move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
       aim: CameraRotation.screenToWorld(aim, cameraAngle()),
     );
@@ -158,6 +169,7 @@ class GameControls {
     _keyboardAim = Vec2.zero;
     _keyboardAimSmooth = Vec2.zero;
     _pick = false;
+    _upgrade = false;
     _inputStartedAt = null;
   }
 }

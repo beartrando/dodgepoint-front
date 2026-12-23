@@ -155,5 +155,14 @@
   "skinPaperInfo": "Vence a la piedra, pierde contra las tijeras",
   "plusRock": "+1 piedra",
   "plusScissors": "+1 tijeras",
-  "plusPaper": "+1 papel"
+  "plusPaper": "+1 papel",
+  "skinBladeInfo": "El doble de fuertes que piedra, papel y tijeras",
+  "plusBlade": "+1 espada",
+  "gameUpgrade": "Mejorar",
+  "battleWinner": "Ganador: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

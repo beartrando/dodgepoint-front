@@ -29,15 +29,16 @@ class LootArt {
 
   _LootAtlas? _atlas;
 
-  /// Нарисовать [pickups] в точках [at]. [scale] — физических пикселей на единицу мира.
-  void paint(Canvas canvas, List<(BattlePickup, Offset)> pickups, double time, {double angle = 0, double scale = 1}) {
+  /// Нарисовать [pickups] в точках [at]. [scale] — физических пикселей на единицу мира;
+  /// [swordsman] — смотрит мечник: «взрыв» для него — «мечи» (TASK-178).
+  void paint(Canvas canvas, List<(BattlePickup, Offset)> pickups, double time, {double angle = 0, double scale = 1, bool swordsman = false}) {
     if (pickups.isEmpty) return;
 
     final atlas = _atlasFor(pickups.first.$1.radius, scale);
     final batch = _Batch(atlas, angle);
 
     for (final (pickup, at) in pickups) {
-      _place(batch, pickup, at, time);
+      _place(batch, pickup, at, time, swordsman);
     }
 
     canvas.drawAtlas(atlas.image, batch.transforms, batch.rects, batch.colors, BlendMode.modulate, null, _paint);
@@ -57,7 +58,7 @@ class LootArt {
     return _atlas = _LootAtlas(r, scale);
   }
 
-  void _place(_Batch batch, BattlePickup pickup, Offset at, double time) {
+  void _place(_Batch batch, BattlePickup pickup, Offset at, double time, bool swordsman) {
     final phase = (pickup.id.hashCode % 628) / 100;
     final own = time + phase;
     final r = pickup.radius;
@@ -93,7 +94,7 @@ class LootArt {
       }
       batch.add(_LootAtlas.weaponKey(pickup), offset: body, size: size);
     } else {
-      batch.add(pickup.bonus, offset: body, size: size, turn: math.sin(own * 1.3) * 0.08);
+      batch.add(swordsman && pickup.bonus == BonusKind.blast ? _Part.blades : pickup.bonus, offset: body, size: size, turn: math.sin(own * 1.3) * 0.08);
     }
 
     // Искры вокруг редкого (3) и эпического (6) лутбокса.
@@ -116,7 +117,7 @@ class LootArt {
 }
 
 /// Общие детали лутбоксов; белые — цвет задаётся при выводе.
-enum _Part { shadow, disc, ring, primaryRing, outerRing, sparkle }
+enum _Part { shadow, disc, ring, primaryRing, outerRing, sparkle, blades }
 
 /// Детали одного кадра для drawAtlas; порядок добавления — порядок рисования.
 class _Batch {
@@ -183,6 +184,7 @@ class _LootAtlas {
       _Part.primaryRing: (c) => _dashedRing(c, radius * 1.25, 10),
       _Part.outerRing: (c) => _dashedRing(c, radius * 1.45, 14),
       _Part.sparkle: (c) => _sparkle(c, radius * sparkleRadius),
+      _Part.blades: (c) => _crystal(c, radius, BonusKind.blast, blades: true),
       for (final bonus in BonusKind.values)
         bonus: (c) => bonus == BonusKind.magnet ? _magnet(c, radius) : _crystal(c, radius, bonus),
       for (final role in WeaponRole.values) ...{
@@ -221,7 +223,7 @@ class _LootAtlas {
 
   /// Кристалл бонуса: вытянутый шестигранник с гранями и бликом, знак бонуса внутри.
   /// Цвет кристалла — категория бонуса (TASK-16), знак — белый.
-  static void _crystal(Canvas canvas, double r, BonusKind bonus) {
+  static void _crystal(Canvas canvas, double r, BonusKind bonus, {bool blades = false}) {
     final color = BonusVisuals.categoryColor(BonusVisuals.category(bonus));
     final top = Offset(0, -r * 1.3);
     final bottom = Offset(0, r * 1.1);
@@ -270,7 +272,11 @@ class _LootAtlas {
         ..strokeWidth = 1.5,
     );
 
-    _bonusSign(canvas, Offset(0, -r * 0.05), r * 0.95, bonus);
+    if (blades) {
+      WeaponVisuals.paintSwordsGlyph(canvas, Offset(0, -r * 0.05), r * 1.3, const Color(0xFFFFFFFF));
+    } else {
+      _bonusSign(canvas, Offset(0, -r * 0.05), r * 0.95, bonus);
+    }
   }
 
   /// Лутбокс-магнит (TASK-87): сам лутбокс — крупная красная подкова, а не кристалл.

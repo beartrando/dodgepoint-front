@@ -16,8 +16,8 @@ class WeaponPickPrompt extends StatelessWidget {
   /// Кто подошёл (TASK-170): мечнику зелёный бонус — «+1» его вида мечей; нет — как прежде.
   final BattleParticipant? me;
 
-  /// Бонусы, которые мечнику дают меч (как loot-table engine: усиление и бонусы стрелка).
-  static const swordBonuses = {BonusKind.weaponBoost, BonusKind.fireRate, BonusKind.multishot, BonusKind.blast};
+  /// Бонусы, которые мечнику дают меч (как loot-table engine).
+  static const swordBonuses = {BonusKind.weaponBoost, BonusKind.fireRate, BonusKind.multishot, BonusKind.sword};
 
   const WeaponPickPrompt({super.key, required this.pickup, this.me});
 
@@ -44,14 +44,20 @@ class WeaponPickPrompt extends StatelessWidget {
     final skin = pickup.isSwords
         ? pickup.swordSkin
         : (mine != null && mine.isSwordsman && swordBonuses.contains(pickup.bonus) ? mine.skin : null);
-    final title = pickup.isSwords
+    // «Взрыв» мечнику — временные «мечи» (TASK-178).
+    final blades = mine != null && mine.isSwordsman && pickup.bonus == BonusKind.blast;
+    final title = blades
+        ? WeaponVisuals.skinName(s, SwordSkin.blade)
+        : pickup.isSwords
         ? WeaponVisuals.skinName(s, pickup.swordSkin)
         : skin != null
             ? WeaponVisuals.plusOne(s, skin)
             : weapon
                 ? WeaponVisuals.weaponName(s, pattern: pickup.weapon, swords: false)
                 : BonusVisuals.name(s, pickup.bonus);
-    final info = skin != null
+    final info = blades
+        ? WeaponVisuals.skinInfo(s, SwordSkin.blade)
+        : skin != null
         ? WeaponVisuals.skinInfo(s, skin)
         : weapon
             ? WeaponVisuals.weaponInfo(s, pattern: pickup.weapon, swords: false)
@@ -69,8 +75,8 @@ class WeaponPickPrompt extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (weapon)
-              WeaponGlyph(pickup.weapon, color: color, size: 26, swords: pickup.isSwords)
+            if (weapon || blades)
+              WeaponGlyph(pickup.weapon, color: color, size: 26, swords: pickup.isSwords || blades)
             else
               BonusIcon(pickup.bonus, size: 26),
             const SizedBox(width: 8),

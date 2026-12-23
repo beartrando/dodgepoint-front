@@ -155,5 +155,14 @@
   "skinPaperInfo": "تغلب الحجر وتخسر أمام المقص",
   "plusRock": "+1 حجر",
   "plusScissors": "+1 مقص",
-  "plusPaper": "+1 ورقة"
+  "plusPaper": "+1 ورقة",
+  "skinBladeInfo": "أقوى مرتين من الحجر والورقة والمقص",
+  "plusBlade": "+1 سيف",
+  "gameUpgrade": "ترقية",
+  "battleWinner": "الفائز: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

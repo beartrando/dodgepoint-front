@@ -155,5 +155,14 @@
   "skinPaperInfo": "Сильнее камня, слабее ножниц",
   "plusRock": "+1 камень",
   "plusScissors": "+1 ножницы",
-  "plusPaper": "+1 бумага"
+  "plusPaper": "+1 бумага",
+  "skinBladeInfo": "Вдвое сильнее камня, ножниц и бумаги",
+  "plusBlade": "+1 меч",
+  "gameUpgrade": "Апгрейд",
+  "battleWinner": "Победитель: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }

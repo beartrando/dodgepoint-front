@@ -8,6 +8,9 @@ enum GameKeyAction {
 
   /// Взять оружие из лутбокса (как тап по правому джойстику, DODGEPOINT-38).
   pick,
+
+  /// Апгрейд (как кнопка над правым джойстиком, TASK-179).
+  upgrade,
 }
 
 /// Раскладка клавиатуры для десктопа и веба.
@@ -19,6 +22,7 @@ enum GameKeyAction {
 /// |                    | плавно: удержание — до ±45° за 0.6 с (GameControls)         |
 /// | ↑ / ↓              | заряд способности вверх / вниз (правый джойстик), плавно    |
 /// | Пробел             | взять оружие из лутбокса (тап по правому джойстику)         |
+/// | E                  | апгрейд, когда есть кнопка (TASK-179)                       |
 /// | Tab                | рейтинг                                                     |
 class KeyboardBindings {
   KeyboardBindings._();
@@ -26,6 +30,7 @@ class KeyboardBindings {
   static final Map<LogicalKeyboardKey, GameKeyAction> _actions = {
     LogicalKeyboardKey.tab: GameKeyAction.toggleRating,
     LogicalKeyboardKey.space: GameKeyAction.pick,
+    LogicalKeyboardKey.keyE: GameKeyAction.upgrade,
   };
 
   /// Направление движения по WASD, длина ≤ 1.

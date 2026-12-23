@@ -1253,6 +1253,36 @@ class S {
   String get plusPaper {
     return Intl.message('+1 paper', name: 'plusPaper', desc: '', args: []);
   }
+
+  /// `Twice as strong as rock, paper and scissors`
+  String get skinBladeInfo {
+    return Intl.message(
+      'Twice as strong as rock, paper and scissors',
+      name: 'skinBladeInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `+1 sword`
+  String get plusBlade {
+    return Intl.message('+1 sword', name: 'plusBlade', desc: '', args: []);
+  }
+
+  /// `Upgrade`
+  String get gameUpgrade {
+    return Intl.message('Upgrade', name: 'gameUpgrade', desc: '', args: []);
+  }
+
+  /// `Winner: {name}`
+  String battleWinner(Object name) {
+    return Intl.message(
+      'Winner: $name',
+      name: 'battleWinner',
+      desc: '',
+      args: [name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

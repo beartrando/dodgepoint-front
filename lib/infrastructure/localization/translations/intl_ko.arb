@@ -155,5 +155,14 @@
   "skinPaperInfo": "바위를 이기고 가위에 진다",
   "plusRock": "+1 바위",
   "plusScissors": "+1 가위",
-  "plusPaper": "+1 보"
+  "plusPaper": "+1 보",
+  "skinBladeInfo": "바위, 보, 가위보다 두 배 강하다",
+  "plusBlade": "+1 검",
+  "gameUpgrade": "업그레이드",
+  "battleWinner": "승자: {name}",
+  "@battleWinner": {
+    "placeholders": {
+      "name": {}
+    }
+  }
 }
