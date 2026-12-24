@@ -156,6 +156,9 @@ class BattleParticipant {
   /// Можно сделать апгрейд (TASK-179): показать кнопку.
   final bool canUpgrade;
 
+  /// Доля пути к победе (TASK-184), 0..1: 0,5 — апгрейд, 1 — победа.
+  final double victoryProgress;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -177,6 +180,7 @@ class BattleParticipant {
     this.swordReach = 0,
     this.skin = SwordSkin.rock,
     this.canUpgrade = false,
+    this.victoryProgress = 0,
   });
 
   bool get isSwordsman => primary?.isSwords ?? false;
@@ -367,6 +371,13 @@ class BattleState {
     }
     return null;
   }
+
+  /// Живые участники, ближайшие к победе — первыми (TASK-184); поровну — порядок постоянный.
+  List<BattleParticipant> get byVictory => participants.where((p) => p.isActive).toList()
+    ..sort((a, b) {
+      final order = b.victoryProgress.compareTo(a.victoryProgress);
+      return order != 0 ? order : a.profileId.compareTo(b.profileId);
+    });
 
   int get activeCount => participants.where((p) => p.isActive).length;
 }

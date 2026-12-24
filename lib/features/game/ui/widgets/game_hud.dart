@@ -12,7 +12,7 @@ class GameHud extends StatelessWidget {
   /// Показать/скрыть таблицу рейтинга (DODGEPOINT-19).
   final VoidCallback onRating;
 
-  /// Место в рейтинге и лидер (TASK-122).
+  /// Ближайшие к победе и сам игрок (TASK-184).
   final Widget? standing;
 
   const GameHud({

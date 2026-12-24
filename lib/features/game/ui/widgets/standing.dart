@@ -1,43 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 
-/// Кто лидирует и своё место прямо в бою (TASK-122): две строки в правом углу,
-/// порядок и счёт (попадания) — как в таблице рейтинга. Сам лидер — одна строка.
-/// [myId] — игрок или тот, за кем наблюдает зритель. Рейтинга ещё нет — ничего.
+/// Кто ближе всех к победе (TASK-184): первые двое и сам игрок, строками в правом углу —
+/// место, имя, доля пути к победе (50 % — апгрейд). Игрок в первой двойке — две строки.
+/// [ranked] — BattleState.byVictory; [myId] — игрок или тот, за кем наблюдает зритель.
 class Standing extends StatelessWidget {
-  final List<BattleRatingRow> rows;
+  static const int leaders = 2;
+
+  final List<BattleParticipant> ranked;
   final String myId;
   final ParticipantProfiles profiles;
 
-  const Standing({
-    super.key,
-    required this.rows,
-    required this.myId,
-    required this.profiles,
-  });
+  const Standing({super.key, required this.ranked, required this.myId, required this.profiles});
+
+  /// Вниз: 100 % — только победа.
+  static String percent(double progress) => '${(progress * 100 + 1e-4).floor().clamp(0, 100)}%';
 
   @override
   Widget build(BuildContext context) {
-    if (rows.isEmpty) return const SizedBox.shrink();
-
-    final mine = rows.indexWhere((r) => r.profileId == myId);
+    final mine = ranked.indexWhere((p) => p.profileId == myId);
 
     return IgnorePointer(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          _line(0, me: mine == 0),
-          if (mine > 0) _line(mine, me: true),
+          for (var i = 0; i < ranked.length && i < leaders; i++) _line(i, me: i == mine),
+          if (mine >= leaders) _line(mine, me: true),
         ],
       ),
     );
   }
 
   Widget _line(int index, {required bool me}) {
-    final row = rows[index];
+    final participant = ranked[index];
     final style = TextStyle(
       color: me ? Colors.amberAccent : Colors.white,
       fontSize: 13,
@@ -46,7 +44,7 @@ class Standing extends StatelessWidget {
     );
 
     return Row(
-      key: ValueKey(me ? 'standingMe' : 'standingLeader'),
+      key: ValueKey(me ? 'standingMe' : 'standing$index'),
       mainAxisSize: MainAxisSize.min,
       children: [
         if (index == 0)
@@ -57,15 +55,14 @@ class Standing extends StatelessWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 110),
           child: Text(
-            profiles.nicknameOf(row.profileId) ??
-                RatingTable.shortId(row.profileId),
+            profiles.nicknameOf(participant.profileId) ?? RatingTable.shortId(participant.profileId),
             style: style,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
         ),
         const SizedBox(width: 6),
-        Text('${row.hitsDealt}', style: style),
+        Text(percent(participant.victoryProgress), style: style),
       ],
     );
   }

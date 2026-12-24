@@ -401,10 +401,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     lives: me.lives,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
-                    standing: ValueListenableBuilder<List<BattleRatingRow>>(
-                      valueListenable: _rating.rating,
-                      builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
-                    ),
+                    standing: Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
                   ),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
                 ],
@@ -488,7 +485,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   bottom: zoneHeight / 2 - 11,
                   child: PrimaryWeaponBadge(weapon: primary, power: me.badgePower),
                 ),
-              // Справа на этой высоте — место в рейтинге и лидер (TASK-122).
+              // Справа на этой высоте — ближайшие к победе (TASK-184).
               PositionedDirectional(
                 start: 12,
                 end: 180,

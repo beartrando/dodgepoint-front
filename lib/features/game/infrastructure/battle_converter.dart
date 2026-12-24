@@ -75,6 +75,7 @@ class BattleConverter {
             swordReach: p.swordReach,
             skin: _skin(p.skin),
             canUpgrade: p.canUpgrade,
+            victoryProgress: p.victoryProgress,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
