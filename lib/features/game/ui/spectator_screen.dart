@@ -154,9 +154,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
 
   void _exit() => Navigator.of(context).maybePop();
 
-  Widget _ratingTable() => ValueListenableBuilder<List<BattleRatingRow>>(
+  Widget _ratingTable(BattleState battle) => ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
-    builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles),
+    builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
   );
 
   @override
@@ -187,11 +187,11 @@ class _SpectatorState extends ConsumerState<_Spectator> {
             }
 
             if (battle.championId case final champion?) {
-              return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable());
+              return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable(battle));
             }
 
             if (battle.isTerminal) {
-              return GameOverPanel(title: s.gameOver, onRestart: null, onExit: _exit, rating: _ratingTable());
+              return GameOverPanel(title: s.gameOver, onRestart: null, onExit: _exit, rating: _ratingTable(battle));
             }
 
             final watched = _view.me;
@@ -212,7 +212,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   onPrevious: () => _switch(_watched.previous()),
                   onNext: () => _switch(_watched.next()),
                 ),
-                if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
+                if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
               ],
             );
           },

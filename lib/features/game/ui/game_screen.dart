@@ -378,7 +378,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
               // Победа (TASK-179): имя победителя — всем, и в лобби.
               if (battle.championId case final champion?) {
-                return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable());
+                return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable(battle));
               }
 
               final me = _view.me;
@@ -387,7 +387,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   title: me?.state == ParticipantState.eliminated ? s.gameEliminated : s.gameOver,
                   onRestart: _restart,
                   onExit: _exit,
-                  rating: _ratingTable(),
+                  rating: _ratingTable(battle),
                   onWatch: battle.isTerminal ? null : () => _watch(battle.id),
                 );
               }
@@ -403,7 +403,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onRating: () => setState(() => _showRating = !_showRating),
                     standing: Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
                   ),
-                  if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable()),
+                  if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
                 ],
               );
             },
@@ -426,10 +426,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   }
 
   /// Таблица рейтинга текущей битвы; обновляется по опросу свойств.
-  Widget _ratingTable() {
+  Widget _ratingTable(BattleState battle) {
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
-      builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles),
+      builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
     );
   }
 

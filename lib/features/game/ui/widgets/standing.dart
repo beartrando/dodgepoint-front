@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 
-/// Кто ближе всех к победе (TASK-184): первые двое и сам игрок, строками в правом углу —
-/// место, имя, доля пути к победе (50 % — апгрейд). Игрок в первой двойке — две строки.
+/// Кто ближе всех к победе (TASK-184, TASK-187): первые двое и сам игрок, строками в правом
+/// углу — место, имя, число предметов; у «мечей» навсегда перед числом — скрещённые мечи.
+/// Игрок в первой двойке — две строки.
 /// [ranked] — BattleState.byVictory; [myId] — игрок или тот, за кем наблюдает зритель.
 class Standing extends StatelessWidget {
   static const int leaders = 2;
@@ -14,9 +16,6 @@ class Standing extends StatelessWidget {
   final ParticipantProfiles profiles;
 
   const Standing({super.key, required this.ranked, required this.myId, required this.profiles});
-
-  /// Вниз: 100 % — только победа.
-  static String percent(double progress) => '${(progress * 100 + 1e-4).floor().clamp(0, 100)}%';
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +61,11 @@ class Standing extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
-        Text(percent(participant.victoryProgress), style: style),
+        if (participant.hasPermanentBlades) ...[
+          WeaponGlyph(WeaponPattern.unknown, color: style.color!, size: 14, swords: true),
+          const SizedBox(width: 2),
+        ],
+        Text('${participant.itemCount}', style: style),
       ],
     );
   }

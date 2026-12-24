@@ -11,6 +11,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
@@ -198,7 +199,12 @@ void main() {
   });
 
   group('RatingTable', () {
-    Future<void> pump(WidgetTester tester, List<BattleRatingRow> rows, ParticipantProfiles profiles) {
+    Future<void> pump(
+      WidgetTester tester,
+      List<BattleRatingRow> rows,
+      ParticipantProfiles profiles, {
+      List<BattleParticipant> ranked = const [],
+    }) {
       return tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: const [
@@ -210,7 +216,7 @@ void main() {
           supportedLocales: S.delegate.supportedLocales,
           locale: const Locale('ru'),
           home: Scaffold(
-            body: RatingTable(rows: rows, myId: me, profiles: profiles),
+            body: RatingTable(rows: rows, ranked: ranked, myId: me, profiles: profiles),
           ),
         ),
       );
@@ -241,6 +247,45 @@ void main() {
         findsOneWidget,
       );
     });
+
+    for (final width in const [800.0, 304.0]) {
+      testWidgets('TASK-187: порядок и число предметов, ширина $width', (tester) async {
+        tester.view
+          ..physicalSize = Size(width, 600)
+          ..devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final battle = BattleConverter.fromProto(
+          battle_proto.BattleObject()
+            ..participants.addAll([
+              for (final (id, count, progress) in [(me, 1378, 0.4), (bot, 25, 0.53)])
+                battle_proto.BattleParticipant()
+                  ..profileId = id
+                  ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
+                  ..victoryProgress = progress
+                  ..swordRows.add(battle_proto.BattleSwordRow()..count = count),
+            ]),
+        );
+
+        await pump(tester, const [
+          BattleRatingRow(profileId: 'gone', hitsDealt: 9, out: true),
+          BattleRatingRow(profileId: me, hitsDealt: 5, hitsTaken: 77),
+          BattleRatingRow(profileId: bot, hitsDealt: 1),
+        ], ParticipantProfiles(), ranked: battle.byVictory);
+        await tester.pumpAndSettle();
+
+        double top(String id) => tester.getTopLeft(find.byKey(ValueKey('ratingRow:$id'))).dy;
+        Finder inRow(String id, Finder what) => find.descendant(of: find.byKey(ValueKey('ratingRow:$id')), matching: what);
+
+        expect(tester.takeException(), isNull);
+        expect([top(bot) < top(me), top(me) < top('gone')], [true, true]);
+        expect(inRow(bot, find.text('25')), findsOneWidget);
+        expect(inRow(bot, find.byType(WeaponGlyph)), findsOneWidget);
+        expect(inRow(me, find.text('1378')), findsOneWidget);
+        expect(inRow(me, find.byType(WeaponGlyph)), findsNothing);
+        expect(inRow('gone', find.text('–')), findsOneWidget);
+        expect(find.text('77'), width > 400 ? findsOneWidget : findsNothing);
+      });
+    }
 
     testWidgets('своя строка выделена', (tester) async {
       await pump(tester, const [

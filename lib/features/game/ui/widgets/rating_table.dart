@@ -1,27 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/features/profile/ui/widgets/profile_avatar_view.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// Таблица рейтинга битвы (DODGEPOINT-19, 20): аватар и ник участника,
-/// исходящие попадания, входящие попадания, выбивания. Своя строка выделена.
-/// [rows] уже отсортированы ([BattleRatingRow.sorted]). Пока профиль участника
+/// Таблица рейтинга битвы (DODGEPOINT-19, 20): аватар и ник участника, число предметов
+/// (TASK-187; у «мечей» навсегда — со скрещёнными мечами), исходящие попадания, входящие
+/// (на узком экране не помещаются), выбивания. Своя строка выделена. Порядок — [ranked]
+/// (BattleState.byVictory), ниже — кого в бою уже нет, как в [rows]
+/// ([BattleRatingRow.sorted]). Пока профиль участника
 /// не загружен — заглушка вместо аватара и короткий id вместо ника.
 class RatingTable extends StatelessWidget {
   final List<BattleRatingRow> rows;
+  final List<BattleParticipant> ranked;
   final String myId;
   final ParticipantProfiles profiles;
 
-  const RatingTable({
-    super.key,
-    required this.rows,
-    required this.myId,
-    required this.profiles,
-  });
+  const RatingTable({super.key, required this.rows, required this.ranked, required this.myId, required this.profiles});
 
   static const double _numberWidth = 56;
+
+  /// Уже — без входящих попаданий: иначе нику не остаётся места.
+  static const double _wide = 360;
 
   /// Короткий id, пока ник не загружен.
   static String shortId(String profileId) => profileId.length <= 8 ? profileId : profileId.substring(0, 8);
@@ -39,34 +42,56 @@ class RatingTable extends StatelessWidget {
       );
     }
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Row(
-            children: [
-              // Место + отступ + аватар + отступ — как в строке.
-              const SizedBox(width: 60),
-              Expanded(child: Text(s.ratingPlayer, style: header)),
-              _number(s.ratingHitsDealt, header),
-              _number(s.ratingHitsTaken, header),
-              _number(s.ratingEliminations, header),
-            ],
-          ),
-        ),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: rows.length,
-            itemBuilder: (context, index) => _row(context, index + 1, rows[index]),
-          ),
-        ),
-      ],
+    final places = {for (final (i, p) in ranked.indexed) p.profileId: i};
+    final fighters = {for (final p in ranked) p.profileId: p};
+    final ordered = [
+      ...rows.where((r) => places.containsKey(r.profileId)).toList()
+        ..sort((a, b) => places[a.profileId]!.compareTo(places[b.profileId]!)),
+      ...rows.where((r) => !places.containsKey(r.profileId)),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= _wide;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Row(
+                children: [
+                  // Место + отступ + аватар + отступ — как в строке.
+                  const SizedBox(width: 60),
+                  Expanded(child: Text(s.ratingPlayer, style: header)),
+                  SizedBox(
+                    width: _numberWidth,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: WeaponGlyph(WeaponPattern.unknown, color: theme.hintColor, size: 16, swords: true),
+                    ),
+                  ),
+                  _number(s.ratingHitsDealt, header),
+                  if (wide) _number(s.ratingHitsTaken, header),
+                  _number(s.ratingEliminations, header),
+                ],
+              ),
+            ),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: ordered.length,
+                itemBuilder: (context, index) =>
+                    _row(context, index + 1, ordered[index], fighters[ordered[index].profileId], wide),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
-  Widget _row(BuildContext context, int place, BattleRatingRow row) {
+  Widget _row(BuildContext context, int place, BattleRatingRow row, BattleParticipant? fighter, bool wide) {
     final mine = row.profileId == myId;
     final avatar = profiles.avatarOf(row.profileId);
     final nickname = profiles.nicknameOf(row.profileId) ?? shortId(row.profileId);
@@ -95,16 +120,40 @@ class RatingTable extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          SizedBox(
+            width: _numberWidth,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (fighter?.hasPermanentBlades ?? false) ...[
+                    WeaponGlyph(
+                      WeaponPattern.unknown,
+                      color: WeaponVisuals.role(WeaponRole.primary),
+                      size: 14,
+                      swords: true,
+                    ),
+                    const SizedBox(width: 2),
+                  ],
+                  Text(fighter == null ? '–' : '${fighter.itemCount}', style: style),
+                ],
+              ),
+            ),
+          ),
           _number('${row.hitsDealt}', style),
-          _number('${row.hitsTaken}', style),
+          if (wide) _number('${row.hitsTaken}', style),
           _number('${row.eliminations}', style),
         ],
       ),
     );
   }
 
-  Widget _number(String text, TextStyle? style) =>
-      SizedBox(width: _numberWidth, child: Text(text, style: style, textAlign: TextAlign.end));
+  Widget _number(String text, TextStyle? style) => SizedBox(
+    width: _numberWidth,
+    child: Text(text, style: style, textAlign: TextAlign.end),
+  );
 }
 
 /// Рейтинг поверх арены во время боя: нажатие вне таблицы закрывает её.

@@ -189,6 +189,13 @@ class BattleParticipant {
   /// сила от их числа отстаёт, без мечей значок показывал бы 1 (TASK-131).
   int get badgePower => isSwordsman ? swords.fold(0, (sum, s) => sum + s.count) - 1 : power;
 
+  /// Сколько у бойца «мечей» или других предметов (TASK-187).
+  int get itemCount => swords.fold(0, (sum, row) => sum + row.count);
+
+  /// «Мечи» навсегда (TASK-187): путь пройден наполовину, и это не ожидание апгрейда (там ровно
+  /// половина). Временные «мечи» сюда не входят, поэтому не по [skin].
+  bool get hasPermanentBlades => victoryProgress >= 0.5 && !canUpgrade;
+
   bool get isActive => state == ParticipantState.active;
 
   BattleEffect? effect(BonusKind kind) {
@@ -372,10 +379,12 @@ class BattleState {
     return null;
   }
 
-  /// Живые участники, ближайшие к победе — первыми (TASK-184); поровну — порядок постоянный.
+  /// Живые участники, ближайшие к победе — первыми (TASK-187): сначала с «мечами» навсегда,
+  /// внутри группы — у кого предметов больше; поровну — порядок постоянный.
   List<BattleParticipant> get byVictory => participants.where((p) => p.isActive).toList()
     ..sort((a, b) {
-      final order = b.victoryProgress.compareTo(a.victoryProgress);
+      if (a.hasPermanentBlades != b.hasPermanentBlades) return a.hasPermanentBlades ? -1 : 1;
+      final order = b.itemCount.compareTo(a.itemCount);
       return order != 0 ? order : a.profileId.compareTo(b.profileId);
     });
 
