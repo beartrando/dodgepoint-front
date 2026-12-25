@@ -18,6 +18,7 @@ import 'package:front/features/game/presentation/watched_player.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/features/game/ui/widgets/next_battle_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
@@ -268,6 +269,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
           valueListenable: _reconnect.active,
           builder: (context, active, _) => active ? ReconnectOverlay(onExit: _exit) : const SizedBox.shrink(),
         ),
+        BattleMaintenanceBanner(battle: _view),
       ],
     );
   }

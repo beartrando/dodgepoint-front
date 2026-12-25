@@ -446,18 +446,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
             valueListenable: _reconnect.active,
             builder: (context, active, _) => active ? ReconnectOverlay(onExit: _exit) : const SizedBox.shrink(),
           ),
-          // Идёт выкладка сервиса (TASK-156) — маленьким текстом в самом верху.
-          ValueListenableBuilder<BattleState?>(
-            valueListenable: _view,
-            builder: (context, battle, _) => battle?.maintenance ?? false
-                ? const SafeArea(
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: Padding(padding: EdgeInsets.only(top: 2), child: MaintenanceBanner(color: Colors.white70)),
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
+          BattleMaintenanceBanner(battle: _view),
         ],
       ),
     );

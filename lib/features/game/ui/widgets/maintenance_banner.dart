@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Идёт выкладка сервиса (TASK-156): «Сервер будет скоро перезагружен» — маленьким текстом,
@@ -53,4 +55,24 @@ class _MaintenanceBannerState extends State<MaintenanceBanner> with SingleTicker
       ),
     );
   }
+}
+
+/// Предупреждение поверх боя — у игрока и у зрителя (TASK-204): в самом верху, пока сервер о выкладке сообщает.
+class BattleMaintenanceBanner extends StatelessWidget {
+  final ValueListenable<BattleState?> battle;
+
+  const BattleMaintenanceBanner({super.key, required this.battle});
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<BattleState?>(
+    valueListenable: battle,
+    builder: (context, battle, _) => battle?.maintenance ?? false
+        ? const SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Padding(padding: EdgeInsets.only(top: 2), child: MaintenanceBanner(color: Colors.white70)),
+            ),
+          )
+        : const SizedBox.shrink(),
+  );
 }
