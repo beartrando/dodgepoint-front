@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/domain/profile/value_objects/profile_id.dart';
+import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
@@ -39,6 +40,11 @@ class SpectatorScreen extends ConsumerWidget {
   final bool private;
 
   const SpectatorScreen({super.key, required this.battleId, this.private = false});
+
+  /// Что открыть вместо боя [current]: самый новый из идущих. Закончившийся бой пропускается —
+  /// сервер мог ещё не убрать его из списка; не открывшийся вовремя пробуем снова (TASK-206).
+  static String? nextId(Iterable<BattleListItem> items, String current, {required bool ended}) =>
+      items.where((item) => !ended || item.id != current).firstOrNull?.id;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -91,6 +97,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   Timer? _retry;
   final Stopwatch _waiting = Stopwatch()..start();
   bool _unavailable = false;
+
+  /// Сервер сообщил, что бой закончился; иначе [_unavailable] — только не дождались снимков.
+  bool _ended = false;
   bool _showRating = false;
 
   @override
@@ -119,7 +128,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     try {
       final properties = await _client.getProperties(widget.battleId);
       if (!mounted) return;
-      if (properties != null && properties.isTerminal) return setState(() => _unavailable = true);
+      if (properties != null && properties.isTerminal) return setState(() => _unavailable = _ended = true);
       if (properties != null && properties.hasMap) {
         widget.channel.properties[widget.battleId] = properties;
         widget.channel.watch(widget.battleId);
@@ -179,10 +188,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
 
   void _exit() => Navigator.of(context).maybePop();
 
-  /// Самый новый из идущих боёв, кроме этого: сервер мог ещё не убрать его из списка.
   Future<String?> _findNext() async {
     final list = await _client.list(private: widget.private);
-    return list.items.where((item) => item.id != widget.battleId).firstOrNull?.id;
+    return SpectatorScreen.nextId(list.items, widget.battleId, ended: _ended || (_view.value?.isTerminal ?? false));
   }
 
   /// Следующий бой (TASK-200) — вместо этого экрана: «назад» ведёт туда же, откуда пришёл зритель.
