@@ -174,6 +174,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "โหลดภาษาไม่สำเร็จ โปรดลองใหม่ภายหลัง",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("จบแมตช์แล้ว"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "รับชมการต่อสู้ครั้งถัดไปไหม",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "กำลังรอการต่อสู้ครั้งถัดไป…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 อักขระ: ตัวอักษร ตัวเลข _ และ -",
     ),

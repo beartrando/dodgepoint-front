@@ -147,6 +147,8 @@
   "battleListSeats": "プレイヤー: {players} · 定員: {size}",
   "battleJoinFailed": "バトルが終了したか満員です",
   "watchUnavailable": "バトルを利用できません",
+  "nextBattleQuestion": "次のバトルを観戦しますか？",
+  "nextBattleWaiting": "次のバトルを待っています…",
   "watchPrevious": "前のプレイヤー",
   "watchNext": "次のプレイヤー",
   "serverRestartSoon": "まもなくサーバーを再起動します",

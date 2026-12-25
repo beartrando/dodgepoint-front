@@ -1194,6 +1194,26 @@ class S {
     );
   }
 
+  /// `Watch the next battle?`
+  String get nextBattleQuestion {
+    return Intl.message(
+      'Watch the next battle?',
+      name: 'nextBattleQuestion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the next battle…`
+  String get nextBattleWaiting {
+    return Intl.message(
+      'Waiting for the next battle…',
+      name: 'nextBattleWaiting',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Previous player`
   String get watchPrevious {
     return Intl.message(

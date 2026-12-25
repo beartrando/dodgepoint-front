@@ -147,6 +147,8 @@
   "battleListSeats": "Pemain: {players} · tempat: {size}",
   "battleJoinFailed": "Pertarungan sudah selesai atau penuh",
   "watchUnavailable": "Pertarungan tidak tersedia",
+  "nextBattleQuestion": "Tonton pertarungan berikutnya?",
+  "nextBattleWaiting": "Menunggu pertarungan berikutnya…",
   "watchPrevious": "Pemain sebelumnya",
   "watchNext": "Pemain berikutnya",
   "serverRestartSoon": "Server akan segera dimulai ulang",

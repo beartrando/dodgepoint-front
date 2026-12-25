@@ -147,6 +147,8 @@
   "battleListSeats": "玩家：{players} · 席位：{size}",
   "battleJoinFailed": "战斗已结束或已满员",
   "watchUnavailable": "战斗不可用",
+  "nextBattleQuestion": "观看下一场战斗？",
+  "nextBattleWaiting": "正在等待下一场战斗…",
   "watchPrevious": "上一位玩家",
   "watchNext": "下一位玩家",
   "serverRestartSoon": "服务器即将重启",

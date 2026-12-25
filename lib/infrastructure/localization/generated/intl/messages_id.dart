@@ -186,6 +186,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "matchFinished": MessageLookupByLibrary.simpleMessage(
       "Pertandingan selesai",
     ),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Tonton pertarungan berikutnya?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "Menunggu pertarungan berikutnya…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 karakter: huruf, angka, _ dan -",
     ),

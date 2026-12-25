@@ -141,6 +141,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "言語を読み込めませんでした。後でもう一度お試しください。",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("試合終了"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage("次のバトルを観戦しますか？"),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage("次のバトルを待っています…"),
     "nicknameHint": MessageLookupByLibrary.simpleMessage("3～16文字：文字、数字、_、-"),
     "nicknameInvalid": MessageLookupByLibrary.simpleMessage(
       "ニックネームは3～16文字で、文字、数字、_、- が使えます",

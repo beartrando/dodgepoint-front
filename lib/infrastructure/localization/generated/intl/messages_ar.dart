@@ -181,6 +181,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "تعذّر تحميل اللغة. حاول لاحقًا.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("انتهت المباراة"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "هل تريد مشاهدة المعركة التالية؟",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "في انتظار المعركة التالية…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 رمزًا: أحرف وأرقام و _ و -",
     ),

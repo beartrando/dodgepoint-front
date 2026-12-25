@@ -18,11 +18,11 @@ import 'package:front/features/game/presentation/watched_player.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/next_battle_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
-import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
@@ -34,14 +34,17 @@ import 'package:front/infrastructure/server_status/server_status_provider.dart';
 class SpectatorScreen extends ConsumerWidget {
   final String battleId;
 
-  const SpectatorScreen({super.key, required this.battleId});
+  /// Бой открыт из списка приватных: следующий — оттуда же (TASK-200).
+  final bool private;
+
+  const SpectatorScreen({super.key, required this.battleId, this.private = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: ref.watch(battleChannelProvider).when(
-        data: (channel) => _Spectator(channel: channel, battleId: battleId),
+        data: (channel) => _Spectator(channel: channel, battleId: battleId, private: private),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => GameOverPanel(
           title: ServerBanner.text(S.of(context), ref.watch(serverStatusProvider)) ?? S.of(context).battleUnavailable,
@@ -59,8 +62,9 @@ class SpectatorScreen extends ConsumerWidget {
 class _Spectator extends ConsumerStatefulWidget {
   final BattleChannel channel;
   final String battleId;
+  final bool private;
 
-  const _Spectator({required this.channel, required this.battleId});
+  const _Spectator({required this.channel, required this.battleId, required this.private});
 
   @override
   ConsumerState<_Spectator> createState() => _SpectatorState();
@@ -174,6 +178,25 @@ class _SpectatorState extends ConsumerState<_Spectator> {
 
   void _exit() => Navigator.of(context).maybePop();
 
+  /// Самый новый из идущих боёв, кроме этого: сервер мог ещё не убрать его из списка.
+  Future<String?> _findNext() async {
+    final list = await _client.list(private: widget.private);
+    return list.items.where((item) => item.id != widget.battleId).firstOrNull?.id;
+  }
+
+  /// Следующий бой (TASK-200) — вместо этого экрана: «назад» ведёт туда же, откуда пришёл зритель.
+  Widget _next({required String Function() title, bool victory = false, Widget? rating}) => NextBattlePanel(
+    title: title,
+    victory: victory,
+    rating: rating,
+    find: _findNext,
+    onNext: (id) => Navigator.of(context).pushReplacementNamed(
+      widget.private ? '/battle/watch-private' : '/battle/watch',
+      arguments: id,
+    ),
+    onExit: _exit,
+  );
+
   Widget _ratingTable(BattleState battle) => ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
     builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
@@ -192,7 +215,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
           builder: (context, battle, _) {
             if (battle == null) {
               return _unavailable
-                  ? GameOverPanel(title: s.watchUnavailable, onRestart: null, onExit: _exit)
+                  ? _next(title: () => s.watchUnavailable)
                   : Stack(
                       children: [
                         const Center(child: CircularProgressIndicator()),
@@ -207,11 +230,15 @@ class _SpectatorState extends ConsumerState<_Spectator> {
             }
 
             if (battle.championId case final champion?) {
-              return WinnerPanel(name: () => _profiles.nicknameOf(champion), onExit: _exit, rating: _ratingTable(battle));
+              return _next(
+                title: () => s.battleWinner(_profiles.nicknameOf(champion) ?? '…'),
+                victory: true,
+                rating: _ratingTable(battle),
+              );
             }
 
             if (battle.isTerminal) {
-              return GameOverPanel(title: s.gameOver, onRestart: null, onExit: _exit, rating: _ratingTable(battle));
+              return _next(title: () => s.gameOver, rating: _ratingTable(battle));
             }
 
             final watched = _view.me;

@@ -147,6 +147,8 @@
   "battleListSeats": "ผู้เล่น: {players} · ที่นั่ง: {size}",
   "battleJoinFailed": "การต่อสู้จบแล้วหรือเต็มแล้ว",
   "watchUnavailable": "การต่อสู้ไม่พร้อมใช้งาน",
+  "nextBattleQuestion": "รับชมการต่อสู้ครั้งถัดไปไหม",
+  "nextBattleWaiting": "กำลังรอการต่อสู้ครั้งถัดไป…",
   "watchPrevious": "ผู้เล่นก่อนหน้า",
   "watchNext": "ผู้เล่นถัดไป",
   "serverRestartSoon": "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",

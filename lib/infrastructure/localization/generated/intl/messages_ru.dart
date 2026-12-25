@@ -183,6 +183,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Матч завершён"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Подключиться к следующему бою?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "Ждём следующий бой…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 символов: латиница, цифры, _ и -",
     ),

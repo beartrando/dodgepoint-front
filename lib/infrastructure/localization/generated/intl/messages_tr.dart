@@ -181,6 +181,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dil yüklenemedi. Lütfen daha sonra tekrar dene.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Maç bitti"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Sonraki savaşı izle?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "Sonraki savaş bekleniyor…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 karakter: harf, rakam, _ ve -",
     ),

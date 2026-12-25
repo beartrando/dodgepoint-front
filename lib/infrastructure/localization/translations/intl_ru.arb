@@ -147,6 +147,8 @@
   "battleListSeats": "Участников: {players} · мест: {size}",
   "battleJoinFailed": "Бой закончился или в нём нет мест",
   "watchUnavailable": "Бой недоступен",
+  "nextBattleQuestion": "Подключиться к следующему бою?",
+  "nextBattleWaiting": "Ждём следующий бой…",
   "watchPrevious": "Предыдущий игрок",
   "watchNext": "Следующий игрок",
   "serverRestartSoon": "Сервер будет скоро перезагружен",

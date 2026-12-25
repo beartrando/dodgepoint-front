@@ -174,6 +174,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Không tải được ngôn ngữ. Vui lòng thử lại sau.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Trận đấu kết thúc"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Xem trận đấu tiếp theo?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "Đang chờ trận đấu tiếp theo…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 ký tự: chữ cái, chữ số, _ và -",
     ),

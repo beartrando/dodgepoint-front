@@ -147,6 +147,8 @@
   "battleListSeats": "Jugadores: {players} · plazas: {size}",
   "battleJoinFailed": "La batalla ha terminado o está llena",
   "watchUnavailable": "La batalla no está disponible",
+  "nextBattleQuestion": "¿Ver la siguiente batalla?",
+  "nextBattleWaiting": "Esperando la siguiente batalla…",
   "watchPrevious": "Jugador anterior",
   "watchNext": "Jugador siguiente",
   "serverRestartSoon": "El servidor se reiniciará pronto",

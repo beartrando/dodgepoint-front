@@ -147,6 +147,8 @@
   "battleListSeats": "Oyuncular: {players} · yer: {size}",
   "battleJoinFailed": "Savaş bitti veya dolu",
   "watchUnavailable": "Savaşa ulaşılamıyor",
+  "nextBattleQuestion": "Sonraki savaşı izle?",
+  "nextBattleWaiting": "Sonraki savaş bekleniyor…",
   "watchPrevious": "Önceki oyuncu",
   "watchNext": "Sonraki oyuncu",
   "serverRestartSoon": "Sunucu birazdan yeniden başlatılacak",

@@ -147,6 +147,8 @@
   "battleListSeats": "اللاعبون: {players} · المقاعد: {size}",
   "battleJoinFailed": "انتهت المعركة أو اكتملت",
   "watchUnavailable": "المعركة غير متاحة",
+  "nextBattleQuestion": "هل تريد مشاهدة المعركة التالية؟",
+  "nextBattleWaiting": "في انتظار المعركة التالية…",
   "watchPrevious": "اللاعب السابق",
   "watchNext": "اللاعب التالي",
   "serverRestartSoon": "سيُعاد تشغيل الخادم قريبًا",

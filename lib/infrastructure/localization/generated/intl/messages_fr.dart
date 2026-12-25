@@ -188,6 +188,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Impossible de charger la langue. Réessayez plus tard.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Partie terminée"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Regarder le prochain combat ?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "En attente du prochain combat…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 caractères : lettres, chiffres, _ et -",
     ),

@@ -147,6 +147,8 @@
   "battleListSeats": "플레이어: {players} · 자리: {size}",
   "battleJoinFailed": "전투가 끝났거나 가득 찼습니다",
   "watchUnavailable": "전투를 이용할 수 없습니다",
+  "nextBattleQuestion": "다음 전투를 관전할까요?",
+  "nextBattleWaiting": "다음 전투를 기다리는 중…",
   "watchPrevious": "이전 플레이어",
   "watchNext": "다음 플레이어",
   "serverRestartSoon": "곧 서버가 재시작됩니다",

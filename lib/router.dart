@@ -20,6 +20,8 @@ final appRouter = <String, WidgetBuilder>{
   '/battle/join': (context) => GameScreen(battleId: ModalRoute.of(context)!.settings.arguments as String),
   // TASK-99: зритель (аргумент — id боя).
   '/battle/watch': (context) => SpectatorScreen(battleId: ModalRoute.of(context)!.settings.arguments as String),
+  '/battle/watch-private': (context) =>
+      SpectatorScreen(battleId: ModalRoute.of(context)!.settings.arguments as String, private: true),
   // TASK-59: история боёв и участники боя (аргумент — id боя).
   '/history': (context) => const BattleHistoryScreen(),
   '/history/details': (context) => BattleDetailsScreen(

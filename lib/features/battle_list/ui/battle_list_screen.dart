@@ -198,7 +198,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
                   children: [
                     OutlinedButton(
                       key: ValueKey('watch-${item.id}'),
-                      onPressed: () => _open('/battle/watch', item.id),
+                      onPressed: () => _open(_private ? '/battle/watch-private' : '/battle/watch', item.id),
                       child: Text(s.battleWatch),
                     ),
                     if (!_private)

@@ -133,6 +133,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "loading": MessageLookupByLibrary.simpleMessage("加载中..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage("语言加载失败，请稍后重试。"),
     "matchFinished": MessageLookupByLibrary.simpleMessage("比赛结束"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage("观看下一场战斗？"),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage("正在等待下一场战斗…"),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 个字符：字母、数字、_ 和 -",
     ),

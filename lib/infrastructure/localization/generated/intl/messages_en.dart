@@ -174,6 +174,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Failed to load locale. Please try again later.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Match finished"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "Watch the next battle?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "Waiting for the next battle…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 characters: letters, digits, _ and -",
     ),

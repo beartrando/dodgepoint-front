@@ -145,6 +145,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "언어를 불러오지 못했습니다. 나중에 다시 시도하세요.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("경기 종료"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage("다음 전투를 관전할까요?"),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage("다음 전투를 기다리는 중…"),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3~16자: 문자, 숫자, _ 및 -",
     ),

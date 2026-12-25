@@ -173,6 +173,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "भाषा लोड नहीं हो सकी। बाद में फिर से कोशिश करें।",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("मैच खत्म"),
+    "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
+      "अगला मुकाबला देखें?",
+    ),
+    "nextBattleWaiting": MessageLookupByLibrary.simpleMessage(
+      "अगले मुकाबले का इंतज़ार…",
+    ),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
       "3–16 वर्ण: अक्षर, अंक, _ और -",
     ),

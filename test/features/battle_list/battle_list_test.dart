@@ -120,6 +120,9 @@ void main() {
     expect(find.byKey(const ValueKey('watch-p1')), findsOneWidget);
     expect(find.byKey(const ValueKey('join-p1')), findsNothing);
     expect(http.queries.last, containsPair('private', '1'));
+    // TASK-200: следующий бой зритель берёт из того же списка.
+    await tapAndBack(tester, const ValueKey('watch-p1'));
+    expect(opened.last, ('/battle/watch-private', 'p1'));
 
     await secret();
     expect(find.byKey(const ValueKey('join-b1')), findsOneWidget);

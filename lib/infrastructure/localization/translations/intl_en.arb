@@ -192,6 +192,8 @@
   "battleListSeats": "Players: {players} · seats: {size}",
   "battleJoinFailed": "The battle is over or full",
   "watchUnavailable": "The battle is unavailable",
+  "nextBattleQuestion": "Watch the next battle?",
+  "nextBattleWaiting": "Waiting for the next battle…",
   "watchPrevious": "Previous player",
   "watchNext": "Next player",
   "serverRestartSoon": "The server will restart soon",
