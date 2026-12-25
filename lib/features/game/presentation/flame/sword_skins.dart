@@ -86,6 +86,14 @@ class SwordShape {
       ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
   }
 
+  /// Цвет вида: манжета руки, у «мечей» — золото.
+  static Color accent(SwordSkin skin) => switch (skin) {
+    SwordSkin.rock => const Color(0xFF90A4AE),
+    SwordSkin.scissors => const Color(0xFFE53935),
+    SwordSkin.paper => const Color(0xFF42A5F5),
+    SwordSkin.blade => const Color(0xFFFFC94D),
+  };
+
   static const Color _skin = Color(0xFFFFCC4D);
   static const Color _ink = Color(0xFF4E342E);
 
@@ -123,7 +131,7 @@ class SwordShape {
   void _fist(Canvas canvas, Color color) => _drawHand(
     canvas,
     color,
-    const Color(0xFF78909C),
+    accent(SwordSkin.rock),
     shift: 0.5,
     parts: const [
       (Offset(0.36, -0.1), Offset(0.36, 0.1), 0.5),
@@ -145,7 +153,7 @@ class SwordShape {
   void _twoFingers(Canvas canvas, Color color) => _drawHand(
     canvas,
     color,
-    const Color(0xFFE53935),
+    accent(SwordSkin.scissors),
     shift: 0.65,
     parts: const [
       (Offset(0.38, -0.08), Offset(0.38, 0.08), 0.46),
@@ -162,7 +170,7 @@ class SwordShape {
   void _palm(Canvas canvas, Color color) => _drawHand(
     canvas,
     color,
-    const Color(0xFF42A5F5),
+    accent(SwordSkin.paper),
     shift: 0.55,
     parts: const [
       (Offset(0.38, -0.08), Offset(0.38, 0.1), 0.46),

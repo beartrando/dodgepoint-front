@@ -35,6 +35,10 @@ class EntitiesComponent extends Component {
   /// Текущий зум камеры: ник рисуется постоянного размера на экране.
   final double Function() zoom;
 
+  /// Масштаб готовых картинок мечей и лутбоксов: камера отдаляется вместе с ростом игрока (TASK-194),
+  /// а картинки не перерисовываются. Нет — [zoom].
+  final double Function()? artZoom;
+
   /// Видимая часть мира: что за экраном, не рисуется (TASK-89, TASK-116).
   final Rect Function() visibleRect;
 
@@ -53,6 +57,7 @@ class EntitiesComponent extends Component {
     required this.profiles,
     required this.cameraAngle,
     required this.zoom,
+    this.artZoom,
     required this.visibleRect,
     required this.pixelRatio,
   }) : super(priority: 1);
@@ -166,7 +171,7 @@ class EntitiesComponent extends Component {
       if (screen.inflate(pickup.radius * LootArt.reach(pickup.count)).contains(at)) visible.add((pickup, at));
     }
 
-    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: zoom() * pixelRatio(), swordsman: view.me?.isSwordsman ?? false);
+    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: (artZoom ?? zoom)() * pixelRatio(), swordsman: view.me?.isSwordsman ?? false);
   }
 
   @override
@@ -354,7 +359,7 @@ class EntitiesComponent extends Component {
     final r = owner.swordRadius;
     if (r <= 0) return;
     final age = view.spinAge(now);
-    final scale = zoom() * pixelRatio();
+    final scale = (artZoom ?? zoom)() * pixelRatio();
     final base = state.swordLength;
     final extra = math.max(0.0, base - r * 2);
     final mapCenter = Vec2(state.mapWidth / 2, state.mapHeight / 2);

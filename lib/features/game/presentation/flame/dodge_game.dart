@@ -7,10 +7,10 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
+import 'package:front/features/game/presentation/flame/enemy_indicators.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/magnet_indicator.dart';
-import 'package:front/features/game/presentation/flame/offscreen_target_indicator.dart';
 import 'package:front/features/game/presentation/flame/smooth_shift.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
@@ -26,6 +26,16 @@ class DodgeGame extends FlameGame {
 
   /// Сколько мировых единиц помещается по короткой стороне экрана; TASK-76 — крупнее в 1.5 раза (было 800).
   static const double visibleWorldSize = 800 / 1.5;
+
+  /// Радиус игрока, под который подобран [visibleWorldSize]; игрок вырос — обзор шире на столько же (TASK-194).
+  static const double baseRadius = 18;
+
+  /// Масштаб для игрока начального размера.
+  double _baseZoom = 1;
+
+  /// Масштаб камеры для игрока радиуса [radius]: вокруг него видно столько же, сколько вокруг начального.
+  static double zoomFor(double baseZoom, double radius) =>
+      baseZoom * visibleWorldSize / (visibleWorldSize + 2 * math.max(0, radius - baseRadius));
 
   late final PositionComponent _cameraAnchor;
 
@@ -71,6 +81,7 @@ class DodgeGame extends FlameGame {
         profiles: profiles,
         cameraAngle: () => _angle,
         zoom: () => camera.viewfinder.zoom,
+        artZoom: () => _baseZoom,
         visibleRect: () => camera.visibleWorldRect,
         pixelRatio: () => PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1,
       ),
@@ -78,8 +89,9 @@ class DodgeGame extends FlameGame {
     ]);
     camera.viewfinder.anchor = Anchor.center;
     camera.follow(_cameraAnchor, snap: true);
-    camera.viewport.add(
-      OffscreenTargetIndicator(
+    // Магнит и противники за краем экрана — и игроку, и зрителю (TASK-195).
+    camera.viewport.addAll([
+      EnemyIndicators(
         view: view,
         zoom: () => camera.viewfinder.zoom,
         angle: () => _angle,
@@ -87,19 +99,15 @@ class DodgeGame extends FlameGame {
         shift: () => cameraShift,
         viewportSize: () => camera.viewport.virtualSize,
       ),
-    );
-    if (!spectator) {
-      camera.viewport.add(
-        MagnetIndicator(
-          view: view,
-          zoom: () => camera.viewfinder.zoom,
-          angle: () => _angle,
-          anchor: () => camera.viewfinder.anchor,
-          shift: () => cameraShift,
-          viewportSize: () => camera.viewport.virtualSize,
-        ),
-      );
-    }
+      MagnetIndicator(
+        view: view,
+        zoom: () => camera.viewfinder.zoom,
+        angle: () => _angle,
+        anchor: () => camera.viewfinder.anchor,
+        shift: () => cameraShift,
+        viewportSize: () => camera.viewport.virtualSize,
+      ),
+    ]);
   }
 
   @override
@@ -107,7 +115,8 @@ class DodgeGame extends FlameGame {
     super.onGameResize(size);
     final shortest = math.min(size.x, size.y);
     if (shortest > 0) {
-      camera.viewfinder.zoom = shortest / visibleWorldSize;
+      _baseZoom = shortest / visibleWorldSize;
+      camera.viewfinder.zoom = zoomFor(_baseZoom, view.me?.radius ?? baseRadius);
     }
   }
 
@@ -139,6 +148,7 @@ class DodgeGame extends FlameGame {
       _angle = _turn.update(_focusId, desired, dt);
 
       camera.viewfinder.angle = _angle;
+      camera.viewfinder.zoom = zoomFor(_baseZoom, me.radius);
       final c = p + cameraShift;
       _cameraAnchor.position.setValues(c.x, c.y);
     }
