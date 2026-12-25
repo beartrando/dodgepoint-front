@@ -181,6 +181,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nickname must be 3–16 characters: letters, digits, _ and -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nickname"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "No internet, trying to connect",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Not your turn"),
     "play": MessageLookupByLibrary.simpleMessage("Play"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Play again"),
@@ -206,11 +209,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Taken"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("out"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Player"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("Reconnecting…"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "The server will restart soon",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Server unavailable, trying to connect",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

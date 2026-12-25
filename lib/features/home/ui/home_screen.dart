@@ -4,6 +4,9 @@ import 'package:front/infrastructure/app/app_version.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 import 'package:front/infrastructure/localization/locale_options_provider.dart';
 import 'package:front/infrastructure/localization/locale_provider.dart';
+import 'package:front/infrastructure/server_status/server_banner.dart';
+import 'package:front/infrastructure/server_status/server_status.dart';
+import 'package:front/infrastructure/server_status/server_status_provider.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -13,6 +16,14 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(serverStatusProvider.notifier).check();
+    });
+  }
+
   Future<void> _handleLocaleChange(String code) async {
     final options = ref.read(localeOptionsProvider);
     final option = options.firstWhere((o) => o.code == code);
@@ -38,6 +49,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final options = ref.watch(localeOptionsProvider);
     final locale = ref.watch(localeProvider).valueOrNull;
     final currentLocaleCode = locale?.languageCode ?? 'en';
+    // Без сервера не поиграть (TASK-196).
+    final online = ref.watch(serverStatusProvider) == ServerState.online;
 
     return Scaffold(
       appBar: AppBar(
@@ -91,33 +104,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const SizedBox(height: 40),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // TASK-108: список боёв — присоединиться, смотреть или создать свой
-                ElevatedButton(
-                  key: const Key('play'),
-                  onPressed: () => Navigator.pushNamed(context, '/battles'),
-                  style: ElevatedButton.styleFrom(shape: const CircleBorder(), padding: const EdgeInsets.all(60)),
-                  child: Text(S.of(context).play, style: const TextStyle(fontSize: 24)),
-                ),
-                const SizedBox(width: 16),
-                // TASK-2: личная арена с ботами, которые не стреляют
-                _SmallPlayButton(
-                  key: const Key('playTraining'),
-                  icon: Icons.track_changes,
-                  label: S.of(context).playTraining,
-                  onPressed: () => Navigator.pushNamed(context, '/battle/training'),
-                ),
-              ],
-            ),
-          ],
-        ),
+      body: Column(
+        children: [
+          const ServerBanner(),
+          Expanded(child: _buttons(context, online)),
+        ],
       ),
       bottomNavigationBar: appVersion.isEmpty
           ? const Text('Unknown version')
@@ -130,13 +121,42 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
     );
   }
+
+  Widget _buttons(BuildContext context, bool online) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(height: 40),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // TASK-108: список боёв — присоединиться, смотреть или создать свой
+                ElevatedButton(
+                  key: const Key('play'),
+                  onPressed: online ? () => Navigator.pushNamed(context, '/battles') : null,
+                  style: ElevatedButton.styleFrom(shape: const CircleBorder(), padding: const EdgeInsets.all(60)),
+                  child: Text(S.of(context).play, style: const TextStyle(fontSize: 24)),
+                ),
+                const SizedBox(width: 16),
+                // TASK-2: личная арена с ботами, которые не стреляют
+                _SmallPlayButton(
+                  key: const Key('playTraining'),
+                  icon: Icons.track_changes,
+                  label: S.of(context).playTraining,
+                  onPressed: online ? () => Navigator.pushNamed(context, '/battle/training') : null,
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
 }
 
 /// Маленькая кнопка рядом с Play: особый режим арены.
 class _SmallPlayButton extends StatelessWidget {
   final IconData icon;
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const _SmallPlayButton({super.key, required this.icon, required this.label, required this.onPressed});
 

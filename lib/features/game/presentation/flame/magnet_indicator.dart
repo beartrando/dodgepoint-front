@@ -2,15 +2,16 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle, FontWeight, TextDirection, Shadow;
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
+import 'package:front/features/game/presentation/flame/distance_labels.dart';
+import 'package:front/features/game/presentation/flame/enemy_indicators.dart';
 
-/// Ближайший магнит (TASK-143): у края экрана — значок магнита, стрелка в его сторону
-/// и расстояние до него, пока магнит вне видимой области.
+/// Магниты за краем экрана (TASK-143), все в радиусе указателей (TASK-195): у края — значок магнита,
+/// стрелка в его сторону и расстояние до него.
 class MagnetIndicator extends Component {
   final BattleView view;
   final double Function() zoom;
@@ -34,23 +35,13 @@ class MagnetIndicator extends Component {
 
   final _arrow = Paint()..color = BonusVisuals.bonus(BonusKind.magnet);
   final _back = Paint()..color = const Color(0xB3101820);
-  TextPainter? _label;
-  int _labelDistance = -1;
+  final _labels = DistanceLabels();
 
-  /// Ближайший к [from] магнит на поле или null.
-  static BattlePickup? nearest(Iterable<BattlePickup> pickups, Vec2 from) {
-    BattlePickup? best;
-    var bestD = double.infinity;
-    for (final p in pickups) {
-      if (p.bonus != BonusKind.magnet) continue;
-      final d = (p.position - from).length;
-      if (d < bestD) {
-        bestD = d;
-        best = p;
-      }
-    }
-    return best;
-  }
+  /// Магниты не дальше [EnemyIndicators.range] от [from], от дальнего к ближнему: ближний рисуется поверх.
+  static List<BattlePickup> near(Iterable<BattlePickup> pickups, Vec2 from) => [
+    for (final p in pickups)
+      if (p.bonus == BonusKind.magnet && (p.position - from).length <= EnemyIndicators.range) p,
+  ]..sort((a, b) => (b.position - from).length.compareTo((a.position - from).length));
 
   /// Куда у рамки (отступ [inset]) приходится луч от [origin] по [dir]; null — нет направления.
   static Offset? edgePoint(Offset origin, Offset dir, Size size, double inset) {
@@ -73,9 +64,12 @@ class MagnetIndicator extends Component {
 
     final now = DateTime.now();
     final mine = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
-    final magnet = nearest(state.pickups, mine);
-    if (magnet == null) return;
+    for (final magnet in near(state.pickups, mine)) {
+      _paint(canvas, magnet, mine);
+    }
+  }
 
+  void _paint(Canvas canvas, BattlePickup magnet, Vec2 mine) {
     final size = viewportSize();
     final origin = Offset(size.x * anchor().x, size.y * anchor().y);
     final rel = CameraRotation.worldToScreen(magnet.position - mine - shift(), angle());
@@ -108,34 +102,16 @@ class MagnetIndicator extends Component {
     canvas.restore();
 
     // Расстояние — под значком (у нижнего края — над ним), в единицах мира.
-    final label = _text((magnet.position - mine).length.round());
+    final label = _labels.of((magnet.position - mine).length);
     final below = pos.dy + _icon + label.height < size.y;
     final y = below ? _icon * 0.75 + 2 : -_icon * 0.75 - 2 - label.height;
     label.paint(canvas, Offset(-label.width / 2, y));
     canvas.restore();
   }
 
-  TextPainter _text(int distance) {
-    if (_label != null && _labelDistance == distance) return _label!;
-    _label?.dispose();
-    _labelDistance = distance;
-    return _label = TextPainter(
-      text: TextSpan(
-        text: '$distance',
-        style: const TextStyle(
-          color: Color(0xFFFFFFFF),
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          shadows: [Shadow(color: Color(0xFF000000), blurRadius: 3)],
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-  }
-
   @override
   void onRemove() {
-    _label?.dispose();
+    _labels.dispose();
     super.onRemove();
   }
 }

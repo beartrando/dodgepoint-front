@@ -39,28 +39,23 @@ BattleState _battle(List<BattleParticipant> participants) => BattleState(
 
 /// Указатели ближайших противников (TASK-195).
 void main() {
-  List<String> chosen(List<BattleParticipant> others, {String? target}) {
-    final me = _p('me', Vec2.zero, target: target);
+  List<String> chosen(List<BattleParticipant> others) {
+    final me = _p('me', Vec2.zero);
     return EnemyIndicators.choose(_battle([me, ...others]), me, (p) => p.position.length > 300).map((p) => p.profileId).toList();
   }
 
-  test('только ближайшие за краем экрана, ближний — последним (поверх); видимых и выбывших нет', () {
+  test('все противники за краем экрана в радиусе 600, ближний — последним (поверх); видимых и выбывших нет', () {
     expect(
       chosen([
-        _p('far', const Vec2(1300, 0)),
-        _p('b', const Vec2(0, 900)),
+        _p('far', const Vec2(601, 0)),
+        _p('b', const Vec2(0, 590)),
         _p('visible', const Vec2(200, 0)),
         _p('a', const Vec2(-400, 0)),
         _p('out', const Vec2(500, 0), state: ParticipantState.eliminated),
       ]),
       ['b', 'a'],
     );
-    expect(chosen([for (var i = 0; i < 9; i++) _p('$i', Vec2(400.0 + i, 0))]), ['4', '3', '2', '1', '0']);
-  });
-
-  test('цель показана на любом расстоянии, один раз', () {
-    expect(chosen([_p('a', const Vec2(400, 0)), _p('t', const Vec2(3000, 0))], target: 't'), ['t', 'a']);
-    expect(chosen([_p('t', const Vec2(400, 0))], target: 't'), ['t']);
+    expect(chosen([for (var i = 0; i < 9; i++) _p('$i', Vec2(400.0 + i, 0))]), hasLength(9));
   });
 
   test('рядов — сколько непустых', () {

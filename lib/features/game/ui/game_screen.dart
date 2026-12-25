@@ -11,6 +11,7 @@ import 'package:front/features/game/infrastructure/api/battle_client_provider.da
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
 import 'package:front/features/game/presentation/battle_join_flow.dart';
+import 'package:front/features/game/presentation/battle_reconnect.dart';
 import 'package:front/features/game/presentation/battle_snapshot_gate.dart';
 import 'package:front/features/game/presentation/battle_leave.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
@@ -31,11 +32,13 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/upgrade_button.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
+import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
@@ -44,6 +47,8 @@ import 'package:front/infrastructure/feedback/event_feedback_service_provider.da
 import 'package:front/infrastructure/feedback/events/lose_event.dart';
 import 'package:front/infrastructure/feedback/events/reject_move_event.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
+import 'package:front/infrastructure/server_status/server_banner.dart';
+import 'package:front/infrastructure/server_status/server_status_provider.dart';
 
 /// Экран сетевой битвы. Входит в бой по HTTP (initBattle, свойства битвы), подключается
 /// к сформированной битве по streaming, отображает снимки арены и отправляет намерения.
@@ -78,18 +83,13 @@ class GameScreen extends ConsumerWidget {
           battleId: battleId,
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(S.of(context).error(error), style: const TextStyle(color: Colors.white)),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                child: Text(S.of(context).gameBackToLobby),
-              ),
-            ],
-          ),
+        error: (_, _) => GameOverPanel(
+          title: ServerBanner.text(S.of(context), ref.watch(serverStatusProvider)) ?? S.of(context).battleUnavailable,
+          onRestart: () {
+            if (ref.read(myProfileProvider).hasError) ref.invalidate(myProfileProvider);
+            ref.invalidate(battleChannelProvider);
+          },
+          onExit: () => Navigator.of(context).maybePop(),
         ),
       ),
     );
@@ -129,6 +129,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final BattleClient _client;
   late final BattleJoinFlow _join;
   late final BattleRatingPoller _rating;
+  late final BattleReconnect _reconnect = BattleReconnect(
+    connect: _channel.reconnect,
+    resume: _resume,
+    awaitsSnapshot: () => (_view.value?.isStarted ?? false) && (_view.me?.isActive ?? false),
+    onFailed: _onReconnectFailed,
+  );
 
   /// Таблица рейтинга поверх арены открыта.
   bool _showRating = false;
@@ -205,6 +211,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _sender.stop();
     _subscription?.cancel();
     _startSubscription?.cancel();
+    _reconnect.dispose();
     _join.dispose();
     _rating.dispose();
     // Экран зрителя (TASK-113) открывается раньше, чем закрывается этот: чужой обработчик не трогаем.
@@ -220,6 +227,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     // куда игрок возвращается (TASK-33): до приёма engine её снимки не показываются.
     if (!_gate.accepts(battle, battleId: _join.battleId, stage: _join.stage.value)) return;
 
+    _reconnect.snapshot();
     _view.value = battle;
     _rating.watch(battle.id);
     _loadProfiles(battle);
@@ -260,6 +268,23 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   }
 
   void _onConnectionLost() {
+    if (!mounted) return;
+    unawaited(ref.read(serverStatusProvider.notifier).check());
+    _reconnect.lost();
+  }
+
+  /// Соединение снова есть: в идущем бою engine держит место, ещё не вошли — вход начинается заново.
+  void _resume() {
+    final battleId = _join.battleId;
+
+    if (_view.value == null) {
+      _join.begin(battleId: battleId);
+    } else if (battleId != null) {
+      _channel.start(battleId);
+    }
+  }
+
+  void _onReconnectFailed() {
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     final text = S.of(context).connectionLost;
@@ -416,6 +441,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 ],
               );
             },
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: _reconnect.active,
+            builder: (context, active, _) => active ? ReconnectOverlay(onExit: _exit) : const SizedBox.shrink(),
           ),
           // Идёт выкладка сервиса (TASK-156) — маленьким текстом в самом верху.
           ValueListenableBuilder<BattleState?>(

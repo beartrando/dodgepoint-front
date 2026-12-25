@@ -152,6 +152,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "닉네임은 3~16자의 문자, 숫자, _ 및 -만 사용할 수 있습니다",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("닉네임"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "인터넷에 연결되어 있지 않습니다. 연결을 시도하는 중입니다",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("내 차례가 아님"),
     "play": MessageLookupByLibrary.simpleMessage("플레이"),
     "playAgain": MessageLookupByLibrary.simpleMessage("다시 플레이"),
@@ -177,10 +180,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("피격"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("탈락"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("플레이어"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("다시 연결하는 중…"),
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage("곧 서버가 재시작됩니다"),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "서버를 이용할 수 없습니다. 연결을 시도하는 중입니다",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("설정"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
       "바위, 보, 가위보다 두 배 강하다",

@@ -10,6 +10,7 @@ import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/known_projectiles.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
+import 'package:front/infrastructure/auth/value_objects/access_token.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 import 'package:front/infrastructure/websocket/websocket_connection.dart';
 import 'package:front/features/game/infrastructure/wire_battle.dart';
@@ -61,7 +62,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   Stream<BattleStartResult> get startResults => _startResults.stream;
 
-  BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry})
+  BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry, this.renewToken})
       : telemetry = telemetry ?? NetworkTelemetry.instance {
     _telemetryTimer = Timer.periodic(telemetryInterval, (_) => _sendTelemetry());
   }
@@ -69,6 +70,20 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   /// ping раз в секунду: по pong считается RTT.
   @override
   int get heartbeatTimer => 1;
+
+  /// pong приходит раз в секунду: пять секунд тишины — связи нет (TASK-196).
+  @override
+  Duration get silenceLimit => const Duration(seconds: 5);
+
+  /// Свежий токен для переподключения; нет — прежний.
+  final Future<AccessToken> Function()? renewToken;
+
+  @override
+  Future<void> reconnect() async {
+    final renew = renewToken;
+    if (renew != null) accessToken = await renew();
+    await super.reconnect();
+  }
 
   @override
   String get pathname => 'battle';

@@ -184,6 +184,36 @@ class S {
     );
   }
 
+  /// `Server unavailable, trying to connect`
+  String get serverUnavailable {
+    return Intl.message(
+      'Server unavailable, trying to connect',
+      name: 'serverUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No internet, trying to connect`
+  String get noInternet {
+    return Intl.message(
+      'No internet, trying to connect',
+      name: 'noInternet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reconnecting…`
+  String get reconnecting {
+    return Intl.message(
+      'Reconnecting…',
+      name: 'reconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Battle: Dodgepoint`
   String get battleTitle {
     return Intl.message(

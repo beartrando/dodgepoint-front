@@ -188,6 +188,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Takma ad 3–16 karakter olmalı: harf, rakam, _ ve -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Takma ad"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "İnternet yok, bağlanmaya çalışılıyor",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Sıra sende değil"),
     "play": MessageLookupByLibrary.simpleMessage("Oyna"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Tekrar oyna"),
@@ -219,11 +222,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Alınan"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("elendi"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Oyuncu"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Yeniden bağlanılıyor…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Tekrar dene"),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Sunucu birazdan yeniden başlatılacak",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Sunucuya ulaşılamıyor, bağlanmaya çalışılıyor",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ayarlar"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

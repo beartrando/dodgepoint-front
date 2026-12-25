@@ -187,6 +187,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nick musi mieć 3–16 znaków: litery, cyfry, _ i -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nick"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Brak internetu, próbujemy się połączyć",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Nie twoja kolej"),
     "play": MessageLookupByLibrary.simpleMessage("Graj"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Zagraj ponownie"),
@@ -214,11 +217,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Otrzymane"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("poza grą"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Gracz"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Przywracanie połączenia…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Ponów"),
     "save": MessageLookupByLibrary.simpleMessage("Zapisz"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Serwer zostanie wkrótce uruchomiony ponownie",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Serwer niedostępny, próbujemy się połączyć",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ustawienia"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

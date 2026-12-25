@@ -128,12 +128,12 @@ Future<ProviderContainer> _initRiverpodContainer(SharedPreferences preferences, 
     ],
   );
 
-  try {
-    final authService = container.read(authServiceProvider);
-    await authService.getOrCreateAccessToken();
-  } catch (error, stack) {
-    logger.w('Initial access token acquisition failed', error: error, stackTrace: stack);
-  }
+  // Главный экран сервера не ждёт (TASK-196): вход идёт рядом, не вышел — повторит первый же запрос.
+  unawaited(
+    container.read(authServiceProvider).getOrCreateAccessToken().then<void>((_) {}).catchError((Object error, StackTrace stack) {
+      logger.w('Initial access token acquisition failed', error: error, stackTrace: stack);
+    }),
+  );
 
   // final authService = container.read(authServiceProvider);
   // await authService.getOrCreateJwt();

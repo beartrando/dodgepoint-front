@@ -11,15 +11,15 @@ import 'package:front/features/game/presentation/flame/magnet_indicator.dart';
 BattlePickup _p(String id, Vec2 at, BonusKind bonus) => BattlePickup(id: id, position: at, radius: 14, bonus: bonus);
 
 void main() {
-  test('TASK-143: ближайший магнит — только среди магнитов', () {
+  test('TASK-195: все магниты в радиусе 600, ближний последним; остальное — нет', () {
     final pickups = [
       _p('a', const Vec2(10, 0), BonusKind.unknown),
       _p('b', const Vec2(300, 0), BonusKind.magnet),
       _p('c', const Vec2(0, -200), BonusKind.magnet),
+      _p('d', const Vec2(0, 601), BonusKind.magnet),
     ];
 
-    expect(MagnetIndicator.nearest(pickups, Vec2.zero)?.id, 'c');
-    expect(MagnetIndicator.nearest([pickups.first], Vec2.zero), isNull);
+    expect(MagnetIndicator.near(pickups, Vec2.zero).map((p) => p.id), ['b', 'c']);
   });
 
   test('TASK-143: значок — у края экрана по направлению на магнит', () {
@@ -74,7 +74,7 @@ void main() {
         return [alpha(366, 150), alpha(200, 150), alpha(30, 150)];
       }
 
-      expect(await draw(const Vec2(2500, 1000)), [isNonZero, 0, 0]);
+      expect(await draw(const Vec2(1500, 1000)), [isNonZero, 0, 0]);
       expect(await draw(const Vec2(1050, 1000)), [0, 0, 0]);
     });
   });

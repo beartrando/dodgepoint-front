@@ -2,11 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle, FontWeight, TextDirection, Shadow;
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
+import 'package:front/features/game/presentation/flame/distance_labels.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/magnet_indicator.dart';
 import 'package:front/features/game/presentation/flame/sword_skins.dart';
@@ -14,7 +14,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Ближайшие противники за краем экрана (TASK-195), у края, как магнит (TASK-143): схема соперника —
 /// его предмет и вокруг столько колец, сколько у него рядов, — стрелка в его сторону и расстояние.
-/// Выбранная цель показана всегда, на любом расстоянии, со стрелкой своего цвета.
+/// Стрелка на выбранную цель — своего цвета.
 class EnemyIndicators extends Component {
   final BattleView view;
   final double Function() zoom;
@@ -23,9 +23,8 @@ class EnemyIndicators extends Component {
   final Vec2 Function() shift;
   final Vector2 Function() viewportSize;
 
-  /// Докуда от игрока видны указатели, ед, и сколько их не больше.
-  static const double range = 1200;
-  static const int limit = 5;
+  /// Докуда от игрока видны указатели, ед; показаны все, кто ближе.
+  static const double range = 600;
 
   /// Больше колец не рисуется: указатель занял бы пол-экрана.
   static const int maxRings = 8;
@@ -50,7 +49,7 @@ class EnemyIndicators extends Component {
   final _enemyArrow = Paint()..color = GamePalette.enemy;
   final _targetArrow = Paint()..color = GamePalette.target;
   final Map<SwordSkin, Picture> _items = {};
-  final Map<int, TextPainter> _labels = {};
+  final _labels = DistanceLabels();
 
   /// Рядов, в которых есть мечи.
   static int rows(BattleParticipant p) => p.swords.where((row) => row.count > 0).length;
@@ -60,15 +59,11 @@ class EnemyIndicators extends Component {
   /// Кого показывать, от дальнего к ближнему: ближний рисуется поверх.
   static List<BattleParticipant> choose(BattleState state, BattleParticipant me, bool Function(BattleParticipant) hidden) {
     double distance(BattleParticipant p) => (p.position - me.position).length;
-    final others = [
-      for (final p in state.participants)
-        if (p.isActive && p.profileId != me.profileId && hidden(p)) p,
-    ]..sort((a, b) => distance(a).compareTo(distance(b)));
-    final near = others.where((p) => distance(p) <= range).take(limit).toList();
-    final target = others.where((p) => p.profileId == me.targetId).firstOrNull;
-    if (target != null && !near.contains(target)) near.add(target);
 
-    return near.reversed.toList();
+    return [
+      for (final p in state.participants)
+        if (p.isActive && p.profileId != me.profileId && distance(p) <= range && hidden(p)) p,
+    ]..sort((a, b) => distance(b).compareTo(distance(a)));
   }
 
   @override
@@ -108,7 +103,7 @@ class EnemyIndicators extends Component {
       canvas.drawPath(_arrow, p.profileId == me.targetId ? _targetArrow : _enemyArrow);
       canvas.restore();
 
-      final label = _label((at(p) - mine).length);
+      final label = _labels.of((at(p) - mine).length);
       // Под указателем; стрелка смотрит вниз — над ним, чтобы её не закрыть.
       final below = dir.dy < dir.distance * 0.5;
       label.paint(canvas, Offset(-label.width / 2, below ? outer + 2 : -outer - 2 - label.height));
@@ -151,33 +146,13 @@ class EnemyIndicators extends Component {
     return recorder.endRecording();
   }
 
-  /// Расстояние до десятков: подпись не мельтешит и берётся готовой.
-  TextPainter _label(double distance) => _labels.putIfAbsent(
-    (distance / 10).round() * 10,
-    () => TextPainter(
-      text: TextSpan(
-        text: '${(distance / 10).round() * 10}',
-        style: const TextStyle(
-          color: Color(0xFFFFFFFF),
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          shadows: [Shadow(color: Color(0xFF000000), blurRadius: 3)],
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(),
-  );
-
   @override
   void onRemove() {
     for (final picture in _items.values) {
       picture.dispose();
     }
-    for (final label in _labels.values) {
-      label.dispose();
-    }
     _items.clear();
-    _labels.clear();
+    _labels.dispose();
     super.onRemove();
   }
 }

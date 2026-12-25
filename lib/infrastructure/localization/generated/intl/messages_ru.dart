@@ -190,6 +190,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Никнейм: 3–16 символов, латиница, цифры, _ и -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Никнейм"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Нет интернета, пробуем подключиться",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Ход соперника"),
     "play": MessageLookupByLibrary.simpleMessage("Играть"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Играть ещё"),
@@ -217,11 +220,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("выбыл"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Игрок"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Восстанавливаем связь…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Повторить"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Сервер будет скоро перезагружен",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Сервер недоступен, пробуем подключиться",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

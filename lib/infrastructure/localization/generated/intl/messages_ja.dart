@@ -146,6 +146,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ニックネームは3～16文字で、文字、数字、_、- が使えます",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("ニックネーム"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "インターネットに接続されていません。再接続しています",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("あなたの番ではありません"),
     "play": MessageLookupByLibrary.simpleMessage("プレイ"),
     "playAgain": MessageLookupByLibrary.simpleMessage("もう一度プレイ"),
@@ -171,11 +174,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("被弾"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("脱落"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("プレイヤー"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("再接続しています…"),
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "まもなくサーバーを再起動します",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "サーバーに接続できません。再接続しています",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage("グー・チョキ・パーの2倍の強さ"),

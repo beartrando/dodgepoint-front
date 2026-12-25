@@ -188,6 +188,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "يجب أن يتكون اللقب من 3–16 رمزًا: أحرف وأرقام و _ و -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("اللقب"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد إنترنت، نحاول الاتصال",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("ليس دورك"),
     "play": MessageLookupByLibrary.simpleMessage("العب"),
     "playAgain": MessageLookupByLibrary.simpleMessage("العب مجددًا"),
@@ -215,11 +218,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("المتلقاة"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("خرج"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("اللاعب"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "جارٍ استعادة الاتصال…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "سيُعاد تشغيل الخادم قريبًا",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "الخادم غير متاح، نحاول الاتصال",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

@@ -10,6 +10,7 @@ import 'package:front/features/game/infrastructure/api/battle_client_provider.da
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
+import 'package:front/features/game/presentation/battle_reconnect.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
@@ -18,11 +19,15 @@ import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
+import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/game/ui/widgets/winner_panel.dart';
+import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
+import 'package:front/infrastructure/server_status/server_banner.dart';
+import 'package:front/infrastructure/server_status/server_status_provider.dart';
 
 /// Экран зрителя (TASK-99): бой глазами выбранного участника, без управления.
 /// Зритель места в бою не занимает и в рейтинг не попадает.
@@ -33,16 +38,17 @@ class SpectatorScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final s = S.of(context);
-
     return Scaffold(
       backgroundColor: Colors.black,
       body: ref.watch(battleChannelProvider).when(
         data: (channel) => _Spectator(channel: channel, battleId: battleId),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => GameOverPanel(
-          title: s.watchUnavailable,
-          onRestart: null,
+          title: ServerBanner.text(S.of(context), ref.watch(serverStatusProvider)) ?? S.of(context).battleUnavailable,
+          onRestart: () {
+            if (ref.read(myProfileProvider).hasError) ref.invalidate(myProfileProvider);
+            ref.invalidate(battleChannelProvider);
+          },
           onExit: () => Navigator.of(context).maybePop(),
         ),
       ),
@@ -70,6 +76,12 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
   late final BattleClient _client;
   late final BattleRatingPoller _rating;
+  late final BattleReconnect _reconnect = BattleReconnect(
+    connect: widget.channel.reconnect,
+    resume: () => widget.channel.watch(widget.battleId),
+    awaitsSnapshot: () => !(_view.value?.isTerminal ?? false),
+    onFailed: _onReconnectFailed,
+  );
   StreamSubscription<BattleState>? _subscription;
   Timer? _retry;
   final Stopwatch _waiting = Stopwatch()..start();
@@ -90,6 +102,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void dispose() {
     _retry?.cancel();
     _subscription?.cancel();
+    _reconnect.dispose();
     _rating.dispose();
     if (widget.channel.onConnectionLost == _onConnectionLost) widget.channel.onConnectionLost = null;
     _view.dispose();
@@ -121,6 +134,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
 
     final id = _watched.update(battle.participants, DateTime.now());
     if (id != null) _view.follow(id);
+    _reconnect.snapshot();
     _view.value = battle;
     _rating.watch(battle.id);
     _loadProfiles(battle);
@@ -141,6 +155,12 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   }
 
   void _onConnectionLost() {
+    if (!mounted) return;
+    unawaited(ref.read(serverStatusProvider.notifier).check());
+    _reconnect.lost();
+  }
+
+  void _onReconnectFailed() {
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     final text = S.of(context).connectionLost;
@@ -216,6 +236,10 @@ class _SpectatorState extends ConsumerState<_Spectator> {
               ],
             );
           },
+        ),
+        ValueListenableBuilder<bool>(
+          valueListenable: _reconnect.active,
+          builder: (context, active, _) => active ? ReconnectOverlay(onExit: _exit) : const SizedBox.shrink(),
         ),
       ],
     );

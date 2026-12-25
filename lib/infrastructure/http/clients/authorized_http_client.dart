@@ -53,7 +53,8 @@ class AuthorizedHttpClient {
   Future<HttpResponse> _request(
     Future<HttpResponse> Function(String token) request,
   ) async {
-    var token = await _authService.getAccessToken();
+    // Токена нет, если при запуске сервер был недоступен (TASK-196): вход — сейчас.
+    var token = await _authService.getOrCreateAccessToken();
 
     var response = await request(token.value);
 

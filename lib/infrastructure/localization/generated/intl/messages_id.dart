@@ -193,6 +193,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nama panggilan harus 3–16 karakter: huruf, angka, _ dan -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Nama panggilan"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Tidak ada internet, mencoba terhubung",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Bukan giliranmu"),
     "play": MessageLookupByLibrary.simpleMessage("Main"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Main lagi"),
@@ -218,11 +221,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Diterima"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("gugur"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Pemain"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Menyambungkan kembali…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Coba lagi"),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Server akan segera dimulai ulang",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Server tidak tersedia, mencoba terhubung",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Pengaturan"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

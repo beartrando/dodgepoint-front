@@ -181,6 +181,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Biệt danh phải có 3–16 ký tự: chữ cái, chữ số, _ và -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Biệt danh"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Không có internet, đang thử kết nối",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Chưa đến lượt bạn"),
     "play": MessageLookupByLibrary.simpleMessage("Chơi"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Chơi lại"),
@@ -208,11 +211,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Bị trúng"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("bị loại"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Người chơi"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("Đang kết nối lại…"),
     "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
     "save": MessageLookupByLibrary.simpleMessage("Lưu"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Máy chủ sẽ sớm khởi động lại",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Máy chủ không khả dụng, đang thử kết nối",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Cài đặt"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

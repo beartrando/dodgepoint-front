@@ -180,6 +180,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "उपनाम में 3–16 वर्ण होने चाहिए: अक्षर, अंक, _ और -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("उपनाम"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "इंटरनेट नहीं है, कनेक्ट करने की कोशिश जारी है",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("आपकी बारी नहीं है"),
     "play": MessageLookupByLibrary.simpleMessage("खेलें"),
     "playAgain": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
@@ -205,11 +208,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("झेले"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("बाहर"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("खिलाड़ी"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "फिर से कनेक्ट हो रहा है…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "सर्वर जल्द ही रीस्टार्ट होगा",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "सर्वर उपलब्ध नहीं है, कनेक्ट करने की कोशिश जारी है",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("सेटिंग"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

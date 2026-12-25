@@ -186,6 +186,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Нікнейм: 3–16 символів, латиниця, цифри, _ і -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Нікнейм"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Немає інтернету, пробуємо під’єднатися",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Хід суперника"),
     "play": MessageLookupByLibrary.simpleMessage("Грати"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Зіграти ще"),
@@ -213,11 +216,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("вибув"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Гравець"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Відновлюємо зв’язок…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Повторити"),
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Сервер буде скоро перезавантажено",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Сервер недоступний, пробуємо під’єднатися",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

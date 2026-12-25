@@ -48,6 +48,9 @@
     }
   },
   "connectionLost": "Connection to the server was lost",
+  "serverUnavailable": "Server unavailable, trying to connect",
+  "noInternet": "No internet, trying to connect",
+  "reconnecting": "Reconnecting…",
   "battleTitle": "Battle: Dodgepoint",
   "matchFinished": "Match finished",
   "cancelled": "Cancelled",

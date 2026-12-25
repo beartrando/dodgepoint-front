@@ -10,7 +10,8 @@ final logger = Logger();
 
 abstract class WebsocketConnection<T> {
   final WebsocketConfig config;
-  final AccessToken accessToken;
+  /// Свежий токен — в [reconnect].
+  AccessToken accessToken;
 
   WebSocketChannel? _channel;
   StreamSubscription? _subscription;
@@ -25,6 +26,15 @@ abstract class WebsocketConnection<T> {
   String get pathname => '';
 
   final int heartbeatTimer = 10;
+
+  /// Сколько сервер может молчать, прежде чем соединение считается потерянным (TASK-196); null — сколько угодно.
+  Duration? get silenceLimit => null;
+
+  /// Сколько ждать открытия соединения.
+  static const Duration openTimeout = Duration(seconds: 10);
+
+  DateTime _heardAt = DateTime.now();
+  DateTime _beatAt = DateTime.now();
   final StreamController<T> _controller = StreamController<T>.broadcast();
 
   WebSocketChannel get channel {
@@ -123,7 +133,7 @@ abstract class WebsocketConnection<T> {
       _channel = newChannel;
 
       // A channel being created does not mean the handshake succeeded.
-      await newChannel.ready;
+      await newChannel.ready.timeout(openTimeout);
 
       if (_closing) {
         await newChannel.sink.close(status.normalClosure);
@@ -131,10 +141,12 @@ abstract class WebsocketConnection<T> {
       }
 
       _connected = true;
+      _heardAt = _beatAt = DateTime.now();
       logger.i('WebSocket handshake completed');
 
       _subscription = newChannel.stream.listen(
         (message) {
+          _heardAt = DateTime.now();
           if (message is List<int>) {
             messageHandler(message);
           } else {
@@ -169,7 +181,7 @@ abstract class WebsocketConnection<T> {
 
       _heartbeat = Timer.periodic(
         Duration(seconds: heartbeatTimer),
-        (_) => ping(),
+        (_) => _beat(),
       );
     } catch (error, stackTrace) {
       _connected = false;
@@ -178,6 +190,53 @@ abstract class WebsocketConnection<T> {
         error: error,
         stackTrace: stackTrace,
       );
+      rethrow;
+    }
+  }
+
+  void _beat() {
+    final now = DateTime.now();
+    // Таймер стоял (приложение было свёрнуто): молчание считается заново, ответы ещё в пути.
+    if (now.difference(_beatAt) > Duration(seconds: heartbeatTimer * 3)) _heardAt = now;
+    _beatAt = now;
+
+    final limit = silenceLimit;
+    if (limit != null && _connected && now.difference(_heardAt) >= limit) {
+      logger.w('WebSocket silent for $limit: connection is considered lost');
+      unawaited(_drop());
+      connectionLost();
+      onConnectionLost?.call();
+      return;
+    }
+
+    ping();
+  }
+
+  /// Закрыть текущее соединение, не закрывая [messages].
+  Future<void> _drop() async {
+    _connected = false;
+    _heartbeat?.cancel();
+    _heartbeat = null;
+
+    final subscription = _subscription;
+    final old = _channel;
+    _subscription = null;
+    _channel = null;
+
+    await subscription?.cancel();
+    // Ответа мёртвого соединения не ждём.
+    if (old != null) unawaited(old.sink.close(status.normalClosure).catchError((Object _) {}));
+  }
+
+  /// Открыть соединение заново (TASK-196); [messages] те же. Не вышло — исключение, можно повторить.
+  Future<void> reconnect() async {
+    if (_closing) throw StateError('Cannot reconnect a closing WebSocket');
+
+    await _drop();
+    try {
+      await connect();
+    } catch (_) {
+      await _drop();
       rethrow;
     }
   }

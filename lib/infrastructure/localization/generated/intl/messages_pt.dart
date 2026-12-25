@@ -201,6 +201,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "O apelido deve ter 3–16 caracteres: letras, números, _ e -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Apelido"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Sem internet, tentando conectar",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("Não é a sua vez"),
     "play": MessageLookupByLibrary.simpleMessage("Jogar"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Jogar de novo"),
@@ -228,11 +231,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Recebidos"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("fora"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Jogador"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("Reconectando…"),
     "retry": MessageLookupByLibrary.simpleMessage("Tentar de novo"),
     "save": MessageLookupByLibrary.simpleMessage("Salvar"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "O servidor será reiniciado em breve",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Servidor indisponível, tentando conectar",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Configurações"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

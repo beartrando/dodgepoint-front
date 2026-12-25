@@ -2,6 +2,7 @@ import 'package:front/infrastructure/auth/api/auth_client.dart';
 import 'package:front/infrastructure/auth/token_storage.dart';
 import 'package:front/infrastructure/auth/value_objects/access_token.dart';
 import 'package:front/infrastructure/device/device_service.dart';
+import 'package:front/infrastructure/http/exceptions/server_unavailable_exception.dart';
 import 'package:logger/logger.dart';
 
 final logger = Logger();
@@ -43,6 +44,13 @@ class AuthService {
       return accessToken;
     }
 
+    return _signingIn ??= _signIn().whenComplete(() => _signingIn = null);
+  }
+
+  /// Вход идёт: запросы, начатые разом, ждут один и тот же.
+  Future<AccessToken>? _signingIn;
+
+  Future<AccessToken> _signIn() async {
     final deviceId = await deviceService.getDeviceId();
 
     final response = await authClient.anonymousSignIn(deviceId);
@@ -65,6 +73,8 @@ class AuthService {
         if (response) {
           return accessToken;
         }
+      } on ServerUnavailableException {
+        rethrow; // Сервер не ответил — токен не виноват (TASK-196).
       } catch (e) {
         await clearAccessToken();
         logger.i(e);
@@ -75,6 +85,8 @@ class AuthService {
     if (refreshToken != null) {
       try {
         return await refreshTokens();
+      } on ServerUnavailableException {
+        rethrow;
       } catch (e) {
         await clearRefreshToken();
         logger.i(e);

@@ -7,6 +7,9 @@ import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
+import 'package:front/infrastructure/server_status/server_banner.dart';
+import 'package:front/infrastructure/server_status/server_status.dart';
+import 'package:front/infrastructure/server_status/server_status_provider.dart';
 
 /// Активные бои (TASK-100): смотреть, присоединиться или создать свой — с ботами или без.
 /// Пасхалка: [secretTaps] быстрых нажатий на заголовок переключают список на приватные
@@ -92,6 +95,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final online = ref.watch(serverStatusProvider) == ServerState.online;
 
     return Scaffold(
       appBar: AppBar(
@@ -105,6 +109,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
       body: Column(
         children: [
           if (_maintenance) const Padding(padding: EdgeInsets.only(top: 2), child: MaintenanceBanner()),
+          const ServerBanner(),
           Expanded(child: _body(s)),
         ],
       ),
@@ -116,7 +121,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
               Expanded(
                 child: ElevatedButton(
                   key: const Key('createWithBots'),
-                  onPressed: () => _open('/battle/create'),
+                  onPressed: online ? () => _open('/battle/create') : null,
                   child: Text(s.battleCreateWithBots, textAlign: TextAlign.center),
                 ),
               ),
@@ -124,7 +129,7 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
               Expanded(
                 child: ElevatedButton(
                   key: const Key('createNoBots'),
-                  onPressed: () => _open('/battle/create-no-bots'),
+                  onPressed: online ? () => _open('/battle/create-no-bots') : null,
                   child: Text(s.battleCreateNoBots, textAlign: TextAlign.center),
                 ),
               ),

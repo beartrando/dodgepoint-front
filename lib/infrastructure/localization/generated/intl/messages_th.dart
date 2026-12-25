@@ -181,6 +181,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "ชื่อเล่นต้องมี 3–16 อักขระ: ตัวอักษร ตัวเลข _ และ -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("ชื่อเล่น"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "ไม่มีอินเทอร์เน็ต กำลังพยายามเชื่อมต่อ",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("ยังไม่ใช่ตาของคุณ"),
     "play": MessageLookupByLibrary.simpleMessage("เล่น"),
     "playAgain": MessageLookupByLibrary.simpleMessage("เล่นอีกครั้ง"),
@@ -208,11 +211,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("ตกรอบ"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("ผู้เล่น"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage("กำลังเชื่อมต่อใหม่…"),
     "retry": MessageLookupByLibrary.simpleMessage("ลองใหม่"),
     "save": MessageLookupByLibrary.simpleMessage("บันทึก"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "เซิร์ฟเวอร์ไม่พร้อมใช้งาน กำลังพยายามเชื่อมต่อ",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("ตั้งค่า"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

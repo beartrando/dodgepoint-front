@@ -195,6 +195,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Le pseudo doit comporter 3–16 caractères : lettres, chiffres, _ et -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Pseudo"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Pas d’internet, tentative de connexion",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage(
       "Ce n’est pas votre tour",
     ),
@@ -226,11 +229,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Subies"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("éliminé"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Joueur"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Reconnexion en cours…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Réessayer"),
     "save": MessageLookupByLibrary.simpleMessage("Enregistrer"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Le serveur va bientôt redémarrer",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Serveur indisponible, tentative de connexion",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Paramètres"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(

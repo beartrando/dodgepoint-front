@@ -7,9 +7,10 @@ import 'package:front/infrastructure/websocket/config/streaming_config.dart';
 /// Канал битвы на время игрового экрана: подключён и готов к отправке.
 final battleChannelProvider = FutureProvider.autoDispose<BattleChannel>((ref) async {
   final profile = await ref.watch(myProfileProvider.future);
-  final jwt = await ref.watch(authServiceProvider).ensureAccessToken();
+  final auth = ref.watch(authServiceProvider);
+  final jwt = await auth.ensureAccessToken();
 
-  final channel = BattleChannel(StreamingConfig.fromEnv(), profile.id.value, jwt);
+  final channel = BattleChannel(StreamingConfig.fromEnv(), profile.id.value, jwt, renewToken: auth.ensureAccessToken);
 
   ref.onDispose(channel.close);
 

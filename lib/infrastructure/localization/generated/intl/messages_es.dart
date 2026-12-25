@@ -195,6 +195,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "El apodo debe tener 3–16 caracteres: letras, números, _ y -",
     ),
     "nicknameLabel": MessageLookupByLibrary.simpleMessage("Apodo"),
+    "noInternet": MessageLookupByLibrary.simpleMessage(
+      "Sin internet, intentando conectar",
+    ),
     "notYourTurn": MessageLookupByLibrary.simpleMessage("No es tu turno"),
     "play": MessageLookupByLibrary.simpleMessage("Jugar"),
     "playAgain": MessageLookupByLibrary.simpleMessage("Jugar de nuevo"),
@@ -222,11 +225,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "ratingHitsTaken": MessageLookupByLibrary.simpleMessage("Recibidos"),
     "ratingOut": MessageLookupByLibrary.simpleMessage("fuera"),
     "ratingPlayer": MessageLookupByLibrary.simpleMessage("Jugador"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Restableciendo la conexión…",
+    ),
     "retry": MessageLookupByLibrary.simpleMessage("Reintentar"),
     "save": MessageLookupByLibrary.simpleMessage("Guardar"),
     "secondsRemaining": m11,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "El servidor se reiniciará pronto",
+    ),
+    "serverUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Servidor no disponible, intentando conectar",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
     "skinBladeInfo": MessageLookupByLibrary.simpleMessage(
