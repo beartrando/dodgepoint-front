@@ -33,18 +33,26 @@ void main() {
     }
   });
 
-  test('TASK-150: камень и бумага — в половину длины меча, посередине, не такие вытянутые', () {
+  test('TASK-193: руки — короче меча и целиком внутри своей клетки, края не обрезаны', () async {
     const shape = SwordShape(18, 14);
+    const scale = 4.0;
 
-    for (final skin in [SwordSkin.rock, SwordSkin.paper]) {
+    for (final skin in [SwordSkin.rock, SwordSkin.scissors, SwordSkin.paper]) {
+      final width = ((shape.length + shape.width) * scale).ceil();
+      final height = (shape.height(skin) * scale).ceil();
       final recorder = PictureRecorder();
-      final canvas = Canvas(recorder, const Rect.fromLTWH(-100, -100, 300, 200));
+      final canvas = Canvas(recorder)
+        ..translate((shape.width / 2 - shape.start) * scale, height / 2)
+        ..scale(scale);
       shape.paint(canvas, skin, wounded: false);
-      recorder.endRecording().dispose();
 
-      // Рисунок не длиннее половины меча и не вдвое длиннее своей высоты.
-      expect(shape.height(skin), lessThan(shape.length / 2));
-      expect(shape.length / 2 / shape.height(skin), lessThan(1.5));
+      final image = await recorder.endRecording().toImage(width, height);
+      final data = (await image.toByteData())!;
+      bool inked(int x, int y) => data.getUint8((y * width + x) * 4 + 3) > 0;
+
+      final columns = [for (var x = 0; x < width; x++) if ([for (var y = 0; y < height; y++) y].any((y) => inked(x, y))) x];
+      expect([for (var x = 0; x < width; x++) if (inked(x, 0) || inked(x, height - 1)) x], isEmpty, reason: '$skin обрезан');
+      expect((columns.last - columns.first) / scale, lessThan(shape.length * 0.75), reason: '$skin');
     }
   });
 }

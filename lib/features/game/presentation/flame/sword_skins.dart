@@ -3,9 +3,9 @@ import 'dart:ui';
 
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Рисунки «мечей» (TASK-141): камень, ножницы, бумага и сами «мечи» (TASK-178). Предмет смотрит вправо, владелец — слева.
-/// Ножницы и меч — во всю длину меча; камень и бумага (TASK-150) — короче, в половину длины, посередине
-/// меча и не такие вытянутые. Бьёт меч по-прежнему всей длиной: это только картинка.
+/// Рисунки «мечей» (TASK-141): руки из игры «камень, ножницы, бумага» (TASK-193) и сами «мечи» (TASK-178).
+/// Рисунок смотрит вправо, владелец — слева: рука тянется от него. Меч — во всю длину; рука короче (TASK-150),
+/// посередине. Бьёт меч по-прежнему всей длиной: это только картинка.
 class SwordShape {
   static const Color woundedColor = Color(0xFFFF8A80);
 
@@ -23,25 +23,21 @@ class SwordShape {
   double get tip => r * 1.3 + extra + width / 2;
   double get length => tip - start;
 
-  /// Камень и бумага — в половину длины меча, посередине (TASK-150).
-  double get _halfFrom => start + length / 4;
-  double get _halfTo => tip - length / 4;
-
-  /// Половина высоты камня и бумаги: не такие вытянутые, как меч.
-  double get _rockH => length / 2 * 0.42;
-  double get _paperH => length / 2 * 0.36;
+  /// Размер руки: половина длины меча. Все размеры рук — в его долях.
+  double get _hand => length / 2;
 
   /// Высота рисунка.
   double height(SwordSkin skin) => switch (skin) {
-    SwordSkin.rock => _rockH * 2 + r * 0.1,
-    SwordSkin.scissors || SwordSkin.blade => r * 1.35,
-    SwordSkin.paper => _paperH * 2 + r * 0.1,
+    SwordSkin.rock => _hand * 1.0,
+    SwordSkin.scissors => _hand * 1.04,
+    SwordSkin.paper => _hand * 1.16,
+    SwordSkin.blade => r * 1.35,
   };
 
   void paint(Canvas canvas, SwordSkin skin, {required bool wounded}) => switch (skin) {
-    SwordSkin.rock => _rock(canvas, wounded ? woundedColor : const Color(0xFF9E9E9E)),
-    SwordSkin.scissors => _scissors(canvas, wounded ? woundedColor : const Color(0xFFCFD8DC)),
-    SwordSkin.paper => _paper(canvas, wounded ? woundedColor : const Color(0xFFFAFAFA)),
+    SwordSkin.rock => _fist(canvas, wounded ? woundedColor : _skin),
+    SwordSkin.scissors => _twoFingers(canvas, wounded ? woundedColor : _skin),
+    SwordSkin.paper => _palm(canvas, wounded ? woundedColor : _skin),
     SwordSkin.blade => _blade(canvas, wounded ? woundedColor : const Color(0xFFE3F2FD)),
   };
 
@@ -90,114 +86,92 @@ class SwordShape {
       ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
   }
 
-  /// Камень: глыба с гранями, светлым верхом и тёмным низом; в половину длины меча.
-  void _rock(Canvas canvas, Color color) {
-    final h = _rockH;
-    final from = _halfFrom;
-    final to = _halfTo;
-    double x(double share) => from + (to - from) * share;
+  static const Color _skin = Color(0xFFFFCC4D);
+  static const Color _ink = Color(0xFF4E342E);
 
-    final outline = Path()
-      ..moveTo(from, h * 0.1)
-      ..lineTo(x(0.06), -h * 0.7)
-      ..lineTo(x(0.3), -h * 0.95)
-      ..lineTo(x(0.58), -h * 0.8)
-      ..lineTo(x(0.82), -h * 0.62)
-      ..lineTo(to, -h * 0.05)
-      ..lineTo(x(0.88), h * 0.6)
-      ..lineTo(x(0.6), h * 0.9)
-      ..lineTo(x(0.28), h * 0.82)
-      ..lineTo(x(0.05), h * 0.62)
-      ..close();
+  /// Рука из [parts] — отрезков с закруглёнными концами (от, до, толщина), x от запястья наружу,
+  /// y поперёк, в долях [_hand]. Общий контур вокруг всей руки, складки [creases] поверх.
+  /// Манжета [cuff] — своего цвета у каждого вида: в дальних рядах руки мелкие, а цвет виден.
+  void _drawHand(
+    Canvas canvas,
+    Color color,
+    Color cuff, {
+    required double shift,
+    required List<(Offset, Offset, double)> parts,
+    List<(Offset, Offset)> creases = const [],
+  }) {
+    final h = _hand;
+    final left = start + length / 2 - h * shift;
+    Offset at(Offset p) => Offset(left + p.dx * h, p.dy * h);
+    final sleeve = Rect.fromLTRB(at(Offset.zero).dx, -h * 0.25, at(const Offset(0.17, 0)).dx, h * 0.25);
+    final outline = h * 0.05;
 
-    canvas
-      ..drawPath(outline, _fill(_shade(color, -0.25)))
-      ..drawPath(
-        Path()
-          ..moveTo(x(0.06), -h * 0.7)
-          ..lineTo(x(0.3), -h * 0.95)
-          ..lineTo(x(0.58), -h * 0.8)
-          ..lineTo(x(0.82), -h * 0.62)
-          ..lineTo(x(0.7), h * 0.05)
-          ..lineTo(x(0.35), h * 0.15)
-          ..lineTo(x(0.1), 0)
-          ..close(),
-        _fill(color),
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(x(0.3), -h * 0.95)
-          ..lineTo(x(0.58), -h * 0.8)
-          ..lineTo(x(0.42), -h * 0.45)
-          ..close(),
-        _fill(_shade(color, 0.35)),
-      )
-      ..drawPath(outline, _line(_shade(color, -0.5), r * 0.07));
-  }
-
-  /// Ножницы: кольца ручек у владельца, винт посередине, длинные лезвия наружу чуть врозь.
-  void _scissors(Canvas canvas, Color color) {
-    final pivot = Offset(_x(0.4), 0);
-    final ring = r * 0.26;
-    const handle = Color(0xFFE53935);
-
-    for (final side in const [-1.0, 1.0]) {
-      final center = Offset(_x(0.1), side * r * 0.32);
-
-      canvas
-        ..drawLine(center.translate(ring * 0.8, -side * ring * 0.2), pivot, _line(handle, r * 0.16))
-        ..drawCircle(center, ring, _line(handle, r * 0.14));
-      // Лезвие: от винта к острию, широкое у винта.
-      canvas.drawPath(
-        Path()
-          ..moveTo(pivot.dx - r * 0.1, side * r * 0.06)
-          ..lineTo(pivot.dx + r * 0.1, -side * r * 0.16)
-          ..lineTo(tip, -side * r * 0.2)
-          ..lineTo(_x(0.6), side * r * 0.02)
-          ..close(),
-        _fill(side < 0 ? color : _shade(color, -0.15)),
-      );
+    for (final (from, to, width) in parts) {
+      canvas.drawLine(at(from), at(to), _line(_ink, width * h + outline * 2));
     }
-
-    canvas
-      ..drawCircle(pivot, r * 0.1, _fill(const Color(0xFF455A64)))
-      ..drawCircle(pivot, r * 0.04, _fill(const Color(0xFFECEFF1)));
-  }
-
-  /// Бумага: лист с загнутым уголком у острия и строчками; в половину длины меча.
-  void _paper(Canvas canvas, Color color) {
-    final h = _paperH;
-    final fold = h * 0.6;
-    final from = _halfFrom;
-    final to = _halfTo;
-    double x(double share) => from + (to - from) * share;
-
-    canvas
-      ..drawPath(
-        Path()
-          ..moveTo(from, -h)
-          ..lineTo(to - fold, -h)
-          ..lineTo(to, -h + fold)
-          ..lineTo(to, h)
-          ..lineTo(from, h)
-          ..close(),
-        _fill(color),
-      )
-      ..drawPath(
-        Path()
-          ..moveTo(to - fold, -h)
-          ..lineTo(to - fold, -h + fold)
-          ..lineTo(to, -h + fold)
-          ..close(),
-        _fill(_shade(color, -0.2)),
-      );
-    for (final y in const [-0.45, 0.0, 0.45]) {
-      canvas.drawLine(
-        Offset(x(0.08), y * h),
-        Offset(to - fold * (y < 0 ? 1.3 : 0.5), y * h),
-        _line(const Color(0xFF90A4AE), r * 0.07),
-      );
+    canvas.drawRect(sleeve.inflate(outline), _fill(_ink));
+    for (final (from, to, width) in parts) {
+      canvas.drawLine(at(from), at(to), _line(color, width * h));
     }
-    canvas.drawRect(Rect.fromLTRB(from, -h, to, h), _line(_shade(color, -0.35), r * 0.05));
+    for (final (from, to) in creases) {
+      canvas.drawLine(at(from), at(to), _line(_shade(color, -0.45), h * 0.045));
+    }
+    canvas.drawRect(sleeve, _fill(cuff));
   }
+
+  /// Камень — кулак: четыре сжатых пальца, большой палец поверх.
+  void _fist(Canvas canvas, Color color) => _drawHand(
+    canvas,
+    color,
+    const Color(0xFF78909C),
+    shift: 0.5,
+    parts: const [
+      (Offset(0.36, -0.1), Offset(0.36, 0.1), 0.5),
+      (Offset(0.5, -0.3), Offset(0.84, -0.3), 0.2),
+      (Offset(0.5, -0.1), Offset(0.89, -0.1), 0.21),
+      (Offset(0.5, 0.1), Offset(0.88, 0.1), 0.21),
+      (Offset(0.5, 0.3), Offset(0.82, 0.3), 0.2),
+    ],
+    creases: const [
+      (Offset(0.62, -0.2), Offset(0.95, -0.2)),
+      (Offset(0.62, 0), Offset(0.97, 0)),
+      (Offset(0.62, 0.2), Offset(0.94, 0.2)),
+      (Offset(0.3, 0.24), Offset(0.54, 0.12)),
+      (Offset(0.54, 0.12), Offset(0.56, -0.18)),
+    ],
+  );
+
+  /// Ножницы — указательный и средний пальцы врозь, остальные сжаты.
+  void _twoFingers(Canvas canvas, Color color) => _drawHand(
+    canvas,
+    color,
+    const Color(0xFFE53935),
+    shift: 0.65,
+    parts: const [
+      (Offset(0.38, -0.08), Offset(0.38, 0.08), 0.46),
+      (Offset(0.5, -0.12), Offset(1.18, -0.33), 0.19),
+      (Offset(0.5, 0.06), Offset(1.18, 0.29), 0.19),
+    ],
+    creases: const [
+      (Offset(0.3, 0.2), Offset(0.52, 0.06)),
+      (Offset(0.52, 0.06), Offset(0.44, -0.08)),
+    ],
+  );
+
+  /// Бумага — раскрытая ладонь: пять пальцев.
+  void _palm(Canvas canvas, Color color) => _drawHand(
+    canvas,
+    color,
+    const Color(0xFF42A5F5),
+    shift: 0.55,
+    parts: const [
+      (Offset(0.38, -0.08), Offset(0.38, 0.1), 0.46),
+      (Offset(0.32, -0.18), Offset(0.6, -0.4), 0.16),
+      (Offset(0.5, -0.17), Offset(0.96, -0.23), 0.155),
+      (Offset(0.5, -0.03), Offset(1.04, -0.03), 0.155),
+      (Offset(0.5, 0.12), Offset(1, 0.17), 0.155),
+      (Offset(0.46, 0.25), Offset(0.88, 0.37), 0.145),
+    ],
+    creases: const [(Offset(0.3, 0.02), Offset(0.46, 0.14))],
+  );
 }

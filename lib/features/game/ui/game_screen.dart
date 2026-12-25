@@ -20,6 +20,7 @@ import 'package:front/features/game/infrastructure/telemetry/client_telemetry_pr
 import 'package:front/features/game/presentation/intent_sender.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/sword_breaks.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
@@ -38,6 +39,7 @@ import 'package:front/features/game/ui/widgets/waiting_panel.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
 import 'package:front/infrastructure/audio/music_controller.dart';
+import 'package:front/infrastructure/audio/sword_break_sound.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
 import 'package:front/infrastructure/feedback/events/lose_event.dart';
 import 'package:front/infrastructure/feedback/events/reject_move_event.dart';
@@ -135,6 +137,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final BattleSnapshotGate _gate;
 
   double? _lastLives;
+
+  /// Свои сломанные мечи — для звука (TASK-181).
+  final _swordBreaks = SwordBreaks();
 
   BattleChannel get _channel => widget.channel;
 
@@ -249,6 +254,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       feedback.execute(me!.isActive ? const RejectMoveEvent() : const LoseEvent());
     }
     _lastLives = lives;
+
+    final broken = _swordBreaks.observe(me);
+    if (broken > 0) ref.read(swordBreakSoundProvider).play(broken);
   }
 
   void _onConnectionLost() {
@@ -289,6 +297,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _controls.reset();
     _showRating = false;
     _lastLives = null;
+    _swordBreaks.reset();
     _view.value = null;
     _join.begin(battleId: battleId);
     _focusNode.requestFocus();

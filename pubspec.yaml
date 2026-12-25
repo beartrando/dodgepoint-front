@@ -56,6 +56,7 @@ flutter:
     - assets/audio/effects/lose.wav
     - assets/audio/effects/move.wav
     - assets/audio/effects/reject-move.wav
+    - assets/audio/effects/sword-break.wav
 
 flutter_intl:
   enabled: true

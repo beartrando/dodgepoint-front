@@ -81,12 +81,13 @@ void main() {
       final pixel = await draw(view, entities(view));
 
       // Ряд (TASK-135): раненые — первые по счёту, первый меч — по углу ряда (вправо).
-      // Камень (TASK-141): раненый — красноватый, целый — серый.
+      // Рука (TASK-193): раненая — красноватая, целая — жёлтая.
       final wounded = pixel(165, 101);
       final whole = pixel(35, 101);
 
       expect(wounded.r - wounded.g, greaterThan(0.2));
-      expect([(whole.r - whole.g).abs(), (whole.g - whole.b).abs()], everyElement(lessThan(0.05)));
+      expect((wounded.g - wounded.b).abs(), lessThan(0.1));
+      expect(whole.g - whole.b, greaterThan(0.4));
       expect(whole.a, 1);
       expect(pixel(165, 125).a, 0);
     });
@@ -109,7 +110,7 @@ void main() {
       expect(ring[1].a, 1);
       expect(ring[3].a, 0);
       for (final c in ring.take(2)) {
-        expect((c.r - c.g).abs() + (c.g - c.b).abs(), lessThan(0.05));
+        expect(c.g - c.b, greaterThan(0.4));
       }
       expect(single[0].a, 1);
     });

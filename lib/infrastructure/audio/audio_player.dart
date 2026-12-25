@@ -16,12 +16,12 @@ class AudioPlayer {
 
   AudioPlayer({ap.AudioPlayer? player}) : _player = player ?? ap.AudioPlayer();
 
-  Future<void> play(String asset, {bool loop = false}) async {
+  Future<void> play(String asset, {bool loop = false, double volume = 1}) async {
     try {
       await _player.setReleaseMode(
         loop ? ap.ReleaseMode.loop : ap.ReleaseMode.stop,
       );
-      await _player.play(ap.AssetSource(asset), ctx: _mixWithMusic);
+      await _player.play(ap.AssetSource(asset), volume: volume, ctx: _mixWithMusic);
     } catch (error) {
       // В браузере play() отменяется (AbortError), если до старта вызван
       // pause/stop или следующий play — звук просто не доигрывает.
