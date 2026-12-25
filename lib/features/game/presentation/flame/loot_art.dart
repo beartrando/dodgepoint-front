@@ -13,6 +13,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 ///    второстепенное — бирюзовый ромб в одинарном; внутри — схема паттерна стрельбы.
 ///  - Редкость — цвет ореола и вращающихся колец; у редкого и эпического вокруг
 ///    кружат искры (3 и 6).
+///  - Сгруппированный (TASK-191) светится: чем больше в нём одинаковых, тем ярче и шире.
 /// Каждый лутбокс покачивается со своей фазой, чтобы россыпь не двигалась строем.
 /// Стоит низом вниз экрана при любом повороте камеры: рисунок поворачивается на
 /// angle (угол камеры), как аватарки и ники.
@@ -24,6 +25,15 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 class LootArt {
   /// Дальше этого от центра (в радиусах лутбокса) ничего не рисуется.
   static const double extent = 2.0;
+
+  /// Яркость свечения сгруппированного лутбокса, 0..1: одиночный — 0, дальше растёт без предела числа.
+  static double glow(int count) => count > 1 ? 1 - math.pow(count, -0.4).toDouble() : 0;
+
+  /// Радиус свечения в радиусах лутбокса.
+  static double _glowRadius(int count) => 2.0 + 1.8 * glow(count);
+
+  /// Дальше этого от центра (в радиусах лутбокса) не рисуется ничего у лутбокса из [count].
+  static double reach(int count) => count > 1 ? _glowRadius(count) * 1.08 : extent;
 
   static final _paint = Paint()..filterQuality = FilterQuality.low;
 
@@ -37,6 +47,10 @@ class LootArt {
     final atlas = _atlasFor(pickups.first.$1.radius, scale);
     final batch = _Batch(atlas, angle);
 
+    // Свечение — под всеми лутбоксами, чтобы не закрывало соседей.
+    for (final (pickup, at) in pickups) {
+      if (pickup.count > 1) _placeGlow(batch, pickup, at, time);
+    }
     for (final (pickup, at) in pickups) {
       _place(batch, pickup, at, time, swordsman);
     }
@@ -56,6 +70,20 @@ class LootArt {
 
     current?.image.dispose();
     return _atlas = _LootAtlas(r, scale);
+  }
+
+  /// Свечение цветом содержимого с белой серединой; дышит.
+  void _placeGlow(_Batch batch, BattlePickup pickup, Offset at, double time) {
+    final strength = glow(pickup.count);
+    final size = pickup.radius / batch.atlas.radius * _glowRadius(pickup.count) / _LootAtlas.discRadius;
+    final pulse = math.sin(time * 3 + (pickup.id.hashCode % 628) / 100);
+    final color = pickup.isWeapon
+        ? WeaponVisuals.role(pickup.role)
+        : BonusVisuals.categoryColor(BonusVisuals.category(pickup.bonus));
+
+    batch.origin = at;
+    batch.add(_Part.glow, size: size * (1 + 0.06 * pulse), color: color.withValues(alpha: 0.45 + 0.55 * strength));
+    batch.add(_Part.glow, size: size * 0.75, color: const Color(0xFFFFFFFF).withValues(alpha: 0.95 * strength));
   }
 
   void _place(_Batch batch, BattlePickup pickup, Offset at, double time, bool swordsman) {
@@ -117,7 +145,7 @@ class LootArt {
 }
 
 /// Общие детали лутбоксов; белые — цвет задаётся при выводе.
-enum _Part { shadow, disc, ring, primaryRing, outerRing, sparkle, blades }
+enum _Part { shadow, disc, glow, ring, primaryRing, outerRing, sparkle, blades }
 
 /// Детали одного кадра для drawAtlas; порядок добавления — порядок рисования.
 class _Batch {
@@ -180,6 +208,16 @@ class _LootAtlas {
         Paint()..color = const Color(0x55000000),
       ),
       _Part.disc: (c) => c.drawCircle(Offset.zero, radius * discRadius, Paint()..color = const Color(0xFFFFFFFF)),
+      _Part.glow: (c) => c.drawCircle(
+        Offset.zero,
+        radius * discRadius,
+        Paint()
+          ..shader = Gradient.radial(Offset.zero, radius * discRadius, const [
+            Color(0xFFFFFFFF),
+            Color(0xB3FFFFFF),
+            Color(0x00FFFFFF),
+          ], const [0, 0.45, 1]),
+      ),
       _Part.ring: (c) => _dashedRing(c, radius * 1.25, 8),
       _Part.primaryRing: (c) => _dashedRing(c, radius * 1.25, 10),
       _Part.outerRing: (c) => _dashedRing(c, radius * 1.45, 14),

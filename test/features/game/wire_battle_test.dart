@@ -33,6 +33,22 @@ void main() {
     expect(battle.hasLoot(), isFalse);
   });
 
+  test('TASK-191: сгруппированный лутбокс — число доходит до KnownPickups; 0 — один', () {
+    final battle = battle_proto.BattleObject()
+      ..id = 'b'
+      ..loot = (battle_proto.BattlePickups()
+        ..still.add(battle_proto.BattlePickupGroup()
+          ..ids.add(1)
+          ..positions.addAll([10, 20])
+          ..count = 5)
+        ..still.add(battle_proto.BattlePickupGroup()
+          ..ids.add(2)
+          ..positions.addAll([30, 40])));
+    unwireBattle(battle);
+
+    expect(KnownPickups().apply(battle).map((p) => p.count), [5, 1]);
+  });
+
   test('TASK-175: сжатые лутбоксы распаковываются и доходят до KnownPickups', () {
     final battle = battle_proto.BattleObject()
       ..id = 'b'

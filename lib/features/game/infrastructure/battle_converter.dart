@@ -114,6 +114,7 @@ class BattleConverter {
     role: _role(p.role),
     weaponType: _type(p.weaponType),
     swordSkin: _skin(p.swordSkin),
+    count: p.count > 1 ? p.count : 1,
   );
 
   static BattleProperties propertiesFromProto(battle_proto.BattleProperties properties) {

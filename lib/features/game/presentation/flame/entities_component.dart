@@ -163,7 +163,7 @@ class EntitiesComponent extends Component {
       if (!near.contains(_o(pickup.position))) continue;
       final at = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
 
-      if (screen.inflate(pickup.radius * LootArt.extent).contains(at)) visible.add((pickup, at));
+      if (screen.inflate(pickup.radius * LootArt.reach(pickup.count)).contains(at)) visible.add((pickup, at));
     }
 
     _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: zoom() * pixelRatio(), swordsman: view.me?.isSwordsman ?? false);

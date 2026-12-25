@@ -271,6 +271,9 @@ class BattlePickup {
   /// Мечи: камень, ножницы или бумага (TASK-141).
   final SwordSkin swordSkin;
 
+  /// Сколько одинаковых в одном (TASK-191).
+  final int count;
+
   const BattlePickup({
     required this.id,
     required this.position,
@@ -282,6 +285,7 @@ class BattlePickup {
     this.role = WeaponRole.unknown,
     this.weaponType = WeaponType.shooting,
     this.swordSkin = SwordSkin.rock,
+    this.count = 1,
   });
 
   bool get isWeapon => weapon != WeaponPattern.unknown || isSwords;
