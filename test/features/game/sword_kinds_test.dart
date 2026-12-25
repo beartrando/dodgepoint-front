@@ -38,21 +38,42 @@ void main() {
     const scale = 4.0;
 
     for (final skin in [SwordSkin.rock, SwordSkin.scissors, SwordSkin.paper]) {
-      final width = ((shape.length + shape.width) * scale).ceil();
-      final height = (shape.height(skin) * scale).ceil();
-      final recorder = PictureRecorder();
-      final canvas = Canvas(recorder)
-        ..translate((shape.width / 2 - shape.start) * scale, height / 2)
-        ..scale(scale);
-      shape.paint(canvas, skin, wounded: false);
+      for (final wounded in [false, true]) {
+        final width = ((shape.length + shape.width) * scale).ceil();
+        final height = (shape.height(skin) * scale).ceil();
+        final recorder = PictureRecorder();
+        final canvas = Canvas(recorder)
+          ..translate((shape.width / 2 - shape.start) * scale, height / 2)
+          ..scale(scale);
+        shape.paint(canvas, skin, wounded: wounded);
 
-      final image = await recorder.endRecording().toImage(width, height);
-      final data = (await image.toByteData())!;
-      bool inked(int x, int y) => data.getUint8((y * width + x) * 4 + 3) > 0;
+        final image = await recorder.endRecording().toImage(width, height);
+        final data = (await image.toByteData())!;
+        bool inked(int x, int y) => data.getUint8((y * width + x) * 4 + 3) > 0;
 
-      final columns = [for (var x = 0; x < width; x++) if ([for (var y = 0; y < height; y++) y].any((y) => inked(x, y))) x];
-      expect([for (var x = 0; x < width; x++) if (inked(x, 0) || inked(x, height - 1)) x], isEmpty, reason: '$skin обрезан');
-      expect((columns.last - columns.first) / scale, lessThan(shape.length * 0.75), reason: '$skin');
+        final columns = [for (var x = 0; x < width; x++) if ([for (var y = 0; y < height; y++) y].any((y) => inked(x, y))) x];
+        expect([for (var x = 0; x < width; x++) if (inked(x, 0) || inked(x, height - 1)) x], isEmpty, reason: '$skin обрезан');
+        expect((columns.last - columns.first) / scale, lessThan(shape.length * 0.75), reason: '$skin');
+      }
+    }
+  });
+
+  test('TASK-201: у камня, ножниц и бумаги разный цвет руки, раненая рука его сохраняет', () async {
+    const shape = SwordShape(18, 14);
+    const hands = [SwordSkin.rock, SwordSkin.scissors, SwordSkin.paper];
+
+    expect(hands.map(SwordShape.accent).toSet(), hasLength(3));
+    for (final skin in hands) {
+      for (final wounded in [false, true]) {
+        final recorder = PictureRecorder();
+        shape.paint(Canvas(recorder)..translate(20, 40), skin, wounded: wounded);
+        final data = (await (await recorder.endRecording().toImage(80, 80)).toByteData())!;
+        final color = SwordShape.accent(skin).toARGB32();
+        final rgba = ((color & 0xFFFFFF) << 8) | 0xFF;
+        final painted = [for (var i = 0; i < data.lengthInBytes; i += 4) data.getUint32(i)].where((c) => c == rgba);
+
+        expect(painted.length, greaterThan(60), reason: '$skin, ранен: $wounded');
+      }
     }
   });
 }

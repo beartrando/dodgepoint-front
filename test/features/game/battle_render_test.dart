@@ -81,13 +81,16 @@ void main() {
       final pixel = await draw(view, entities(view));
 
       // Ряд (TASK-135): раненые — первые по счёту, первый меч — по углу ряда (вправо).
-      // Рука (TASK-193): раненая — красноватая, целая — жёлтая.
+      // Рука (TASK-201): цвет вида у обеих, у раненой — красный контур и манжета.
       final wounded = pixel(165, 101);
       final whole = pixel(35, 101);
+      bool red(Color c) => c.a == 1 && c.r - c.g > 0.5 && c.b > 0.1;
+      int reds(int from) => [for (var x = from; x < from + 50; x++) for (var y = 85; y < 117; y++) pixel(x, y)].where(red).length;
 
-      expect(wounded.r - wounded.g, greaterThan(0.2));
-      expect((wounded.g - wounded.b).abs(), lessThan(0.1));
+      expect(wounded.g - wounded.b, greaterThan(0.4));
       expect(whole.g - whole.b, greaterThan(0.4));
+      expect(reds(140), greaterThan(20));
+      expect(reds(10), 0);
       expect(whole.a, 1);
       expect(pixel(165, 125).a, 0);
     });

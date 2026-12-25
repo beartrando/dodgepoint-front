@@ -35,9 +35,9 @@ class SwordShape {
   };
 
   void paint(Canvas canvas, SwordSkin skin, {required bool wounded}) => switch (skin) {
-    SwordSkin.rock => _fist(canvas, wounded ? woundedColor : _skin),
-    SwordSkin.scissors => _twoFingers(canvas, wounded ? woundedColor : _skin),
-    SwordSkin.paper => _palm(canvas, wounded ? woundedColor : _skin),
+    SwordSkin.rock => _fist(canvas, wounded),
+    SwordSkin.scissors => _twoFingers(canvas, wounded),
+    SwordSkin.paper => _palm(canvas, wounded),
     SwordSkin.blade => _blade(canvas, wounded ? woundedColor : const Color(0xFFE3F2FD)),
   };
 
@@ -86,24 +86,25 @@ class SwordShape {
       ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
   }
 
-  /// Цвет вида: манжета руки, у «мечей» — золото.
+  /// Цвет вида: вся рука (TASK-201), у «мечей» — золото. Красный занят: это рана.
   static Color accent(SwordSkin skin) => switch (skin) {
-    SwordSkin.rock => const Color(0xFF90A4AE),
-    SwordSkin.scissors => const Color(0xFFE53935),
+    SwordSkin.rock => const Color(0xFFFFB300),
+    SwordSkin.scissors => const Color(0xFF66D96A),
     SwordSkin.paper => const Color(0xFF42A5F5),
     SwordSkin.blade => const Color(0xFFFFC94D),
   };
 
-  static const Color _skin = Color(0xFFFFCC4D);
-  static const Color _ink = Color(0xFF4E342E);
+  static const Color _ink = Color(0xFF3E2723);
+  static const Color _wound = Color(0xFFE53935);
 
   /// Рука из [parts] — отрезков с закруглёнными концами (от, до, толщина), x от запястья наружу,
   /// y поперёк, в долях [_hand]. Общий контур вокруг всей руки, складки [creases] поверх.
-  /// Манжета [cuff] — своего цвета у каждого вида: в дальних рядах руки мелкие, а цвет виден.
+  /// Рука целиком цвета своего вида: в дальних рядах руки мелкие, а цвет виден. Раненая — с красным
+  /// контуром и манжетой: вид остаётся понятен.
   void _drawHand(
     Canvas canvas,
     Color color,
-    Color cuff, {
+    bool wounded, {
     required double shift,
     required List<(Offset, Offset, double)> parts,
     List<(Offset, Offset)> creases = const [],
@@ -112,26 +113,27 @@ class SwordShape {
     final left = start + length / 2 - h * shift;
     Offset at(Offset p) => Offset(left + p.dx * h, p.dy * h);
     final sleeve = Rect.fromLTRB(at(Offset.zero).dx, -h * 0.25, at(const Offset(0.17, 0)).dx, h * 0.25);
-    final outline = h * 0.05;
+    final outline = h * (wounded ? 0.09 : 0.05);
+    final ink = wounded ? _wound : _ink;
 
     for (final (from, to, width) in parts) {
-      canvas.drawLine(at(from), at(to), _line(_ink, width * h + outline * 2));
+      canvas.drawLine(at(from), at(to), _line(ink, width * h + outline * 2));
     }
-    canvas.drawRect(sleeve.inflate(outline), _fill(_ink));
+    canvas.drawRect(sleeve.inflate(outline), _fill(ink));
     for (final (from, to, width) in parts) {
       canvas.drawLine(at(from), at(to), _line(color, width * h));
     }
     for (final (from, to) in creases) {
       canvas.drawLine(at(from), at(to), _line(_shade(color, -0.45), h * 0.045));
     }
-    canvas.drawRect(sleeve, _fill(cuff));
+    canvas.drawRect(sleeve, _fill(wounded ? _wound : _shade(color, -0.35)));
   }
 
   /// Камень — кулак: четыре сжатых пальца, большой палец поверх.
-  void _fist(Canvas canvas, Color color) => _drawHand(
+  void _fist(Canvas canvas, bool wounded) => _drawHand(
     canvas,
-    color,
     accent(SwordSkin.rock),
+    wounded,
     shift: 0.5,
     parts: const [
       (Offset(0.36, -0.1), Offset(0.36, 0.1), 0.5),
@@ -150,10 +152,10 @@ class SwordShape {
   );
 
   /// Ножницы — указательный и средний пальцы врозь, остальные сжаты.
-  void _twoFingers(Canvas canvas, Color color) => _drawHand(
+  void _twoFingers(Canvas canvas, bool wounded) => _drawHand(
     canvas,
-    color,
     accent(SwordSkin.scissors),
+    wounded,
     shift: 0.65,
     parts: const [
       (Offset(0.38, -0.08), Offset(0.38, 0.08), 0.46),
@@ -167,10 +169,10 @@ class SwordShape {
   );
 
   /// Бумага — раскрытая ладонь: пять пальцев.
-  void _palm(Canvas canvas, Color color) => _drawHand(
+  void _palm(Canvas canvas, bool wounded) => _drawHand(
     canvas,
-    color,
     accent(SwordSkin.paper),
+    wounded,
     shift: 0.55,
     parts: const [
       (Offset(0.38, -0.08), Offset(0.38, 0.1), 0.46),
