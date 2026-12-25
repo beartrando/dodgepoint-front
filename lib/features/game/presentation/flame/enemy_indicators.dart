@@ -14,7 +14,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Ближайшие противники за краем экрана (TASK-195), у края, как магнит (TASK-143): схема соперника —
 /// его предмет и вокруг столько колец, сколько у него рядов, — стрелка в его сторону и расстояние.
-/// Стрелка на выбранную цель — своего цвета.
+/// Выбранная цель показана на любом расстоянии, стрелка на неё — своего цвета.
 class EnemyIndicators extends Component {
   final BattleView view;
   final double Function() zoom;
@@ -23,7 +23,7 @@ class EnemyIndicators extends Component {
   final Vec2 Function() shift;
   final Vector2 Function() viewportSize;
 
-  /// Докуда от игрока видны указатели, ед; показаны все, кто ближе.
+  /// Докуда от игрока видны указатели, ед; показаны все, кто ближе, и выбранная цель.
   static const double range = 600;
 
   /// Больше колец не рисуется: указатель занял бы пол-экрана.
@@ -62,7 +62,7 @@ class EnemyIndicators extends Component {
 
     return [
       for (final p in state.participants)
-        if (p.isActive && p.profileId != me.profileId && distance(p) <= range && hidden(p)) p,
+        if (p.isActive && p.profileId != me.profileId && (distance(p) <= range || p.profileId == me.targetId) && hidden(p)) p,
     ]..sort((a, b) => distance(b).compareTo(distance(a)));
   }
 

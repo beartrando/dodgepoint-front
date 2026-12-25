@@ -39,8 +39,8 @@ BattleState _battle(List<BattleParticipant> participants) => BattleState(
 
 /// Указатели ближайших противников (TASK-195).
 void main() {
-  List<String> chosen(List<BattleParticipant> others) {
-    final me = _p('me', Vec2.zero);
+  List<String> chosen(List<BattleParticipant> others, {String? target}) {
+    final me = _p('me', Vec2.zero, target: target);
     return EnemyIndicators.choose(_battle([me, ...others]), me, (p) => p.position.length > 300).map((p) => p.profileId).toList();
   }
 
@@ -56,6 +56,12 @@ void main() {
       ['b', 'a'],
     );
     expect(chosen([for (var i = 0; i < 9; i++) _p('$i', Vec2(400.0 + i, 0))]), hasLength(9));
+  });
+
+  test('выбранная цель — на любом расстоянии, один раз; на экране — нет', () {
+    expect(chosen([_p('a', const Vec2(400, 0)), _p('t', const Vec2(3000, 0))], target: 't'), ['t', 'a']);
+    expect(chosen([_p('t', const Vec2(400, 0))], target: 't'), ['t']);
+    expect(chosen([_p('t', const Vec2(200, 0))], target: 't'), isEmpty);
   });
 
   test('рядов — сколько непустых', () {
