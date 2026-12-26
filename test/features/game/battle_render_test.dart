@@ -87,8 +87,8 @@ void main() {
       bool red(Color c) => c.a == 1 && c.r - c.g > 0.5 && c.b > 0.1;
       int reds(int from) => [for (var x = from; x < from + 50; x++) for (var y = 85; y < 117; y++) pixel(x, y)].where(red).length;
 
-      expect(wounded.g - wounded.b, greaterThan(0.4));
-      expect(whole.g - whole.b, greaterThan(0.4));
+      expect(wounded.b - wounded.r, greaterThan(0.4));
+      expect(whole.b - whole.r, greaterThan(0.4));
       expect(reds(140), greaterThan(20));
       expect(reds(10), 0);
       expect(whole.a, 1);
@@ -113,7 +113,7 @@ void main() {
       expect(ring[1].a, 1);
       expect(ring[3].a, 0);
       for (final c in ring.take(2)) {
-        expect(c.g - c.b, greaterThan(0.4));
+        expect(c.b - c.r, greaterThan(0.4));
       }
       expect(single[0].a, 1);
     });

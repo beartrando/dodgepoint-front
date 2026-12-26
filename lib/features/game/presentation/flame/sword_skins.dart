@@ -87,14 +87,15 @@ class SwordShape {
       ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
   }
 
-  /// Цвет руки — сила против смотрящего (TASK-216): своя и равная — зелёная, вдвое слабее — серая,
-  /// вдвое сильнее — синяя; у «мечей» — всегда золото. Вид руки виден по форме. Красный занят: это рана.
+  /// Цвет руки — сила против смотрящего (TASK-216, 222): своя и равная — синяя, вдвое слабее — зелёная,
+  /// вдвое сильнее — фиолетовая; для игрока на мечах все руки серые; у «мечей» — всегда золото. Вид руки виден по форме. Красный занят: это рана.
   static Color accent(SwordSkin skin, HandPower power) => skin == SwordSkin.blade
       ? const Color(0xFFFFC94D)
       : switch (power) {
-          HandPower.weaker => const Color(0xFF9AA3AD),
-          HandPower.equal => const Color(0xFF66D96A),
-          HandPower.stronger => const Color(0xFF42A5F5),
+          HandPower.weaker => const Color(0xFF66D96A),
+          HandPower.equal => const Color(0xFF42A5F5),
+          HandPower.stronger => const Color(0xFFB967FF),
+          HandPower.minor => const Color(0xFF9AA3AD),
         };
 
   static const Color _ink = Color(0xFF3E2723);

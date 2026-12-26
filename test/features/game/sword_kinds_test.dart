@@ -74,11 +74,12 @@ void main() {
     expect(seenBy(SwordSkin.rock), [equal, weaker, stronger]);
     expect(seenBy(SwordSkin.scissors), [stronger, equal, weaker]);
     expect(seenBy(SwordSkin.paper), [weaker, stronger, equal]);
-    expect(seenBy(SwordSkin.blade), [weaker, weaker, weaker]);
+    expect(seenBy(SwordSkin.blade), [HandPower.minor, HandPower.minor, HandPower.minor]);
+    expect(HandPower.of(SwordSkin.blade, fighter(SwordSkin.blade)), equal);
     expect(seenBy(null), [equal, equal, equal]);
   });
 
-  test('TASK-216: рука зелёная, серая или синяя — любого вида, и раненая; меч цвет не меняет', () async {
+  test('TASK-222: своя рука синяя, слабая зелёная, сильная фиолетовая, для мечей все серые — любого вида, и раненая; меч цвет не меняет', () async {
     const shape = SwordShape(18, 14);
     Future<List<int>> pixels(SwordSkin skin, HandPower power, bool wounded) async {
       final recorder = PictureRecorder();
@@ -88,7 +89,7 @@ void main() {
       return [for (var i = 0; i < data.lengthInBytes; i += 4) data.getUint32(i)];
     }
 
-    const colors = {HandPower.equal: 0x66D96AFF, HandPower.weaker: 0x9AA3ADFF, HandPower.stronger: 0x42A5F5FF};
+    const colors = {HandPower.equal: 0x42A5F5FF, HandPower.weaker: 0x66D96AFF, HandPower.stronger: 0xB967FFFF, HandPower.minor: 0x9AA3ADFF};
 
     for (final wounded in [false, true]) {
       for (final MapEntry(key: power, value: color) in colors.entries) {
@@ -116,7 +117,7 @@ void main() {
     }
     art.flush(canvas);
 
-    final image = await recorder.endRecording().toImage((cell * 3 * scale).toInt(), (cell * 4 * scale).toInt());
+    final image = await recorder.endRecording().toImage((cell * HandPower.values.length * scale).toInt(), (cell * 4 * scale).toInt());
     final data = (await image.toByteData())!;
     int count(SwordSkin skin, HandPower power, Color color) {
       final rgba = ((color.toARGB32() & 0xFFFFFF) << 8) | 0xFF;

@@ -66,14 +66,16 @@ enum SwordSkin {
 }
 
 /// Сила рук участника против того, чьими глазами смотрит экран (TASK-216): от неё цвет рук.
-/// equal — свои и того же вида.
+/// equal — свои и того же вида; minor — любые руки для игрока на мечах (TASK-222).
 enum HandPower {
   weaker,
   equal,
-  stronger;
+  stronger,
+  minor;
 
   /// [me] — сам игрок, у зрителя — тот, за кем он наблюдает; нет — сравнивать не с чем.
   static HandPower of(SwordSkin skin, BattleParticipant? me) => switch (me?.skin) {
+    SwordSkin.blade when skin != SwordSkin.blade => minor,
     final mine? when mine.beats(skin) => weaker,
     final mine? when skin.beats(mine) => stronger,
     _ => equal,
