@@ -67,6 +67,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Nenhum"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Voltar ao menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Sua base foi destruída",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Batalha cancelada",
     ),
@@ -277,6 +280,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Acertos recebidos"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Sobrevividas"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Estatísticas"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Outra equipe venceu"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("Sua equipe venceu!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Pegue as caixas: elas têm pedra, papel e tesoura",

@@ -67,6 +67,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Ninguno"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Volver al menú"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Tu base ha sido destruida",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Batalla cancelada",
     ),
@@ -273,6 +276,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Golpes recibidos"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Sobrevividas"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Estadísticas"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Ha ganado otro equipo"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "¡Tu equipo ha ganado!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Recoge cajas de botín: contienen piedra, papel y tijera",

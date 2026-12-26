@@ -69,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Aucun"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Retour au menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Votre base a été détruite",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Combat annulé"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "Créer sans bots",
@@ -277,6 +280,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Touches subies"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Survécus"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistiques"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage(
+      "Une autre équipe a gagné",
+    ),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "Votre équipe a gagné !",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutoriel"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Ramasse les coffres : ils contiennent pierre, papier et ciseaux",

@@ -65,6 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("อวาตาร์"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("ไม่มี"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("กลับไปที่เมนู"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("ฐานของคุณถูกทำลาย"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "การต่อสู้ถูกยกเลิก",
     ),
@@ -253,6 +254,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("รอดชีวิต"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("สถิติ"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("ทีมอื่นชนะ"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("ทีมของคุณชนะ!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("บทสอน"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "เก็บกล่องไอเทม: ข้างในมีค้อน กรรไกร และกระดาษ",

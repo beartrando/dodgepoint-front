@@ -76,6 +76,8 @@ class BattleConverter {
             skin: _skin(p.skin),
             canUpgrade: p.canUpgrade,
             victoryProgress: p.victoryProgress,
+            team: p.team,
+            respawns: p.respawns,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
@@ -100,6 +102,18 @@ class BattleConverter {
       maintenance: battle.maintenance,
       swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
       championId: battle.championId.isEmpty ? null : battle.championId,
+      bases: [
+        for (final b in battle.bases)
+          BattleBase(
+            team: b.team,
+            center: _vec(b.center),
+            radius: b.radius,
+            health: b.health,
+            maxHealth: b.maxHealth,
+            power: b.power,
+          ),
+      ],
+      winnerTeam: battle.winnerTeam,
     );
   }
 

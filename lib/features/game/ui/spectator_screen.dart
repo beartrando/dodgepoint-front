@@ -24,6 +24,7 @@ import 'package:front/features/game/ui/widgets/next_battle_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
+import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
@@ -206,7 +207,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     onExit: _exit,
   );
 
-  Widget _ratingTable(BattleState battle) => ValueListenableBuilder<List<BattleRatingRow>>(
+  Widget _ratingTable(BattleState battle) => battle.hasBases
+      ? TeamsBoard(bases: battle.bases, myTeam: _view.me?.team ?? 0, large: true)
+      : ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
     builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
   );
@@ -246,6 +249,18 @@ class _SpectatorState extends ConsumerState<_Spectator> {
               );
             }
 
+            if (battle.winnerTeam > 0) {
+              // У зрителя своей команды нет — кто победил, по именам.
+              return _next(
+                title: () => s.battleWinner([
+                  for (final p in battle.participants)
+                    if (p.team == battle.winnerTeam && p.isActive) _profiles.nicknameOf(p.profileId) ?? '…',
+                ].take(3).join(', ')),
+                victory: true,
+                rating: _ratingTable(battle),
+              );
+            }
+
             if (battle.isTerminal) {
               return _next(title: () => s.gameOver, rating: _ratingTable(battle));
             }
@@ -259,7 +274,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   lives: watched != null && watched.isActive ? watched.lives : 0.0,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
-                  standing: Standing(ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
+                  standing: battle.hasBases
+                      ? TeamsBoard(bases: battle.bases, myTeam: watched?.team ?? 0)
+                      : Standing(ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
                 ),
                 SpectatorBar(
                   name: _profiles.nicknameOf(_view.myId) ?? '',

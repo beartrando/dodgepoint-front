@@ -67,6 +67,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Nessuno"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Torna al menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "La tua base è stata distrutta",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Battaglia annullata",
     ),
@@ -275,6 +278,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Colpi subiti"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Sopravvissute"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistiche"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage(
+      "Ha vinto un\'altra squadra",
+    ),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "La tua squadra ha vinto!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Raccogli le casse: contengono sasso, carta e forbici",

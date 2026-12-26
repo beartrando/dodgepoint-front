@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "Sua equipe venceu!",
+  "teamDefeat": "Outra equipe venceu",
+  "baseDestroyed": "Sua base foi destruída"
 }

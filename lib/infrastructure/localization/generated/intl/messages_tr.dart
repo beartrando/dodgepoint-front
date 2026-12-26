@@ -66,6 +66,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Yok"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Menüye dön"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("Üssün yok edildi"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Savaş iptal edildi",
     ),
@@ -270,6 +271,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Alınan isabet"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Hayatta kalınan"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("İstatistikler"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage(
+      "Başka bir takım kazandı",
+    ),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("Takımın kazandı!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("Eğitim"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Ganimet kutularını topla: içlerinde taş, kağıt ve makas var",

@@ -191,6 +191,13 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
                 Row(
                   children: [
                     Flexible(child: Text(s.battleListSeats(item.participants, item.size))),
+                    // Бой с базами (TASK-209): значок и число команд.
+                    if (item.teams > 0) ...[
+                      const SizedBox(width: 12),
+                      const Icon(Icons.fort, size: 16),
+                      const SizedBox(width: 4),
+                      Text('${item.teams}', key: ValueKey('teams-${item.id}')),
+                    ],
                     // Сколько бой идёт (TASK-147); обновляется вместе со списком.
                     if (elapsed != null) ...[
                       const SizedBox(width: 12),

@@ -67,6 +67,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("None"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Back to menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Your base was destroyed",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Battle cancelled"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "Create without bots",
@@ -255,6 +258,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Hits taken"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Survived"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistics"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Another team won"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("Your team won!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Collect loot boxes: they hold rocks, scissors and paper",

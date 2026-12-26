@@ -10,10 +10,14 @@ class WinnerPanel extends StatefulWidget {
 
   /// Ник победителя; null — профиль ещё загружается (спрашивается каждую секунду).
   final String? Function() name;
+
+  /// Победила команда (TASK-209): итог вместо имени и её цвет.
+  final String? title;
+  final Color color;
   final VoidCallback onExit;
   final Widget? rating;
 
-  const WinnerPanel({super.key, required this.name, required this.onExit, this.rating});
+  const WinnerPanel({super.key, required this.name, required this.onExit, this.rating, this.title, this.color = const Color(0xFFFFC94D)});
 
   @override
   State<WinnerPanel> createState() => _WinnerPanelState();
@@ -61,10 +65,10 @@ class _WinnerPanelState extends State<WinnerPanel> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.emoji_events, size: 48, color: Color(0xFFFFC94D)),
+                Icon(Icons.emoji_events, size: 48, color: widget.color),
                 const SizedBox(height: 8),
                 Text(
-                  s.battleWinner(widget.name() ?? '…'),
+                  widget.title ?? s.battleWinner(widget.name() ?? '…'),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),

@@ -63,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("아바타"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("없음"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("메뉴로 돌아가기"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("기지가 파괴되었습니다"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("전투가 취소되었습니다"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("봇 없이 만들기"),
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("봇과 함께 만들기"),
@@ -213,6 +214,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("받은 적중"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("생존"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("통계"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("다른 팀이 이겼습니다"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("우리 팀이 이겼습니다!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("튜토리얼"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "전리품 상자를 모으세요. 바위, 가위, 보가 들어 있어요",

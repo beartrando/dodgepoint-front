@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "Đội của bạn đã thắng!",
+  "teamDefeat": "Đội khác đã thắng",
+  "baseDestroyed": "Căn cứ của bạn đã bị phá hủy"
 }

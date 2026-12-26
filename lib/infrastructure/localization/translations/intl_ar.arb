@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "فاز فريقك!",
+  "teamDefeat": "فاز فريق آخر",
+  "baseDestroyed": "تم تدمير قاعدتك"
 }

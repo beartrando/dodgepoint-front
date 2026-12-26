@@ -62,6 +62,7 @@ class BattleClient {
           bots: item.bots,
           size: item.size,
           noBots: item.noBots,
+          teams: item.teams,
           createdAt: item.hasCreatedAt() ? item.createdAt.toDateTime() : null,
         ),
     ]);

@@ -65,6 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("الصورة الرمزية"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("بدون"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("العودة إلى القائمة"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("تم تدمير قاعدتك"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("أُلغيت المعركة"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "إنشاء بدون بوتات",
@@ -265,6 +266,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("الإصابات المتلقاة"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("النجاة"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("الإحصاءات"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("فاز فريق آخر"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("فاز فريقك!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("التدريب التعليمي"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "اجمع صناديق الغنائم: فيها حجر وورقة ومقص",

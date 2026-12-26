@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "あなたのチームの勝利！",
+  "teamDefeat": "ほかのチームの勝利",
+  "baseDestroyed": "あなたの基地が破壊されました"
 }

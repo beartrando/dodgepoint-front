@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
@@ -75,7 +76,7 @@ class DodgeGame extends FlameGame {
   Future<void> onLoad() async {
     _cameraAnchor = PositionComponent();
     world.addAll([
-      ArenaComponent(view: view),
+      ArenaComponent(view: view, cameraAngle: () => _angle),
       EntitiesComponent(
         view,
         profiles: profiles,
@@ -132,7 +133,10 @@ class DodgeGame extends FlameGame {
       final enemy = CameraRotation.focusEnemy(
         me.position,
         me.profileId,
-        view.value?.participants ?? const [],
+        [
+          for (final p in view.value?.participants ?? const <BattleParticipant>[])
+            if (!p.isFriend(me)) p,
+        ],
         targetId: me.targetId,
         currentId: _focusId,
       );

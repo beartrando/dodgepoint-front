@@ -65,6 +65,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("अवतार"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("कोई नहीं"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("मेन्यू पर लौटें"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "आपका बेस नष्ट हो गया",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("मुकाबला रद्द हुआ"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "बिना बॉट बनाएँ",
@@ -255,6 +258,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("झेले गए वार"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("टिके रहे"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("आँकड़े"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("दूसरी टीम जीत गई"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("आपकी टीम जीत गई!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("ट्यूटोरियल"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "लूट बॉक्स इकट्ठा करें: इनमें पत्थर, कागज़ और कैंची हैं",

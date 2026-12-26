@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "Ваша команда победила!",
+  "teamDefeat": "Победила другая команда",
+  "baseDestroyed": "Ваша база разрушена"
 }

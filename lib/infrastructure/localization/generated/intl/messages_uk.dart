@@ -66,6 +66,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Немає"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Вийти в меню"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Вашу базу зруйновано",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч скасовано"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "Створити без ботів",
@@ -262,6 +265,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Дожив до кінця"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage(
+      "Перемогла інша команда",
+    ),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "Ваша команда перемогла!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Навчання"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Збирай лутбокси: у них камені, ножиці та папір",

@@ -188,6 +188,12 @@ class BattleParticipant {
   /// Доля пути к победе (TASK-184), 0..1: 0,5 — апгрейд, 1 — победа.
   final double victoryProgress;
 
+  /// Команда в бою с базами (TASK-209); 0 — бой без команд.
+  final int team;
+
+  /// Сколько раз после гибели появлялся у своей базы (TASK-209): число выросло — игрок перенесён.
+  final int respawns;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -210,7 +216,12 @@ class BattleParticipant {
     this.skin = SwordSkin.rock,
     this.canUpgrade = false,
     this.victoryProgress = 0,
+    this.team = 0,
+    this.respawns = 0,
   });
+
+  /// Одна команда с [other]; сам себе — тоже свой.
+  bool isFriend(BattleParticipant other) => profileId == other.profileId || team > 0 && team == other.team;
 
   bool get isSwordsman => primary?.isSwords ?? false;
 
@@ -338,6 +349,34 @@ class BattleColumn {
   const BattleColumn(this.center, this.radius);
 }
 
+/// База команды (TASK-209): круг, через который не пройти, пока он цел.
+class BattleBase {
+  final int team;
+  final Vec2 center;
+  final double radius;
+
+  /// Прочность; 0 — разрушена.
+  final int health;
+  final int maxHealth;
+
+  /// Суммарная мощь игроков команды.
+  final int power;
+
+  const BattleBase({
+    required this.team,
+    required this.center,
+    required this.radius,
+    required this.health,
+    required this.maxHealth,
+    this.power = 0,
+  });
+
+  bool get isBroken => health <= 0;
+
+  /// Доля прочности, 0..1.
+  double get strength => maxHealth > 0 ? (health / maxHealth).clamp(0.0, 1.0) : 0;
+}
+
 /// он только отображает снимок и отправляет намерения.
 class BattleState {
   final String id;
@@ -378,6 +417,12 @@ class BattleState {
   /// Победитель (TASK-179): бой закончен; null — победителя нет.
   final String? championId;
 
+  /// Базы команд (TASK-209), и разрушенные; пусто — обычный бой.
+  final List<BattleBase> bases;
+
+  /// Команда-победитель (TASK-209): бой закончен; 0 — её нет.
+  final int winnerTeam;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -395,6 +440,8 @@ class BattleState {
     this.maintenance = false,
     this.swordLength = 100,
     this.championId,
+    this.bases = const [],
+    this.winnerTeam = 0,
     this.beams = const [],
   });
 
@@ -405,6 +452,16 @@ class BattleState {
   double get wallRadius {
     final full = fullArenaRadius;
     return arenaRadius > 0 && arenaRadius < full ? arenaRadius : full;
+  }
+
+  /// Бой с базами (TASK-209).
+  bool get hasBases => bases.isNotEmpty;
+
+  BattleBase? baseOf(int team) {
+    for (final base in bases) {
+      if (base.team == team) return base;
+    }
+    return null;
   }
 
   bool get isStarted => status == BattleStatus.started;

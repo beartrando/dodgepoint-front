@@ -65,6 +65,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Tidak ada"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Kembali ke menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("Markasmu hancur"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Pertarungan dibatalkan",
     ),
@@ -271,6 +272,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Serangan diterima"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Bertahan"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistik"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Tim lain menang"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("Tim kamu menang!"),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Kumpulkan kotak jarahan: isinya batu, gunting, dan kertas",

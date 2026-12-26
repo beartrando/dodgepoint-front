@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "Takımın kazandı!",
+  "teamDefeat": "Başka bir takım kazandı",
+  "baseDestroyed": "Üssün yok edildi"
 }

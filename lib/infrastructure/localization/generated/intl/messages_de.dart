@@ -67,6 +67,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Keiner"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Zum Menü"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Deine Basis wurde zerstört",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Match abgebrochen",
     ),
@@ -273,6 +276,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Überlebt"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistik"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage(
+      "Ein anderes Team hat gewonnen",
+    ),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "Dein Team hat gewonnen!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Sammle Lootboxen: darin sind Stein, Schere und Papier",

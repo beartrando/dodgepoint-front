@@ -80,6 +80,17 @@ class EntitiesComponent extends Component {
     ..strokeCap = StrokeCap.round;
   final _enemy = Paint()..color = GamePalette.enemy;
   final _disconnected = Paint()..color = GamePalette.enemy.withValues(alpha: 0.45);
+  final _team = Paint();
+
+  /// Кольцо участника: свой или враг, в бою с базами (TASK-209) — цвет команды. Действует до следующего вызова.
+  Paint _paintOf(BattleParticipant p) {
+    if (p.team > 0) {
+      return _team..color = GamePalette.team(p.team, view.me?.team ?? 0).withValues(alpha: p.connected ? 1 : 0.45);
+    }
+    if (p.profileId == view.myId) return _me;
+    return p.connected ? _enemy : _disconnected;
+  }
+
   final _myShot = Paint()..color = GamePalette.playerShot;
   final _enemyShot = Paint()..color = GamePalette.enemyShot;
   final _lootArt = LootArt();
@@ -123,9 +134,13 @@ class EntitiesComponent extends Component {
         canvas,
         p,
         center,
-        p.connected ? _enemy : _disconnected,
+        _paintOf(p),
         shaded: !p.connected,
-        nicknameColor: p.connected ? _nickname : _disconnectedNickname,
+        nicknameColor: p.team > 0
+            ? _paintOf(p).color
+            : p.connected
+                ? _nickname
+                : _disconnectedNickname,
       );
     }
 
@@ -221,7 +236,7 @@ class EntitiesComponent extends Component {
         canvas.translate(0, apart);
         canvas.rotate(side * t * 0.7);
         canvas.clipRect(half);
-        canvas.drawCircle(Offset.zero, p.radius, p.profileId == view.myId ? _me : _enemy);
+        canvas.drawCircle(Offset.zero, p.radius, _paintOf(p));
         // Аватарка стоит ровно относительно экрана, как у живого участника; повороты половины — поверх.
         _avatarPainter.paint(
           canvas,
@@ -250,7 +265,7 @@ class EntitiesComponent extends Component {
       ..translate(p.position.x, p.position.y)
       ..scale(scale)
       ..saveLayer(bounds, Paint()..color = Color.fromRGBO(255, 255, 255, 1 - ease))
-      ..drawCircle(Offset.zero, p.radius, p.profileId == view.myId ? _me : _enemy);
+      ..drawCircle(Offset.zero, p.radius, _paintOf(p));
     _avatarPainter.paint(canvas, profiles.avatarOf(p.profileId), Offset.zero, p.radius * (1 - avatarRingWidth), cameraAngle());
     canvas
       ..restore()
@@ -436,7 +451,7 @@ class EntitiesComponent extends Component {
     if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
 
     final p = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
-    _renderParticipant(canvas, me, p, _me, nicknameColor: _myNickname);
+    _renderParticipant(canvas, me, p, _paintOf(me), nicknameColor: me.team > 0 ? _paintOf(me).color : _myNickname);
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);

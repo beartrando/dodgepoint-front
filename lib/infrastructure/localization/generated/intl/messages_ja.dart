@@ -63,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("アバター"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("なし"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("メニューに戻る"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage("あなたの基地が破壊されました"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("バトルがキャンセルされました"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("ボットなしで作成"),
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("ボットありで作成"),
@@ -205,6 +206,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("受けたヒット"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("生存"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("統計"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("ほかのチームの勝利"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage("あなたのチームの勝利！"),
     "tutorial": MessageLookupByLibrary.simpleMessage("チュートリアル"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "ルートボックスを集めよう。中身はグー、チョキ、パー",

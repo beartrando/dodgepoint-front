@@ -66,6 +66,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Ảnh đại diện"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Không có"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Về menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Căn cứ của bạn đã bị phá hủy",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Trận đấu đã bị hủy",
     ),
@@ -254,6 +257,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Số lần bị trúng"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Sống sót"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Thống kê"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Đội khác đã thắng"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "Đội của bạn đã thắng!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Hướng dẫn"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Nhặt hộp vật phẩm: bên trong có búa, kéo và bao",

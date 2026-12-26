@@ -11,6 +11,8 @@ class SwordBreaks {
     _last = me;
 
     if (me == null || last == null || !me.isActive || !last.isActive) return 0;
+    // Появился у базы с начальными мечами (TASK-209).
+    if (me.respawns != last.respawns) return 0;
     if (!me.isSwordsman || !last.isSwordsman) return 0;
     if (me.hasPermanentBlades != last.hasPermanentBlades) return 0;
 

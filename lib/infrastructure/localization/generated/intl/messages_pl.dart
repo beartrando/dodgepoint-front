@@ -65,6 +65,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Awatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Brak"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("Wróć do menu"),
+    "baseDestroyed": MessageLookupByLibrary.simpleMessage(
+      "Twoja baza została zniszczona",
+    ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Walka anulowana"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
       "Utwórz bez botów",
@@ -267,6 +270,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Przetrwane"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statystyki"),
+    "teamDefeat": MessageLookupByLibrary.simpleMessage("Wygrała inna drużyna"),
+    "teamVictory": MessageLookupByLibrary.simpleMessage(
+      "Twoja drużyna wygrała!",
+    ),
     "tutorial": MessageLookupByLibrary.simpleMessage("Samouczek"),
     "tutorialLoot": MessageLookupByLibrary.simpleMessage(
       "Zbieraj skrzynki: są w nich kamień, papier i nożyce",

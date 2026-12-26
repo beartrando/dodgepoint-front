@@ -113,6 +113,11 @@ void main() {
 
     await answer('{"battleId":"n","players":2,"size":2,"noBots":true},{"battleId":"b","bots":2,"size":2}');
     expect((active(bots), active(noBots)), (true, true));
+
+    // Бой с базами (TASK-209) обычному не мешает и в списке отмечен.
+    await answer('{"battleId":"t","bots":4,"size":20,"teams":3}');
+    expect((active(bots), active(noBots)), (true, true));
+    expect(tester.widget<Text>(find.byKey(const ValueKey('teams-t'))).data, '3');
     expect(find.text('Есть свободный бой'), findsNothing);
     await tapAndBack(tester, bots);
     expect(opened.last, ('/battle/create', null));

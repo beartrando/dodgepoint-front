@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "Tim kamu menang!",
+  "teamDefeat": "Tim lain menang",
+  "baseDestroyed": "Markasmu hancur"
 }

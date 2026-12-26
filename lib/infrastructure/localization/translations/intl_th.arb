@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "ทีมของคุณชนะ!",
+  "teamDefeat": "ทีมอื่นชนะ",
+  "baseDestroyed": "ฐานของคุณถูกทำลาย"
 }

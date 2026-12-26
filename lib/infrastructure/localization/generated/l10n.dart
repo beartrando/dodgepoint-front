@@ -1418,6 +1418,36 @@ class S {
       args: [],
     );
   }
+
+  /// `Your team won!`
+  String get teamVictory {
+    return Intl.message(
+      'Your team won!',
+      name: 'teamVictory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Another team won`
+  String get teamDefeat {
+    return Intl.message(
+      'Another team won',
+      name: 'teamDefeat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your base was destroyed`
+  String get baseDestroyed {
+    return Intl.message(
+      'Your base was destroyed',
+      name: 'baseDestroyed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

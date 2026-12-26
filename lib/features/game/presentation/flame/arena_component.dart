@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
-import 'dart:ui';
+import 'dart:ui' show PointMode;
 
 import 'package:flame/components.dart';
+import 'package:flutter/painting.dart';
+import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 
@@ -13,7 +15,12 @@ class ArenaComponent extends Component {
   final BattleView view;
   final double gridStep;
 
-  ArenaComponent({required this.view, this.gridStep = 100}) : super(priority: 0);
+  /// Угол камеры: прочность на базе стоит ровно.
+  final double Function() cameraAngle;
+
+  ArenaComponent({required this.view, this.gridStep = 100, this.cameraAngle = _upright}) : super(priority: 0);
+
+  static double _upright() => 0;
 
   final _floorPaint = Paint()..color = GamePalette.floor;
   final _outsidePaint = Paint()..color = GamePalette.outside;
@@ -26,6 +33,13 @@ class ArenaComponent extends Component {
     ..strokeWidth = 8;
 
   final _columnPaint = Paint()..color = GamePalette.column;
+  final _base = Paint();
+  late final _baseEdge = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = _wallPaint.strokeWidth;
+
+  /// Число прочности по командам: раскладывается заново, только когда изменилось.
+  final Map<int, (int, TextPainter)> _labels = {};
 
   @override
   void render(Canvas canvas) {
@@ -61,6 +75,62 @@ class ArenaComponent extends Component {
       canvas.drawCircle(at, c.radius, _columnPaint);
       canvas.drawCircle(at, c.radius - _wallPaint.strokeWidth / 2, _wallPaint);
     }
+
+    final mine = view.me?.team ?? 0;
+    for (final base in state.bases) {
+      if (!base.isBroken) _renderBase(canvas, base, GamePalette.team(base.team, mine));
+    }
+  }
+
+  /// База (TASK-209): круг цвета команды, на нём полоса и число прочности. Обводка внутрь, как у колонн.
+  void _renderBase(Canvas canvas, BattleBase base, Color color) {
+    final width = _wallPaint.strokeWidth;
+    final r = base.radius;
+
+    canvas
+      ..save()
+      ..translate(base.center.x, base.center.y)
+      ..rotate(cameraAngle())
+      ..drawCircle(Offset.zero, r, _columnPaint)
+      ..drawCircle(Offset.zero, r, _base..color = color.withValues(alpha: 0.35))
+      ..drawCircle(Offset.zero, r - width / 2, _baseEdge..color = color);
+
+    final bar = Rect.fromCenter(center: Offset(0, r * 0.22), width: r * 1.3, height: r * 0.16);
+    final rounding = Radius.circular(bar.height / 2);
+    canvas
+      ..drawRRect(RRect.fromRectAndRadius(bar.inflate(3), rounding), _base..color = GamePalette.background)
+      ..save()
+      ..clipRRect(RRect.fromRectAndRadius(bar, rounding))
+      ..drawRect(Rect.fromLTWH(bar.left, bar.top, bar.width * base.strength, bar.height), _base..color = color)
+      ..restore();
+
+    final label = _label(base, r * 0.36);
+    label.paint(canvas, Offset(-label.width / 2, -label.height + r * 0.08));
+    canvas.restore();
+  }
+
+  TextPainter _label(BattleBase base, double size) {
+    final cached = _labels[base.team];
+    if (cached != null && cached.$1 == base.health) return cached.$2;
+    cached?.$2.dispose();
+    final painter = TextPainter(
+      textDirection: TextDirection.ltr,
+      text: TextSpan(
+        text: '${base.health}',
+        style: TextStyle(fontSize: size, fontWeight: FontWeight.w700, color: const Color(0xFFFFFFFF)),
+      ),
+    )..layout();
+    _labels[base.team] = (base.health, painter);
+    return painter;
+  }
+
+  @override
+  void onRemove() {
+    for (final (_, painter) in _labels.values) {
+      painter.dispose();
+    }
+    _labels.clear();
+    super.onRemove();
   }
 
   /// Линии сетки — сразу хордами круга, без обрезки в каждом кадре (TASK-116); концы — под стеной.

@@ -16,6 +16,7 @@ import 'package:front/features/game/presentation/battle_snapshot_gate.dart';
 import 'package:front/features/game/presentation/battle_leave.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
+import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 import 'package:front/features/game/infrastructure/telemetry/client_telemetry_probes.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
@@ -26,6 +27,7 @@ import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
+import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
@@ -147,6 +149,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final BattleSnapshotGate _gate;
 
   double? _lastLives;
+
+  /// Сколько раз игрок появлялся у базы (TASK-209).
+  int _lastRespawns = 0;
 
   /// Обучение (TASK-224) — только в тренировке Spin Sword Arena.
   late final Tutorial? _tutorial = widget.training && appGame == AppGame.spinSword ? Tutorial() : null;
@@ -277,7 +282,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     final lives = me?.lives;
     final feedback = ref.read(eventFeedbackServiceProvider);
 
-    if (lives != null && _lastLives != null && lives < _lastLives!) {
+    final respawned = lives != null && _lastLives != null && me!.respawns > _lastRespawns;
+    _lastRespawns = me?.respawns ?? 0;
+
+    if (respawned) {
+      feedback.execute(const LoseEvent());
+    } else if (lives != null && _lastLives != null && lives < _lastLives!) {
       feedback.execute(me!.isActive ? const RejectMoveEvent() : const LoseEvent());
     }
     _lastLives = lives;
@@ -435,9 +445,23 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
               }
 
               final me = _view.me;
+
+              if (battle.winnerTeam > 0) {
+                final mine = me?.team ?? 0;
+                return WinnerPanel(
+                  name: () => null,
+                  title: battle.winnerTeam == mine ? s.teamVictory : s.teamDefeat,
+                  color: GamePalette.team(battle.winnerTeam, mine),
+                  onExit: _exit,
+                  rating: _ratingTable(battle),
+                );
+              }
+
               if (battle.isTerminal || me == null || !me.isActive) {
                 return GameOverPanel(
-                  title: me?.state == ParticipantState.eliminated ? s.gameEliminated : s.gameOver,
+                  title: me?.state == ParticipantState.eliminated
+                      ? (battle.baseOf(me!.team)?.isBroken ?? false ? s.baseDestroyed : s.gameEliminated)
+                      : s.gameOver,
                   onRestart: _restart,
                   onExit: _exit,
                   rating: _ratingTable(battle),
@@ -454,7 +478,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     lives: me.lives,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
-                    standing: Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
+                    standing: battle.hasBases
+                        ? TeamsBoard(bases: battle.bases, myTeam: me.team)
+                        : Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
                   ),
                   if (_tutorial case final tutorial?) _tutorialPanel(tutorial),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
@@ -474,6 +500,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   /// Таблица рейтинга текущей битвы; обновляется по опросу свойств.
   Widget _ratingTable(BattleState battle) {
+    if (battle.hasBases) return TeamsBoard(bases: battle.bases, myTeam: _view.me?.team ?? 0, large: true);
+
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
       builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),

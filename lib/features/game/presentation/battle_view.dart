@@ -146,6 +146,13 @@ class BattleView extends ValueNotifier<BattleState?> {
     }
 
     _version++;
+    if (previous != null && state.hasBases) {
+      // Появился у своей базы (TASK-209) — это перенос, даже недалеко: без плавной поправки.
+      for (final p in state.participants) {
+        final before = previous.participant(p.profileId);
+        if (before != null && before.respawns != p.respawns) _corrections.remove(p.profileId);
+      }
+    }
     _corrections.removeWhere((_, c) => _version - c.version > 20);
     super.value = state;
   }

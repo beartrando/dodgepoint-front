@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "우리 팀이 이겼습니다!",
+  "teamDefeat": "다른 팀이 이겼습니다",
+  "baseDestroyed": "기지가 파괴되었습니다"
 }

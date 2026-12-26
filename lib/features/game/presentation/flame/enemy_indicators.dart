@@ -48,6 +48,7 @@ class EnemyIndicators extends Component {
     ..strokeWidth = 1.6;
   final _enemyArrow = Paint()..color = GamePalette.enemy;
   final _targetArrow = Paint()..color = GamePalette.target;
+  final _team = Paint();
   final Map<(SwordSkin, HandPower), Picture> _items = {};
   final _labels = DistanceLabels();
 
@@ -62,7 +63,7 @@ class EnemyIndicators extends Component {
 
     return [
       for (final p in state.participants)
-        if (p.isActive && p.profileId != me.profileId && (distance(p) <= range || p.profileId == me.targetId) && hidden(p)) p,
+        if (p.isActive && !p.isFriend(me) && (distance(p) <= range || p.profileId == me.targetId) && hidden(p)) p,
     ]..sort((a, b) => distance(b).compareTo(distance(a)));
   }
 
@@ -88,6 +89,33 @@ class EnemyIndicators extends Component {
       return screen.dx < -r || screen.dy < -r || screen.dx > size.x + r || screen.dy > size.y + r;
     }
 
+    // Базы (TASK-209) — на любом расстоянии, под указателями противников.
+    for (final base in state.bases) {
+      if (base.isBroken) continue;
+      final rel = CameraRotation.worldToScreen(base.center - mine - shift(), angle());
+      final dir = Offset(rel.x, rel.y) * zoom();
+      final screen = origin + dir;
+      final r = base.radius * zoom();
+      if (screen.dx >= -r && screen.dy >= -r && screen.dx <= size.x + r && screen.dy <= size.y + r) continue;
+      final pos = MagnetIndicator.edgePoint(origin, dir, Size(size.x, size.y), _core + _arrowSize + 5);
+      if (pos == null) continue;
+
+      _team.color = GamePalette.team(base.team, me.team);
+      canvas.save();
+      canvas.translate(pos.dx, pos.dy);
+      canvas.drawCircle(Offset.zero, _core + 1, _back);
+      canvas.drawPath(_tower, _team);
+      canvas.save();
+      canvas.rotate(math.atan2(dir.dy, dir.dx));
+      canvas.translate(_core + 3, 0);
+      canvas.drawPath(_arrow, _team);
+      canvas.restore();
+      final label = _labels.of((base.center - mine).length);
+      final below = dir.dy < dir.distance * 0.5;
+      label.paint(canvas, Offset(-label.width / 2, below ? _core + 2 : -_core - 2 - label.height));
+      canvas.restore();
+    }
+
     for (final p in choose(state, me, hidden)) {
       final dir = direction(p);
       final outer = _outer(p);
@@ -100,7 +128,11 @@ class EnemyIndicators extends Component {
       canvas.save();
       canvas.rotate(math.atan2(dir.dy, dir.dx));
       canvas.translate(outer + 3, 0);
-      canvas.drawPath(_arrow, p.profileId == me.targetId ? _targetArrow : _enemyArrow);
+      canvas.drawPath(_arrow, p.profileId == me.targetId
+          ? _targetArrow
+          : p.team > 0
+              ? (_team..color = GamePalette.team(p.team, me.team))
+              : _enemyArrow);
       canvas.restore();
 
       final label = _labels.of((at(p) - mine).length);
@@ -116,6 +148,13 @@ class EnemyIndicators extends Component {
     ..lineTo(0, -_arrowSize * 0.7)
     ..lineTo(0, _arrowSize * 0.7)
     ..close();
+
+  /// Башня с зубцами — значок базы.
+  static final _tower = Path()
+    ..addPolygon(const [
+      Offset(-9, 9), Offset(-9, -9), Offset(-5, -9), Offset(-5, -5), Offset(-2, -5), Offset(-2, -9), //
+      Offset(2, -9), Offset(2, -5), Offset(5, -5), Offset(5, -9), Offset(9, -9), Offset(9, 9),
+    ], true);
 
   void _paintEnemy(Canvas canvas, BattleParticipant p, HandPower power, double outer) {
     canvas.drawCircle(Offset.zero, outer + 1, _back);

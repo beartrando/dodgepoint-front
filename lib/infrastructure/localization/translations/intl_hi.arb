@@ -183,5 +183,8 @@
     "placeholders": {
       "button": {}
     }
-  }
+  },
+  "teamVictory": "आपकी टीम जीत गई!",
+  "teamDefeat": "दूसरी टीम जीत गई",
+  "baseDestroyed": "आपका बेस नष्ट हो गया"
 }
