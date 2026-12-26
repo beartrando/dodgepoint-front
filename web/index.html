@@ -35,6 +35,28 @@
 
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 
+    <script>
+        // Удержание клавиши (TASK-230). При автоповторе Chrome отдаёт предпочтение вводу и рисованию; если кадр
+        // не успевает за экраном, сообщения сервера и таймеры не выполняются вовсе — игра замирает. Поэтому, пока
+        // идут повторы, следующий кадр заказывается через общую очередь сообщений: до него дойдёт только после них.
+        // Не setTimeout: у вложенных таймеров задержка не меньше 4 мс.
+        (function () {
+            const frame = window.requestAnimationFrame.bind(window);
+            const queue = new MessageChannel();
+            const waiting = [];
+            let repeatedAt = -Infinity;
+
+            queue.port1.onmessage = () => frame(waiting.shift());
+
+            window.addEventListener('keydown', (e) => { if (e.repeat) repeatedAt = performance.now(); }, {capture: true, passive: true});
+            window.requestAnimationFrame = (callback) => {
+                if (performance.now() - repeatedAt > 500) return frame(callback);
+                waiting.push(callback);
+                queue.port2.postMessage(0);
+                return 0;
+            };
+        })();
+    </script>
 
     <style id="splash-screen-style">
         html {
