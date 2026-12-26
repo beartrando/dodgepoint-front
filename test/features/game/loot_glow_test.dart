@@ -22,6 +22,13 @@ void main() {
     expect(LootArt.glow(1000000), lessThanOrEqualTo(1));
   });
 
+  test('TASK-211: цвет — по числу, границы 10, 20, 30, 50', () {
+    final colors = [2, 11, 21, 31, 51].map(LootArt.glowColor).toList();
+    expect(colors.toSet(), hasLength(5));
+    expect([10, 20, 30, 50, 1000].map(LootArt.glowColor), colors);
+    expect(colors.last, const Color(0xFFFFFFFF));
+  });
+
   testWidgets('на экране: вокруг большего светлее', (tester) async {
     await tester.runAsync(() async {
       const cell = 240.0;
