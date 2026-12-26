@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -22,10 +23,10 @@ void main() {
     expect(LootArt.glow(1000000), lessThanOrEqualTo(1));
   });
 
-  test('TASK-211: цвет — по числу, границы 10, 20, 30, 50', () {
-    final colors = [2, 11, 21, 31, 51].map(LootArt.glowColor).toList();
+  test('TASK-211: цвет — по числу, границы 20, 40, 60, 100', () {
+    final colors = [2, 21, 41, 61, 101].map(LootArt.glowColor).toList();
     expect(colors.toSet(), hasLength(5));
-    expect([10, 20, 30, 50, 1000].map(LootArt.glowColor), colors);
+    expect([20, 40, 60, 100, 1000].map(LootArt.glowColor), colors);
     expect(colors.last, const Color(0xFFFFFFFF));
   });
 
@@ -49,14 +50,14 @@ void main() {
       final image = await recorder.endRecording().toImage((cell * counts.length).toInt(), (cell * 3).toInt());
       final data = (await image.toByteData())!;
 
-      // Яркость кольца рядом с лутбоксом «+1» (вне кристалла).
+      // Яркость кольца рядом с лутбоксом «+1» (вне кристалла) — по самому яркому каналу: цвета разные.
       double light(int i) {
         var sum = 0;
         for (final (dx, dy) in const [(-46, 0), (46, 0), (0, -52)]) {
           final at = 4 * ((cell / 2 + dy).toInt() * image.width + ((i + 0.5) * cell + dx).toInt());
-          sum += data.getUint8(at) + data.getUint8(at + 1) + data.getUint8(at + 2);
+          sum += [for (var c = 0; c < 3; c++) data.getUint8(at + c)].reduce(math.max);
         }
-        return sum / 9;
+        return sum / 3;
       }
 
       for (var i = 1; i < counts.length; i++) {

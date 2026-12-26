@@ -29,12 +29,12 @@ class LootArt {
   /// Яркость свечения сгруппированного лутбокса, 0..1: одиночный — 0, дальше растёт без предела числа.
   static double glow(int count) => count > 1 ? 1 - math.pow(count, -0.4).toDouble() : 0;
 
-  /// Цвет свечения по числу лутбоксов в группе (TASK-211): границы — числа Фибоначчи × 10.
+  /// Цвет свечения по числу лутбоксов в группе (TASK-211): границы — числа Фибоначчи × 20.
   static Color glowColor(int count) => switch (count) {
-    <= 10 => const Color(0xFF9AA3AD),
-    <= 20 => const Color(0xFF2EE65C),
-    <= 30 => const Color(0xFF2F8BFF),
-    <= 50 => const Color(0xFFB04DFF),
+    <= 20 => const Color(0xFF9AA3AD),
+    <= 40 => const Color(0xFF2EE65C),
+    <= 60 => const Color(0xFF2F8BFF),
+    <= 100 => const Color(0xFFB04DFF),
     _ => const Color(0xFFFFFFFF),
   };
 
