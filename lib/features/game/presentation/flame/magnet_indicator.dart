@@ -64,7 +64,7 @@ class MagnetIndicator extends Component {
 
     final now = DateTime.now();
     final mine = view.extrapolate(me.position, me.velocity, now, key: me.profileId);
-    for (final magnet in near(state.pickups, mine)) {
+    for (final magnet in near(state.pickups.where((p) => p.isFor(me)), mine)) {
       _paint(canvas, magnet, mine);
     }
   }

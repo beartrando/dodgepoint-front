@@ -163,9 +163,10 @@ class EntitiesComponent extends Component {
 
     // Сначала отсев по месту из снимка (TASK-131): на большой арене их больше тысячи.
     final near = screen.inflate(200);
+    final me = view.me;
 
     for (final pickup in state.pickups) {
-      if (!near.contains(_o(pickup.position))) continue;
+      if (!near.contains(_o(pickup.position)) || !pickup.isFor(me)) continue;
       final at = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
 
       if (screen.inflate(pickup.radius * LootArt.reach(pickup.count)).contains(at)) visible.add((pickup, at));

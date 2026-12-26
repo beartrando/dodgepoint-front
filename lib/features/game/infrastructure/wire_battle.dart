@@ -56,6 +56,7 @@ Iterable<battle_proto.BattlePickup> _pickups(List<battle_proto.BattlePickupGroup
         ..swordSkin = g.swordSkin
         ..radius = g.radius
         ..count = g.count
+        ..handsOnly = g.handsOnly
         ..position = _vec(g.positions, i)
         ..velocity = moving ? _vec(g.velocities, i) : battle_proto.Vec2();
     }

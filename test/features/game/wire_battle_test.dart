@@ -2,6 +2,7 @@ import 'dart:io' show ZLibEncoder;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/wire_battle.dart';
 
@@ -47,6 +48,38 @@ void main() {
     unwireBattle(battle);
 
     expect(KnownPickups().apply(battle).map((p) => p.count), [5, 1]);
+  });
+
+  test('TASK-229: лутбокс только для рук виден с руками и временными «мечами», с постоянными — нет', () {
+    final battle = battle_proto.BattleObject()
+      ..id = 'b'
+      ..loot = (battle_proto.BattlePickups()
+        ..still.add(battle_proto.BattlePickupGroup()
+          ..ids.add(1)
+          ..positions.addAll([10, 20])
+          ..handsOnly = true)
+        ..still.add(battle_proto.BattlePickupGroup()
+          ..ids.add(2)
+          ..positions.addAll([30, 40])))
+      ..participants.addAll([
+        // Руки, временные «мечи», постоянные.
+        battle_proto.BattleParticipant()..profileId = 'hands',
+        battle_proto.BattleParticipant()
+          ..profileId = 'blast'
+          ..skin = battle_proto.SwordSkin.SWORD_SKIN_BLADE
+          ..victoryProgress = 0.3,
+        battle_proto.BattleParticipant()
+          ..profileId = 'blades'
+          ..skin = battle_proto.SwordSkin.SWORD_SKIN_BLADE
+          ..victoryProgress = 0.6,
+      ]);
+    unwireBattle(battle);
+    final pickups = KnownPickups().apply(battle);
+    final state = BattleConverter.fromProto(battle, pickups: pickups);
+
+    expect([
+      for (final id in ['hands', 'blast', 'blades', 'none']) pickups.where((p) => p.isFor(state.participant(id))).length,
+    ], [2, 2, 1, 2]);
   });
 
   test('TASK-175: сжатые лутбоксы распаковываются и доходят до KnownPickups', () {

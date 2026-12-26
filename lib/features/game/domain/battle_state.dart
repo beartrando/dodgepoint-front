@@ -303,6 +303,9 @@ class BattlePickup {
   /// Сколько одинаковых в одном (TASK-191).
   final int count;
 
+  /// Выпал от удара рук об руки (TASK-229) — только для игроков с руками.
+  final bool handsOnly;
+
   const BattlePickup({
     required this.id,
     required this.position,
@@ -315,7 +318,11 @@ class BattlePickup {
     this.weaponType = WeaponType.shooting,
     this.swordSkin = SwordSkin.rock,
     this.count = 1,
+    this.handsOnly = false,
   });
+
+  /// Видит ли лутбокс [me]: с постоянными «мечами» — не всё.
+  bool isFor(BattleParticipant? me) => !handsOnly || !(me?.hasPermanentBlades ?? false);
 
   bool get isWeapon => weapon != WeaponPattern.unknown || isSwords;
 
