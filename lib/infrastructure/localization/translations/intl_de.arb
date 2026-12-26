@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Tutorial überspringen",
+  "tutorialMove": "Ziehe unten links, um dich zu bewegen",
+  "tutorialLoot": "Sammle Lootboxen: darin sind Stein, Schere und Papier",
+  "tutorialWeaker": "Grüne Hände sind schwächer als deine: greif sie an",
+  "tutorialStronger": "Violette Hände sind stärker: lauf weg",
+  "tutorialUpgrade": "Fülle mehrere Reihen, dann erscheint die Taste „{button}“",
+  "tutorialVictory": "Wer zuerst genug Schwerter sammelt, gewinnt",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

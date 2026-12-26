@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "أفضل معركة، الإقصاءات: ${eliminations}";
 
+  static String m13(button) => "املأ عدة صفوف ليظهر زر «${button}»";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
@@ -263,6 +265,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("الإصابات المتلقاة"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("النجاة"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("الإحصاءات"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("التدريب التعليمي"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "اجمع صناديق الغنائم: فيها حجر وورقة ومقص",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "اسحب في أسفل اليسار للتحرك",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage(
+      "تخطي التدريب التعليمي",
+    ),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "الأيدي البنفسجية أقوى: اهرب",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "يفوز أول من يجمع العدد المطلوب من السيوف",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "الأيدي الخضراء أضعف من يديك: هاجمها",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("ضد"),
     "vibration": MessageLookupByLibrary.simpleMessage("الاهتزاز"),
     "watchNext": MessageLookupByLibrary.simpleMessage("اللاعب التالي"),

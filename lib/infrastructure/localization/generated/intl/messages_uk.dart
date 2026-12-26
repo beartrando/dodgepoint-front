@@ -46,6 +46,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "Найкращий бій: ${eliminations} вибивань";
 
+  static String m13(button) =>
+      "Набери кілька повних рядів — з’явиться кнопка «${button}»";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("Видалити акаунт"),
@@ -259,6 +262,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Дожив до кінця"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Навчання"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Збирай лутбокси: у них камені, ножиці та папір",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Веди пальцем ліворуч унизу, щоб рухатися",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Пропустити навчання"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Фіолетові руки сильніші — тікай",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Перемагає той, хто першим збере потрібну кількість мечів",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Зелені руки слабші за твої — бий їх",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Наступний гравець"),

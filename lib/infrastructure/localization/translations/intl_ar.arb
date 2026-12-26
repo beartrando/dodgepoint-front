@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "التدريب التعليمي",
+  "tutorialSkip": "تخطي التدريب التعليمي",
+  "tutorialMove": "اسحب في أسفل اليسار للتحرك",
+  "tutorialLoot": "اجمع صناديق الغنائم: فيها حجر وورقة ومقص",
+  "tutorialWeaker": "الأيدي الخضراء أضعف من يديك: هاجمها",
+  "tutorialStronger": "الأيدي البنفسجية أقوى: اهرب",
+  "tutorialUpgrade": "املأ عدة صفوف ليظهر زر «{button}»",
+  "tutorialVictory": "يفوز أول من يجمع العدد المطلوب من السيوف",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

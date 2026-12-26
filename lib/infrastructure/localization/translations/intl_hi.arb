@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "ट्यूटोरियल",
+  "tutorialSkip": "ट्यूटोरियल छोड़ें",
+  "tutorialMove": "चलने के लिए नीचे बाईं ओर उंगली खींचें",
+  "tutorialLoot": "लूट बॉक्स इकट्ठा करें: इनमें पत्थर, कागज़ और कैंची हैं",
+  "tutorialWeaker": "हरे हाथ आपसे कमज़ोर हैं: हमला करें",
+  "tutorialStronger": "बैंगनी हाथ ज़्यादा ताकतवर हैं: भागें",
+  "tutorialUpgrade": "कई पंक्तियाँ भरें, “{button}” बटन दिखेगा",
+  "tutorialVictory": "जो पहले पर्याप्त तलवारें जुटाए, वही जीतता है",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

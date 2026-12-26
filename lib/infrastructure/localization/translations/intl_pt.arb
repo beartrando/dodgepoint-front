@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Pular tutorial",
+  "tutorialMove": "Arraste no canto inferior esquerdo para se mover",
+  "tutorialLoot": "Pegue as caixas: elas têm pedra, papel e tesoura",
+  "tutorialWeaker": "Mãos verdes são mais fracas que as suas: ataque",
+  "tutorialStronger": "Mãos roxas são mais fortes: fuja",
+  "tutorialUpgrade": "Encha várias fileiras e o botão “{button}” aparecerá",
+  "tutorialVictory": "Vence quem juntar primeiro as espadas necessárias",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

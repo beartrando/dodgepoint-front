@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Hướng dẫn",
+  "tutorialSkip": "Bỏ qua hướng dẫn",
+  "tutorialMove": "Kéo ở góc dưới bên trái để di chuyển",
+  "tutorialLoot": "Nhặt hộp vật phẩm: bên trong có búa, kéo và bao",
+  "tutorialWeaker": "Tay xanh lá yếu hơn bạn: hãy tấn công",
+  "tutorialStronger": "Tay tím mạnh hơn: hãy chạy",
+  "tutorialUpgrade": "Lấp đầy vài hàng, nút “{button}” sẽ hiện ra",
+  "tutorialVictory": "Ai gom đủ số kiếm trước sẽ thắng",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

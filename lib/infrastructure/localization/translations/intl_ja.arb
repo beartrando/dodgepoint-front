@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "チュートリアル",
+  "tutorialSkip": "チュートリアルをスキップ",
+  "tutorialMove": "左下をドラッグして移動",
+  "tutorialLoot": "ルートボックスを集めよう。中身はグー、チョキ、パー",
+  "tutorialWeaker": "緑の手は自分より弱い。攻めよう",
+  "tutorialStronger": "紫の手は自分より強い。逃げよう",
+  "tutorialUpgrade": "何列か埋めると「{button}」ボタンが出る",
+  "tutorialVictory": "必要な数の剣を最初に集めた人の勝ち",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

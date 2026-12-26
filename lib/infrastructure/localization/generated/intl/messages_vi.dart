@@ -47,6 +47,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m12(eliminations) =>
       "Trận hay nhất: ${eliminations} lần hạ gục";
 
+  static String m13(button) => "Lấp đầy vài hàng, nút “${button}” sẽ hiện ra";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("Xóa tài khoản"),
@@ -252,6 +254,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Số lần bị trúng"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Sống sót"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Thống kê"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Hướng dẫn"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Nhặt hộp vật phẩm: bên trong có búa, kéo và bao",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Kéo ở góc dưới bên trái để di chuyển",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Bỏ qua hướng dẫn"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Tay tím mạnh hơn: hãy chạy",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Ai gom đủ số kiếm trước sẽ thắng",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Tay xanh lá yếu hơn bạn: hãy tấn công",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Rung"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Người chơi tiếp theo"),

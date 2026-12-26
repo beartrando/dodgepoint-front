@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Eğitim",
+  "tutorialSkip": "Eğitimi atla",
+  "tutorialMove": "Hareket etmek için sol altta sürükle",
+  "tutorialLoot": "Ganimet kutularını topla: içlerinde taş, kağıt ve makas var",
+  "tutorialWeaker": "Yeşil eller seninkilerden zayıf: saldır",
+  "tutorialStronger": "Mor eller daha güçlü: kaç",
+  "tutorialUpgrade": "Birkaç sırayı doldur, “{button}” düğmesi çıkar",
+  "tutorialVictory": "Yeterli kılıcı ilk toplayan kazanır",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

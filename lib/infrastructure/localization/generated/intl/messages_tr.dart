@@ -46,6 +46,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "En iyi savaş: ${eliminations} eleme";
 
+  static String m13(button) =>
+      "Birkaç sırayı doldur, “${button}” düğmesi çıkar";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("Hesabı sil"),
@@ -267,6 +270,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Alınan isabet"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Hayatta kalınan"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("İstatistikler"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Eğitim"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Ganimet kutularını topla: içlerinde taş, kağıt ve makas var",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Hareket etmek için sol altta sürükle",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Eğitimi atla"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Mor eller daha güçlü: kaç",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Yeterli kılıcı ilk toplayan kazanır",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Yeşil eller seninkilerden zayıf: saldır",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Titreşim"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Sonraki oyuncu"),

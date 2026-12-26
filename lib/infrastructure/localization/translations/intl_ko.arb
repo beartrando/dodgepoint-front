@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "튜토리얼",
+  "tutorialSkip": "튜토리얼 건너뛰기",
+  "tutorialMove": "왼쪽 아래를 드래그해 이동하세요",
+  "tutorialLoot": "전리품 상자를 모으세요. 바위, 가위, 보가 들어 있어요",
+  "tutorialWeaker": "초록색 손은 나보다 약해요. 공격하세요",
+  "tutorialStronger": "보라색 손은 더 강해요. 도망치세요",
+  "tutorialUpgrade": "여러 줄을 채우면 “{button}” 버튼이 나타나요",
+  "tutorialVictory": "필요한 수의 검을 먼저 모으면 승리해요",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

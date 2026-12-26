@@ -47,6 +47,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m12(eliminations) =>
       "Pertarungan terbaik: ${eliminations} eliminasi";
 
+  static String m13(button) =>
+      "Penuhi beberapa baris dan tombol “${button}” akan muncul";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("Hapus akun"),
@@ -268,6 +271,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Serangan diterima"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Bertahan"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistik"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Tutorial"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Kumpulkan kotak jarahan: isinya batu, gunting, dan kertas",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Geser di kiri bawah untuk bergerak",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Lewati tutorial"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Tangan ungu lebih kuat: lari",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Yang pertama mengumpulkan cukup pedang menang",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Tangan hijau lebih lemah darimu: serang",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Getaran"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Pemain berikutnya"),

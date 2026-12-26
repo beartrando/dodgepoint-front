@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Omitir tutorial",
+  "tutorialMove": "Desliza abajo a la izquierda para moverte",
+  "tutorialLoot": "Recoge cajas de botín: contienen piedra, papel y tijera",
+  "tutorialWeaker": "Las manos verdes son más débiles que las tuyas: golpéalas",
+  "tutorialStronger": "Las manos moradas son más fuertes: huye",
+  "tutorialUpgrade": "Llena varias filas y aparecerá el botón «{button}»",
+  "tutorialVictory": "Gana quien reúna primero las espadas necesarias",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

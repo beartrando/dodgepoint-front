@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Навчання",
+  "tutorialSkip": "Пропустити навчання",
+  "tutorialMove": "Веди пальцем ліворуч унизу, щоб рухатися",
+  "tutorialLoot": "Збирай лутбокси: у них камені, ножиці та папір",
+  "tutorialWeaker": "Зелені руки слабші за твої — бий їх",
+  "tutorialStronger": "Фіолетові руки сильніші — тікай",
+  "tutorialUpgrade": "Набери кілька повних рядів — з’явиться кнопка «{button}»",
+  "tutorialVictory": "Перемагає той, хто першим збере потрібну кількість мечів",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

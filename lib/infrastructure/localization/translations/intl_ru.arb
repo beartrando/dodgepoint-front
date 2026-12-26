@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Обучение",
+  "tutorialSkip": "Пропустить обучение",
+  "tutorialMove": "Веди пальцем слева внизу, чтобы двигаться",
+  "tutorialLoot": "Собирай лутбоксы: в них камни, ножницы и бумага",
+  "tutorialWeaker": "Зелёные руки слабее твоих — бей их",
+  "tutorialStronger": "Фиолетовые руки сильнее — убегай",
+  "tutorialUpgrade": "Набери несколько полных рядов — появится кнопка «{button}»",
+  "tutorialVictory": "Побеждает тот, кто первым соберёт нужное число мечей",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

@@ -1343,6 +1343,81 @@ class S {
       args: [name],
     );
   }
+
+  /// `Tutorial`
+  String get tutorial {
+    return Intl.message('Tutorial', name: 'tutorial', desc: '', args: []);
+  }
+
+  /// `Skip tutorial`
+  String get tutorialSkip {
+    return Intl.message(
+      'Skip tutorial',
+      name: 'tutorialSkip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Drag at the bottom left to move`
+  String get tutorialMove {
+    return Intl.message(
+      'Drag at the bottom left to move',
+      name: 'tutorialMove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Collect loot boxes: they hold rocks, scissors and paper`
+  String get tutorialLoot {
+    return Intl.message(
+      'Collect loot boxes: they hold rocks, scissors and paper',
+      name: 'tutorialLoot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Green hands are weaker than yours: hit them`
+  String get tutorialWeaker {
+    return Intl.message(
+      'Green hands are weaker than yours: hit them',
+      name: 'tutorialWeaker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purple hands are stronger: run away`
+  String get tutorialStronger {
+    return Intl.message(
+      'Purple hands are stronger: run away',
+      name: 'tutorialStronger',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fill several rows and the “{button}” button appears`
+  String tutorialUpgrade(Object button) {
+    return Intl.message(
+      'Fill several rows and the “$button” button appears',
+      name: 'tutorialUpgrade',
+      desc: '',
+      args: [button],
+    );
+  }
+
+  /// `The first to collect enough swords wins`
+  String get tutorialVictory {
+    return Intl.message(
+      'The first to collect enough swords wins',
+      name: 'tutorialVictory',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

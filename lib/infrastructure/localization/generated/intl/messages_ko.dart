@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "최고의 전투: ${eliminations}명 처치";
 
+  static String m13(button) => "여러 줄을 채우면 “${button}” 버튼이 나타나요";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("계정 삭제"),
@@ -211,6 +213,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("받은 적중"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("생존"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("통계"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("튜토리얼"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "전리품 상자를 모으세요. 바위, 가위, 보가 들어 있어요",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage("왼쪽 아래를 드래그해 이동하세요"),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("튜토리얼 건너뛰기"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "보라색 손은 더 강해요. 도망치세요",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "필요한 수의 검을 먼저 모으면 승리해요",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "초록색 손은 나보다 약해요. 공격하세요",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("진동"),
     "watchNext": MessageLookupByLibrary.simpleMessage("다음 플레이어"),

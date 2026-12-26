@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Salta il tutorial",
+  "tutorialMove": "Trascina in basso a sinistra per muoverti",
+  "tutorialLoot": "Raccogli le casse: contengono sasso, carta e forbici",
+  "tutorialWeaker": "Le mani verdi sono più deboli delle tue: colpiscile",
+  "tutorialStronger": "Le mani viola sono più forti: scappa",
+  "tutorialUpgrade": "Riempi più file e apparirà il pulsante «{button}»",
+  "tutorialVictory": "Vince chi raccoglie per primo abbastanza spade",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

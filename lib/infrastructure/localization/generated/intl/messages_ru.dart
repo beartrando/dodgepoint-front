@@ -46,6 +46,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "Лучший бой: ${eliminations} выбиваний";
 
+  static String m13(button) =>
+      "Набери несколько полных рядов — появится кнопка «${button}»";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("Удалить аккаунт"),
@@ -265,6 +268,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Попаданий получил"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Дожил до конца"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Статистика"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Обучение"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Собирай лутбоксы: в них камни, ножницы и бумага",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Веди пальцем слева внизу, чтобы двигаться",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Пропустить обучение"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Фиолетовые руки сильнее — убегай",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Побеждает тот, кто первым соберёт нужное число мечей",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Зелёные руки слабее твоих — бей их",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Следующий игрок"),

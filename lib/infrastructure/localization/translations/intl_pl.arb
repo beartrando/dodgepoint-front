@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Samouczek",
+  "tutorialSkip": "Pomiń samouczek",
+  "tutorialMove": "Przeciągaj w lewym dolnym rogu, aby się poruszać",
+  "tutorialLoot": "Zbieraj skrzynki: są w nich kamień, papier i nożyce",
+  "tutorialWeaker": "Zielone ręce są słabsze od twoich: atakuj je",
+  "tutorialStronger": "Fioletowe ręce są silniejsze: uciekaj",
+  "tutorialUpgrade": "Zapełnij kilka rzędów, a pojawi się przycisk „{button}”",
+  "tutorialVictory": "Wygrywa ten, kto pierwszy zbierze wymaganą liczbę mieczy",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

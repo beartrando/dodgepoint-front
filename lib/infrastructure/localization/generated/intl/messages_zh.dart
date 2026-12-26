@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "最佳战斗：${eliminations} 次击杀";
 
+  static String m13(button) => "填满几排后会出现“${button}”按钮";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("删除账号"),
@@ -191,6 +193,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("被击中次数"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("存活"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("统计"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("教程"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage("收集战利品箱：里面有石头、剪刀和布"),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage("在左下方拖动即可移动"),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("跳过教程"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage("紫色的手比你强：快跑"),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage("最先集齐所需数量的剑者获胜"),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage("绿色的手比你弱：进攻"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("振动"),
     "watchNext": MessageLookupByLibrary.simpleMessage("下一位玩家"),

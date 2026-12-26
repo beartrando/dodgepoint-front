@@ -218,5 +218,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Skip tutorial",
+  "tutorialMove": "Drag at the bottom left to move",
+  "tutorialLoot": "Collect loot boxes: they hold rocks, scissors and paper",
+  "tutorialWeaker": "Green hands are weaker than yours: hit them",
+  "tutorialStronger": "Purple hands are stronger: run away",
+  "tutorialUpgrade": "Fill several rows and the “{button}” button appears",
+  "tutorialVictory": "The first to collect enough swords wins",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

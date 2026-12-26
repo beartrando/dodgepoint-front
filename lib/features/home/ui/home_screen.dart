@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:front/features/onboarding/newcomer.dart';
+import 'package:front/features/onboarding/pointing_arrow.dart';
 import 'package:front/infrastructure/app/app_version.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 import 'package:front/infrastructure/localization/locale_options_provider.dart';
@@ -139,11 +141,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
                 const SizedBox(width: 16),
                 // TASK-2: личная арена с ботами, которые не стреляют
-                _SmallPlayButton(
-                  key: const Key('playTraining'),
-                  icon: Icons.track_changes,
-                  label: S.of(context).playTraining,
-                  onPressed: online ? () => Navigator.pushNamed(context, '/battle/training') : null,
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    _SmallPlayButton(
+                      key: const Key('playTraining'),
+                      icon: Icons.track_changes,
+                      label: S.of(context).playTraining,
+                      onPressed: online ? () => Navigator.pushNamed(context, '/battle/training') : null,
+                    ),
+                    // TASK-224: новичку — сначала сюда.
+                    if (online && ref.watch(newcomerProvider))
+                      const Positioned(left: 0, right: 0, top: -PointingArrow.height, child: PointingArrow()),
+                  ],
                 ),
               ],
             ),

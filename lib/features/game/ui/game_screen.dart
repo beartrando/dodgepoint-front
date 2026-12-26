@@ -38,6 +38,10 @@ import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
 import 'package:front/features/game/ui/widgets/waiting_panel.dart';
+import 'package:front/app_game.dart';
+import 'package:front/features/onboarding/newcomer.dart';
+import 'package:front/features/onboarding/tutorial.dart';
+import 'package:front/features/onboarding/tutorial_panel.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
@@ -144,6 +148,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   double? _lastLives;
 
+  /// Обучение (TASK-224) — только в тренировке Spin Sword Arena.
+  late final Tutorial? _tutorial = widget.training && appGame == AppGame.spinSword ? Tutorial() : null;
+
+  /// Первый заход в тренировку: стрелка на кнопку обучения, пока её не нажали.
+  bool _pointTutorial = false;
+
   /// Свои сломанные мечи — для звука (TASK-181).
   final _swordBreaks = SwordBreaks();
 
@@ -194,6 +204,13 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _startSubscription = _channel.startResults.listen(_join.onStartResult);
     _channel.onConnectionLost = _onConnectionLost;
     WidgetsBinding.instance.addObserver(this);
+    if (_tutorial case final tutorial?) {
+      _pointTutorial = ref.read(newcomerProvider);
+      tutorial.addListener(() => _pointTutorial = false);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(ref.read(newcomerProvider.notifier).trainingVisited());
+      });
+    }
     _join.begin(battleId: widget.battleId);
   }
 
@@ -214,6 +231,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _reconnect.dispose();
     _join.dispose();
     _rating.dispose();
+    _tutorial?.dispose();
     // Экран зрителя (TASK-113) открывается раньше, чем закрывается этот: чужой обработчик не трогаем.
     if (_channel.onConnectionLost == _onConnectionLost) _channel.onConnectionLost = null;
     _music.stop();
@@ -229,6 +247,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     _reconnect.snapshot();
     _view.value = battle;
+    if (_view.me case final me? when me.isActive) _tutorial?.observe(me, DateTime.now());
     _rating.watch(battle.id);
     _loadProfiles(battle);
     _feedback(battle);
@@ -437,6 +456,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onRating: () => setState(() => _showRating = !_showRating),
                     standing: Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
                   ),
+                  if (_tutorial case final tutorial?) _tutorialPanel(tutorial),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
                 ],
               );
@@ -457,6 +477,24 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
       builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
+    );
+  }
+
+  /// Стоя — под верхней панелью; лёжа там сам игрок, поэтому внизу между стиками.
+  Widget _tutorialPanel(Tutorial tutorial) {
+    final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+    final panel = TutorialPanel(tutorial: tutorial, pointed: _pointTutorial);
+
+    return SafeArea(
+      child: landscape
+          ? Align(
+              alignment: Alignment.bottomCenter,
+              child: FractionallySizedBox(widthFactor: 0.34, child: Column(mainAxisSize: MainAxisSize.min, children: [panel, const SizedBox(height: 8)])),
+            )
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(12, 140, 12, 0),
+              child: Align(alignment: Alignment.topCenter, child: panel),
+            ),
     );
   }
 

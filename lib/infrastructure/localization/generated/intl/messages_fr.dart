@@ -47,6 +47,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m12(eliminations) =>
       "Meilleur combat : ${eliminations} éliminations";
 
+  static String m13(button) =>
+      "Remplis plusieurs rangées et le bouton « ${button} » apparaîtra";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage(
@@ -274,6 +277,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Touches subies"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("Survécus"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("Statistiques"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("Tutoriel"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "Ramasse les coffres : ils contiennent pierre, papier et ciseaux",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "Glisse en bas à gauche pour te déplacer",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("Passer le tutoriel"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "Les mains violettes sont plus fortes : fuis",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "Le premier à réunir assez d’épées gagne",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "Les mains vertes sont plus faibles que les tiennes : frappe-les",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Joueur suivant"),

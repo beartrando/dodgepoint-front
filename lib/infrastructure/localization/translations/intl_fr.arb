@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutoriel",
+  "tutorialSkip": "Passer le tutoriel",
+  "tutorialMove": "Glisse en bas à gauche pour te déplacer",
+  "tutorialLoot": "Ramasse les coffres : ils contiennent pierre, papier et ciseaux",
+  "tutorialWeaker": "Les mains vertes sont plus faibles que les tiennes : frappe-les",
+  "tutorialStronger": "Les mains violettes sont plus fortes : fuis",
+  "tutorialUpgrade": "Remplis plusieurs rangées et le bouton « {button} » apparaîtra",
+  "tutorialVictory": "Le premier à réunir assez d’épées gagne",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

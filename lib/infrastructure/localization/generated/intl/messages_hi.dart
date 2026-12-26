@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
 
+  static String m13(button) => "कई पंक्तियाँ भरें, “${button}” बटन दिखेगा";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("खाता मिटाएँ"),
@@ -253,6 +255,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("झेले गए वार"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("टिके रहे"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("आँकड़े"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("ट्यूटोरियल"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "लूट बॉक्स इकट्ठा करें: इनमें पत्थर, कागज़ और कैंची हैं",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "चलने के लिए नीचे बाईं ओर उंगली खींचें",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("ट्यूटोरियल छोड़ें"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "बैंगनी हाथ ज़्यादा ताकतवर हैं: भागें",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "जो पहले पर्याप्त तलवारें जुटाए, वही जीतता है",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "हरे हाथ आपसे कमज़ोर हैं: हमला करें",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("कंपन"),
     "watchNext": MessageLookupByLibrary.simpleMessage("अगला खिलाड़ी"),

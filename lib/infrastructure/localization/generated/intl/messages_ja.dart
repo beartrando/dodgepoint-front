@@ -46,6 +46,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m12(eliminations) => "ベストバトル: ${eliminations}キル";
 
+  static String m13(button) => "何列か埋めると「${button}」ボタンが出る";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("アカウントを削除"),
@@ -203,6 +205,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("受けたヒット"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("生存"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("統計"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("チュートリアル"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "ルートボックスを集めよう。中身はグー、チョキ、パー",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage("左下をドラッグして移動"),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("チュートリアルをスキップ"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage("紫の手は自分より強い。逃げよう"),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "必要な数の剣を最初に集めた人の勝ち",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage("緑の手は自分より弱い。攻めよう"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("バイブ"),
     "watchNext": MessageLookupByLibrary.simpleMessage("次のプレイヤー"),

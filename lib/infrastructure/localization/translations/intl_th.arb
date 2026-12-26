@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "บทสอน",
+  "tutorialSkip": "ข้ามบทสอน",
+  "tutorialMove": "ลากที่มุมล่างซ้ายเพื่อเคลื่อนที่",
+  "tutorialLoot": "เก็บกล่องไอเทม: ข้างในมีค้อน กรรไกร และกระดาษ",
+  "tutorialWeaker": "มือสีเขียวอ่อนกว่าคุณ: โจมตีเลย",
+  "tutorialStronger": "มือสีม่วงแข็งแกร่งกว่า: หนีไป",
+  "tutorialUpgrade": "เติมให้เต็มหลายแถว แล้วปุ่ม “{button}” จะปรากฏ",
+  "tutorialVictory": "ใครสะสมดาบครบก่อนเป็นผู้ชนะ",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

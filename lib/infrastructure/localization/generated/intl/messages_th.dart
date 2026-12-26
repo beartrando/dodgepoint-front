@@ -47,6 +47,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m12(eliminations) =>
       "การต่อสู้ที่ดีที่สุด: กำจัด ${eliminations} คน";
 
+  static String m13(button) =>
+      "เติมให้เต็มหลายแถว แล้วปุ่ม “${button}” จะปรากฏ";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "accountDelete": MessageLookupByLibrary.simpleMessage("ลบบัญชี"),
@@ -250,6 +253,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("ถูกโจมตี"),
     "statsSurvived": MessageLookupByLibrary.simpleMessage("รอดชีวิต"),
     "statsTitle": MessageLookupByLibrary.simpleMessage("สถิติ"),
+    "tutorial": MessageLookupByLibrary.simpleMessage("บทสอน"),
+    "tutorialLoot": MessageLookupByLibrary.simpleMessage(
+      "เก็บกล่องไอเทม: ข้างในมีค้อน กรรไกร และกระดาษ",
+    ),
+    "tutorialMove": MessageLookupByLibrary.simpleMessage(
+      "ลากที่มุมล่างซ้ายเพื่อเคลื่อนที่",
+    ),
+    "tutorialSkip": MessageLookupByLibrary.simpleMessage("ข้ามบทสอน"),
+    "tutorialStronger": MessageLookupByLibrary.simpleMessage(
+      "มือสีม่วงแข็งแกร่งกว่า: หนีไป",
+    ),
+    "tutorialUpgrade": m13,
+    "tutorialVictory": MessageLookupByLibrary.simpleMessage(
+      "ใครสะสมดาบครบก่อนเป็นผู้ชนะ",
+    ),
+    "tutorialWeaker": MessageLookupByLibrary.simpleMessage(
+      "มือสีเขียวอ่อนกว่าคุณ: โจมตีเลย",
+    ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("การสั่น"),
     "watchNext": MessageLookupByLibrary.simpleMessage("ผู้เล่นถัดไป"),

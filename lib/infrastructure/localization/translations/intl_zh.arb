@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "教程",
+  "tutorialSkip": "跳过教程",
+  "tutorialMove": "在左下方拖动即可移动",
+  "tutorialLoot": "收集战利品箱：里面有石头、剪刀和布",
+  "tutorialWeaker": "绿色的手比你弱：进攻",
+  "tutorialStronger": "紫色的手比你强：快跑",
+  "tutorialUpgrade": "填满几排后会出现“{button}”按钮",
+  "tutorialVictory": "最先集齐所需数量的剑者获胜",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }

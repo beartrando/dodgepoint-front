@@ -170,5 +170,18 @@
     "placeholders": {
       "name": {}
     }
+  },
+  "tutorial": "Tutorial",
+  "tutorialSkip": "Lewati tutorial",
+  "tutorialMove": "Geser di kiri bawah untuk bergerak",
+  "tutorialLoot": "Kumpulkan kotak jarahan: isinya batu, gunting, dan kertas",
+  "tutorialWeaker": "Tangan hijau lebih lemah darimu: serang",
+  "tutorialStronger": "Tangan ungu lebih kuat: lari",
+  "tutorialUpgrade": "Penuhi beberapa baris dan tombol “{button}” akan muncul",
+  "tutorialVictory": "Yang pertama mengumpulkan cukup pedang menang",
+  "@tutorialUpgrade": {
+    "placeholders": {
+      "button": {}
+    }
   }
 }
