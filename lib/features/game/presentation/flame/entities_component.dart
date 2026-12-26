@@ -359,6 +359,7 @@ class EntitiesComponent extends Component {
     final r = owner.swordRadius;
     if (r <= 0) return;
     final age = view.spinAge(now);
+    final power = HandPower.of(owner.skin, view.me);
     final scale = (artZoom ?? zoom)() * pixelRatio();
     final base = state.swordLength;
     final extra = math.max(0.0, base - r * 2);
@@ -382,7 +383,7 @@ class EntitiesComponent extends Component {
         final at = center + Offset(cos * orbit, sin * orbit);
         if (!whole && !screen.inflate(margin).contains(at)) return;
         _swordArt.addDirected(at, cos, sin, r,
-            skin: owner.skin, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
+            skin: owner.skin, power: power, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
       }
 
       final key = '${owner.profileId}:$index';

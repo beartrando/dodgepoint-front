@@ -25,12 +25,13 @@ class SwordArt {
     double angle,
     double radius, {
     SwordSkin skin = SwordSkin.rock,
+    HandPower power = HandPower.equal,
     double extra = 0,
     double size = 1,
     required bool wounded,
     required double scale,
   }) => addDirected(at, math.cos(angle), math.sin(angle), radius,
-      skin: skin, extra: extra, size: size, wounded: wounded, scale: scale);
+      skin: skin, power: power, extra: extra, size: size, wounded: wounded, scale: scale);
 
   /// То же, что [add], с уже посчитанными косинусом и синусом угла (TASK-155): мечи ряда
   /// стоят поровну, их направления считаются поворотом на шаг, без тригонометрии на каждый.
@@ -40,6 +41,7 @@ class SwordArt {
     double sin,
     double radius, {
     SwordSkin skin = SwordSkin.rock,
+    HandPower power = HandPower.equal,
     double extra = 0,
     double size = 1,
     required bool wounded,
@@ -47,7 +49,7 @@ class SwordArt {
   }) {
     if (scale <= 0) return;
     final atlas = _transforms.isEmpty ? _atlasFor(radius, extra, scale) : _atlas!;
-    final cell = atlas.cell(skin, wounded: wounded);
+    final cell = atlas.cell(skin, power, wounded: wounded);
     final k = radius * size / atlas.radius / atlas.scale;
     final scos = cos * k;
     final ssin = sin * k;
@@ -86,7 +88,7 @@ class SwordArt {
   }
 }
 
-/// Клетки друг под другом: на каждый вид — целый меч и раненый. Меч смотрит вправо. Клетка —
+/// Клетки: строки — вид, целый и раненый; столбцы — цвет руки (TASK-216), у меча он один. Меч смотрит вправо. Клетка —
 /// впритык к рисунку: прозрачные точки тоже стоят времени отрисовки.
 class _SwordAtlas {
   final double radius;
@@ -114,26 +116,31 @@ class _SwordAtlas {
       final height = (shape.height(skin) * scale).ceilToDouble() + 2;
 
       for (final wounded in const [false, true]) {
-        _cells.add(Rect.fromLTWH(0, top, width, height));
-        canvas
-          ..save()
-          ..clipRect(_cells.last)
-          ..translate(anchorX, top + height / 2)
-          ..scale(scale);
-        shape.paint(canvas, skin, wounded: wounded);
-        canvas.restore();
+        for (final power in HandPower.values) {
+          final column = skin == SwordSkin.blade ? 0 : power.index;
+          final cell = Rect.fromLTWH(column * width, top, width, height);
+          _cells.add(cell);
+          if (column != power.index) continue;
+          canvas
+            ..save()
+            ..clipRect(cell)
+            ..translate(cell.left + anchorX, top + height / 2)
+            ..scale(scale);
+          shape.paint(canvas, skin, power: power, wounded: wounded);
+          canvas.restore();
+        }
         top += height;
       }
     }
 
     final picture = recorder.endRecording();
     image = picture.toImageSync(
-      math.max(1, width.toInt()),
+      math.max(1, (width * HandPower.values.length).toInt()),
       math.max(1, top.toInt()),
     );
     picture.dispose();
   }
 
-  Rect cell(SwordSkin skin, {required bool wounded}) =>
-      _cells[skin.index * 2 + (wounded ? 1 : 0)];
+  Rect cell(SwordSkin skin, HandPower power, {required bool wounded}) =>
+      _cells[(skin.index * 2 + (wounded ? 1 : 0)) * HandPower.values.length + power.index];
 }

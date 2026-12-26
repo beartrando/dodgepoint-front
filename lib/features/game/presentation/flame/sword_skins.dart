@@ -34,10 +34,11 @@ class SwordShape {
     SwordSkin.blade => r * 1.35,
   };
 
-  void paint(Canvas canvas, SwordSkin skin, {required bool wounded}) => switch (skin) {
-    SwordSkin.rock => _fist(canvas, wounded),
-    SwordSkin.scissors => _twoFingers(canvas, wounded),
-    SwordSkin.paper => _palm(canvas, wounded),
+  /// [power] — цвет руки (TASK-216); меч от него не меняется.
+  void paint(Canvas canvas, SwordSkin skin, {required HandPower power, required bool wounded}) => switch (skin) {
+    SwordSkin.rock => _fist(canvas, accent(skin, power), wounded),
+    SwordSkin.scissors => _twoFingers(canvas, accent(skin, power), wounded),
+    SwordSkin.paper => _palm(canvas, accent(skin, power), wounded),
     SwordSkin.blade => _blade(canvas, wounded ? woundedColor : const Color(0xFFE3F2FD)),
   };
 
@@ -86,20 +87,22 @@ class SwordShape {
       ..drawLine(Offset(guard, -r * 0.52), Offset(guard, r * 0.52), _line(gold, r * 0.18));
   }
 
-  /// Цвет вида: вся рука (TASK-201), у «мечей» — золото. Красный занят: это рана.
-  static Color accent(SwordSkin skin) => switch (skin) {
-    SwordSkin.rock => const Color(0xFFFFB300),
-    SwordSkin.scissors => const Color(0xFF66D96A),
-    SwordSkin.paper => const Color(0xFF42A5F5),
-    SwordSkin.blade => const Color(0xFFFFC94D),
-  };
+  /// Цвет руки — сила против смотрящего (TASK-216): своя и равная — зелёная, вдвое слабее — серая,
+  /// вдвое сильнее — синяя; у «мечей» — всегда золото. Вид руки виден по форме. Красный занят: это рана.
+  static Color accent(SwordSkin skin, HandPower power) => skin == SwordSkin.blade
+      ? const Color(0xFFFFC94D)
+      : switch (power) {
+          HandPower.weaker => const Color(0xFF9AA3AD),
+          HandPower.equal => const Color(0xFF66D96A),
+          HandPower.stronger => const Color(0xFF42A5F5),
+        };
 
   static const Color _ink = Color(0xFF3E2723);
   static const Color _wound = Color(0xFFE53935);
 
   /// Рука из [parts] — отрезков с закруглёнными концами (от, до, толщина), x от запястья наружу,
   /// y поперёк, в долях [_hand]. Общий контур вокруг всей руки, складки [creases] поверх.
-  /// Рука целиком цвета своего вида: в дальних рядах руки мелкие, а цвет виден. Раненая — с красным
+  /// Рука целиком одного цвета: в дальних рядах руки мелкие, а цвет виден. Раненая — с красным
   /// контуром и манжетой: вид остаётся понятен.
   void _drawHand(
     Canvas canvas,
@@ -130,9 +133,9 @@ class SwordShape {
   }
 
   /// Камень — кулак: четыре сжатых пальца, большой палец поверх.
-  void _fist(Canvas canvas, bool wounded) => _drawHand(
+  void _fist(Canvas canvas, Color color, bool wounded) => _drawHand(
     canvas,
-    accent(SwordSkin.rock),
+    color,
     wounded,
     shift: 0.5,
     parts: const [
@@ -152,9 +155,9 @@ class SwordShape {
   );
 
   /// Ножницы — указательный и средний пальцы врозь, остальные сжаты.
-  void _twoFingers(Canvas canvas, bool wounded) => _drawHand(
+  void _twoFingers(Canvas canvas, Color color, bool wounded) => _drawHand(
     canvas,
-    accent(SwordSkin.scissors),
+    color,
     wounded,
     shift: 0.65,
     parts: const [
@@ -169,9 +172,9 @@ class SwordShape {
   );
 
   /// Бумага — раскрытая ладонь: пять пальцев.
-  void _palm(Canvas canvas, bool wounded) => _drawHand(
+  void _palm(Canvas canvas, Color color, bool wounded) => _drawHand(
     canvas,
-    accent(SwordSkin.paper),
+    color,
     wounded,
     shift: 0.55,
     parts: const [

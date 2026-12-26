@@ -48,7 +48,7 @@ class EnemyIndicators extends Component {
     ..strokeWidth = 1.6;
   final _enemyArrow = Paint()..color = GamePalette.enemy;
   final _targetArrow = Paint()..color = GamePalette.target;
-  final Map<SwordSkin, Picture> _items = {};
+  final Map<(SwordSkin, HandPower), Picture> _items = {};
   final _labels = DistanceLabels();
 
   /// Рядов, в которых есть мечи.
@@ -96,7 +96,7 @@ class EnemyIndicators extends Component {
 
       canvas.save();
       canvas.translate(pos.dx, pos.dy);
-      _paintEnemy(canvas, p, outer);
+      _paintEnemy(canvas, p, HandPower.of(p.skin, me), outer);
       canvas.save();
       canvas.rotate(math.atan2(dir.dy, dir.dx));
       canvas.translate(outer + 3, 0);
@@ -117,7 +117,7 @@ class EnemyIndicators extends Component {
     ..lineTo(0, _arrowSize * 0.7)
     ..close();
 
-  void _paintEnemy(Canvas canvas, BattleParticipant p, double outer) {
+  void _paintEnemy(Canvas canvas, BattleParticipant p, HandPower power, double outer) {
     canvas.drawCircle(Offset.zero, outer + 1, _back);
 
     if (!p.isSwordsman) {
@@ -125,15 +125,15 @@ class EnemyIndicators extends Component {
       return;
     }
 
-    _ring.color = SwordShape.accent(p.skin);
+    _ring.color = SwordShape.accent(p.skin, power);
     for (var i = 1; i <= math.min(maxRings, rows(p)); i++) {
       canvas.drawCircle(Offset.zero, _core + _ringGap * i - _ringGap / 2, _ring);
     }
-    canvas.drawPicture(_items.putIfAbsent(p.skin, () => _item(p.skin)));
+    canvas.drawPicture(_items.putIfAbsent((p.skin, power), () => _item(p.skin, power)));
   }
 
   /// Предмет стоймя посередине, по высоте — внутри первого кольца.
-  static Picture _item(SwordSkin skin) {
+  static Picture _item(SwordSkin skin, HandPower power) {
     const shape = SwordShape(13, 10);
     final height = skin == SwordSkin.blade ? shape.length : shape.length / 2 * 1.25;
     final recorder = PictureRecorder();
@@ -141,7 +141,7 @@ class EnemyIndicators extends Component {
       ..scale(_core * 1.8 / height)
       ..rotate(-math.pi / 2)
       ..translate(-(shape.start + shape.tip) / 2, 0);
-    shape.paint(canvas, skin, wounded: false);
+    shape.paint(canvas, skin, power: power, wounded: false);
 
     return recorder.endRecording();
   }

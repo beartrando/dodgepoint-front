@@ -51,7 +51,34 @@ class BattleWeapon {
 
 /// Вид «мечей» (TASK-141): камень бьёт ножницы, ножницы — бумагу, бумага — камень;
 /// blade — «мечи» (TASK-178): вдвое сильнее всех трёх.
-enum SwordSkin { rock, scissors, paper, blade }
+enum SwordSkin {
+  rock,
+  scissors,
+  paper,
+  blade;
+
+  bool beats(SwordSkin other) => switch (this) {
+    rock => other == scissors,
+    scissors => other == paper,
+    paper => other == rock,
+    blade => other != blade,
+  };
+}
+
+/// Сила рук участника против того, чьими глазами смотрит экран (TASK-216): от неё цвет рук.
+/// equal — свои и того же вида.
+enum HandPower {
+  weaker,
+  equal,
+  stronger;
+
+  /// [me] — сам игрок, у зрителя — тот, за кем он наблюдает; нет — сравнивать не с чем.
+  static HandPower of(SwordSkin skin, BattleParticipant? me) => switch (me?.skin) {
+    final mine? when mine.beats(skin) => weaker,
+    final mine? when skin.beats(mine) => stronger,
+    _ => equal,
+  };
+}
 
 /// Ряд мечей мечника (TASK-135), как прислал сервер. Мечи стоят поровну по кругу от
 /// [phase] (у стены — по свободным дугам, считает клиент, как сервер); меч — по радиусу
