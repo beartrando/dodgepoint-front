@@ -13,6 +13,9 @@ class BattleListItem {
   /// Мест в бою.
   final int size;
 
+  /// Боты в бой не заходят (TASK-210).
+  final bool noBots;
+
   /// Когда бой создан (TASK-147); null — сервер не прислал.
   final DateTime? createdAt;
 
@@ -22,6 +25,7 @@ class BattleListItem {
     required this.players,
     required this.bots,
     required this.size,
+    this.noBots = false,
     this.createdAt,
   });
 
@@ -52,4 +56,8 @@ class BattleList {
   final bool maintenance;
 
   const BattleList(this.items, {this.maintenance = false});
+
+  /// Есть бой с местами — такой же, с ботами или без (TASK-210): новый создать нельзя.
+  static bool hasFree(Iterable<BattleListItem> items, {required bool noBots}) =>
+      items.any((item) => !item.isFull && item.noBots == noBots);
 }

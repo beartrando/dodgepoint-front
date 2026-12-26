@@ -1154,6 +1154,16 @@ class S {
     );
   }
 
+  /// `There is an open battle`
+  String get battleFreeExists {
+    return Intl.message(
+      'There is an open battle',
+      name: 'battleFreeExists',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Watch`
   String get battleWatch {
     return Intl.message('Watch', name: 'battleWatch', desc: '', args: []);

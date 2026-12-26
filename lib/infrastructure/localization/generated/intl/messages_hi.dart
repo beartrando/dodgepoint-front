@@ -70,6 +70,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "बॉट के साथ बनाएँ",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "एक मुकाबला उपलब्ध है",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("शामिल हों"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "मुकाबला खत्म हो गया या भर गया है",

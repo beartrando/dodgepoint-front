@@ -142,6 +142,7 @@
   "battleListEmpty": "Derzeit keine Kämpfe",
   "battleCreateWithBots": "Mit Bots erstellen",
   "battleCreateNoBots": "Ohne Bots erstellen",
+  "battleFreeExists": "Es gibt einen freien Kampf",
   "battleWatch": "Zuschauen",
   "battleJoin": "Beitreten",
   "battleListSeats": "Spieler: {players} · Plätze: {size}",

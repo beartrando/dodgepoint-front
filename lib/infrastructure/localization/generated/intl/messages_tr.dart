@@ -72,6 +72,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "Botlarla oluştur",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "Boş yer olan bir savaş var",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Katıl"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "Savaş bitti veya dolu",

@@ -64,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCancelled": MessageLookupByLibrary.simpleMessage("バトルがキャンセルされました"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("ボットなしで作成"),
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("ボットありで作成"),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage("参加できるバトルがあります"),
     "battleJoin": MessageLookupByLibrary.simpleMessage("参加"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage("バトルが終了したか満員です"),
     "battleListEmpty": MessageLookupByLibrary.simpleMessage("現在バトルはありません"),

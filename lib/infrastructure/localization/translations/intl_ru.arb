@@ -142,6 +142,7 @@
   "battleListEmpty": "Сейчас боёв нет",
   "battleCreateWithBots": "Создать с ботами",
   "battleCreateNoBots": "Создать без ботов",
+  "battleFreeExists": "Есть свободный бой",
   "battleWatch": "Смотреть",
   "battleJoin": "Присоединиться",
   "battleListSeats": "Участников: {players} · мест: {size}",

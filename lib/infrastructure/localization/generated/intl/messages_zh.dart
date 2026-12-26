@@ -64,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCancelled": MessageLookupByLibrary.simpleMessage("战斗已取消"),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("创建（无机器人）"),
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("创建（有机器人）"),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage("有可加入的战斗"),
     "battleJoin": MessageLookupByLibrary.simpleMessage("加入"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage("战斗已结束或已满员"),
     "battleListEmpty": MessageLookupByLibrary.simpleMessage("当前没有战斗"),

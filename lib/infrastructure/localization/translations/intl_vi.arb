@@ -142,6 +142,7 @@
   "battleListEmpty": "Hiện không có trận đấu nào",
   "battleCreateWithBots": "Tạo có bot",
   "battleCreateNoBots": "Tạo không bot",
+  "battleFreeExists": "Có trận đấu còn chỗ",
   "battleWatch": "Xem",
   "battleJoin": "Tham gia",
   "battleListSeats": "Người chơi: {players} · chỗ: {size}",

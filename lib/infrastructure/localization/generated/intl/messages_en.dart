@@ -71,6 +71,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "Create with bots",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "There is an open battle",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Join"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "The battle is over or full",

@@ -70,6 +70,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "إنشاء مع بوتات",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "توجد معركة متاحة",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("انضم"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "انتهت المعركة أو اكتملت",

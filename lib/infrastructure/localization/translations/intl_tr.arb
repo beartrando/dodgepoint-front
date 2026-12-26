@@ -142,6 +142,7 @@
   "battleListEmpty": "Şu anda savaş yok",
   "battleCreateWithBots": "Botlarla oluştur",
   "battleCreateNoBots": "Botsuz oluştur",
+  "battleFreeExists": "Boş yer olan bir savaş var",
   "battleWatch": "İzle",
   "battleJoin": "Katıl",
   "battleListSeats": "Oyuncular: {players} · yer: {size}",

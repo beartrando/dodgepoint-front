@@ -142,6 +142,7 @@
   "battleListEmpty": "Belum ada pertarungan saat ini",
   "battleCreateWithBots": "Buat dengan bot",
   "battleCreateNoBots": "Buat tanpa bot",
+  "battleFreeExists": "Ada pertarungan yang tersedia",
   "battleWatch": "Tonton",
   "battleJoin": "Gabung",
   "battleListSeats": "Pemain: {players} · tempat: {size}",

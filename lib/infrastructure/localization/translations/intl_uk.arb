@@ -142,6 +142,7 @@
   "battleListEmpty": "Зараз боїв немає",
   "battleCreateWithBots": "Створити з ботами",
   "battleCreateNoBots": "Створити без ботів",
+  "battleFreeExists": "Є вільний бій",
   "battleWatch": "Дивитися",
   "battleJoin": "Приєднатися",
   "battleListSeats": "Учасників: {players} · місць: {size}",

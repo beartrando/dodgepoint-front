@@ -19,6 +19,9 @@ class _FakeHttp implements AuthorizedHttpClient {
       '{"battleId":"full","arena":"ARENA_COLUMNS","players":2,"size":2}]}';
   static const _private = '{"items":[{"battleId":"p1","bots":6,"size":8,"private":true}]}';
 
+  /// Ответ вместо [_public].
+  String? public;
+
   /// Идёт выкладка (TASK-156).
   bool maintenance = false;
 
@@ -27,7 +30,7 @@ class _FakeHttp implements AuthorizedHttpClient {
     expect(invocation.positionalArguments.first, '/battle/list');
     final query = invocation.namedArguments[#query] as Map;
     queries.add(query);
-    final body = query['private'] == '1' ? _private : _public;
+    final body = query['private'] == '1' ? _private : public ?? _public;
     return Future.value(HttpResponse(
       statusCode: 200,
       body: maintenance ? '${body.substring(0, body.length - 1)},"maintenance":true}' : body,
@@ -81,15 +84,38 @@ void main() {
 
     await tapAndBack(tester, const ValueKey('watch-b1'));
     await tapAndBack(tester, const ValueKey('join-b1'));
-    await tapAndBack(tester, const Key('createWithBots'));
     await tapAndBack(tester, const Key('createNoBots'));
 
     expect(opened, [
       ('/battle/watch', 'b1'),
       ('/battle/join', 'b1'),
-      ('/battle/create', null),
       ('/battle/create-no-bots', null),
     ]);
+  });
+
+  testWidgets('TASK-210: свободный бой есть — такой же не создать; заполненный не мешает', (tester) async {
+    const bots = Key('createWithBots');
+    const noBots = Key('createNoBots');
+    bool active(Key key) => tester.widget<ElevatedButton>(find.byKey(key)).onPressed != null;
+    Future<void> answer(String items) async {
+      http.public = '{"items":[$items]}';
+      await tester.pump(BattleListScreen.refreshInterval);
+      await tester.pumpAndSettle();
+    }
+
+    await show(tester);
+    expect((active(bots), active(noBots)), (false, true));
+    expect(find.text('Есть свободный бой'), findsOneWidget);
+    expect(find.byKey(const Key('createWithBots-free')), findsOneWidget);
+
+    await answer('{"battleId":"n","players":1,"size":20,"noBots":true}');
+    expect((active(bots), active(noBots)), (true, false));
+
+    await answer('{"battleId":"n","players":2,"size":2,"noBots":true},{"battleId":"b","bots":2,"size":2}');
+    expect((active(bots), active(noBots)), (true, true));
+    expect(find.text('Есть свободный бой'), findsNothing);
+    await tapAndBack(tester, bots);
+    expect(opened.last, ('/battle/create', null));
   });
 
   testWidgets('пасхалка: 7 быстрых нажатий на заголовок — приватные, только смотреть; ещё 7 — обратно', (tester) async {

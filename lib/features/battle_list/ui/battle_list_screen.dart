@@ -117,26 +117,38 @@ class _BattleListScreenState extends ConsumerState<BattleListScreen> {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: ElevatedButton(
-                  key: const Key('createWithBots'),
-                  onPressed: online ? () => _open('/battle/create') : null,
-                  child: Text(s.battleCreateWithBots, textAlign: TextAlign.center),
-                ),
-              ),
+              Expanded(child: _create(s, 'createWithBots', s.battleCreateWithBots, '/battle/create', noBots: false, online: online)),
               const SizedBox(width: 12),
-              Expanded(
-                child: ElevatedButton(
-                  key: const Key('createNoBots'),
-                  onPressed: online ? () => _open('/battle/create-no-bots') : null,
-                  child: Text(s.battleCreateNoBots, textAlign: TextAlign.center),
-                ),
-              ),
+              Expanded(child: _create(s, 'createNoBots', s.battleCreateNoBots, '/battle/create-no-bots', noBots: true, online: online)),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// Создать бой можно, только если свободного такого же нет (TASK-210); решает сервер. Среди
+  /// приватных боёв свободных публичных не видно — кнопка активна.
+  Widget _create(S s, String key, String label, String route, {required bool noBots, required bool online}) {
+    final free = !_private && BattleList.hasFree(_items ?? const [], noBots: noBots);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ElevatedButton(
+          key: Key(key),
+          onPressed: online && !free ? () => _open(route) : null,
+          child: Text(label, textAlign: TextAlign.center),
+        ),
+        if (free)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(s.battleFreeExists, key: Key('$key-free'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
+          ),
+      ],
     );
   }
 

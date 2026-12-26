@@ -142,6 +142,7 @@
   "battleListEmpty": "अभी कोई मुकाबला नहीं चल रहा",
   "battleCreateWithBots": "बॉट के साथ बनाएँ",
   "battleCreateNoBots": "बिना बॉट बनाएँ",
+  "battleFreeExists": "एक मुकाबला उपलब्ध है",
   "battleWatch": "देखें",
   "battleJoin": "शामिल हों",
   "battleListSeats": "खिलाड़ी: {players} · जगह: {size}",

@@ -142,6 +142,7 @@
   "battleListEmpty": "لا توجد معارك الآن",
   "battleCreateWithBots": "إنشاء مع بوتات",
   "battleCreateNoBots": "إنشاء بدون بوتات",
+  "battleFreeExists": "توجد معركة متاحة",
   "battleWatch": "شاهد",
   "battleJoin": "انضم",
   "battleListSeats": "اللاعبون: {players} · المقاعد: {size}",

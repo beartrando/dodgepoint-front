@@ -142,6 +142,7 @@
   "battleListEmpty": "現在バトルはありません",
   "battleCreateWithBots": "ボットありで作成",
   "battleCreateNoBots": "ボットなしで作成",
+  "battleFreeExists": "参加できるバトルがあります",
   "battleWatch": "観戦",
   "battleJoin": "参加",
   "battleListSeats": "プレイヤー: {players} · 定員: {size}",

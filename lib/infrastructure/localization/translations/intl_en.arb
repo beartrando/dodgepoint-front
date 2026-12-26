@@ -187,6 +187,7 @@
   "battleListEmpty": "No battles right now",
   "battleCreateWithBots": "Create with bots",
   "battleCreateNoBots": "Create without bots",
+  "battleFreeExists": "There is an open battle",
   "battleWatch": "Watch",
   "battleJoin": "Join",
   "battleListSeats": "Players: {players} · seats: {size}",

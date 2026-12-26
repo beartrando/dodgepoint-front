@@ -69,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("Tạo không bot"),
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("Tạo có bot"),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "Có trận đấu còn chỗ",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Tham gia"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "Trận đấu đã kết thúc hoặc đã đầy",

@@ -142,6 +142,7 @@
   "battleListEmpty": "현재 전투가 없습니다",
   "battleCreateWithBots": "봇과 함께 만들기",
   "battleCreateNoBots": "봇 없이 만들기",
+  "battleFreeExists": "참가할 수 있는 전투가 있습니다",
   "battleWatch": "관전",
   "battleJoin": "참가",
   "battleListSeats": "플레이어: {players} · 자리: {size}",

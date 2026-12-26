@@ -70,6 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "Створити з ботами",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage("Є вільний бій"),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Приєднатися"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "Бій закінчився або в ньому немає місць",

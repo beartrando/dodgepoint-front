@@ -71,6 +71,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
       "สร้างแบบมีบอต",
     ),
+    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
+      "มีการต่อสู้ที่เข้าร่วมได้",
+    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("เข้าร่วม"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "การต่อสู้จบแล้วหรือเต็มแล้ว",

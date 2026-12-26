@@ -142,6 +142,7 @@
   "battleListEmpty": "Obecnie brak walk",
   "battleCreateWithBots": "Utwórz z botami",
   "battleCreateNoBots": "Utwórz bez botów",
+  "battleFreeExists": "Jest wolna walka",
   "battleWatch": "Oglądaj",
   "battleJoin": "Dołącz",
   "battleListSeats": "Gracze: {players} · miejsca: {size}",

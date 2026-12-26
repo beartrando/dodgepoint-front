@@ -142,6 +142,7 @@
   "battleListEmpty": "当前没有战斗",
   "battleCreateWithBots": "创建（有机器人）",
   "battleCreateNoBots": "创建（无机器人）",
+  "battleFreeExists": "有可加入的战斗",
   "battleWatch": "观战",
   "battleJoin": "加入",
   "battleListSeats": "玩家：{players} · 席位：{size}",

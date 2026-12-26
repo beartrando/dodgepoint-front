@@ -142,6 +142,7 @@
   "battleListEmpty": "ขณะนี้ไม่มีการต่อสู้",
   "battleCreateWithBots": "สร้างแบบมีบอต",
   "battleCreateNoBots": "สร้างแบบไม่มีบอต",
+  "battleFreeExists": "มีการต่อสู้ที่เข้าร่วมได้",
   "battleWatch": "รับชม",
   "battleJoin": "เข้าร่วม",
   "battleListSeats": "ผู้เล่น: {players} · ที่นั่ง: {size}",
