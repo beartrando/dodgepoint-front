@@ -9,8 +9,8 @@ enum BattleStatus { unknown, created, matched, ready, started, finished, cancell
 /// Состояние участника.
 enum ParticipantState { unknown, active, eliminated, left }
 
-/// Паттерн стрельбы оружия (DODGEPOINT-38).
-enum WeaponPattern { unknown, single, spread, triple, laser, rocketSalvo, doubleShot, cross, spiral, wave }
+/// Паттерн стрельбы оружия (DODGEPOINT-38); каждый выпускает один снаряд (TASK-239).
+enum WeaponPattern { unknown, single, laser, spiral, wave }
 
 /// Роль оружия: основное — автоогонь. Второстепенного нет (TASK-61).
 enum WeaponRole { unknown, primary }
@@ -281,6 +281,7 @@ class BattleBeam {
   final Vec2 to;
   final double width;
   final DateTime until;
+  final int damage;
 
   const BattleBeam({
     required this.id,
@@ -289,6 +290,7 @@ class BattleBeam {
     required this.to,
     required this.width,
     required this.until,
+    this.damage = 1,
   });
 }
 

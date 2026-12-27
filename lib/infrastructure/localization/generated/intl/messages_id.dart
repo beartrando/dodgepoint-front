@@ -108,7 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Ledakan"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Senjatamu menyerang lebih kuat",
+      "Tembakan dua kali lebih besar selama 10 dtk",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Kecepatan serangan"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -122,7 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiserangan"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Lebih banyak pukulan per serangan",
+      "+1 tembakan per serangan selama 10 dtk",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Perisai"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -138,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Penguat"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Kekuatan senjata +1",
+      "+1 kerusakan per tembakan, permanen",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Dibatalkan"),
     "close": MessageLookupByLibrary.simpleMessage("Tutup"),
@@ -304,21 +304,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Pertarungan tidak tersedia",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Silang"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Ke depan, belakang, dan kedua sisi",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Ganda"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Dua tembakan sejajar",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Sinar yang mengenai semua di jalurnya",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Rentetan roket"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Roket pelacak",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Tunggal"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -326,19 +314,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spiral"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Tembakan menyebar spiral",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Kipas"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Kipas lima tembakan",
+      "Tembakan melaju spiral",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Pedang"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Pedang berputar di sekelilingmu; stik kanan mengatur di mana pedang melambat",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Tiga"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Tiga tembakan dalam kipas sempit",
     ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Gelombang"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(

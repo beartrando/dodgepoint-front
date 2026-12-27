@@ -110,7 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosion"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Deine Waffe trifft härter",
+      "Schüsse sind 10 s lang doppelt so groß",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Angriffstempo"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -124,7 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Mehrfachangriff"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Mehr Treffer pro Angriff",
+      "+1 Schuss pro Salve für 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Schild"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Fängt Treffer ab"),
@@ -138,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Verstärkung"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Waffenstärke +1",
+      "+1 Schaden pro Schuss, dauerhaft",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Abgebrochen"),
     "close": MessageLookupByLibrary.simpleMessage("Schließen"),
@@ -314,21 +314,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Der Kampf ist nicht verfügbar",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Kreuz"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Nach vorn, hinten und zu beiden Seiten",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Doppelt"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Zwei parallele Schüsse",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Strahl, der alle in der Linie trifft",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Raketensalve"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Zielsuchende Raketen",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Einzelschuss"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -336,23 +324,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spirale"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Schüsse fliegen spiralförmig",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Fächer"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Fächer aus fünf Schüssen",
+      "Der Schuss fliegt spiralförmig",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Schwerter"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Schwerter kreisen um dich; der rechte Stick bremst sie in seiner Richtung",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Dreifach"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Drei Schüsse im engen Fächer",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Welle"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Schüsse fliegen in Wellen",
+      "Der Schuss fliegt in Wellen",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Gewinner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Du hast verloren!"),

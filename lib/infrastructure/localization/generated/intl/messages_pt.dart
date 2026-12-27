@@ -110,7 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosão"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Sua arma bate mais forte",
+      "Tiros duas vezes maiores durante 10 s",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage(
       "Velocidade de ataque",
@@ -126,7 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiataque"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Mais acertos por ataque",
+      "+1 tiro por rajada durante 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Escudo"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorve golpes"),
@@ -140,7 +140,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Reforço"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Poder da arma +1",
+      "+1 de dano por tiro, permanente",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelada"),
     "close": MessageLookupByLibrary.simpleMessage("Fechar"),
@@ -312,23 +312,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "A batalha não está disponível",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Cruz"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Para frente, para trás e para os dois lados",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Duplo"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Dois tiros paralelos",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Um raio que atinge todos na linha",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage(
-      "Salva de foguetes",
-    ),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Foguetes teleguiados",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Simples"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -336,23 +322,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Espiral"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Os tiros saem em espiral",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Leque"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Um leque de cinco tiros",
+      "O tiro voa em espiral",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Espadas"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "As espadas giram ao seu redor; o direcional direito define onde elas desaceleram",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Triplo"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Três tiros em leque estreito",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Onda"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Os tiros voam em onda",
+      "O tiro voa em onda",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Vencedor:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Você perdeu!"),

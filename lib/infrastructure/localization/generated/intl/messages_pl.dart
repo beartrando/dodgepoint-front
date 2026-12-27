@@ -106,7 +106,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Wybuch"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Broń uderza mocniej",
+      "Strzały dwa razy większe przez 10 s",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Szybkość ataku"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -120,7 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multiatak"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Więcej uderzeń w jednym ataku",
+      "+1 strzał w salwie przez 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Tarcza"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -134,7 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Nieznany bonus"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Wzmocnienie"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Siła broni +1",
+      "+1 do obrażeń strzału, na stałe",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Anulowano"),
     "close": MessageLookupByLibrary.simpleMessage("Zamknij"),
@@ -304,21 +304,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Walka jest niedostępna",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Krzyż"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Do przodu, do tyłu i na boki",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Podwójny"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Dwa równoległe strzały",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Promień trafiający wszystkich na linii",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Salwa rakiet"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Rakiety samonaprowadzające",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Pojedynczy"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -326,22 +314,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spirala"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Strzały rozchodzą się spiralą",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Wachlarz"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Wachlarz pięciu strzałów",
+      "Strzał leci spiralą",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Miecze"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Miecze krążą wokół ciebie; prawa gałka wyznacza, gdzie zwalniają",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Potrójny"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Trzy strzały w wąskim wachlarzu",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Fala"),
-    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage("Strzały lecą falą"),
+    "weaponWaveInfo": MessageLookupByLibrary.simpleMessage("Strzał leci falą"),
     "winner": MessageLookupByLibrary.simpleMessage("Zwycięzca:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Przegrana!"),
     "youWon": MessageLookupByLibrary.simpleMessage("Wygrana!"),

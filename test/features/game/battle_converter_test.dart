@@ -232,7 +232,7 @@ void main() {
         ..projectiles.add(
           battle_proto.BattleProjectile()
             ..id = 'p1'
-            ..pattern = battle_proto.WeaponPattern.PATTERN_ROCKET_SALVO,
+            ..pattern = battle_proto.WeaponPattern.PATTERN_SPIRAL,
         )
         ..beams.add(
           battle_proto.BattleBeam()
@@ -246,7 +246,7 @@ void main() {
         ..pickups.addAll([
           battle_proto.BattlePickup()
             ..id = 'w'
-            ..weapon = battle_proto.WeaponPattern.PATTERN_DOUBLE
+            ..weapon = battle_proto.WeaponPattern.PATTERN_WAVE
             ..role = battle_proto.WeaponRole.WEAPON_PRIMARY,
           battle_proto.BattlePickup()
             ..id = 'b'
@@ -257,10 +257,10 @@ void main() {
       final me = state.participant('me')!;
 
       expect([me.primary!.pattern, me.primary!.rarity], [WeaponPattern.spiral, Rarity.epic]);
-      expect(state.projectiles.single.pattern, WeaponPattern.rocketSalvo);
+      expect(state.projectiles.single.pattern, WeaponPattern.spiral);
       expect(state.beams.single.to, const Vec2(0, -400));
       expect(state.beams.single.until.isAtSameMomentAs(until), isTrue);
-      expect([state.pickups[0].isWeapon, state.pickups[0].weapon, state.pickups[0].role], [true, WeaponPattern.doubleShot, WeaponRole.primary]);
+      expect([state.pickups[0].isWeapon, state.pickups[0].weapon, state.pickups[0].role], [true, WeaponPattern.wave, WeaponRole.primary]);
       expect([state.pickups[1].isWeapon, state.pickups[1].bonus], [false, BonusKind.magnet]);
 
       // DODGEPOINT-39: лутбоксы арены

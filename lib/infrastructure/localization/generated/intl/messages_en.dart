@@ -108,7 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Blast"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Your weapon hits harder",
+      "Shots are twice as big for 10 s",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Attack speed"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -122,7 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Multi-attack"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "More hits per attack",
+      "+1 shot per volley for 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Shield"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorbs hits"),
@@ -134,7 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Unknown bonus"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Boost"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Weapon power +1",
+      "+1 damage per shot, permanent",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
@@ -290,21 +290,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "The battle is unavailable",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Cross"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Forward, back and to both sides",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Double"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Two parallel shots",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "A beam that hits everyone in line",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Rocket Salvo"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Homing rockets",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Single"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -312,23 +300,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spiral"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Shots spiral outward",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Spread"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "A fan of five shots",
+      "The shot flies in a spiral",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Swords"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Swords spin around you; the right stick sets where they slow down",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Triple"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Three shots in a narrow fan",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Wave"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Shots fly in a wave",
+      "The shot flies in a wave",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Winner:"),
     "youLost": MessageLookupByLibrary.simpleMessage("You lost!"),

@@ -102,7 +102,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("انفجار"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "سلاحك يضرب بقوة أكبر",
+      "الطلقات أكبر بمرتين لمدة 10 ثوانٍ",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("سرعة الهجوم"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -116,7 +116,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("هجوم متعدد"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "ضربات أكثر في كل هجوم",
+      "+1 طلقة لكل هجوم لمدة 10 ثوانٍ",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("يمتص الضربات"),
@@ -128,7 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("تعزيز"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "قوة السلاح +1",
+      "+1 ضرر لكل طلقة، دائمًا",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("أُلغيت"),
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
@@ -298,21 +298,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "المعركة غير متاحة",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("صليب"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "للأمام والخلف وإلى الجانبين",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("مزدوج"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "طلقتان متوازيتان",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("ليزر"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "شعاع يصيب كل من على خطه",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("وابل صواريخ"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "صواريخ موجّهة",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("مفرد"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -320,23 +308,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("حلزون"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "تنتشر الطلقات بشكل حلزوني",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("مروحة"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "مروحة من خمس طلقات",
+      "تطير الطلقة بشكل حلزوني",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("سيوف"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "تدور السيوف حولك؛ وتحدد العصا اليمنى أين تتباطأ",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("ثلاثي"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "ثلاث طلقات في مروحة ضيقة",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("موجة"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "تطير الطلقات على شكل موجة",
+      "تطير الطلقة على شكل موجة",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("الفائز:"),
     "youLost": MessageLookupByLibrary.simpleMessage("لقد خسرت!"),

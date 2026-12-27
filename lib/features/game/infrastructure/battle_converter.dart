@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
@@ -90,6 +92,7 @@ class BattleConverter {
             to: _vec(b.to),
             width: b.width,
             until: _timestamp.from(b.until),
+            damage: math.max(1, b.damage),
           ),
       ],
       pickups: pickups ?? [for (final p in battle.pickups) pickupFromProto(p)],
@@ -179,12 +182,7 @@ class BattleConverter {
 
   static WeaponPattern _pattern(battle_proto.WeaponPattern pattern) => switch (pattern) {
     battle_proto.WeaponPattern.PATTERN_SINGLE => WeaponPattern.single,
-    battle_proto.WeaponPattern.PATTERN_SPREAD => WeaponPattern.spread,
-    battle_proto.WeaponPattern.PATTERN_TRIPLE => WeaponPattern.triple,
     battle_proto.WeaponPattern.PATTERN_LASER => WeaponPattern.laser,
-    battle_proto.WeaponPattern.PATTERN_ROCKET_SALVO => WeaponPattern.rocketSalvo,
-    battle_proto.WeaponPattern.PATTERN_DOUBLE => WeaponPattern.doubleShot,
-    battle_proto.WeaponPattern.PATTERN_CROSS => WeaponPattern.cross,
     battle_proto.WeaponPattern.PATTERN_SPIRAL => WeaponPattern.spiral,
     battle_proto.WeaponPattern.PATTERN_WAVE => WeaponPattern.wave,
     _ => WeaponPattern.unknown,

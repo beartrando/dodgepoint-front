@@ -110,7 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Explosion"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Votre arme frappe plus fort",
+      "Tirs deux fois plus gros pendant 10 s",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Vitesse d’attaque"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -124,7 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Attaque multiple"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Plus de coups par attaque",
+      "+1 tir par salve pendant 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Bouclier"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -138,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Bonus inconnu"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Renfort"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Puissance de l’arme +1",
+      "+1 dégât par tir, permanent",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Annulé"),
     "close": MessageLookupByLibrary.simpleMessage("Fermer"),
@@ -316,23 +316,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Le combat n’est pas disponible",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Croix"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Devant, derrière et des deux côtés",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Double"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Deux tirs parallèles",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Un rayon qui touche tous ceux sur sa ligne",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage(
-      "Salve de roquettes",
-    ),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Roquettes à tête chercheuse",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Simple"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -340,23 +326,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spirale"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Les tirs partent en spirale",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Éventail"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Un éventail de cinq tirs",
+      "Le tir vole en spirale",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Épées"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Les épées tournent autour de vous ; le stick droit indique où elles ralentissent",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Triple"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Trois tirs en éventail serré",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Onde"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Les tirs volent en vague",
+      "Le tir vole en vague",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Vainqueur :"),
     "youLost": MessageLookupByLibrary.simpleMessage("Vous avez perdu !"),

@@ -11,6 +11,7 @@ import 'package:front/features/game/presentation/elimination_marks.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
+import 'package:front/features/game/presentation/flame/shot_glow.dart';
 import 'package:front/features/game/presentation/flame/nickname_painter.dart';
 import 'package:front/features/game/presentation/flame/sword_art.dart';
 import 'package:front/features/game/presentation/sword_rows_layout.dart';
@@ -305,36 +306,17 @@ class EntitiesComponent extends Component {
     }
   }
 
-  /// Снаряд: ракета — вытянутый треугольник по ходу полёта с выхлопом; волна и
-  /// спираль — с коротким следом; остальные — шарик.
+  /// Снаряд — шарик со следом: он быстрый (TASK-239), без следа между кадрами его не видно.
+  /// Усиленный светится по урону ([ShotGlow]).
   void _renderProjectile(Canvas canvas, BattleProjectile p, Offset center) {
     final paint = p.ownerId == view.myId ? _myShot : _enemyShot;
     final speed = p.velocity.length;
     final dir = speed > 1e-6 ? Offset(p.velocity.x / speed, p.velocity.y / speed) : const Offset(0, -1);
 
-    switch (p.pattern) {
-      case WeaponPattern.rocketSalvo:
-        final side = Offset(-dir.dy, dir.dx);
-        final nose = center + dir * p.radius * 1.8;
-        final tail = center - dir * p.radius * 1.2;
-        canvas.drawCircle(tail - dir * p.radius * 0.6, p.radius * (0.55 + 0.2 * math.sin(_time * 30)), _exhaust);
-        canvas.drawPath(
-          Path()
-            ..moveTo(nose.dx, nose.dy)
-            ..lineTo(tail.dx + side.dx * p.radius, tail.dy + side.dy * p.radius)
-            ..lineTo(tail.dx - side.dx * p.radius, tail.dy - side.dy * p.radius)
-            ..close(),
-          paint,
-        );
-      case WeaponPattern.wave || WeaponPattern.spiral:
-        canvas.drawLine(center - dir * p.radius * 3, center, _trail(paint.color, p.radius));
-        canvas.drawCircle(center, p.radius, paint);
-      default:
-        canvas.drawCircle(center, p.radius, paint);
-    }
+    ShotGlow.ball(canvas, center, p.radius, p.damage);
+    canvas.drawLine(center - dir * p.radius * 3, center, _trail(paint.color, p.radius));
+    canvas.drawCircle(center, p.radius, paint);
   }
-
-  final _exhaust = Paint()..color = const Color(0xCCFFB74D);
 
   Paint _trail(Color color, double radius) => Paint()
     ..color = color.withValues(alpha: 0.4)
@@ -350,6 +332,8 @@ class EntitiesComponent extends Component {
     final from = _o(beam.from);
     final to = _o(beam.to);
     final flicker = 1 + 0.15 * math.sin(_time * 40);
+
+    ShotGlow.beam(canvas, from, to, beam.width, beam.damage, fade);
 
     canvas.drawLine(
       from,

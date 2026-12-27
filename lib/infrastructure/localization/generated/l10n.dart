@@ -519,39 +519,9 @@ class S {
     return Intl.message('Single', name: 'weaponSingle', desc: '', args: []);
   }
 
-  /// `Spread`
-  String get weaponSpread {
-    return Intl.message('Spread', name: 'weaponSpread', desc: '', args: []);
-  }
-
-  /// `Triple`
-  String get weaponTriple {
-    return Intl.message('Triple', name: 'weaponTriple', desc: '', args: []);
-  }
-
   /// `Laser`
   String get weaponLaser {
     return Intl.message('Laser', name: 'weaponLaser', desc: '', args: []);
-  }
-
-  /// `Rocket Salvo`
-  String get weaponRocketSalvo {
-    return Intl.message(
-      'Rocket Salvo',
-      name: 'weaponRocketSalvo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Double`
-  String get weaponDouble {
-    return Intl.message('Double', name: 'weaponDouble', desc: '', args: []);
-  }
-
-  /// `Cross`
-  String get weaponCross {
-    return Intl.message('Cross', name: 'weaponCross', desc: '', args: []);
   }
 
   /// `Spiral`
@@ -574,26 +544,6 @@ class S {
     );
   }
 
-  /// `A fan of five shots`
-  String get weaponSpreadInfo {
-    return Intl.message(
-      'A fan of five shots',
-      name: 'weaponSpreadInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Three shots in a narrow fan`
-  String get weaponTripleInfo {
-    return Intl.message(
-      'Three shots in a narrow fan',
-      name: 'weaponTripleInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `A beam that hits everyone in line`
   String get weaponLaserInfo {
     return Intl.message(
@@ -604,50 +554,20 @@ class S {
     );
   }
 
-  /// `Homing rockets`
-  String get weaponRocketSalvoInfo {
-    return Intl.message(
-      'Homing rockets',
-      name: 'weaponRocketSalvoInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Two parallel shots`
-  String get weaponDoubleInfo {
-    return Intl.message(
-      'Two parallel shots',
-      name: 'weaponDoubleInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Forward, back and to both sides`
-  String get weaponCrossInfo {
-    return Intl.message(
-      'Forward, back and to both sides',
-      name: 'weaponCrossInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Shots spiral outward`
+  /// `The shot flies in a spiral`
   String get weaponSpiralInfo {
     return Intl.message(
-      'Shots spiral outward',
+      'The shot flies in a spiral',
       name: 'weaponSpiralInfo',
       desc: '',
       args: [],
     );
   }
 
-  /// `Shots fly in a wave`
+  /// `The shot flies in a wave`
   String get weaponWaveInfo {
     return Intl.message(
-      'Shots fly in a wave',
+      'The shot flies in a wave',
       name: 'weaponWaveInfo',
       desc: '',
       args: [],
@@ -934,10 +854,10 @@ class S {
     );
   }
 
-  /// `More hits per attack`
+  /// `+1 shot per volley for 10 s`
   String get bonusMultishotInfo {
     return Intl.message(
-      'More hits per attack',
+      '+1 shot per volley for 10 s',
       name: 'bonusMultishotInfo',
       desc: '',
       args: [],
@@ -949,10 +869,10 @@ class S {
     return Intl.message('Blast', name: 'bonusBlast', desc: '', args: []);
   }
 
-  /// `Your weapon hits harder`
+  /// `Shots are twice as big for 10 s`
   String get bonusBlastInfo {
     return Intl.message(
-      'Your weapon hits harder',
+      'Shots are twice as big for 10 s',
       name: 'bonusBlastInfo',
       desc: '',
       args: [],
@@ -1029,10 +949,10 @@ class S {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
   }
 
-  /// `Weapon power +1`
+  /// `+1 damage per shot, permanent`
   String get bonusWeaponBoostInfo {
     return Intl.message(
-      'Weapon power +1',
+      '+1 damage per shot, permanent',
       name: 'bonusWeaponBoostInfo',
       desc: '',
       args: [],

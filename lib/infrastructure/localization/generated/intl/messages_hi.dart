@@ -106,7 +106,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("धमाका"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "हथियार ज़्यादा ज़ोर से वार करता है",
+      "10 सेकंड तक शॉट दोगुने बड़े",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("हमले की रफ़्तार"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -120,7 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("मल्टी-अटैक"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "हर हमले में ज़्यादा वार",
+      "10 सेकंड तक हर बार +1 शॉट",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("ढाल"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("वार झेलती है"),
@@ -132,7 +132,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("अनजान बोनस"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("बूस्ट"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "हथियार की ताकत +1",
+      "हर शॉट का नुकसान +1, हमेशा के लिए",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("रद्द"),
     "close": MessageLookupByLibrary.simpleMessage("बंद करें"),
@@ -290,19 +290,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "मुकाबला उपलब्ध नहीं है",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("क्रॉस"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "आगे, पीछे और दोनों तरफ़",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("डबल"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage("दो समानांतर शॉट"),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("लेज़र"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "सीध में आने वाले सभी को लगने वाली किरण",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("रॉकेट बौछार"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "पीछा करने वाले रॉकेट",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("सिंगल"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -310,23 +300,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("स्पाइरल"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "शॉट घूमते हुए बाहर फैलते हैं",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("फैलाव"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "पंखे की तरह पाँच शॉट",
+      "शॉट घूमते हुए उड़ता है",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("तलवारें"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "तलवारें आपके चारों ओर घूमती हैं; दाईं स्टिक तय करती है कि वे कहाँ धीमी हों",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("ट्रिपल"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "संकरे फैलाव में तीन शॉट",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("लहर"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "शॉट लहर की तरह उड़ते हैं",
+      "शॉट लहर की तरह उड़ता है",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("विजेता:"),
     "youLost": MessageLookupByLibrary.simpleMessage("आप हार गए!"),

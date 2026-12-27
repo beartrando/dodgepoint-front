@@ -21,7 +21,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 /// Лутбоксов на арене до 150, поэтому каждый кадр они не строятся заново (TASK-89):
 /// все детали один раз нарисованы в общую картинку ([_LootAtlas]) в том размере, в
 /// котором видны на экране, а кадр — один вызов drawAtlas для всех видимых лутбоксов;
-/// покачивание, пульс, кольца и искры — сдвиг, поворот, размер и цвет готовых деталей.
+/// покачивание, пульс и кольца — сдвиг, поворот, размер и цвет готовых деталей.
 class LootArt {
   /// Дальше этого от центра (в радиусах лутбокса) ничего не рисуется.
   static const double extent = 2.0;
@@ -33,11 +33,14 @@ class LootArt {
   static double glow(int count) => count > plain ? 1 - math.pow(count, -0.4).toDouble() : 0;
 
   /// Цвет свечения по числу одинаковых в группе (TASK-211, TASK-236): границы — числа Фибоначчи × 20.
-  static Color glowColor(int count) => switch (count) {
-    <= 40 => const Color(0xFF9AA3AD),
-    <= 60 => const Color(0xFF2EE65C),
-    <= 100 => const Color(0xFF2F8BFF),
-    <= 160 => const Color(0xFFB04DFF),
+  static Color glowColor(int count) => rankColor(count, 20);
+
+  /// Серый, зелёный, синий, фиолетовый, белый: границы — 2, 3, 5 и 8 × [step].
+  static Color rankColor(int value, int step) => switch (value / step) {
+    <= 2 => const Color(0xFF9AA3AD),
+    <= 3 => const Color(0xFF2EE65C),
+    <= 5 => const Color(0xFF2F8BFF),
+    <= 8 => const Color(0xFFB04DFF),
     _ => const Color(0xFFFFFFFF),
   };
 
@@ -46,6 +49,8 @@ class LootArt {
 
   /// Дальше этого от центра (в радиусах лутбокса) не рисуется ничего у лутбокса из [count].
   static double reach(int count) => count > plain ? _glowRadius(count) * 1.08 : extent;
+
+  static const _ring = Color(0xFFB0BEC5);
 
   static final _paint = Paint()..filterQuality = FilterQuality.low;
 
@@ -109,28 +114,18 @@ class LootArt {
     final own = time + phase;
     final r = pickup.radius;
     final size = r / batch.atlas.radius;
-    final rarity = BonusVisuals.rarity(pickup.rarity);
     final body = Offset(0, math.sin(time * 2.2 + phase) * r * 0.15);
 
     batch.origin = at;
 
-    // Тень на земле и мягкий ореол редкости; у мечника редкостей нет, светится только группа (TASK-236).
-    final pulse = 0.5 + 0.5 * math.sin(time * 3 + phase);
+    // Редкостей нет (TASK-239): светится только группа.
     batch.add(_Part.shadow, size: size);
-    if (!swordsman) {
-      batch.add(
-        _Part.disc,
-        size: size * (1.55 + 0.1 * pulse) / _LootAtlas.discRadius,
-        color: rarity.withValues(alpha: 0.10 + 0.06 * pulse),
-      );
-      batch.add(_Part.disc, size: size * 1.15 / _LootAtlas.discRadius, color: rarity.withValues(alpha: 0.12));
-    }
 
     if (pickup.isWeapon) {
-      // Кольца: редкости и, у основного, роли — навстречу друг другу.
+      // Кольца; у основного — два навстречу друг другу.
       final primary = pickup.role == WeaponRole.primary;
 
-      batch.add(primary ? _Part.primaryRing : _Part.ring, offset: body, size: size, turn: own * 0.9, color: rarity);
+      batch.add(primary ? _Part.primaryRing : _Part.ring, offset: body, size: size, turn: own * 0.9, color: _ring);
       if (primary) {
         batch.add(
           _Part.outerRing,
@@ -144,28 +139,11 @@ class LootArt {
     } else {
       batch.add(_bonusPart(pickup.bonus, swordsman), offset: body, size: size, turn: math.sin(own * 1.3) * 0.08);
     }
-
-    // Искры вокруг редкого (3) и эпического (6) лутбокса.
-    final sparkles = switch (pickup.rarity) {
-      Rarity.rare => 3,
-      Rarity.epic => 6,
-      _ => 0,
-    };
-    for (var i = 0; i < sparkles; i++) {
-      final a = own * 1.6 + i * 2 * math.pi / sparkles;
-
-      batch.add(
-        _Part.sparkle,
-        offset: body + Offset(math.cos(a), math.sin(a) * 0.6) * r * 1.7,
-        size: size * (0.16 + 0.06 * math.sin(own * 5 + i)) / _LootAtlas.sparkleRadius,
-        color: rarity,
-      );
-    }
   }
 }
 
 /// Общие детали лутбоксов; белые — цвет задаётся при выводе.
-enum _Part { shadow, disc, glow, ring, primaryRing, outerRing, sparkle, blades, spin, grow }
+enum _Part { shadow, glow, ring, primaryRing, outerRing, blades, spin, grow }
 
 /// Детали одного кадра для drawAtlas; порядок добавления — порядок рисования.
 class _Batch {
@@ -208,7 +186,6 @@ class _LootAtlas {
 
   /// Радиус круга ореола и половина искры в картинке, в радиусах лутбокса.
   static const double discRadius = 1.65;
-  static const double sparkleRadius = 0.22;
 
   final double radius;
 
@@ -227,7 +204,6 @@ class _LootAtlas {
         Rect.fromCenter(center: Offset(0, radius * 0.95), width: radius * 1.6, height: radius * 0.45),
         Paint()..color = const Color(0x55000000),
       ),
-      _Part.disc: (c) => c.drawCircle(Offset.zero, radius * discRadius, Paint()..color = const Color(0xFFFFFFFF)),
       _Part.glow: (c) => c.drawCircle(
         Offset.zero,
         radius * discRadius,
@@ -241,7 +217,6 @@ class _LootAtlas {
       _Part.ring: (c) => _dashedRing(c, radius * 1.25, 8),
       _Part.primaryRing: (c) => _dashedRing(c, radius * 1.25, 10),
       _Part.outerRing: (c) => _dashedRing(c, radius * 1.45, 14),
-      _Part.sparkle: (c) => _sparkle(c, radius * sparkleRadius),
       _Part.blades: (c) => _crystal(c, radius, BonusKind.blast, blades: true),
       _Part.spin: (c) => _crystal(c, radius, BonusKind.fireRate, icon: BonusVisuals.icon(BonusKind.fireRate, swordsman: true)),
       _Part.grow: (c) => _crystal(c, radius, BonusKind.multishot, icon: BonusVisuals.icon(BonusKind.multishot, swordsman: true)),
@@ -390,21 +365,6 @@ class _LootAtlas {
       canvas.drawArc(rect, i * step, step * 0.55, false, paint);
     }
   }
-
-  static void _sparkle(Canvas canvas, double s) => canvas.drawPath(
-    Path()
-      ..moveTo(0, -s)
-      ..lineTo(s * 0.3, 0)
-      ..lineTo(0, s)
-      ..lineTo(-s * 0.3, 0)
-      ..close()
-      ..moveTo(-s, 0)
-      ..lineTo(0, s * 0.3)
-      ..lineTo(s, 0)
-      ..lineTo(0, -s * 0.3)
-      ..close(),
-    Paint()..color = const Color(0xFFFFFFFF),
-  );
 
   /// Знак бонуса белым: значок Material; магнит — нарисованная цветная подкова (TASK-82).
   static void _bonusSign(Canvas canvas, Offset c, double size, BonusKind bonus, {IconData? icon}) {

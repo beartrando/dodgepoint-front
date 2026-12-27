@@ -124,7 +124,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Мультиатака'), findsOneWidget);
-      expect(find.text('Больше ударов за одну атаку'), findsOneWidget);
+      expect(find.text('+1 снаряд в выстреле на 10 с'), findsOneWidget);
       expect(find.text('Наступи — подберёшь'), findsOneWidget);
     });
 

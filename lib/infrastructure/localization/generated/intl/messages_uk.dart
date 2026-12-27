@@ -105,7 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Вибух"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Зброя б’є сильніше",
+      "Снаряди вдвічі більші на 10 с",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Швидкість атаки"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -119,7 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Мультиатака"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Більше ударів за одну атаку",
+      "+1 снаряд у пострілі на 10 с",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
@@ -133,7 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Невідомий бонус"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Посилення"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Сила зброї +1",
+      "+1 шкода снаряда, назавжди",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
@@ -301,21 +301,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchNext": MessageLookupByLibrary.simpleMessage("Наступний гравець"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Попередній гравець"),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage("Бій недоступний"),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Хрест"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Вперед, назад і в обидва боки",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Подвійний"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Два паралельні снаряди",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Лазер"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Промінь наскрізь — б’є всіх на лінії",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Ракетний залп"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Самонавідні ракети",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Одиночний"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -323,23 +311,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Спіраль"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Снаряди розходяться спіраллю",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Віяло"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Віяло з п’яти снарядів",
+      "Снаряд летить по спіралі",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Мечі"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Мечі обертаються навколо тебе; правий стік — де вони повільніші",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Потрійний"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Три снаряди вузьким віялом",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Хвиля"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Снаряди летять хвилею",
+      "Снаряд летить хвилею",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Переможець:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Ви програли!"),

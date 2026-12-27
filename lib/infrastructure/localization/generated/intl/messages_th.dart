@@ -107,7 +107,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWatch": MessageLookupByLibrary.simpleMessage("รับชม"),
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("ระเบิด"),
-    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage("อาวุธโจมตีแรงขึ้น"),
+    "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
+      "กระสุนใหญ่ขึ้นสองเท่า นาน 10 วิ",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("ความเร็วโจมตี"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "อาวุธโจมตีถี่ขึ้น",
@@ -120,7 +122,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("โจมตีหลายครั้ง"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "โจมตีได้หลายครั้งขึ้นในคราวเดียว",
+      "+1 กระสุนต่อการยิง นาน 10 วิ",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("โล่"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("ดูดซับการโจมตี"),
@@ -134,7 +136,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("เสริมพลัง"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "พลังอาวุธ +1",
+      "ความเสียหายกระสุน +1 ถาวร",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("ยกเลิกแล้ว"),
     "close": MessageLookupByLibrary.simpleMessage("ปิด"),
@@ -286,39 +288,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "การต่อสู้ไม่พร้อมใช้งาน",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("กากบาท"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "ด้านหน้า ด้านหลัง และทั้งสองข้าง",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("สองนัด"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "ยิงขนานกันสองนัด",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("เลเซอร์"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "ลำแสงที่โดนทุกคนในแนว",
     ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("ชุดจรวด"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage("จรวดนำวิถี"),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("นัดเดียว"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
       "ยิงตรงไปที่เป้าหมายหนึ่งนัด",
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("เกลียว"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "กระสุนหมุนเป็นเกลียวออกไป",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("พัด"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "ยิงห้านัดเป็นรูปพัด",
+      "กระสุนพุ่งเป็นเกลียว",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("ดาบ"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "ดาบหมุนรอบตัวคุณ แท่งควบคุมขวากำหนดจุดที่ดาบหมุนช้าลง",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("สามนัด"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "ยิงสามนัดเป็นพัดแคบ",
     ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("คลื่น"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(

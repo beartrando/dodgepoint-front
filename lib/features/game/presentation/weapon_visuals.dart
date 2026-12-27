@@ -15,12 +15,7 @@ abstract final class WeaponVisuals {
 
   static String name(S s, WeaponPattern pattern) => switch (pattern) {
     WeaponPattern.single => s.weaponSingle,
-    WeaponPattern.spread => s.weaponSpread,
-    WeaponPattern.triple => s.weaponTriple,
     WeaponPattern.laser => s.weaponLaser,
-    WeaponPattern.rocketSalvo => s.weaponRocketSalvo,
-    WeaponPattern.doubleShot => s.weaponDouble,
-    WeaponPattern.cross => s.weaponCross,
     WeaponPattern.spiral => s.weaponSpiral,
     WeaponPattern.wave => s.weaponWave,
     WeaponPattern.unknown => '?',
@@ -29,12 +24,7 @@ abstract final class WeaponVisuals {
   /// Короткое описание оружия (TASK-55, подсказка в тренировке).
   static String info(S s, WeaponPattern pattern) => switch (pattern) {
     WeaponPattern.single => s.weaponSingleInfo,
-    WeaponPattern.spread => s.weaponSpreadInfo,
-    WeaponPattern.triple => s.weaponTripleInfo,
     WeaponPattern.laser => s.weaponLaserInfo,
-    WeaponPattern.rocketSalvo => s.weaponRocketSalvoInfo,
-    WeaponPattern.doubleShot => s.weaponDoubleInfo,
-    WeaponPattern.cross => s.weaponCrossInfo,
     WeaponPattern.spiral => s.weaponSpiralInfo,
     WeaponPattern.wave => s.weaponWaveInfo,
     WeaponPattern.unknown => '',
@@ -161,22 +151,6 @@ abstract final class WeaponVisuals {
     switch (pattern) {
       case WeaponPattern.single:
         ray(base, 0, r * 1.4);
-      case WeaponPattern.triple:
-        for (final a in [-0.32, 0.0, 0.32]) {
-          ray(base, a, r * 1.4);
-        }
-      case WeaponPattern.spread:
-        for (var i = -2; i <= 2; i++) {
-          ray(base, i * 0.36, r * 1.3);
-        }
-      case WeaponPattern.doubleShot:
-        for (final dx in [-r * 0.35, r * 0.35]) {
-          ray(base + Offset(dx, 0), 0, r * 1.4);
-        }
-      case WeaponPattern.cross:
-        for (var i = 0; i < 4; i++) {
-          ray(center, i * math.pi / 2, r * 0.8);
-        }
       case WeaponPattern.laser:
         final glow = Paint()
           ..color = color.withValues(alpha: 0.35)
@@ -184,22 +158,6 @@ abstract final class WeaponVisuals {
           ..strokeCap = StrokeCap.round;
         canvas.drawLine(base, center - Offset(0, r * 0.8), glow);
         canvas.drawLine(base, center - Offset(0, r * 0.8), line..strokeWidth = size * 0.1);
-      case WeaponPattern.rocketSalvo:
-        for (final a in [-0.45, 0.0, 0.45]) {
-          final dir = Offset(math.sin(a), -math.cos(a));
-          final side = Offset(-dir.dy, dir.dx);
-          final nose = base + dir * r * 1.45;
-          final tail = base + dir * r * 0.55;
-          canvas.drawLine(base + dir * r * 0.2, tail, line);
-          canvas.drawPath(
-            Path()
-              ..moveTo(nose.dx, nose.dy)
-              ..lineTo(tail.dx + side.dx * tip * 1.6, tail.dy + side.dy * tip * 1.6)
-              ..lineTo(tail.dx - side.dx * tip * 1.6, tail.dy - side.dy * tip * 1.6)
-              ..close(),
-            dot,
-          );
-        }
       case WeaponPattern.spiral:
         final path = Path()..moveTo(center.dx, center.dy);
         for (var t = 0.0; t <= 1.0; t += 0.02) {
@@ -209,14 +167,12 @@ abstract final class WeaponVisuals {
         }
         canvas.drawPath(path, line);
       case WeaponPattern.wave:
-        for (final phase in [0.0, math.pi]) {
-          final path = Path();
-          for (var t = 0.0; t <= 1.0; t += 0.04) {
-            final p = Offset(center.dx + math.sin(t * math.pi * 3 + phase) * r * 0.4, base.dy - t * r * 1.5);
-            t == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
-          }
-          canvas.drawPath(path, line);
+        final path = Path();
+        for (var t = 0.0; t <= 1.0; t += 0.04) {
+          final p = Offset(center.dx + math.sin(t * math.pi * 3) * r * 0.4, base.dy - t * r * 1.5);
+          t == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
         }
+        canvas.drawPath(path, line);
       case WeaponPattern.unknown:
         canvas.drawCircle(center, r * 0.5, line);
     }

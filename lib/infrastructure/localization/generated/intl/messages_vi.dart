@@ -109,7 +109,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Vụ nổ"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Vũ khí đánh mạnh hơn",
+      "Đạn to gấp đôi trong 10 giây",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Tốc độ tấn công"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -123,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Đa đòn"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Nhiều đòn hơn mỗi lần tấn công",
+      "+1 viên đạn mỗi lần bắn trong 10 giây",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Khiên"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Đỡ đòn"),
@@ -137,7 +137,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Tăng cường"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Sức mạnh vũ khí +1",
+      "+1 sát thương mỗi viên, vĩnh viễn",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("Đã hủy"),
     "close": MessageLookupByLibrary.simpleMessage("Đóng"),
@@ -295,41 +295,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Trận đấu không khả dụng",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Chữ thập"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "Phía trước, phía sau và hai bên",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("Đôi"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "Hai phát bắn song song",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Laser"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Tia trúng mọi người trên đường thẳng",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Loạt tên lửa"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Tên lửa tự dẫn",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Đơn"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
       "Một phát bắn thẳng vào mục tiêu",
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Xoắn ốc"),
-    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Đạn bay xoắn ốc ra ngoài",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Hình quạt"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Năm phát bắn hình quạt",
-    ),
+    "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage("Đạn bay xoắn ốc"),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Kiếm"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Kiếm xoay quanh bạn; cần phải chọn nơi kiếm quay chậm lại",
-    ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Ba tia"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Ba phát bắn hình quạt hẹp",
     ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Sóng"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(

@@ -130,7 +130,7 @@ void main() {
       expect(tester.widget<WeaponGlyph>(find.byKey(const ValueKey('weaponPrimary'))).swords, isTrue);
       expect(find.text('4'), findsOneWidget);
 
-      await tester.pumpWidget(host(const PrimaryWeaponBadge(weapon: BattleWeapon(WeaponPattern.spread))));
+      await tester.pumpWidget(host(const PrimaryWeaponBadge(weapon: BattleWeapon(WeaponPattern.wave))));
 
       expect(tester.widget<WeaponGlyph>(find.byKey(const ValueKey('weaponPrimary'))).swords, isFalse);
       expect(find.text('1'), findsOneWidget);

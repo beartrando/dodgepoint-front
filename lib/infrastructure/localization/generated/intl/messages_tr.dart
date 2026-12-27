@@ -105,7 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "battleWinner": m1,
     "bonusBlast": MessageLookupByLibrary.simpleMessage("Patlama"),
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
-      "Silahın daha sert vurur",
+      "Mermiler 10 sn boyunca iki kat büyük",
     ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Saldırı hızı"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
@@ -119,7 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("Çoklu saldırı"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
-      "Saldırı başına daha çok vuruş",
+      "10 sn boyunca atış başına +1 mermi",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Kalkan"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Darbeleri emer"),
@@ -133,7 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Güçlendirme"),
     "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "Silah gücü +1",
+      "Mermi hasarı +1, kalıcı",
     ),
     "cancelled": MessageLookupByLibrary.simpleMessage("İptal edildi"),
     "close": MessageLookupByLibrary.simpleMessage("Kapat"),
@@ -303,21 +303,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Savaşa ulaşılamıyor",
     ),
-    "weaponCross": MessageLookupByLibrary.simpleMessage("Haç"),
-    "weaponCrossInfo": MessageLookupByLibrary.simpleMessage(
-      "İleri, geri ve iki yana",
-    ),
-    "weaponDouble": MessageLookupByLibrary.simpleMessage("İkili"),
-    "weaponDoubleInfo": MessageLookupByLibrary.simpleMessage(
-      "İki paralel atış",
-    ),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Lazer"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
       "Hattaki herkesi vuran ışın",
-    ),
-    "weaponRocketSalvo": MessageLookupByLibrary.simpleMessage("Roket yaylımı"),
-    "weaponRocketSalvoInfo": MessageLookupByLibrary.simpleMessage(
-      "Güdümlü roketler",
     ),
     "weaponSingle": MessageLookupByLibrary.simpleMessage("Tekli"),
     "weaponSingleInfo": MessageLookupByLibrary.simpleMessage(
@@ -325,23 +313,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "weaponSpiral": MessageLookupByLibrary.simpleMessage("Spiral"),
     "weaponSpiralInfo": MessageLookupByLibrary.simpleMessage(
-      "Atışlar spiral çizerek yayılır",
-    ),
-    "weaponSpread": MessageLookupByLibrary.simpleMessage("Yelpaze"),
-    "weaponSpreadInfo": MessageLookupByLibrary.simpleMessage(
-      "Beş atışlık yelpaze",
+      "Mermi spiral çizerek uçar",
     ),
     "weaponSwords": MessageLookupByLibrary.simpleMessage("Kılıçlar"),
     "weaponSwordsInfo": MessageLookupByLibrary.simpleMessage(
       "Kılıçlar çevrende döner; sağ çubuk nerede yavaşlayacaklarını belirler",
     ),
-    "weaponTriple": MessageLookupByLibrary.simpleMessage("Üçlü"),
-    "weaponTripleInfo": MessageLookupByLibrary.simpleMessage(
-      "Dar yelpazede üç atış",
-    ),
     "weaponWave": MessageLookupByLibrary.simpleMessage("Dalga"),
     "weaponWaveInfo": MessageLookupByLibrary.simpleMessage(
-      "Atışlar dalga halinde uçar",
+      "Mermi dalga halinde uçar",
     ),
     "winner": MessageLookupByLibrary.simpleMessage("Kazanan:"),
     "youLost": MessageLookupByLibrary.simpleMessage("Kaybettin!"),
