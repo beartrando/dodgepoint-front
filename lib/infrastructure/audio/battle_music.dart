@@ -1,0 +1,137 @@
+import 'dart:async';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:front/infrastructure/audio/music_library.dart';
+import 'package:logger/logger.dart';
+
+final _logger = Logger();
+
+/// Музыка боя (TASK-254). Песни лежат в хранилище ([MusicLibrary]), какие играют — отмечают в админке.
+/// На бой — одна песня по кругу, выбирается по id боя: у всех в бою и у зрителей одна и та же.
+/// В следующем бою — другая, если отмечено больше одной.
+class BattleMusic {
+  /// Песню не скачать — играет эта, из приложения.
+  static const String fallback = 'audio/music/battle.mp3';
+
+  final AudioPlayer _player;
+  final bool Function() _enabled;
+
+  final MusicLibrary _library;
+
+  /// Чей экран сейчас играет: экран зрителя (TASK-113) открывается раньше, чем закрывается экран боя.
+  Object? _owner;
+  String? _battleId;
+  String? _track;
+  Source? _source;
+
+  /// Что загружено в проигрыватель: бой мог смениться, пока приложение свёрнуто.
+  Source? _loaded;
+  bool _playing = false;
+  bool _hidden = false;
+
+  /// Команды проигрывателю — строго по очереди.
+  Future<void> _queue = Future.value();
+
+  BattleMusic({
+    required AudioPlayer player,
+    required bool Function() enabled,
+    required MusicLibrary library,
+  }) : _player = player,
+       _enabled = enabled,
+       _library = library;
+
+  /// Песня боя; повторный вызов для того же боя ничего не меняет.
+  Future<void> play(Object owner, String battleId, List<String> tracks) {
+    _owner = owner;
+    if (!_enabled() || _playing && battleId == _battleId) return _queue;
+
+    final sameBattle = battleId == _battleId;
+    _battleId = battleId;
+    _playing = true;
+
+    // Скачивание — вне очереди: остановить и свернуть можно, не дожидаясь его.
+    return _load(battleId, tracks, reuse: sameBattle);
+  }
+
+  Future<void> _load(String battleId, List<String> tracks, {required bool reuse}) async {
+    if (!reuse || _source == null) {
+      _source = null;
+      // Песня прошлого боя замолкает.
+      if (_loaded != null) unawaited(_run(_player.stop));
+
+      final previous = _track;
+      String? track;
+      Source? source;
+      try {
+        track = pick(tracks.isEmpty ? await _library.defaultTracks() : tracks, battleId, previous: previous);
+        if (track != null) source = await _library.source(track);
+      } catch (error) {
+        _logger.w('Battle song is not available: $track', error: error);
+      }
+
+      // Пока скачивалась, начался другой бой.
+      if (battleId != _battleId) return;
+      _track = track;
+      _source = source ?? AssetSource(fallback);
+    }
+
+    return _run(() async {
+      final source = _source;
+      if (!_playing || _hidden || battleId != _battleId || source == null) return;
+      await _start(source);
+    });
+  }
+
+  /// Экран закрыт; играет уже другой — не мешаем.
+  Future<void> stop(Object owner) {
+    if (!identical(owner, _owner)) return _queue;
+    _owner = null;
+    _playing = false;
+
+    return _run(_player.stop);
+  }
+
+  /// Приложение свернули или вернули.
+  Future<void> setHidden(bool hidden) {
+    if (hidden == _hidden) return _queue;
+    _hidden = hidden;
+
+    return _run(() async {
+      final source = _source;
+      if (!_playing || source == null || hidden != _hidden) return;
+      if (hidden) {
+        await _player.pause();
+      } else if (identical(_loaded, source) && _player.state == PlayerState.paused) {
+        await _player.resume();
+      } else {
+        await _start(source);
+      }
+    });
+  }
+
+  Future<void> _start(Source source) async {
+    await _player.setReleaseMode(ReleaseMode.loop);
+    await _player.play(source, volume: 1);
+    _loaded = source;
+  }
+
+  Future<void> _run(Future<void> Function() command) => _queue = _queue.then((_) async {
+    try {
+      await command();
+    } catch (error) {
+      // В браузере play() отменяется (AbortError), если stop вызван до старта воспроизведения.
+      _logger.d('Music playback interrupted: $_track', error: error);
+    }
+  });
+
+  /// Песня боя [battleId]; та же, что в прошлом бою, — берётся следующая. Песен нет — null.
+  static String? pick(List<String> songs, String battleId, {String? previous}) {
+    if (songs.isEmpty) return null;
+
+    final tracks = [...songs]..sort();
+    // Свой хеш: String.hashCode на разных платформах разный.
+    final index = battleId.codeUnits.fold(7, (hash, unit) => (hash * 31 + unit) % 1000003) % tracks.length;
+
+    return tracks[index] == previous ? tracks[(index + 1) % tracks.length] : tracks[index];
+  }
+}

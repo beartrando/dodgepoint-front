@@ -14,6 +14,9 @@ class BattleProperties {
   final double mapWidth;
   final double mapHeight;
 
+  /// Песни боя «альбом/песня» (TASK-254); пусто — выбирает приложение.
+  final List<String> musicTracks;
+
   const BattleProperties({
     required this.id,
     required this.status,
@@ -21,6 +24,7 @@ class BattleProperties {
     this.botIds = const [],
     required this.mapWidth,
     required this.mapHeight,
+    this.musicTracks = const [],
   });
 
   bool get hasMap => mapWidth > 0 && mapHeight > 0;

@@ -28,6 +28,8 @@ import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
+import 'package:front/infrastructure/audio/battle_music.dart';
+import 'package:front/infrastructure/audio/battle_music_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 import 'package:front/infrastructure/server_status/server_banner.dart';
 import 'package:front/infrastructure/server_status/server_status_provider.dart';
@@ -87,6 +89,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   final WatchedPlayer _watched = WatchedPlayer();
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
   late final BattleClient _client;
+  late final BattleMusic _music;
   late final BattleRatingPoller _rating;
   late final BattleReconnect _reconnect = BattleReconnect(
     connect: widget.channel.reconnect,
@@ -107,6 +110,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void initState() {
     super.initState();
     _client = ref.read(battleClientProvider);
+    _music = ref.read(battleMusicProvider);
     _rating = BattleRatingPoller(getRating: _client.getRating);
     _subscription = widget.channel.messages.listen(_onBattle);
     widget.channel.onConnectionLost = _onConnectionLost;
@@ -119,6 +123,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _subscription?.cancel();
     _reconnect.dispose();
     _rating.dispose();
+    unawaited(_music.stop(this));
     if (widget.channel.onConnectionLost == _onConnectionLost) widget.channel.onConnectionLost = null;
     _view.dispose();
     super.dispose();
@@ -133,6 +138,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
       if (properties != null && properties.hasMap) {
         widget.channel.properties[widget.battleId] = properties;
         widget.channel.watch(widget.battleId);
+        unawaited(_music.play(this, properties.id, properties.musicTracks));
       }
     } catch (_) {
       // Сеть или сервер: следующая попытка через секунду.

@@ -48,8 +48,8 @@ import 'package:front/features/onboarding/tutorial.dart';
 import 'package:front/features/onboarding/tutorial_panel.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
-import 'package:front/infrastructure/audio/app_music_controller_provider.dart';
-import 'package:front/infrastructure/audio/music_controller.dart';
+import 'package:front/infrastructure/audio/battle_music.dart';
+import 'package:front/infrastructure/audio/battle_music_provider.dart';
 import 'package:front/infrastructure/audio/sword_break_sound.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
 import 'package:front/infrastructure/feedback/events/lose_event.dart';
@@ -118,7 +118,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final IntentSender _sender;
   late final ClientTelemetryProbes _probes;
   late final DodgeGame _game;
-  late final MusicController _music;
+  late final BattleMusic _music;
   final FocusNode _focusNode = FocusNode();
   StreamSubscription<BattleState>? _subscription;
   StreamSubscription<BattleStartResult>? _startSubscription;
@@ -184,7 +184,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _controls.cameraAngle = () => _game.cameraAngle;
     _controls.swordsman = () => _view.me?.isSwordsman ?? false;
     _game.viewShift = () => _controls.viewShift;
-    _music = ref.read(musicControllerProvider)..play();
+    _music = ref.read(battleMusicProvider);
 
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getRating: _client.getRating, myId: _channel.profileId);
@@ -192,7 +192,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
       init: (battleId) => _client.init(battleId, widget.training, _join.isEntering),
       getProperties: _client.getProperties,
       sendStart: _channel.start,
-      onProperties: (properties) => _channel.properties[properties.id] = properties,
+      onProperties: (properties) {
+        _channel.properties[properties.id] = properties;
+        if (!properties.isTerminal) unawaited(_music.play(this, properties.id, properties.musicTracks));
+      },
     );
 
     _subscription = _channel.messages.listen(_onBattle);
@@ -229,7 +232,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _tutorial?.dispose();
     // Экран зрителя (TASK-113) открывается раньше, чем закрывается этот: чужой обработчик не трогаем.
     if (_channel.onConnectionLost == _onConnectionLost) _channel.onConnectionLost = null;
-    _music.stop();
+    unawaited(_music.stop(this));
     _view.dispose();
     _focusNode.dispose();
     super.dispose();

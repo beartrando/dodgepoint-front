@@ -29,6 +29,7 @@ dependencies:
   fixnum: ^1.1.0
   in_app_update: ^4.2.5
   http: ^1.0.0
+  path_provider: ^2.1.0
   protobuf: ^6.1.0
   sentry_flutter: ^9.16.0
   audioplayers: ^6.7.1
@@ -51,6 +52,7 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    # Запасная: песни боя — в хранилище (TASK-254)
     - assets/audio/music/battle.mp3
     - assets/audio/effects/win.wav
     - assets/audio/effects/lose.wav
