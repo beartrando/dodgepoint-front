@@ -98,7 +98,7 @@ void main() {
     });
   });
 
-  testWidgets('TASK-236: щит — белое вокруг кружка, усиление — белое вокруг каждого меча; без них — ничего', (tester) async {
+  testWidgets('TASK-236: щит — белое вокруг кружка, усиление — белая область рядов; без них — ничего', (tester) async {
     await tester.runAsync(() async {
       const rows = [BattleSwordRow(count: 4, capacity: 12)];
       Future<Color Function(int, int)> scene(List<BonusKind> kinds) async {
@@ -116,13 +116,12 @@ void main() {
       final plain = await scene(const []);
       final shield = await scene(const [BonusKind.shield]);
       final boost = await scene(const [BonusKind.weaponBoost]);
-      // Рядом с кружком и сбоку от меча.
+      // Рядом с кружком и в ряду между руками.
       bool white(Color c) => c.a > 0.2 && (c.r - c.b).abs() < 0.05 && c.r >= c.a * 0.9;
       const body = (117, 117);
-      const blade = (165, 71);
 
       expect([for (final p in [plain, shield, boost]) white(p(body.$1, body.$2))], [false, true, false]);
-      expect([for (final p in [plain, shield, boost]) white(p(blade.$1, blade.$2))], [false, false, true]);
+      expect([for (final p in [plain, shield, boost]) white(p(155, 155))], [false, false, true]);
     });
   });
 

@@ -34,6 +34,16 @@ class SwordShape {
     SwordSkin.blade => r * 1.35,
   };
 
+  /// Границы рисунка относительно точки меча. Рука — посередине длины и вдвое короче неё.
+  Rect bounds(SwordSkin skin) {
+    final half = height(skin) / 2;
+    final middle = start + length / 2;
+
+    return skin == SwordSkin.blade
+        ? Rect.fromLTRB(start, -half, tip + width / 2, half)
+        : Rect.fromLTRB(middle - _hand * 0.76, -half, middle + _hand * 0.73, half);
+  }
+
   /// [power] — цвет руки (TASK-216); меч от него не меняется.
   void paint(Canvas canvas, SwordSkin skin, {required HandPower power, required bool wounded}) => switch (skin) {
     SwordSkin.rock => _fist(canvas, accent(skin, power), wounded),

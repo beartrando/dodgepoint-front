@@ -105,6 +105,10 @@ class EntitiesComponent extends Component {
     ..strokeWidth = 3;
   final _shieldGlow = Paint()
     ..shader = Gradient.radial(Offset.zero, 1, const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)], const [0, 0.6, 1]);
+  /// Ровный цвет, без градиента: кольцо большое, градиент на нём дороже всех мечей вместе.
+  final _boost = Paint()
+    ..color = const Color(0x59FFFFFF)
+    ..style = PaintingStyle.stroke;
   final _targetRing = Paint()
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
@@ -144,6 +148,11 @@ class EntitiesComponent extends Component {
                 ? _nickname
                 : _disconnectedNickname,
       );
+    }
+
+    // Свечение усиленных — под мечами всех.
+    for (final p in state.participants) {
+      if (p.isActive && p.swords.isNotEmpty) _renderBoost(canvas, p, now, screen);
     }
 
     // Мечи (TASK-56) рядами (TASK-135) — и свои, и чужие, поверх участников.
@@ -373,13 +382,23 @@ class EntitiesComponent extends Component {
   /// свободным дугам туда и обратно, как на сервере. Меч ряда меньше первого во столько
   /// раз, во сколько короче; раненые — первые по счётчику ряда (красноватые).
   /// Мечи за краем экрана [screen] не рисуются (TASK-155).
+  /// Усиление (TASK-236): светится вся область рядов — одно кольцо на участника, сколько бы ни было мечей.
+  void _renderBoost(Canvas canvas, BattleParticipant owner, DateTime now, Rect screen) {
+    if ((owner.effect(BonusKind.weaponBoost)?.remaining(now) ?? 0) <= 0) return;
+    final rows = owner.swords.where((row) => row.count > 0);
+    if (rows.isEmpty) return;
+    final from = rows.first.hilt;
+    final to = rows.last.hilt + rows.last.length;
+    final center = _o(view.extrapolate(owner.position, owner.velocity, now, key: owner.profileId));
+    if (!Rect.fromCircle(center: center, radius: to).overlaps(screen)) return;
+    canvas.drawCircle(center, (from + to) / 2, _boost..strokeWidth = to - from);
+  }
+
   void _addSwords(BattleParticipant owner, Vec2 position, Offset center, BattleState state, DateTime now, Rect screen) {
     final r = owner.swordRadius;
     if (r <= 0) return;
     final age = view.spinAge(now);
     final power = HandPower.of(owner.skin, view.me);
-    // Усилены — светятся (TASK-236).
-    final glowing = (owner.effect(BonusKind.weaponBoost)?.remaining(now) ?? 0) > 0;
     final scale = (artZoom ?? zoom)() * pixelRatio();
     final base = state.swordLength;
     final extra = math.max(0.0, base - r * 2);
@@ -403,7 +422,7 @@ class EntitiesComponent extends Component {
         final at = center + Offset(cos * orbit, sin * orbit);
         if (!whole && !screen.inflate(margin).contains(at)) return;
         _swordArt.addDirected(at, cos, sin, r,
-            skin: owner.skin, power: power, extra: extra, size: size, wounded: i < row.wounded, glowing: glowing, scale: scale);
+            skin: owner.skin, power: power, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
       }
 
       final key = '${owner.profileId}:$index';
