@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as proto;
 import 'package:protobuf/well_known_types/google/protobuf/timestamp.pb.dart' as pt;
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
@@ -207,8 +208,6 @@ class Battle {
       ..status = proto.BattleStatus.STARTED
       ..tick = tick
       ..worldTimeMs = tick * 50
-      ..arenaRadius = _arena
-      ..swordLength = 50
       ..pickupChanges = !first
       ..participants.addAll([for (var i = 0; i <= _bots; i++) _participant(i, t)])
       ..loot = (proto.BattlePickups()
@@ -239,7 +238,7 @@ class Battle {
     bytes = data.length;
     final watch = Stopwatch()..start();
     final battle = proto.BattleObject.fromBuffer(data);
-    unwireBattle(battle);
+    unwireBattle(battle, (_) => '');
     final state = BattleConverter.fromProto(
       battle,
       properties: _map,
@@ -257,6 +256,7 @@ class Battle {
     playerIds: [],
     mapWidth: _arena * 2,
     mapHeight: _arena * 2,
+    arena: BattleArena(radius: _arena, swordLength: 50),
   );
 }
 

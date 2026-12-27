@@ -21,7 +21,7 @@ void main() {
     final battle = battle_proto.BattleObject()
       ..id = 'b'
       ..loot = loot();
-    unwireBattle(battle);
+    unwireBattle(battle, (number) => number == 7 ? 'A' : '');
 
     expect(battle.pickups.map((p) => [p.id, p.position.x, p.position.y, p.velocity.x, p.velocity.y]), [
       ['1', 10.0, 20.0, 0.0, 0.0],
@@ -44,7 +44,7 @@ void main() {
         ..still.add(battle_proto.BattlePickupGroup()
           ..ids.add(2)
           ..positions.addAll([30, 40])));
-    unwireBattle(battle);
+    unwireBattle(battle, (number) => number == 7 ? 'A' : '');
 
     expect(KnownPickups().apply(battle).map((p) => p.count), [5, 1]);
   });
@@ -72,7 +72,7 @@ void main() {
           ..skin = battle_proto.SwordSkin.SWORD_SKIN_BLADE
           ..victoryProgress = 0.6,
       ]);
-    unwireBattle(battle);
+    unwireBattle(battle, (number) => number == 7 ? 'A' : '');
     final pickups = KnownPickups().apply(battle);
     final state = BattleConverter.fromProto(battle, pickups: pickups);
 
@@ -86,14 +86,14 @@ void main() {
       ..id = 'b'
       ..shots = (battle_proto.BattleProjectiles()
         ..groups.add(battle_proto.BattleProjectileGroup()
-          ..ownerId = 'A'
+          ..owner = 7
           ..ids.addAll([4, 5])
           ..positions.addAll([1, 2, 3, 4])
           ..velocities.addAll([10, 0, 0, 10])
           ..ages.addAll([0.5, 0.25])
           ..waves.addAll([battle_proto.BattleProjectileWave()..amplitude = 3, battle_proto.BattleProjectileWave()..amplitude = 3]))
         ..removed.add(1));
-    unwireBattle(battle);
+    unwireBattle(battle, (number) => number == 7 ? 'A' : '');
 
     expect(battle.projectiles.map((p) => [p.id, p.ownerId, p.position.x, p.velocity.y, p.age]), [
       ['4', 'A', 1.0, 0.0, 0.5],

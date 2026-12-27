@@ -1,3 +1,4 @@
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 
 /// Свойства битвы (gateway): состав, статус, карта. Меняются редко, в отличие от
@@ -14,6 +15,9 @@ class BattleProperties {
   final double mapWidth;
   final double mapHeight;
 
+  /// Постоянное для боя (TASK-252): приходит вместе с картой.
+  final BattleArena arena;
+
   /// Песни боя «альбом/песня» (TASK-254); пусто — выбирает приложение.
   final List<String> musicTracks;
 
@@ -24,6 +28,7 @@ class BattleProperties {
     this.botIds = const [],
     required this.mapWidth,
     required this.mapHeight,
+    this.arena = const BattleArena(),
     this.musicTracks = const [],
   });
 

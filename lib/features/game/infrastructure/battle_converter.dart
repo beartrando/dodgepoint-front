@@ -2,11 +2,13 @@ import 'dart:math' as math;
 
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:protobuf/well_known_types/google/protobuf/wrappers.pb.dart';
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
+import 'package:front/features/game/infrastructure/known_fighters.dart';
 import 'package:front/features/game/infrastructure/projectile_flight.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
 
@@ -16,7 +18,7 @@ class BattleConverter {
 
   static const _timestamp = TimestampConverter();
 
-  /// Снимок арены. Карты в снимке нет — она берётся из свойств битвы.
+  /// Снимок арены. Карты, колонн, места баз и длины мечей в снимке нет — они из свойств битвы.
   /// [pickups] — все бонусы, если в снимке только их изменения (KnownPickups);
   /// [projectiles] — так же все снаряды (KnownProjectiles).
   static BattleState fromProto(
@@ -27,6 +29,8 @@ class BattleConverter {
     List<BattleProjectile>? projectiles,
   }) {
     final received = receivedAt ?? DateTime.now();
+    final arena = properties?.arena ?? const BattleArena();
+    final places = {for (final base in arena.bases) base.team: base};
 
     return BattleState(
       id: battle.id,
@@ -101,20 +105,20 @@ class BattleConverter {
       receivedAt: received,
       tick: battle.tick,
       worldTimeMs: battle.worldTimeMs,
-      arenaRadius: battle.arenaRadius,
-      columnRadius: battle.columnRadius,
-      columns: [for (final c in battle.columns) BattleColumn(_vec(c.center), c.radius)],
+      arenaRadius: arena.radius,
+      columnRadius: arena.columnRadius,
+      columns: arena.columns,
       maintenance: battle.maintenance,
-      swordLength: battle.swordLength > 0 ? battle.swordLength : 100,
+      swordLength: arena.swordLength > 0 ? arena.swordLength : 100,
       championId: battle.championId.isEmpty ? null : battle.championId,
       bases: [
         for (final b in battle.bases)
           BattleBase(
             team: b.team,
-            center: _vec(b.center),
-            radius: b.radius,
+            center: places[b.team]?.center ?? Vec2.zero,
+            radius: places[b.team]?.radius ?? 0,
             health: b.health,
-            maxHealth: b.maxHealth,
+            maxHealth: places[b.team]?.maxHealth ?? 0,
             power: b.power,
           ),
       ],
@@ -145,9 +149,24 @@ class BattleConverter {
       botIds: List.unmodifiable(properties.botIds),
       mapWidth: properties.hasMap() ? properties.map.width : 0,
       mapHeight: properties.hasMap() ? properties.map.height : 0,
+      arena: _arena(properties.map),
       musicTracks: List.unmodifiable(properties.musicTracks),
     );
   }
+
+  static BattleArena _arena(battle_proto.BattleMap map) => BattleArena(
+    radius: map.radius,
+    columnRadius: map.columnRadius,
+    columns: List.unmodifiable([for (final c in map.columns) BattleColumn(_vec(c.center), c.radius)]),
+    bases: List.unmodifiable([
+      for (final b in map.bases)
+        BattleBase(team: b.team, center: _vec(b.center), radius: b.radius, health: 0, maxHealth: b.maxHealth, power: 0),
+    ]),
+    swordLength: map.swordLength,
+    swordRadius: map.swordRadius,
+    swordRows: List.unmodifiable(map.swordRows.map(KnownFighters.shapeFromProto)),
+    version: map.version,
+  );
 
   static BattleRating ratingFromProto(battle_proto.BattleRating rating) => BattleRating(
     List.unmodifiable([

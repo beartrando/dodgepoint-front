@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/api/battle_client.dart';
@@ -107,13 +108,6 @@ void main() {
       proto.participants.first.livesExact = 3.5;
       expect(BattleConverter.fromProto(proto).participant('me')!.lives, 3.5);
 
-      // TASK-150: колонны вразброс.
-      proto.columns.add(battle_proto.BattleColumn()
-        ..center = _v(300, 400)
-        ..radius = 90);
-      final next = BattleConverter.fromProto(proto);
-      expect(next.columns.single.center, const Vec2(300, 400));
-      expect(next.columns.single.radius, 90);
       expect(me.targetId, 'enemy');
       expect(me.invulnerableUntil, isNotNull);
 
@@ -324,20 +318,17 @@ void main() {
       expect(state.maintenance, isTrue);
     });
 
-    test('сужение арены (DODGEPOINT-34): стена на текущем радиусе из снимка', () {
-      final properties = BattleProperties(
+    test('сужение арены (DODGEPOINT-34): стена на радиусе из свойств боя', () {
+      BattleProperties properties(double radius) => BattleProperties(
         id: 'b1',
         status: BattleStatus.started,
         playerIds: const ['me'],
         mapWidth: 2000,
         mapHeight: 1500,
+        arena: BattleArena(radius: radius),
       );
-      BattleState snapshot(double radius) => BattleConverter.fromProto(
-        battle_proto.BattleObject()
-          ..id = 'b1'
-          ..arenaRadius = radius,
-        properties: properties,
-      );
+      BattleState snapshot(double radius) =>
+          BattleConverter.fromProto(battle_proto.BattleObject()..id = 'b1', properties: properties(radius));
 
       expect(snapshot(400).arenaRadius, 400);
       expect(snapshot(400).fullArenaRadius, 750);

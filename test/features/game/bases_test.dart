@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as proto;
+import 'package:front/features/game/domain/battle_arena.dart';
+import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
@@ -47,12 +49,16 @@ void main() {
         for (final team in [1, 2, 3])
           proto.BattleBase()
             ..team = team
-            ..center = (proto.Vec2()..x = team * 500..y = 500)
-            ..radius = 150
             ..health = team == 3 ? 0 : health
-            ..maxHealth = 3000
             ..power = team * 11,
       ]),
+    // Место и полная прочность баз — из свойств битвы (TASK-252).
+    properties: BattleProperties(
+      id: 'b', status: BattleStatus.started, playerIds: const [], mapWidth: 0, mapHeight: 0,
+      arena: BattleArena(bases: [
+        for (final team in [1, 2, 3]) BattleBase(team: team, center: Vec2(team * 500, 500), radius: 150, health: 0, maxHealth: 3000),
+      ]),
+    ),
     receivedAt: start.add(Duration(milliseconds: tick * 50)),
   );
 

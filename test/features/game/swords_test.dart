@@ -65,7 +65,6 @@ void main() {
               ..skin = battle_proto.SwordSkin.SWORD_SKIN_PAPER,
             battle_proto.BattleParticipant()..profileId = 'old',
           ])
-          ..swordLength = 100
           ..projectiles.addAll([
             battle_proto.BattleProjectile()
               ..id = 'p1'

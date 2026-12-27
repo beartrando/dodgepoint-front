@@ -4,12 +4,14 @@ import 'package:front/app_game.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/ghost_pickups.dart';
+import 'package:front/features/game/infrastructure/known_fighters.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/known_projectiles.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
@@ -43,6 +45,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   Timer? _telemetryTimer;
 
+  final _fighters = KnownFighters();
   final _pickups = KnownPickups();
   final _projectiles = KnownProjectiles();
   final _ghosts = GhostPickups();
@@ -68,7 +71,10 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   final StreamController<BattleStartResult> _startResults = StreamController<BattleStartResult>.broadcast();
 
-  /// Свойства битв (карта): в снимках арены их нет.
+  /// Параметры боя сменили (TASK-252): свойства битвы пора перечитать. Зовётся на каждый такой снимок.
+  void Function(String battleId)? onArenaChanged;
+
+  /// Свойства битв (карта, колонны, правила мечей): в снимках арены их нет.
   final Map<String, BattleProperties> properties = {};
 
   Stream<BattleStartResult> get startResults => _startResults.stream;
@@ -124,7 +130,11 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       } else if (response.hasBattle()) {
         final resumed = _resuming == response.battle.id && response.battle.pickupChanges;
         _resuming = null;
-        unwireBattle(response.battle);
+        final arena = properties[response.battle.id]?.arena ?? const BattleArena();
+        _fighters.apply(response.battle, arena);
+        unwireBattle(response.battle, _fighters.nameOf);
+        final version = response.battle.mapVersion;
+        if (version != 0 && version != arena.version) onArenaChanged?.call(response.battle.id);
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
         final battle = BattleConverter.fromProto(

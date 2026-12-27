@@ -99,6 +99,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   );
   StreamSubscription<BattleState>? _subscription;
   Timer? _retry;
+
+  /// Свойства перечитываются не чаще раза в секунду: новые доходят до gateway не сразу.
+  Timer? _refresh;
   final Stopwatch _waiting = Stopwatch()..start();
   bool _unavailable = false;
 
@@ -114,6 +117,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _rating = BattleRatingPoller(getRating: _client.getRating);
     _subscription = widget.channel.messages.listen(_onBattle);
     widget.channel.onConnectionLost = _onConnectionLost;
+    widget.channel.onArenaChanged = _onArenaChanged;
     unawaited(_connect());
   }
 
@@ -125,6 +129,8 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _rating.dispose();
     unawaited(_music.stop(this));
     if (widget.channel.onConnectionLost == _onConnectionLost) widget.channel.onConnectionLost = null;
+    if (widget.channel.onArenaChanged == _onArenaChanged) widget.channel.onArenaChanged = null;
+    _refresh?.cancel();
     _view.dispose();
     super.dispose();
   }
@@ -147,6 +153,19 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     if (_waiting.elapsed >= waitLimit) return setState(() => _unavailable = true);
     _retry = Timer(const Duration(seconds: 1), () {
       if (_view.value == null) unawaited(_connect());
+    });
+  }
+
+  void _onArenaChanged(String battleId) {
+    if (battleId != widget.battleId || (_refresh?.isActive ?? false)) return;
+
+    _refresh = Timer(const Duration(seconds: 1), () async {
+      try {
+        final properties = await _client.getProperties(battleId);
+        if (mounted && properties != null) widget.channel.properties[battleId] = properties;
+      } catch (_) {
+        // Следующий снимок попросит снова.
+      }
     });
   }
 

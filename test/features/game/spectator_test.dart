@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_properties.dart';
+import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
@@ -22,7 +23,6 @@ BattleState _state(Map<String, battle_proto.ParticipantState> participants, {dou
   battle_proto.BattleObject()
     ..id = 'b'
     ..status = battle_proto.BattleStatus.STARTED
-    ..columnRadius = column
     ..participants.addAll([
       for (final e in participants.entries)
         battle_proto.BattleParticipant()
@@ -33,7 +33,10 @@ BattleState _state(Map<String, battle_proto.ParticipantState> participants, {dou
             ..x = 300
             ..y = 300),
     ]),
-  properties: const BattleProperties(id: 'b', status: BattleStatus.started, playerIds: [], mapWidth: 1000, mapHeight: 1000),
+  properties: BattleProperties(
+    id: 'b', status: BattleStatus.started, playerIds: const [], mapWidth: 1000, mapHeight: 1000,
+    arena: BattleArena(columnRadius: column),
+  ),
 );
 
 /// Зритель (TASK-99) и колонна на арене (TASK-98).

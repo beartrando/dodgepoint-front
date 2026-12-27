@@ -1,0 +1,41 @@
+import 'package:front/features/game/domain/battle_state.dart';
+
+/// Ряд мечей по правилам боя, у владельца начального размера (TASK-252).
+class SwordRowShape {
+  final int capacity;
+  final double hilt;
+  final double length;
+  final double reach;
+  final double spin;
+
+  const SwordRowShape({this.capacity = 0, this.hilt = 0, this.length = 0, this.reach = 0, this.spin = 0});
+}
+
+/// Постоянное для боя (TASK-252): приходит со свойствами битвы, в снимках этого нет.
+class BattleArena {
+  final double radius;
+
+  /// Колонна в центре; 0 — нет.
+  final double columnRadius;
+  final List<BattleColumn> columns;
+
+  /// Место, радиус и полная прочность баз; сколько осталось — в снимке.
+  final List<BattleBase> bases;
+  final double swordLength;
+  final double swordRadius;
+  final List<SwordRowShape> swordRows;
+
+  /// Не та, что у снимка, — параметры боя сменили, свойства нужно перечитать.
+  final int version;
+
+  const BattleArena({
+    this.radius = 0,
+    this.columnRadius = 0,
+    this.columns = const [],
+    this.bases = const [],
+    this.swordLength = 0,
+    this.swordRadius = 0,
+    this.swordRows = const [],
+    this.version = 0,
+  });
+}
