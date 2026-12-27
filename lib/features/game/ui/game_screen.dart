@@ -247,6 +247,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _view.value = battle;
     if (_view.me case final me? when me.isActive) _tutorial?.observe(me, DateTime.now());
     // В бою за базы вместо рейтинга — базы (TASK-237).
+    _rating.delay = _channel.delay;
     if (!battle.hasBases) _rating.watch(battle.id);
     _loadProfiles(battle);
     _feedback(battle);

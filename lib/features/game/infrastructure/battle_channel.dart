@@ -71,6 +71,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   final StreamController<BattleStartResult> _startResults = StreamController<BattleStartResult>.broadcast();
 
+  /// На сколько отстают снимки: наблюдателю и выбывшему игроку — против подсматривания (TASK-255).
+  Duration delay = Duration.zero;
+
   /// Параметры боя сменили (TASK-252): свойства битвы пора перечитать. Зовётся на каждый такой снимок.
   void Function(String battleId)? onArenaChanged;
 
@@ -128,6 +131,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       if (response.hasPong()) {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
+        delay = Duration(milliseconds: response.delayMs);
         final resumed = _resuming == response.battle.id && response.battle.pickupChanges;
         _resuming = null;
         final arena = properties[response.battle.id]?.arena ?? const BattleArena();
@@ -149,6 +153,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
         _pickups.section(response.section);
         if (response.section.rest == 0) _ghosts.refreshed();
       } else if (response.hasStart()) {
+        delay = Duration(milliseconds: response.start.delayMs);
         if (!_startResults.isClosed) {
           _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));
         }

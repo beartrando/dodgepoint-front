@@ -150,7 +150,8 @@ class _SpectatorState extends ConsumerState<_Spectator> {
       // Сеть или сервер: следующая попытка через секунду.
     }
     if (!mounted || _view.value != null) return;
-    if (_waiting.elapsed >= waitLimit) return setState(() => _unavailable = true);
+    // Бой моложе задержки (TASK-255): первый снимок придёт, когда она пройдёт.
+    if (_waiting.elapsed >= waitLimit + widget.channel.delay) return setState(() => _unavailable = true);
     _retry = Timer(const Duration(seconds: 1), () {
       if (_view.value == null) unawaited(_connect());
     });
@@ -177,6 +178,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _reconnect.snapshot();
     _view.value = battle;
     // В бою за базы вместо рейтинга — базы (TASK-237).
+    _rating.delay = widget.channel.delay;
     if (!battle.hasBases) _rating.watch(battle.id);
     _loadProfiles(battle);
   }

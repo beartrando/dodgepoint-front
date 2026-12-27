@@ -51,6 +51,39 @@ void main() {
       poller.dispose();
     });
 
+    test('TASK-255: у наблюдателя рейтинг и итог отстают вместе с боем', () async {
+      var now = DateTime(2026);
+      var hits = 1;
+      var isFinal = false;
+      var asked = 0;
+      final poller = BattleRatingPoller(
+        getRating: (_) async {
+          asked++;
+          return rating([BattleRatingRow(profileId: bot, hitsDealt: hits)], isFinal: isFinal);
+        },
+        interval: const Duration(hours: 1),
+        now: () => now,
+      )..delay = const Duration(seconds: 5);
+      Future<int?> shown() async {
+        await poller.refresh();
+        return poller.rating.value.firstOrNull?.hitsDealt;
+      }
+
+      poller.watch('b1');
+      await Future<void>.delayed(Duration.zero);
+      now = now.add(const Duration(seconds: 3));
+      (hits, isFinal) = (9, true);
+      expect(await shown(), isNull);
+
+      now = now.add(const Duration(seconds: 2));
+      expect(await shown(), 1);
+      now = now.add(const Duration(seconds: 3));
+      expect(await shown(), 9);
+      // После итога сервер не спрашиваем.
+      expect(asked, 2);
+      poller.dispose();
+    });
+
     test('выбыл — своя строка остаётся с последним счётом, в конце, отмечена', () async {
       var rows = const [
         BattleRatingRow(profileId: me, hitsDealt: 3, eliminations: 1),
