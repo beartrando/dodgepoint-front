@@ -8,7 +8,7 @@
 
 Запуск:  python3 tool/generate_viking_music.py 2-oars [папка] [--wav]
          →  build/music/vikings/2-oars.mp3   (имена — ключи SONGS)
-В хранилище, откуда их берёт игра, — tool/upload_music.py. В git песни не кладём.
+В хранилище, откуда их берёт игра, — tools/music/upload.py корневого репозитория. В git песни не кладём.
 """
 import os, subprocess, sys, wave
 import numpy as np

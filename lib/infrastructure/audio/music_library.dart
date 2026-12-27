@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 typedef SongCache = Future<Source> Function(String track, Uri url, Future<http.Response> Function() download);
 
 /// Песни в хранилище (TASK-254): «альбом/песня-версия», файл — <адрес>/<песня>.mp3. Версия в имени:
-/// файл под одним именем не меняется, поэтому скачивается один раз. Загружает их tool/upload_music.py.
+/// файл под одним именем не меняется, поэтому скачивается один раз. Загружает их tools/music/upload.py (корневой репозиторий).
 class MusicLibrary {
   static const String defaultUrl = 'https://media.beartrando.org/uat/music';
 
