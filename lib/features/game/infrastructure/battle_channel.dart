@@ -7,7 +7,9 @@ import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/infrastructure/ghost_pickups.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/known_projectiles.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
@@ -43,12 +45,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   final _pickups = KnownPickups();
   final _projectiles = KnownProjectiles();
+  final _ghosts = GhostPickups();
 
-  /// Битва, в которую возвращаемся после обрыва (TASK-220): её лутбоксы известны, вместо полного
-  /// списка сервер шлёт их по частям. До первого снимка.
+  /// Битва, в которую возвращаемся после обрыва (TASK-220): её лутбоксы известны, полный
+  /// список не нужен — просим участками. До первого снимка.
   String? _resuming;
 
-  /// Лутбоксы по частям после обрыва — только там, где нет снарядов: их частями не шлют.
+  /// Лутбоксы участками — только там, где нет снарядов: их участками не шлют.
   final bool sections;
 
   /// Номер последнего управляющего пакета по битве (BattleMove.seq): 1, 2, 3, …
@@ -89,6 +92,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   @override
   Future<void> reconnect() async {
+    _ghosts.refreshed();
     if (sections) _resuming = _pickups.battleId;
     final renew = renewToken;
     if (renew != null) accessToken = await renew();
@@ -118,20 +122,22 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       if (response.hasPong()) {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
+        final resumed = _resuming == response.battle.id && response.battle.pickupChanges;
         _resuming = null;
         unwireBattle(response.battle);
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
-        safeAdd(
-          BattleConverter.fromProto(
-            response.battle,
-            properties: properties[response.battle.id],
-            pickups: _pickups.apply(response.battle),
-            projectiles: _projectiles.apply(response.battle),
-          ),
+        final battle = BattleConverter.fromProto(
+          response.battle,
+          properties: properties[response.battle.id],
+          pickups: _pickups.apply(response.battle),
+          projectiles: _projectiles.apply(response.battle),
         );
+        safeAdd(battle);
+        if (sections) _sync(battle, resumed: resumed);
       } else if (response.hasSection()) {
         _pickups.section(response.section);
+        if (response.section.rest == 0) _ghosts.refreshed();
       } else if (response.hasStart()) {
         if (!_startResults.isClosed) {
           _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));
@@ -142,6 +148,22 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     } catch (error, stackTrace) {
       logger.e('Failed to parse battle message', error: error, stackTrace: stackTrace);
     }
+  }
+
+  /// Лутбоксы разошлись с сервером (TASK-220): вернулись после обрыва или наехали на призрак —
+  /// просим их участками, по спирали от своего места.
+  void _sync(BattleState battle, {required bool resumed}) {
+    final me = battle.participant(profileId);
+    if (!_ghosts.observe(me, battle.pickups, DateTime.now(), missed: resumed)) return;
+
+    // Зритель своего места не имеет — от первого игрока.
+    final at = (me ?? battle.participants.firstOrNull)?.position ?? Vec2.zero;
+    _send(streaming_proto.BattleRequest()
+      ..sync = (streaming_proto.BattleSync()
+        ..battleId = battle.id
+        ..position = (battle_proto.Vec2()
+          ..x = at.x
+          ..y = at.y)));
   }
 
   /// Подключиться к сформированной битве. Ответ — в [startResults].

@@ -33,12 +33,14 @@ void main() {
     expect(apply(snapshot({'5': 5}, removed: [], id: 'other')), {'5': 5});
   });
 
-  test('TASK-220: часть убирает то, чего в ней нет, и добавляет недостающее; остальных не трогает', () {
-    final known = KnownPickups()..apply(snapshot({'1': 1, '2': 2, '3': 3, '4': 4}));
+  test('TASK-220: участок убирает то, чего в нём нет, и добавляет недостающее; остальных не трогает', () {
+    final known = KnownPickups()..apply(snapshot({'1': 1, '2': 20, '3': 100, '4': 40}));
     battle_proto.BattlePickupsSection section(String id) => battle_proto.BattlePickupsSection()
       ..battleId = id
-      ..index = 0
-      ..count = 2
+      ..left = 10
+      ..right = 100
+      ..top = -10
+      ..bottom = 10
       ..loot = (battle_proto.BattlePickups()
         ..still.add(battle_proto.BattlePickupGroup()
           ..ids.addAll([4, 6])
@@ -48,6 +50,6 @@ void main() {
     expect(known.apply(snapshot({}, removed: [])).map((p) => p.id), ['1', '2', '3', '4']);
 
     known.section(section('b'));
-    expect({for (final p in known.apply(snapshot({}, removed: []))) p.id: p.position.x}, {'1': 1, '3': 3, '4': 40, '6': 60});
+    expect({for (final p in known.apply(snapshot({}, removed: []))) p.id: p.position.x}, {'1': 1, '3': 100, '4': 40, '6': 60});
   });
 }

@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 
-BattleState _state({double lives = 5, List<BattleSwordRow> swords = const []}) => BattleState(
+BattleState _state({double lives = 5, List<BattleSwordRow> swords = const [], List<BattleEffect> effects = const []}) => BattleState(
   id: 'b',
   status: BattleStatus.started,
   mapWidth: 200,
@@ -29,6 +29,8 @@ BattleState _state({double lives = 5, List<BattleSwordRow> swords = const []}) =
       targetId: null,
       aim: Vec2.zero,
       swords: swords,
+      effects: effects,
+      primary: effects.isEmpty ? null : const BattleWeapon(WeaponPattern.unknown, Rarity.common, WeaponType.swords),
       swordRadius: 12,
     ),
   ],
@@ -93,6 +95,34 @@ void main() {
       expect(reds(10), 0);
       expect(whole.a, 1);
       expect(pixel(165, 125).a, 0);
+    });
+  });
+
+  testWidgets('TASK-236: щит — белое вокруг кружка, усиление — белое вокруг каждого меча; без них — ничего', (tester) async {
+    await tester.runAsync(() async {
+      const rows = [BattleSwordRow(count: 4, capacity: 12)];
+      Future<Color Function(int, int)> scene(List<BonusKind> kinds) async {
+        final view = BattleView('me')
+          ..value = _state(
+            swords: rows,
+            effects: [
+              for (final kind in kinds)
+                BattleEffect(kind: kind, rarity: Rarity.common, until: DateTime.now().add(const Duration(seconds: 5))),
+            ],
+          );
+        return draw(view, entities(view));
+      }
+
+      final plain = await scene(const []);
+      final shield = await scene(const [BonusKind.shield]);
+      final boost = await scene(const [BonusKind.weaponBoost]);
+      // Рядом с кружком и сбоку от меча.
+      bool white(Color c) => c.a > 0.2 && (c.r - c.b).abs() < 0.05 && c.r >= c.a * 0.9;
+      const body = (117, 117);
+      const blade = (165, 71);
+
+      expect([for (final p in [plain, shield, boost]) white(p(body.$1, body.$2))], [false, true, false]);
+      expect([for (final p in [plain, shield, boost]) white(p(blade.$1, blade.$2))], [false, false, true]);
     });
   });
 

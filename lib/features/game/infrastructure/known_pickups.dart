@@ -4,7 +4,7 @@ import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/infrastructure/wire_battle.dart';
 
 /// Бонусы битвы на соединении (TASK-89). Полный их список сервер шлёт один раз после
-/// подключения, дальше — только новые, сдвинувшиеся и исчезнувшие; после обрыва — по частям (TASK-220).
+/// подключения, дальше — только новые, сдвинувшиеся и исчезнувшие; после пропуска — участками (TASK-220).
 class KnownPickups {
   String? _battleId;
   final Map<String, BattlePickup> _pickups = {};
@@ -25,11 +25,14 @@ class KnownPickups {
   /// Битва, лутбоксы которой известны; null — ещё ни одной.
   String? get battleId => _battleId;
 
-  /// Часть лутбоксов после пропуска (TASK-220): чего в ней нет — того больше нет, недостающее добавляется.
+  /// Участок арены после пропуска (TASK-220): чего в нём нет — того больше нет, недостающее добавляется.
   void section(battle_proto.BattlePickupsSection section) {
-    if (section.battleId != _battleId || section.count == 0) return;
+    if (section.battleId != _battleId) return;
 
-    _pickups.removeWhere((id, _) => (int.tryParse(id) ?? -1) % section.count == section.index);
+    _pickups.removeWhere((_, pickup) {
+      final at = pickup.position;
+      return at.x >= section.left && at.x < section.right && at.y >= section.top && at.y < section.bottom;
+    });
     for (final pickup in unwirePickups(section.loot)) {
       _pickups[pickup.id] = BattleConverter.pickupFromProto(pickup);
     }

@@ -70,8 +70,8 @@ class SwordArt {
     _rects.add(cell);
 
     if (glowing) {
-      final glow = atlas.glow;
-      final (x, y) = (atlas.glowAnchorX, glow.height / 2);
+      final (glow, x) = skin == SwordSkin.blade ? atlas.bladeGlow : atlas.handGlow;
+      final y = glow.height / 2;
 
       _glowTransforms.add(RSTransform(scos, ssin, at.dx - scos * x + ssin * y, at.dy - ssin * x - scos * y));
       _glowRects.add(glow);
@@ -117,9 +117,10 @@ class _SwordAtlas {
   final double anchorX;
   final List<Rect> _cells = [];
 
-  /// Белое свечение вокруг меча: клетка под остальными, шире меча на [_glowMargin] с каждой стороны.
-  late final Rect glow;
-  late final double glowAnchorX;
+  /// Белое свечение: клетка и точка меча от её левого края. У меча — вытянутое, шире него на
+  /// [_glowMargin] с каждой стороны; у руки — круглое вокруг неё.
+  late final (Rect, double) bladeGlow;
+  late final (Rect, double) handGlow;
   late final Image image;
 
   double get _glowMargin => radius * 0.9;
@@ -158,33 +159,42 @@ class _SwordAtlas {
     }
 
     final margin = _glowMargin * scale;
-    final light = Offset(width + 2 * margin, radius * 1.5 * scale + 2 * margin);
+    final reach = shape.length * 0.52 * scale;
 
-    glow = Rect.fromLTWH(0, top, light.dx.ceilToDouble(), light.dy.ceilToDouble());
-    glowAnchorX = anchorX + margin;
+    bladeGlow = _light(canvas, Offset(0, top), Size(width + 2 * margin, radius * 1.5 * scale + 2 * margin), solid: 0.5,
+        anchorX: anchorX + margin);
+    handGlow = _light(canvas, Offset(0, bladeGlow.$1.bottom), Size.square(2 * reach), solid: 0.7,
+        anchorX: reach - (shape.start + shape.length / 2) * scale);
+
+    final picture = recorder.endRecording();
+    image = picture.toImageSync(
+      math.max(1, [width * HandPower.values.length, bladeGlow.$1.width, handGlow.$1.width].reduce(math.max).toInt()),
+      math.max(1, handGlow.$1.bottom.toInt()),
+    );
+    picture.dispose();
+  }
+
+  static (Rect, double) _light(Canvas canvas, Offset at, Size size, {required double solid, required double anchorX}) {
+    final cell = Rect.fromLTWH(at.dx, at.dy, size.width.ceilToDouble(), size.height.ceilToDouble());
+
     canvas
       ..save()
-      ..clipRect(glow)
-      ..translate(glow.center.dx, glow.center.dy)
-      ..scale(glow.width / 2, glow.height / 2)
+      ..clipRect(cell)
+      ..translate(cell.center.dx, cell.center.dy)
+      ..scale(cell.width / 2, cell.height / 2)
       ..drawCircle(
         Offset.zero,
         1,
         Paint()
-          ..shader = Gradient.radial(Offset.zero, 1, const [
-            Color(0xE6FFFFFF),
-            Color(0x99FFFFFF),
-            Color(0x00FFFFFF),
-          ], const [0, 0.5, 1]),
+          ..shader = Gradient.radial(
+            Offset.zero,
+            1,
+            const [Color(0xE6FFFFFF), Color(0xB3FFFFFF), Color(0x00FFFFFF)],
+            [0, solid, 1],
+          ),
       )
       ..restore();
-
-    final picture = recorder.endRecording();
-    image = picture.toImageSync(
-      math.max(1, math.max(width * HandPower.values.length, glow.width).toInt()),
-      math.max(1, glow.bottom.toInt()),
-    );
-    picture.dispose();
+    return (cell, anchorX);
   }
 
   Rect cell(SwordSkin skin, HandPower power, {required bool wounded}) =>
