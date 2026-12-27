@@ -86,7 +86,7 @@ class EntitiesComponent extends Component {
   /// Кольцо участника: свой или враг, в бою с базами (TASK-209) — цвет команды. Действует до следующего вызова.
   Paint _paintOf(BattleParticipant p) {
     if (p.team > 0) {
-      return _team..color = GamePalette.team(p.team, view.me?.team ?? 0).withValues(alpha: p.connected ? 1 : 0.45);
+      return _team..color = GamePalette.team(p.team, view.side).withValues(alpha: p.connected ? 1 : 0.45);
     }
     if (p.profileId == view.myId) return _me;
     return p.connected ? _enemy : _disconnected;

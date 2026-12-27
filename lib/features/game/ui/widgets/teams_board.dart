@@ -8,7 +8,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 class TeamsBoard extends StatelessWidget {
   final List<BattleBase> bases;
 
-  /// Команда игрока или того, за кем наблюдает зритель; 0 — нет.
+  /// Команда, от которой считаются цвета (BattleView.side); 0 — нет.
   final int myTeam;
   final bool large;
 

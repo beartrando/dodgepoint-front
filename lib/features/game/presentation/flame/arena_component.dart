@@ -93,9 +93,9 @@ class ArenaComponent extends Component {
       canvas.drawCircle(at, c.radius - _wallPaint.strokeWidth / 2, _wallPaint);
     }
 
-    final mine = view.me?.team ?? 0;
+    final side = view.side;
     for (final base in state.bases) {
-      if (!base.isBroken) _renderBase(canvas, base, GamePalette.team(base.team, mine));
+      if (!base.isBroken) _renderBase(canvas, base, GamePalette.team(base.team, side));
     }
   }
 

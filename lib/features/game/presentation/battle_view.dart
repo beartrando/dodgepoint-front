@@ -43,9 +43,17 @@ class BattleView extends ValueNotifier<BattleState?> {
   String get myId => _myId;
   String _myId;
 
+  /// Кто смотрит. У зрителя это не [myId]: он мог сам играть в этом бою и выбыть.
+  final String viewerId;
+
   final BattleViewTelemetry? telemetry;
 
-  BattleView(this._myId, {this.telemetry}) : super(null);
+  BattleView(this._myId, {String? viewerId, this.telemetry}) : viewerId = viewerId ?? _myId, super(null);
+
+  /// Команда, от которой считаются цвета (синяя), одна на весь бой: своя, а у постороннего зрителя —
+  /// первого, за кем он наблюдал. Иначе команды перекрашивались бы при смене наблюдаемого. 0 — нет.
+  int get side => _side;
+  int _side = 0;
 
   /// Зритель переключился на участника [profileId].
   void follow(String profileId) {
@@ -112,7 +120,10 @@ class BattleView extends ValueNotifier<BattleState?> {
       return;
     }
 
-    if (previous == null || previous.id != state.id) _resetClock();
+    if (previous == null || previous.id != state.id) {
+      _resetClock();
+      _side = 0;
+    }
 
     final local = _seconds(state.receivedAt);
     final world = _worldTime(state);
@@ -154,6 +165,7 @@ class BattleView extends ValueNotifier<BattleState?> {
       }
     }
     _corrections.removeWhere((_, c) => _version - c.version > 20);
+    if (_side == 0) _side = state.participant(viewerId)?.team ?? state.participant(myId)?.team ?? 0;
     super.value = state;
   }
 

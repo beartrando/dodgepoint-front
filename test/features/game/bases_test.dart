@@ -77,6 +77,31 @@ void main() {
     expect([for (var t = 1; t <= 4; t++) GamePalette.team(t, 1)], [GamePalette.friends, ...GamePalette.rivals]);
   });
 
+  test('TASK-256: цвета команд не меняются до конца боя, за кем бы ни смотрел зритель', () {
+    final fighters = [fighter('a', 1, 0), fighter('b', 2, 100), fighter('c', 3, 200)];
+
+    // Посторонний: синей остаётся команда первого, за кем смотрел, — и когда её бойца уже нет.
+    final guest = BattleView('', viewerId: 'guest')..follow('b');
+    expect(guest.side, 0);
+    guest.value = battle(fighters);
+    expect(guest.side, 2);
+    guest
+      ..follow('c')
+      ..value = battle([fighters.first, fighters.last], tick: 2);
+    expect(guest.side, 2);
+
+    // Выбывший игрок смотрит дальше: синяя — его команда.
+    final out = BattleView('', viewerId: 'a')..follow('c');
+    out.value = battle([fighter('a', 1, 0)..state = proto.ParticipantState.PARTICIPANT_ELIMINATED, ...fighters.skip(1)]);
+    expect(out.side, 1);
+    out.value = battle(fighters.skip(1).toList(), tick: 2);
+    expect(out.side, 1);
+
+    // Новый бой — заново.
+    out.value = BattleConverter.fromProto(proto.BattleObject()..id = 'next'..participants.addAll(fighters.skip(1)));
+    expect(out.side, 3);
+  });
+
   test('TASK-246: попали в базу — она вспыхивает и гаснет; пока цела — ровная', () {
     final view = BattleView('me')..value = battle([fighter('me', 1, 1000)]);
     final arena = ArenaComponent(view: view)..update(0.02);

@@ -442,7 +442,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
               final me = _view.me;
 
               if (battle.winnerTeam > 0) {
-                final mine = me?.team ?? 0;
+                final mine = _view.side;
                 return WinnerPanel(
                   name: () => null,
                   title: battle.winnerTeam == mine ? s.teamVictory : s.teamDefeat,
@@ -474,7 +474,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
                     standing: battle.hasBases
-                        ? TeamsBoard(bases: battle.bases, myTeam: me.team)
+                        ? TeamsBoard(bases: battle.bases, myTeam: _view.side)
                         : ValueListenableBuilder<List<BattleRatingRow>>(
                             valueListenable: _rating.rating,
                             builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
@@ -498,7 +498,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
   /// Таблица рейтинга текущей битвы; обновляется по опросу свойств.
   Widget _ratingTable(BattleState battle) {
-    if (battle.hasBases) return TeamsBoard(bases: battle.bases, myTeam: _view.me?.team ?? 0, large: true);
+    if (battle.hasBases) return TeamsBoard(bases: battle.bases, myTeam: _view.side, large: true);
 
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,

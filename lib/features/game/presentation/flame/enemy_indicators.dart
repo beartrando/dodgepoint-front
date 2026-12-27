@@ -100,7 +100,7 @@ class EnemyIndicators extends Component {
       final pos = MagnetIndicator.edgePoint(origin, dir, Size(size.x, size.y), _core + _arrowSize + 5);
       if (pos == null) continue;
 
-      _team.color = GamePalette.team(base.team, me.team);
+      _team.color = GamePalette.team(base.team, view.side);
       canvas.save();
       canvas.translate(pos.dx, pos.dy);
       canvas.drawCircle(Offset.zero, _core + 1, _back);
@@ -131,7 +131,7 @@ class EnemyIndicators extends Component {
       canvas.drawPath(_arrow, p.profileId == me.targetId
           ? _targetArrow
           : p.team > 0
-              ? (_team..color = GamePalette.team(p.team, me.team))
+              ? (_team..color = GamePalette.team(p.team, view.side))
               : _enemyArrow);
       canvas.restore();
 

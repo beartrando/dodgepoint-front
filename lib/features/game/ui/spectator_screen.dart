@@ -84,7 +84,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   /// Сколько ждать первого снимка, прежде чем сказать, что боя нет.
   static const Duration waitLimit = Duration(seconds: 15);
 
-  final BattleView _view = BattleView('');
+  late final BattleView _view = BattleView('', viewerId: widget.channel.profileId);
   final ParticipantProfiles _profiles = ParticipantProfiles();
   final WatchedPlayer _watched = WatchedPlayer();
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
@@ -236,7 +236,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   );
 
   Widget _ratingTable(BattleState battle) => battle.hasBases
-      ? TeamsBoard(bases: battle.bases, myTeam: _view.me?.team ?? 0, large: true)
+      ? TeamsBoard(bases: battle.bases, myTeam: _view.side, large: true)
       : ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
     builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles),
@@ -303,7 +303,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
                   standing: battle.hasBases
-                      ? TeamsBoard(bases: battle.bases, myTeam: watched?.team ?? 0)
+                      ? TeamsBoard(bases: battle.bases, myTeam: _view.side)
                       : ValueListenableBuilder<List<BattleRatingRow>>(
                             valueListenable: _rating.rating,
                             builder: (context, rows, _) => Standing(rows: rows, myId: _view.myId, profiles: _profiles),
