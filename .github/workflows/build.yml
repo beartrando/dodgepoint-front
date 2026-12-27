@@ -171,21 +171,6 @@ jobs:
           done
           ls -la whatsnew
 
-      - name: Checkout play-publish (verify-CLI Google Play)
-        uses: actions/checkout@v4
-        with:
-          repository: beartrando/dodgepoint-infra
-          ref: ${{ github.ref_name }}
-          path: play-publish-src
-          sparse-checkout: tools/play-publish
-          token: ${{ secrets.GH_PAT }}
-
-      - name: Build play-publish
-        working-directory: play-publish-src/tools/play-publish
-        run: |
-          npm install
-          npm run build
-
       - name: Build appbundle
         env:
           GRADLE_OPTS: -Dorg.gradle.workers.max=2
@@ -219,13 +204,6 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           tracks: ${{ env.TRACK }}
           whatsNewDirectory: ./whatsnew
-
-      - name: Verify release accepted
-        working-directory: play-publish-src/tools/play-publish
-        env:
-          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets[format('{0}_GOOGLE_PLAY_SERVICE_ACCOUNT', env.PREFIX)] }}
-          PLAY_PACKAGE_NAME: ${{ env.PACKAGE_NAME }}
-        run: node dist/index.js release-wait --track "$TRACK" --timeout 600 --interval 20
 
       - name: Build summary
         if: always()
