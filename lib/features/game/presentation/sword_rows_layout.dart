@@ -175,15 +175,27 @@ class SwordAngleSmoother {
     return w > math.pi ? w - 2 * math.pi : w;
   }
 
+  /// До стольких мечей в ряду меч узнаётся по месту, а не по номеру в списке.
+  static const int maxMatched = 32;
+
+  /// Насколько быстрее ряда меч может догонять своё место, доля скорости ряда.
+  static const double catchUp = 0.2;
+
   /// Углы для отрисовки ряда [key]: [target] — где мечи должны быть сейчас, [spin] — скорость
   /// ряда, рад/с; [uniform] — мечи поровну по кругу (без стены): погасший сдвиг больше не
-  /// отслеживается.
-  List<double> apply(String key, List<double> target, double spin, DateTime now, {bool uniform = false}) {
+  /// отслеживается. [velocities] — скорости мечей от сервера (TASK-241): сдвиг гаснет не быстрее
+  /// [catchUp] скорости ряда.
+  ///
+  /// Меч сломался или ранен — номера в списке сдвигаются. Поэтому при скачке каждый новый угол
+  /// достаётся ближайшему прежнему мечу, и меч не летит на место соседа.
+  List<double> apply(String key, List<double> target, double spin, DateTime now,
+      {bool uniform = false, List<double>? velocities}) {
     final row = _rows[key];
+    final speeds = velocities ?? List.filled(target.length, spin);
     if (row == null) {
       if (!uniform) {
         if (_rows.length >= maxEntries) _rows.clear();
-        _rows[key] = _SmoothRow(List.of(target), List.filled(target.length, 0.0), now);
+        _rows[key] = _SmoothRow(List.of(target), List.filled(target.length, 0.0), speeds, now);
       }
       return target;
     }
@@ -195,12 +207,24 @@ class SwordAngleSmoother {
     final result = List<double>.filled(target.length, 0.0);
     var moving = false;
 
+    final jumped = target.length != row.target.length ||
+        [for (var i = 0; i < target.length; i++) _signed(target[i] - row.target[i])].any((jump) => jump.abs() > maxStep);
+    final matched = jumped && math.max(target.length, row.target.length) <= maxMatched ? _match(row, target, dt) : null;
+
     for (var i = 0; i < target.length; i++) {
-      final prev = i < row.target.length ? row.target[i] : target[i];
-      var offset = i < row.offsets.length ? row.offsets[i] : 0.0;
-      final jump = _signed(target[i] - prev);
-      if (jump.abs() > maxStep) offset -= jump;
-      offset = _signed(offset) * decay;
+      double offset;
+      if (matched != null) {
+        offset = matched[i];
+      } else {
+        final prev = i < row.target.length ? row.target[i] : target[i];
+        offset = i < row.offsets.length ? row.offsets[i] : 0.0;
+        final jump = _signed(target[i] - prev);
+        if (jump.abs() > maxStep) offset -= jump;
+        offset = _signed(offset);
+      }
+      final faded = offset * decay;
+      final limit = spin.abs() * catchUp * dt;
+      offset = velocities == null ? faded : offset + (faded - offset).clamp(-limit, limit);
       // Остаток меньше ~0.3° глазу не виден — сдвиг погас.
       if (offset.abs() < 0.005) offset = 0;
       if (offset != 0) moving = true;
@@ -211,16 +235,38 @@ class SwordAngleSmoother {
     if (uniform && !moving) {
       _rows.remove(key);
     } else {
-      _rows[key] = _SmoothRow(List.of(target), offsets, now);
+      _rows[key] = _SmoothRow(List.of(target), offsets, speeds, now);
     }
     return result;
+  }
+
+  /// Сдвиги новых мест [target] от мечей, нарисованных в прошлый раз: пары — от самых близких;
+  /// меч без пары — новый, он сразу на месте.
+  static List<double> _match(_SmoothRow row, List<double> target, double dt) {
+    final drawn = [for (var j = 0; j < row.target.length; j++) row.target[j] + row.offsets[j] + row.speeds[j] * dt];
+    final pairs = <(double, int, int)>[
+      for (var i = 0; i < target.length; i++)
+        for (var j = 0; j < drawn.length; j++) (_signed(drawn[j] - target[i]), i, j),
+    ]..sort((a, b) => a.$1.abs().compareTo(b.$1.abs()));
+    final offsets = List<double>.filled(target.length, 0.0);
+    final placed = <int>{};
+    final used = <int>{};
+
+    for (final (offset, i, j) in pairs) {
+      if (placed.contains(i) || used.contains(j)) continue;
+      placed.add(i);
+      used.add(j);
+      offsets[i] = offset;
+    }
+    return offsets;
   }
 }
 
 class _SmoothRow {
-  _SmoothRow(this.target, this.offsets, this.at);
+  _SmoothRow(this.target, this.offsets, this.speeds, this.at);
 
   final List<double> target;
   final List<double> offsets;
+  final List<double> speeds;
   final DateTime at;
 }

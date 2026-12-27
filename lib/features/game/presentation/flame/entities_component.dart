@@ -415,7 +415,7 @@ class EntitiesComponent extends Component {
       // поправка нового снимка — плавно (SwordAngleSmoother).
       if (row.angles.length == row.count) {
         final target = [for (var i = 0; i < row.count; i++) row.angles[i] + row.velocities[i] * age];
-        final angles = _smooth.apply(key, target, row.spin.abs() * 2, now);
+        final angles = _smooth.apply(key, target, row.spin, now, velocities: row.velocities);
         for (var i = 0; i < angles.length; i++) {
           put(i, math.cos(angles[i]), math.sin(angles[i]));
         }
