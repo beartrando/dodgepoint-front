@@ -24,29 +24,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(name) => "勝者: ${name}";
 
-  static String m2(error) => "エラー: ${error}";
+  static String m2(count) => "ライフ+${count}";
 
-  static String m3(count) => "プレイヤー: ${count}";
+  static String m3(count) => "弾のダメージ+${count}(永続)";
 
-  static String m4(minutes, seconds) => "${minutes}分${seconds}秒";
+  static String m4(error) => "エラー: ${error}";
 
-  static String m5(count) => "参加者: ${count}";
+  static String m5(count) => "プレイヤー: ${count}";
 
-  static String m6(experience) => "経験値: ${experience}";
+  static String m6(minutes, seconds) => "${minutes}分${seconds}秒";
 
-  static String m7(id) => "ID: ${id}";
+  static String m7(count) => "参加者: ${count}";
 
-  static String m8(level) => "レベル: ${level}";
+  static String m8(experience) => "経験値: ${experience}";
 
-  static String m9(nickname) => "ニックネーム: ${nickname}";
+  static String m9(id) => "ID: ${id}";
 
-  static String m10(rating) => "レーティング: ${rating}";
+  static String m10(level) => "レベル: ${level}";
 
-  static String m11(seconds) => "（${seconds}秒）";
+  static String m11(nickname) => "ニックネーム: ${nickname}";
 
-  static String m12(eliminations) => "ベストバトル: ${eliminations}キル";
+  static String m12(rating) => "レーティング: ${rating}";
 
-  static String m13(button) => "何列か埋めると「${button}」ボタンが出る";
+  static String m13(seconds) => "（${seconds}秒）";
+
+  static String m14(eliminations) => "ベストバトル: ${eliminations}キル";
+
+  static String m15(button) => "何列か埋めると「${button}」ボタンが出る";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -93,7 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("攻撃速度"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage("武器の攻撃が速くなります"),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("ハート"),
-    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("ライフ+1"),
+    "bonusHeartInfo": m2,
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("マグネット"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage("しばらくボーナスを引き寄せます"),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("マルチアタック"),
@@ -107,9 +111,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("ボーナス"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("不明なボーナス"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("強化"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "弾のダメージ+1(永続)",
-    ),
+    "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("キャンセル済み"),
     "close": MessageLookupByLibrary.simpleMessage("閉じる"),
     "connectionLost": MessageLookupByLibrary.simpleMessage("サーバーとの接続が切れました"),
@@ -121,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("効果音"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("有効なメールアドレスを入力してください"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar用メールアドレス"),
-    "error": m2,
+    "error": m4,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("最後まで生存"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage("切断"),
     "exitEliminated": MessageLookupByLibrary.simpleMessage("脱落"),
@@ -133,16 +135,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("踏むと拾えます"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("脱落しました"),
     "gameOver": MessageLookupByLibrary.simpleMessage("ゲーム終了"),
-    "gamePlayers": m3,
+    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("ランキング"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("もう一度プレイ"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("アップグレード"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("踏むと武器が切り替わります"),
     "historyDealt": MessageLookupByLibrary.simpleMessage("与えた数"),
-    "historyDuration": m4,
+    "historyDuration": m6,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("倒した数"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("まだバトルがありません"),
-    "historyParticipants": m5,
+    "historyParticipants": m7,
     "historyTaken": MessageLookupByLibrary.simpleMessage("受けた数"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("バトル履歴"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("横画面"),
@@ -173,13 +175,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 チョキ"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("プライバシーポリシー"),
     "profile": MessageLookupByLibrary.simpleMessage("プロフィール"),
-    "profileExperience": m6,
-    "profileId": m7,
+    "profileExperience": m8,
+    "profileId": m9,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("IDをコピーしました"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("IDをコピー"),
-    "profileLevel": m8,
-    "profileNickname": m9,
-    "profileRating": m10,
+    "profileLevel": m10,
+    "profileNickname": m11,
+    "profileRating": m12,
     "profileSaved": MessageLookupByLibrary.simpleMessage("プロフィールを保存しました"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("キル"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("まだデータがありません"),
@@ -190,7 +192,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnecting": MessageLookupByLibrary.simpleMessage("再接続しています…"),
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
-    "secondsRemaining": m11,
+    "secondsRemaining": m13,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "まもなくサーバーを再起動します",
     ),
@@ -207,7 +209,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("パーに勝ち、グーに負ける"),
     "sound": MessageLookupByLibrary.simpleMessage("サウンド"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("バトル"),
-    "statsBest": m12,
+    "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("キル"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("与えたヒット"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("受けたヒット"),
@@ -222,7 +224,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialMove": MessageLookupByLibrary.simpleMessage("左下をドラッグして移動"),
     "tutorialSkip": MessageLookupByLibrary.simpleMessage("チュートリアルをスキップ"),
     "tutorialStronger": MessageLookupByLibrary.simpleMessage("紫の手は自分より強い。逃げよう"),
-    "tutorialUpgrade": m13,
+    "tutorialUpgrade": m15,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "必要な数の剣を最初に集めた人の勝ち",
     ),

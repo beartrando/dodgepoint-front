@@ -24,30 +24,34 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(name) => "Pemenang: ${name}";
 
-  static String m2(error) => "Error: ${error}";
+  static String m2(count) => "+${count} nyawa";
 
-  static String m3(count) => "Pemain: ${count}";
+  static String m3(count) => "+${count} kerusakan per tembakan, permanen";
 
-  static String m4(minutes, seconds) => "${minutes} mnt ${seconds} dtk";
+  static String m4(error) => "Error: ${error}";
 
-  static String m5(count) => "Peserta: ${count}";
+  static String m5(count) => "Pemain: ${count}";
 
-  static String m6(experience) => "Pengalaman: ${experience}";
+  static String m6(minutes, seconds) => "${minutes} mnt ${seconds} dtk";
 
-  static String m7(id) => "ID: ${id}";
+  static String m7(count) => "Peserta: ${count}";
 
-  static String m8(level) => "Level: ${level}";
+  static String m8(experience) => "Pengalaman: ${experience}";
 
-  static String m9(nickname) => "Nama panggilan: ${nickname}";
+  static String m9(id) => "ID: ${id}";
 
-  static String m10(rating) => "Peringkat: ${rating}";
+  static String m10(level) => "Level: ${level}";
 
-  static String m11(seconds) => "(${seconds} dtk)";
+  static String m11(nickname) => "Nama panggilan: ${nickname}";
 
-  static String m12(eliminations) =>
+  static String m12(rating) => "Peringkat: ${rating}";
+
+  static String m13(seconds) => "(${seconds} dtk)";
+
+  static String m14(eliminations) =>
       "Pertarungan terbaik: ${eliminations} eliminasi";
 
-  static String m13(button) =>
+  static String m15(button) =>
       "Penuhi beberapa baris dan tombol “${button}” akan muncul";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -115,7 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Senjatamu menyerang lebih sering",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Hati"),
-    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 nyawa"),
+    "bonusHeartInfo": m2,
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnet"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Menarik bonus untuk sementara",
@@ -137,9 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bonus tidak dikenal",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Penguat"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "+1 kerusakan per tembakan, permanen",
-    ),
+    "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Dibatalkan"),
     "close": MessageLookupByLibrary.simpleMessage("Tutup"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
@@ -155,7 +157,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Masukkan email yang valid",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email untuk Gravatar"),
-    "error": m2,
+    "error": m4,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Bertahan sampai akhir",
     ),
@@ -171,7 +173,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Kamu tersingkir"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Permainan selesai"),
-    "gamePlayers": m3,
+    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Peringkat"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Main lagi"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Tingkatkan"),
@@ -179,12 +181,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Injak untuk ganti senjata",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Diberikan"),
-    "historyDuration": m4,
+    "historyDuration": m6,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Dieliminasi"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "Belum ada pertarungan",
     ),
-    "historyParticipants": m5,
+    "historyParticipants": m7,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Diterima"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Riwayat pertarungan"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Layar mendatar"),
@@ -225,13 +227,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 gunting"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Kebijakan privasi"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m6,
-    "profileId": m7,
+    "profileExperience": m8,
+    "profileId": m9,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID disalin"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Salin ID"),
-    "profileLevel": m8,
-    "profileNickname": m9,
-    "profileRating": m10,
+    "profileLevel": m10,
+    "profileNickname": m11,
+    "profileRating": m12,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil disimpan"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Eliminasi"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Belum ada data"),
@@ -244,7 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Coba lagi"),
     "save": MessageLookupByLibrary.simpleMessage("Simpan"),
-    "secondsRemaining": m11,
+    "secondsRemaining": m13,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Server akan segera dimulai ulang",
     ),
@@ -269,7 +271,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Suara"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Pertarungan"),
-    "statsBest": m12,
+    "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminasi"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage(
       "Serangan diberikan",
@@ -290,7 +292,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Tangan ungu lebih kuat: lari",
     ),
-    "tutorialUpgrade": m13,
+    "tutorialUpgrade": m15,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Yang pertama mengumpulkan cukup pedang menang",
     ),

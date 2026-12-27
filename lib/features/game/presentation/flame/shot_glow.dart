@@ -4,10 +4,10 @@ import 'dart:ui';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
 
 /// Свечение усиленного снаряда и луча (TASK-239): цвета — как у групп лутбоксов,
-/// границы урона — 5, 10, 15, 25, 40. Чем больше урон, тем ярче.
+/// границы урона — 25, 50, 75, 125, 200 (TASK-246). Чем больше урон, тем ярче.
 abstract final class ShotGlow {
   /// До такого урона свечения нет.
-  static const int plain = 5;
+  static const int plain = 25;
 
   /// Яркость, 0..1.
   static double strength(int damage) => damage > plain ? 1 - math.pow(damage / plain, -0.6) * 0.65 : 0;

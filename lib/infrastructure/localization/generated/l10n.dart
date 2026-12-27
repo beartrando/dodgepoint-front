@@ -789,9 +789,14 @@ class S {
     return Intl.message('Heart', name: 'bonusHeart', desc: '', args: []);
   }
 
-  /// `+1 life`
-  String get bonusHeartInfo {
-    return Intl.message('+1 life', name: 'bonusHeartInfo', desc: '', args: []);
+  /// `Lives: +{count}`
+  String bonusHeartInfo(Object count) {
+    return Intl.message(
+      'Lives: +$count',
+      name: 'bonusHeartInfo',
+      desc: '',
+      args: [count],
+    );
   }
 
   /// `Speed`
@@ -949,13 +954,13 @@ class S {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
   }
 
-  /// `+1 damage per shot, permanent`
-  String get bonusWeaponBoostInfo {
+  /// `+{count} damage per shot, permanent`
+  String bonusWeaponBoostInfo(Object count) {
     return Intl.message(
-      '+1 damage per shot, permanent',
+      '+$count damage per shot, permanent',
       name: 'bonusWeaponBoostInfo',
       desc: '',
-      args: [],
+      args: [count],
     );
   }
 

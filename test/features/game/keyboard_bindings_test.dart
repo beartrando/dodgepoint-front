@@ -43,9 +43,23 @@ void main() {
     expect(aim({LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyD}), Vec2.zero);
   });
 
-  test('дискретные действия: Tab — рейтинг, пробел — взять оружие (DODGEPOINT-38)', () {
-    expect(KeyboardBindings.action(LogicalKeyboardKey.tab), GameKeyAction.toggleRating);
-    expect(KeyboardBindings.action(LogicalKeyboardKey.space), GameKeyAction.pick);
+  test('дискретные действия: Tab — рейтинг, пробел — выстрел (TASK-248)', () {
+    expect(
+      KeyboardBindings.action(LogicalKeyboardKey.tab),
+      GameKeyAction.toggleRating,
+    );
+    expect(
+      KeyboardBindings.action(LogicalKeyboardKey.space),
+      GameKeyAction.fire,
+    );
+    expect(
+      KeyboardBindings.fire({
+        LogicalKeyboardKey.space,
+        LogicalKeyboardKey.keyW,
+      }),
+      isTrue,
+    );
+    expect(KeyboardBindings.fire({LogicalKeyboardKey.keyW}), isFalse);
     for (final key in [
       LogicalKeyboardKey.escape,
       LogicalKeyboardKey.enter,

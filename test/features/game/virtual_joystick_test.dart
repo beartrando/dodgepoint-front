@@ -30,21 +30,23 @@ void main() {
 
   for (final side in ['left', 'right']) {
     testWidgets('$side: стик удалён при зажатом пальце — move и up без ошибок, направление сброшено', (tester) async {
-      final controls = GameControls();
+      // Мечник: правый стик сдвигает обзор.
+      final controls = GameControls()..swordsman = () => true;
+      bool idle() => controls.takeIntent().isIdle && controls.viewShift == Vec2.zero;
       final picks = <int>[];
 
       await tester.pumpWidget(screen(playing: true, controls: controls, picks: picks));
       final finger = await tester.startGesture(tester.getCenter(find.byKey(ValueKey(side))));
       await finger.moveBy(const Offset(40, 0));
-      expect(controls.takeIntent().isIdle, isFalse);
+      expect(idle(), isFalse);
 
       await tester.pumpWidget(screen(playing: false, controls: controls, picks: picks));
-      expect(controls.takeIntent().isIdle, isTrue);
+      expect(idle(), isTrue);
 
       await finger.moveBy(const Offset(0, 30));
-      expect(controls.takeIntent().isIdle, isTrue);
+      expect(idle(), isTrue);
       await finger.up();
-      expect(controls.takeIntent().isIdle, isTrue);
+      expect(idle(), isTrue);
       expect(tester.takeException(), isNull);
       expect(picks, isEmpty);
     });

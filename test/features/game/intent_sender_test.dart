@@ -32,11 +32,26 @@ void main() {
   void release() => controls.leftStick = Vec2.zero;
   int stops() => sent.where((i) => i.isIdle).length;
 
-  test('без ввода и без предшествующего движения ничего не шлёт', () {
+  test('TASK-248: вошёл в бой — пустое намерение до подтверждения, дальше без ввода ничего; вернулся в бой — снова', () {
+    allowed = false;
     sender.flush();
-    sender.flush();
-
     expect(sent, isEmpty);
+
+    allowed = true;
+    sender.flush();
+    sender.flush();
+    expect([sent.length, stops()], [2, 2]);
+
+    ack = 2;
+    sender.flush();
+    sender.flush();
+    expect(sent, hasLength(2));
+
+    allowed = false;
+    sender.flush();
+    allowed = true;
+    sender.flush();
+    expect(sent, hasLength(3));
   });
 
   test('пока джойстик зажат — поток намерений с движением', () {
@@ -157,13 +172,13 @@ void main() {
     expect(sender.isStopping, isTrue);
   });
 
-  test('правый стик без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
-    controls.rightStick = const Vec2(0, -1);
+  test('кнопка выстрела без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
+    controls.fireHeld = true;
     sender.flush();
 
-    expect(sent.single.aim.y, -1);
+    expect(sent.single.fireHeld, isTrue);
 
-    controls.rightStick = Vec2.zero;
+    controls.fireHeld = false;
     sender.flush();
 
     expect(sent.last.isIdle, isTrue);

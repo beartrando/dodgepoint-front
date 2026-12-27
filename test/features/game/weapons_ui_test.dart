@@ -198,6 +198,7 @@ void main() {
         for (final kind in BonusKind.values) {
           expect(BonusVisuals.name(s, kind), isNotEmpty);
           expect(BonusVisuals.info(s, kind), isNotEmpty);
+          if (kind == BonusKind.heart || kind == BonusKind.weaponBoost) expect(BonusVisuals.info(s, kind), contains('5'));
           expect(BonusVisuals.swordName(s, kind), isNotEmpty);
           expect(BonusVisuals.swordInfo(s, kind), isNotEmpty);
         }

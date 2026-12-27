@@ -24,30 +24,34 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(name) => "Vincitore: ${name}";
 
-  static String m2(error) => "Errore: ${error}";
+  static String m2(count) => "Vite: +${count}";
 
-  static String m3(count) => "Giocatori: ${count}";
+  static String m3(count) => "+${count} danno per colpo, permanente";
 
-  static String m4(minutes, seconds) => "${minutes} min ${seconds} s";
+  static String m4(error) => "Errore: ${error}";
 
-  static String m5(count) => "Partecipanti: ${count}";
+  static String m5(count) => "Giocatori: ${count}";
 
-  static String m6(experience) => "Esperienza: ${experience}";
+  static String m6(minutes, seconds) => "${minutes} min ${seconds} s";
 
-  static String m7(id) => "ID: ${id}";
+  static String m7(count) => "Partecipanti: ${count}";
 
-  static String m8(level) => "Livello: ${level}";
+  static String m8(experience) => "Esperienza: ${experience}";
 
-  static String m9(nickname) => "Nickname: ${nickname}";
+  static String m9(id) => "ID: ${id}";
 
-  static String m10(rating) => "Punteggio: ${rating}";
+  static String m10(level) => "Livello: ${level}";
 
-  static String m11(seconds) => "(${seconds} s)";
+  static String m11(nickname) => "Nickname: ${nickname}";
 
-  static String m12(eliminations) =>
+  static String m12(rating) => "Punteggio: ${rating}";
+
+  static String m13(seconds) => "(${seconds} s)";
+
+  static String m14(eliminations) =>
       "Migliore battaglia: ${eliminations} eliminazioni";
 
-  static String m13(button) =>
+  static String m15(button) =>
       "Riempi più file e apparirà il pulsante «${button}»";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -119,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "La tua arma colpisce più spesso",
     ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Cuore"),
-    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 vita"),
+    "bonusHeartInfo": m2,
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnete"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Attira i bonus per un po’",
@@ -139,9 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bonus sconosciuto",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Potenziamento"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage(
-      "+1 danno per colpo, permanente",
-    ),
+    "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Annullata"),
     "close": MessageLookupByLibrary.simpleMessage("Chiudi"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
@@ -159,7 +161,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Inserisci un’e-mail valida",
     ),
     "emailLabel": MessageLookupByLibrary.simpleMessage("E-mail per Gravatar"),
-    "error": m2,
+    "error": m4,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage(
       "Sopravvissuto fino alla fine",
     ),
@@ -175,7 +177,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Sei eliminato"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Fine partita"),
-    "gamePlayers": m3,
+    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Classifica"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Gioca ancora"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Potenzia"),
@@ -183,12 +185,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Passaci sopra per cambiare arma",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Inflitti"),
-    "historyDuration": m4,
+    "historyDuration": m6,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Eliminati"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "Ancora nessuna battaglia",
     ),
-    "historyParticipants": m5,
+    "historyParticipants": m7,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Subiti"),
     "historyTitle": MessageLookupByLibrary.simpleMessage(
       "Cronologia battaglie",
@@ -233,13 +235,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Informativa sulla privacy",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profilo"),
-    "profileExperience": m6,
-    "profileId": m7,
+    "profileExperience": m8,
+    "profileId": m9,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID copiato"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Copia ID"),
-    "profileLevel": m8,
-    "profileNickname": m9,
-    "profileRating": m10,
+    "profileLevel": m10,
+    "profileNickname": m11,
+    "profileRating": m12,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profilo salvato"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Uccisioni"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Ancora nessun dato"),
@@ -252,7 +254,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Riprova"),
     "save": MessageLookupByLibrary.simpleMessage("Salva"),
-    "secondsRemaining": m11,
+    "secondsRemaining": m13,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Il server verrà riavviato a breve",
     ),
@@ -277,7 +279,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sound": MessageLookupByLibrary.simpleMessage("Suono"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battaglie"),
-    "statsBest": m12,
+    "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminazioni"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Colpi inflitti"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Colpi subiti"),
@@ -300,7 +302,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Le mani viola sono più forti: scappa",
     ),
-    "tutorialUpgrade": m13,
+    "tutorialUpgrade": m15,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Vince chi raccoglie per primo abbastanza spade",
     ),

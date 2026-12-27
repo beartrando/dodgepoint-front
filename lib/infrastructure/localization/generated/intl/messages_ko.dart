@@ -24,29 +24,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(name) => "승자: ${name}";
 
-  static String m2(error) => "오류: ${error}";
+  static String m2(count) => "생명 +${count}";
 
-  static String m3(count) => "플레이어: ${count}";
+  static String m3(count) => "탄 피해 +${count}, 영구";
 
-  static String m4(minutes, seconds) => "${minutes}분 ${seconds}초";
+  static String m4(error) => "오류: ${error}";
 
-  static String m5(count) => "참가자: ${count}";
+  static String m5(count) => "플레이어: ${count}";
 
-  static String m6(experience) => "경험치: ${experience}";
+  static String m6(minutes, seconds) => "${minutes}분 ${seconds}초";
 
-  static String m7(id) => "ID: ${id}";
+  static String m7(count) => "참가자: ${count}";
 
-  static String m8(level) => "레벨: ${level}";
+  static String m8(experience) => "경험치: ${experience}";
 
-  static String m9(nickname) => "닉네임: ${nickname}";
+  static String m9(id) => "ID: ${id}";
 
-  static String m10(rating) => "평점: ${rating}";
+  static String m10(level) => "레벨: ${level}";
 
-  static String m11(seconds) => "(${seconds}초)";
+  static String m11(nickname) => "닉네임: ${nickname}";
 
-  static String m12(eliminations) => "최고의 전투: ${eliminations}명 처치";
+  static String m12(rating) => "평점: ${rating}";
 
-  static String m13(button) => "여러 줄을 채우면 “${button}” 버튼이 나타나요";
+  static String m13(seconds) => "(${seconds}초)";
+
+  static String m14(eliminations) => "최고의 전투: ${eliminations}명 처치";
+
+  static String m15(button) => "여러 줄을 채우면 “${button}” 버튼이 나타나요";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -99,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("공격 속도"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage("무기가 더 자주 공격합니다"),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("하트"),
-    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("생명 +1"),
+    "bonusHeartInfo": m2,
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("자석"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "잠시 동안 보너스를 끌어당깁니다",
@@ -115,7 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("보너스"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("알 수 없는 보너스"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("강화"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage("탄 피해 +1, 영구"),
+    "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("취소됨"),
     "close": MessageLookupByLibrary.simpleMessage("닫기"),
     "connectionLost": MessageLookupByLibrary.simpleMessage("서버와의 연결이 끊어졌습니다"),
@@ -127,7 +131,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("효과음"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("올바른 이메일을 입력하세요"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar 이메일"),
-    "error": m2,
+    "error": m4,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("끝까지 생존"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage("연결 끊김"),
     "exitEliminated": MessageLookupByLibrary.simpleMessage("탈락"),
@@ -139,16 +143,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("밟으면 획득합니다"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("탈락했습니다"),
     "gameOver": MessageLookupByLibrary.simpleMessage("게임 종료"),
-    "gamePlayers": m3,
+    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("순위"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("다시 플레이"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("업그레이드"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("밟으면 무기가 바뀝니다"),
     "historyDealt": MessageLookupByLibrary.simpleMessage("가한 공격"),
-    "historyDuration": m4,
+    "historyDuration": m6,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("아직 전투가 없습니다"),
-    "historyParticipants": m5,
+    "historyParticipants": m7,
     "historyTaken": MessageLookupByLibrary.simpleMessage("받은 공격"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("전투 기록"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("가로 화면"),
@@ -181,13 +185,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 가위"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("개인정보처리방침"),
     "profile": MessageLookupByLibrary.simpleMessage("프로필"),
-    "profileExperience": m6,
-    "profileId": m7,
+    "profileExperience": m8,
+    "profileId": m9,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID가 복사되었습니다"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("ID 복사"),
-    "profileLevel": m8,
-    "profileNickname": m9,
-    "profileRating": m10,
+    "profileLevel": m10,
+    "profileNickname": m11,
+    "profileRating": m12,
     "profileSaved": MessageLookupByLibrary.simpleMessage("프로필이 저장되었습니다"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("아직 데이터가 없습니다"),
@@ -198,7 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnecting": MessageLookupByLibrary.simpleMessage("다시 연결하는 중…"),
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "save": MessageLookupByLibrary.simpleMessage("저장"),
-    "secondsRemaining": m11,
+    "secondsRemaining": m13,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage("곧 서버가 재시작됩니다"),
     "serverUnavailable": MessageLookupByLibrary.simpleMessage(
       "서버를 이용할 수 없습니다. 연결을 시도하는 중입니다",
@@ -215,7 +219,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("보를 이기고 바위에 진다"),
     "sound": MessageLookupByLibrary.simpleMessage("소리"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("전투"),
-    "statsBest": m12,
+    "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("처치"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("가한 적중"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("받은 적중"),
@@ -232,7 +236,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "보라색 손은 더 강해요. 도망치세요",
     ),
-    "tutorialUpgrade": m13,
+    "tutorialUpgrade": m15,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "필요한 수의 검을 먼저 모으면 승리해요",
     ),

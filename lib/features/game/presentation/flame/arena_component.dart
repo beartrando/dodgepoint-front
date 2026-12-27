@@ -41,6 +41,23 @@ class ArenaComponent extends Component {
   /// Число прочности по командам: раскладывается заново, только когда изменилось.
   final Map<int, (int, TextPainter)> _labels = {};
 
+  /// Сколько ещё видна вспышка попадания по базе (TASK-246), по командам, с.
+  final Map<int, double> _flashes = {};
+  final Map<int, int> _healths = {};
+  static const double _flashTime = 0.2;
+
+  /// Яркость вспышки базы команды, 0..1.
+  double flash(int team) => (_flashes[team] ?? 0) / _flashTime;
+
+  @override
+  void update(double dt) {
+    _flashes.updateAll((_, left) => math.max(0, left - dt));
+    for (final base in view.value?.bases ?? const <BattleBase>[]) {
+      if (base.health < (_healths[base.team] ?? 0)) _flashes[base.team] = _flashTime;
+      _healths[base.team] = base.health;
+    }
+  }
+
   @override
   void render(Canvas canvas) {
     final state = view.value;
@@ -94,6 +111,8 @@ class ArenaComponent extends Component {
       ..drawCircle(Offset.zero, r, _columnPaint)
       ..drawCircle(Offset.zero, r, _base..color = color.withValues(alpha: 0.35))
       ..drawCircle(Offset.zero, r - width / 2, _baseEdge..color = color);
+    final hit = flash(base.team);
+    if (hit > 0) canvas.drawCircle(Offset.zero, r, _base..color = Color.fromRGBO(255, 255, 255, 0.5 * hit));
 
     final bar = Rect.fromCenter(center: Offset(0, r * 0.22), width: r * 1.3, height: r * 0.16);
     final rounding = Radius.circular(bar.height / 2);

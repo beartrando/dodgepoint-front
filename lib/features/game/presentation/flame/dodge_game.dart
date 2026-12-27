@@ -34,9 +34,19 @@ class DodgeGame extends FlameGame {
   /// Масштаб для игрока начального размера.
   double _baseZoom = 1;
 
+  double _longest = 0;
+
+  double _zoom() =>
+      zoomForRange(zoomFor(_baseZoom, view.me?.radius ?? baseRadius), _longest, view.me?.fireRange ?? 0);
+
   /// Масштаб камеры для игрока радиуса [radius]: вокруг него видно столько же, сколько вокруг начального.
   static double zoomFor(double baseZoom, double radius) =>
       baseZoom * visibleWorldSize / (visibleWorldSize + 2 * math.max(0, radius - baseRadius));
+
+  /// Стрелку видно шире (TASK-248): круг дальности [range] помещается по длинной стороне экрана [longest],
+  /// но обзор растёт не больше чем вдвое. У мечника [range] 0 — масштаб прежний.
+  static double zoomForRange(double zoom, double longest, double range) =>
+      range > 0 ? math.min(zoom, math.max(zoom / 2, longest / (2 * (range + 15)))) : zoom;
 
   late final PositionComponent _cameraAnchor;
 
@@ -117,7 +127,8 @@ class DodgeGame extends FlameGame {
     final shortest = math.min(size.x, size.y);
     if (shortest > 0) {
       _baseZoom = shortest / visibleWorldSize;
-      camera.viewfinder.zoom = zoomFor(_baseZoom, view.me?.radius ?? baseRadius);
+      _longest = math.max(size.x, size.y);
+      camera.viewfinder.zoom = _zoom();
     }
   }
 
@@ -152,7 +163,7 @@ class DodgeGame extends FlameGame {
       _angle = _turn.update(_focusId, desired, dt);
 
       camera.viewfinder.angle = _angle;
-      camera.viewfinder.zoom = zoomFor(_baseZoom, me.radius);
+      camera.viewfinder.zoom = _zoom();
       final c = p + cameraShift;
       _cameraAnchor.position.setValues(c.x, c.y);
     }

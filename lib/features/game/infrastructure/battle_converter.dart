@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:protobuf/well_known_types/google/protobuf/wrappers.pb.dart';
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_state.dart';
@@ -80,6 +81,7 @@ class BattleConverter {
             victoryProgress: p.victoryProgress,
             team: p.team,
             respawns: p.respawns,
+            fireRange: p.fireRange,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
@@ -166,10 +168,9 @@ class BattleConverter {
       ..move = (battle_proto.Vec2()
         ..x = intent.move.x
         ..y = intent.move.y)
-      // Направление стрельбы правым стиком (TASK-57); aim (поворот к цели) не шлём.
-      ..fireDirection = (battle_proto.Vec2()
-        ..x = intent.aim.x
-        ..y = intent.aim.y)
+      // Есть в каждом пакете: без поля сервер стрелял бы сам, как за старый клиент (TASK-248).
+      ..fireHeld = (BoolValue()..value = intent.fireHeld)
+      ..fireTap = intent.fireTap
       ..pick = intent.pick
       ..upgrade = intent.upgrade;
   }

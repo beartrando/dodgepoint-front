@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:front/app_game.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
@@ -62,15 +63,15 @@ abstract final class BonusVisuals {
 
   /// Что даёт бонус стрелку и мечнику (TASK-79).
   static String info(S s, BonusKind kind) => switch (kind) {
-    BonusKind.heart => s.bonusHeartInfo,
+    BonusKind.heart => s.bonusHeartInfo(appGame == AppGame.dodgepoint ? 5 : 1),
     BonusKind.speed => s.bonusSpeedInfo,
     BonusKind.fireRate => s.bonusFireRateInfo,
     BonusKind.shield => s.bonusShieldInfo,
     BonusKind.multishot => s.bonusMultishotInfo,
     BonusKind.blast => s.bonusBlastInfo,
     BonusKind.magnet => s.bonusMagnetInfo,
-    BonusKind.weaponBoost => s.bonusWeaponBoostInfo,
-    BonusKind.sword => s.bonusWeaponBoostInfo,
+    BonusKind.weaponBoost => s.bonusWeaponBoostInfo(5),
+    BonusKind.sword => s.bonusWeaponBoostInfo(5),
     BonusKind.unknown => s.bonusUnknownInfo,
   };
 

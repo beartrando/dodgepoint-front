@@ -10,6 +10,7 @@ import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/damage_marks.dart';
 import 'package:front/features/game/presentation/elimination_marks.dart';
+import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/enemy_indicators.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/sword_breaks.dart';
@@ -68,6 +69,20 @@ void main() {
   test('свои синие, чужие по порядку — красный, оранжевый, фиолетовый', () {
     expect([for (var t = 1; t <= 4; t++) GamePalette.team(t, 2)], [GamePalette.rivals[0], GamePalette.friends, GamePalette.rivals[1], GamePalette.rivals[2]]);
     expect([for (var t = 1; t <= 4; t++) GamePalette.team(t, 1)], [GamePalette.friends, ...GamePalette.rivals]);
+  });
+
+  test('TASK-246: попали в базу — она вспыхивает и гаснет; пока цела — ровная', () {
+    final view = BattleView('me')..value = battle([fighter('me', 1, 1000)]);
+    final arena = ArenaComponent(view: view)..update(0.02);
+    expect([arena.flash(1), arena.flash(2)], [0, 0]);
+
+    view.value = battle([fighter('me', 1, 1000)], tick: 2, health: 1995);
+    arena.update(0.02);
+    expect(arena.flash(2), 1);
+    arena.update(0.1);
+    expect(arena.flash(2), closeTo(0.5, 1e-9));
+    arena.update(0.2);
+    expect(arena.flash(2), 0);
   });
 
   test('без команд никто не свой; указатели — не на своих', () {

@@ -5,13 +5,10 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 ///
 /// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
-/// Правый стик стрелка (TASK-57) — направление стрельбы относительно экрана
-/// (переводится в мировое по углу камеры); в мёртвой зоне [fireDeadZone] или
-/// отпущен — автоприцел по ближайшей цели (выбирает сервер). Разовое действие
-/// одно — тап по правому стику «взять оружие» (DODGEPOINT-38, [requestPick]).
+/// У стрелка справа — кнопка выстрела (TASK-248, [fireHeld], [tapFire]); целится сервер.
 ///
-/// С мечами (TASK-134) правый стик и стрелки не управляют мечами, а сдвигают
-/// обзор ([viewShift]); на сервер прицел не уходит.
+/// С мечами (TASK-134) справа стик: он и стрелки сдвигают
+/// обзор ([viewShift]); на сервер это не уходит.
 ///
 /// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
 /// доводит отклонение до упора за [keyboardAimRampUp] с; отпускание возвращает
@@ -23,8 +20,7 @@ class GameControls {
   /// За сколько секунд отклонение с клавиатуры возвращается из упора в центр.
   static const double keyboardAimRampDown = 0.2;
 
-  /// Отклонение правого стика меньше этого — направления стрельбы нет (тап «взять»
-  /// не должен сбивать прицел).
+  /// Отклонение правого стика меньше этого — обзор на месте.
   static const double fireDeadZone = 0.2;
 
   /// Монотонные часы, мс (в тестах подменяются).
@@ -37,6 +33,9 @@ class GameControls {
 
   bool _pick = false;
   bool _upgrade = false;
+  bool _fireHeld = false;
+  bool _keyboardFire = false;
+  bool _fireTap = false;
 
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
@@ -64,7 +63,12 @@ class GameControls {
   void _inputStarted() => _inputStartedAt ??= _nowMs();
 
   bool get _idle =>
-      _leftStick == Vec2.zero && _keyboardMove == Vec2.zero && _rightStick == Vec2.zero && _keyboardAim == Vec2.zero;
+      _leftStick == Vec2.zero &&
+      _keyboardMove == Vec2.zero &&
+      _rightStick == Vec2.zero &&
+      _keyboardAim == Vec2.zero &&
+      !_fireHeld &&
+      !_keyboardFire;
 
   void _set(Vec2 value, void Function(Vec2) assign) {
     if (_idle && value != Vec2.zero) _inputStarted();
@@ -118,6 +122,24 @@ class GameControls {
     onPick?.call();
   }
 
+  /// Кнопка выстрела зажата (TASK-248).
+  set fireHeld(bool held) {
+    if (_idle && held) _inputStarted();
+    _fireHeld = held;
+  }
+
+  /// То же с клавиатуры.
+  set keyboardFire(bool held) {
+    if (_idle && held) _inputStarted();
+    _keyboardFire = held;
+  }
+
+  /// Нажатие кнопки выстрела: уходит сразу, один раз.
+  void tapFire() {
+    _fireTap = true;
+    onPick?.call();
+  }
+
   /// Нажата кнопка апгрейда (TASK-179): уходит в ближайшем намерении один раз.
   void requestUpgrade() {
     if (_idle) _inputStarted();
@@ -139,27 +161,34 @@ class GameControls {
 
   /// Намерение на ближайший срок; тап «взять» и апгрейд забираются.
   BattleIntent takeIntent() {
-    final aim = swordsman() ? Vec2.zero : _aim();
     final pick = _pick;
     final upgrade = _upgrade;
     _pick = false;
     _upgrade = false;
+    final armed = !swordsman();
+    final fireTap = _fireTap;
+    _fireTap = false;
 
     return BattleIntent(
+      fireHeld: armed && (_fireHeld || _keyboardFire),
+      fireTap: armed && fireTap,
       pick: pick,
       upgrade: upgrade,
-      move: CameraRotation.screenToWorld((_leftStick + _keyboardMove).clampLength(1), cameraAngle()),
-      aim: CameraRotation.screenToWorld(aim, cameraAngle()),
+      move: CameraRotation.screenToWorld(
+        (_leftStick + _keyboardMove).clampLength(1),
+        cameraAngle(),
+      ),
     );
   }
 
   /// Клавиатура больше не доставляет события (фокус ушёл с экрана битвы, окно
-  /// свернули): отпускание клавиш не придёт — движение и прицел с клавиатуры
+  /// свернули): отпускание клавиш не придёт — движение, обзор и стрельба с клавиатуры
   /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные стики не трогаются.
   void releaseKeyboard() {
     _keyboardMove = Vec2.zero;
     _keyboardAim = Vec2.zero;
     _keyboardAimSmooth = Vec2.zero;
+    _keyboardFire = false;
   }
 
   void reset() {
@@ -170,6 +199,9 @@ class GameControls {
     _keyboardAimSmooth = Vec2.zero;
     _pick = false;
     _upgrade = false;
+    _fireHeld = false;
+    _keyboardFire = false;
+    _fireTap = false;
     _inputStartedAt = null;
   }
 }

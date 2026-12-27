@@ -194,6 +194,9 @@ class BattleParticipant {
   /// Сколько раз после гибели появлялся у своей базы (TASK-209): число выросло — игрок перенесён.
   final int respawns;
 
+  /// Дальность выстрела (TASK-248); у мечника 0.
+  final double fireRange;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -218,6 +221,7 @@ class BattleParticipant {
     this.victoryProgress = 0,
     this.team = 0,
     this.respawns = 0,
+    this.fireRange = 0,
   });
 
   /// Одна команда с [other]; сам себе — тоже свой.

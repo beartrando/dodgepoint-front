@@ -143,14 +143,16 @@ void main() {
       expect(state.pickups[1].bonus, BonusKind.unknown);
     });
 
-    test('намерение → proto: движение и направление стрельбы правым стиком (TASK-57)', () {
-      final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), aim: Vec2(-0.5, 0.7)));
+    test('намерение → proto: движение и кнопка выстрела (TASK-248), она есть и в пустом', () {
+      final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), fireHeld: true, fireTap: true));
 
       expect(proto.move.x, closeTo(0.6, 1e-9));
       expect(proto.move.y, closeTo(-0.8, 1e-9));
-      expect(proto.fireDirection.x, closeTo(-0.5, 1e-9));
-      expect(proto.fireDirection.y, closeTo(0.7, 1e-9));
-      expect(proto.hasAim(), isFalse);
+      expect([proto.fireHeld.value, proto.fireTap], [true, true]);
+      expect([proto.hasAim(), proto.hasFireDirection()], [false, false]);
+
+      final idle = BattleConverter.intentToProto(const BattleIntent());
+      expect([idle.hasFireHeld(), idle.fireHeld.value], [true, false]);
     });
 
     test('снимок: направление стрельбы участника (TASK-57); нет поля — ноль', () {

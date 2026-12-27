@@ -110,6 +110,10 @@ class EntitiesComponent extends Component {
   final _boost = Paint()
     ..color = const Color(0x59FFFFFF)
     ..style = PaintingStyle.stroke;
+  final _range = Paint()
+    ..color = const Color(0x99B0B0B0)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2;
   final _targetRing = Paint()
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
@@ -457,8 +461,18 @@ class EntitiesComponent extends Component {
     // Мигание во время неуязвимости.
     if (me.isInvulnerable(now) && (_time * 12).floor().isEven) return;
 
-    final p = _o(view.extrapolate(me.position, me.velocity, now, key: me.profileId));
-    _renderParticipant(canvas, me, p, _paintOf(me), nicknameColor: me.team > 0 ? _paintOf(me).color : _myNickname);
+    final p = _o(
+      view.extrapolate(me.position, me.velocity, now, key: me.profileId),
+    );
+    // Радиус поражения стрелка (TASK-248): свой, у зрителя — того, за кем он наблюдает.
+    if (me.fireRange > 0) canvas.drawCircle(p, me.fireRange, _range);
+    _renderParticipant(
+      canvas,
+      me,
+      p,
+      _paintOf(me),
+      nicknameColor: me.team > 0 ? _paintOf(me).color : _myNickname,
+    );
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);

@@ -121,4 +121,13 @@ void main() {
       }
     });
   });
+
+  test('TASK-248: круг дальности стрелка — в пределах длинной стороны; у мечника масштаб прежний; шире не больше чем вдвое', () {
+    double seen(double zoom, double longest) => longest / 2 / zoom;
+
+    expect(DodgeGame.zoomForRange(0.75, 850, 0), 0.75);
+    expect(seen(DodgeGame.zoomForRange(0.75, 850, 650), 850), closeTo(665, 1e-9));
+    expect(DodgeGame.zoomForRange(0.75, 850, 300), 0.75);
+    expect(DodgeGame.zoomForRange(0.75, 850, 5000), 0.375);
+  });
 }

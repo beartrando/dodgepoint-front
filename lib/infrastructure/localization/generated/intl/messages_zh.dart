@@ -24,29 +24,33 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(name) => "获胜者：${name}";
 
-  static String m2(error) => "错误：${error}";
+  static String m2(count) => "+${count} 生命";
 
-  static String m3(count) => "玩家：${count}";
+  static String m3(count) => "子弹伤害+${count},永久";
 
-  static String m4(minutes, seconds) => "${minutes} 分 ${seconds} 秒";
+  static String m4(error) => "错误：${error}";
 
-  static String m5(count) => "参与者：${count}";
+  static String m5(count) => "玩家：${count}";
 
-  static String m6(experience) => "经验：${experience}";
+  static String m6(minutes, seconds) => "${minutes} 分 ${seconds} 秒";
 
-  static String m7(id) => "ID：${id}";
+  static String m7(count) => "参与者：${count}";
 
-  static String m8(level) => "等级：${level}";
+  static String m8(experience) => "经验：${experience}";
 
-  static String m9(nickname) => "昵称：${nickname}";
+  static String m9(id) => "ID：${id}";
 
-  static String m10(rating) => "评分：${rating}";
+  static String m10(level) => "等级：${level}";
 
-  static String m11(seconds) => "（${seconds} 秒）";
+  static String m11(nickname) => "昵称：${nickname}";
 
-  static String m12(eliminations) => "最佳战斗：${eliminations} 次击杀";
+  static String m12(rating) => "评分：${rating}";
 
-  static String m13(button) => "填满几排后会出现“${button}”按钮";
+  static String m13(seconds) => "（${seconds} 秒）";
+
+  static String m14(eliminations) => "最佳战斗：${eliminations} 次击杀";
+
+  static String m15(button) => "填满几排后会出现“${button}”按钮";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -87,7 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("攻击速度"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage("武器攻击更频繁"),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("红心"),
-    "bonusHeartInfo": MessageLookupByLibrary.simpleMessage("+1 生命"),
+    "bonusHeartInfo": m2,
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("磁铁"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage("短时间内吸引奖励"),
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("多重攻击"),
@@ -99,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("奖励"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("未知奖励"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("强化"),
-    "bonusWeaponBoostInfo": MessageLookupByLibrary.simpleMessage("子弹伤害+1,永久"),
+    "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("已取消"),
     "close": MessageLookupByLibrary.simpleMessage("关闭"),
     "connectionLost": MessageLookupByLibrary.simpleMessage("与服务器的连接已断开"),
@@ -111,7 +115,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "effects": MessageLookupByLibrary.simpleMessage("音效"),
     "emailInvalid": MessageLookupByLibrary.simpleMessage("请输入有效的邮箱"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Gravatar 邮箱"),
-    "error": m2,
+    "error": m4,
     "exitBattleFinished": MessageLookupByLibrary.simpleMessage("存活到最后"),
     "exitDisconnected": MessageLookupByLibrary.simpleMessage("已断线"),
     "exitEliminated": MessageLookupByLibrary.simpleMessage("已淘汰"),
@@ -123,16 +127,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("踩上去即可拾取"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("你已出局"),
     "gameOver": MessageLookupByLibrary.simpleMessage("游戏结束"),
-    "gamePlayers": m3,
+    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("排名"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("再玩一次"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("升级"),
     "gameWeaponStepOn": MessageLookupByLibrary.simpleMessage("踩上去即可更换武器"),
     "historyDealt": MessageLookupByLibrary.simpleMessage("造成"),
-    "historyDuration": m4,
+    "historyDuration": m6,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("淘汰"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("还没有战斗"),
-    "historyParticipants": m5,
+    "historyParticipants": m7,
     "historyTaken": MessageLookupByLibrary.simpleMessage("承受"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("战斗记录"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("横屏"),
@@ -161,13 +165,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 剪刀"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
     "profile": MessageLookupByLibrary.simpleMessage("个人资料"),
-    "profileExperience": m6,
-    "profileId": m7,
+    "profileExperience": m8,
+    "profileId": m9,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID 已复制"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("复制 ID"),
-    "profileLevel": m8,
-    "profileNickname": m9,
-    "profileRating": m10,
+    "profileLevel": m10,
+    "profileNickname": m11,
+    "profileRating": m12,
     "profileSaved": MessageLookupByLibrary.simpleMessage("资料已保存"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("击杀"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("暂无数据"),
@@ -178,7 +182,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnecting": MessageLookupByLibrary.simpleMessage("正在恢复连接…"),
     "retry": MessageLookupByLibrary.simpleMessage("重试"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
-    "secondsRemaining": m11,
+    "secondsRemaining": m13,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage("服务器即将重启"),
     "serverUnavailable": MessageLookupByLibrary.simpleMessage("服务器不可用，正在尝试连接"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
@@ -191,7 +195,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("赢布，输给石头"),
     "sound": MessageLookupByLibrary.simpleMessage("声音"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("战斗"),
-    "statsBest": m12,
+    "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("击杀"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("命中次数"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("被击中次数"),
@@ -204,7 +208,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialMove": MessageLookupByLibrary.simpleMessage("在左下方拖动即可移动"),
     "tutorialSkip": MessageLookupByLibrary.simpleMessage("跳过教程"),
     "tutorialStronger": MessageLookupByLibrary.simpleMessage("紫色的手比你强：快跑"),
-    "tutorialUpgrade": m13,
+    "tutorialUpgrade": m15,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage("最先集齐所需数量的剑者获胜"),
     "tutorialWeaker": MessageLookupByLibrary.simpleMessage("绿色的手比你弱：进攻"),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),

@@ -65,6 +65,10 @@ android {
     }
 
     buildTypes {
+        // Замеры (TASK-242): ставится рядом с игрой из магазина, а не вместо неё.
+        getByName("profile") {
+            applicationIdSuffix = ".profile"
+        }
         getByName("release") {
             signingConfig = signingConfigs.getByName("release")
 
