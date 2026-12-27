@@ -476,14 +476,5 @@ class BattleState {
     return null;
   }
 
-  /// Живые участники, ближайшие к победе — первыми (TASK-187): сначала с «мечами» навсегда,
-  /// внутри группы — у кого предметов больше; поровну — порядок постоянный.
-  List<BattleParticipant> get byVictory => participants.where((p) => p.isActive).toList()
-    ..sort((a, b) {
-      if (a.hasPermanentBlades != b.hasPermanentBlades) return a.hasPermanentBlades ? -1 : 1;
-      final order = b.itemCount.compareTo(a.itemCount);
-      return order != 0 ? order : a.profileId.compareTo(b.profileId);
-    });
-
   int get activeCount => participants.where((p) => p.isActive).length;
 }

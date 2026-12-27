@@ -1,8 +1,14 @@
-/// Строка рейтинга битвы (DODGEPOINT-19): счётчики участника за сессию в битве.
-/// Считает engine; вышел или выбыл — строки нет, вернулся — с нулями. Свою
-/// строку фронт держит и после выбывания — с последним счётом и [out].
+/// Строка рейтинга битвы (DODGEPOINT-19). Места раздаёт сервер (battle, TASK-237): строки приходят
+/// по порядку. Вышел или выбыл — строки нет; свою фронт держит и после выбывания — с последним
+/// счётом и [out].
 class BattleRatingRow {
   final String profileId;
+
+  /// Сколько предметов: рук или мечей.
+  final int items;
+
+  /// «Мечи» навсегда.
+  final bool blades;
 
   /// Исходящие попадания.
   final int hitsDealt;
@@ -13,11 +19,13 @@ class BattleRatingRow {
   /// Сколько участников выбил.
   final int eliminations;
 
-  /// Выбыл: engine строку больше не присылает, показан последний счёт.
+  /// Выбыл: сервер строку больше не присылает, показан последний счёт.
   final bool out;
 
   const BattleRatingRow({
     required this.profileId,
+    this.items = 0,
+    this.blades = false,
     this.hitsDealt = 0,
     this.hitsTaken = 0,
     this.eliminations = 0,
@@ -25,26 +33,20 @@ class BattleRatingRow {
   });
 
   BattleRatingRow asOut() => BattleRatingRow(
-        profileId: profileId,
-        hitsDealt: hitsDealt,
-        hitsTaken: hitsTaken,
-        eliminations: eliminations,
-        out: true,
-      );
+    profileId: profileId,
+    items: items,
+    blades: blades,
+    hitsDealt: hitsDealt,
+    hitsTaken: hitsTaken,
+    eliminations: eliminations,
+    out: true,
+  );
+}
 
-  /// Порядок в таблице: по исходящим попаданиям по убыванию, при равенстве —
-  /// по выбиваниям по убыванию, затем по входящим по возрастанию; дальше —
-  /// по profileId, чтобы строки не прыгали между обновлениями.
-  static List<BattleRatingRow> sorted(Iterable<BattleRatingRow> rows) {
-    return rows.toList()
-      ..sort((a, b) {
-        final byDealt = b.hitsDealt.compareTo(a.hitsDealt);
-        if (byDealt != 0) return byDealt;
-        final byEliminations = b.eliminations.compareTo(a.eliminations);
-        if (byEliminations != 0) return byEliminations;
-        final byTaken = a.hitsTaken.compareTo(b.hitsTaken);
-        if (byTaken != 0) return byTaken;
-        return a.profileId.compareTo(b.profileId);
-      });
-  }
+/// Рейтинг битвы: строки по местам; [isFinal] — битва завершена, больше не изменится.
+class BattleRating {
+  final List<BattleRatingRow> rows;
+  final bool isFinal;
+
+  const BattleRating(this.rows, {this.isFinal = false});
 }

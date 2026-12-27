@@ -16,7 +16,11 @@ DeviceIdProvider createDeviceIdProvider() {
     case TargetPlatform.iOS:
       return IosDeviceIdProvider();
 
-    default:
-      throw UnsupportedError('Unsupported platform: $defaultTargetPlatform');
+    // Windows, Linux, macOS (TASK-173): как в браузере — случайный, хранится на устройстве.
+    case TargetPlatform.windows:
+    case TargetPlatform.linux:
+    case TargetPlatform.macOS:
+    case TargetPlatform.fuchsia:
+      return WebDeviceIdProvider();
   }
 }

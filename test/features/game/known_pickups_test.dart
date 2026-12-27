@@ -32,4 +32,22 @@ void main() {
     expect(apply(snapshot({'9': 9})), {'9': 9});
     expect(apply(snapshot({'5': 5}, removed: [], id: 'other')), {'5': 5});
   });
+
+  test('TASK-220: часть убирает то, чего в ней нет, и добавляет недостающее; остальных не трогает', () {
+    final known = KnownPickups()..apply(snapshot({'1': 1, '2': 2, '3': 3, '4': 4}));
+    battle_proto.BattlePickupsSection section(String id) => battle_proto.BattlePickupsSection()
+      ..battleId = id
+      ..index = 0
+      ..count = 2
+      ..loot = (battle_proto.BattlePickups()
+        ..still.add(battle_proto.BattlePickupGroup()
+          ..ids.addAll([4, 6])
+          ..positions.addAll([40, 0, 60, 0])));
+
+    known.section(section('other'));
+    expect(known.apply(snapshot({}, removed: [])).map((p) => p.id), ['1', '2', '3', '4']);
+
+    known.section(section('b'));
+    expect({for (final p in known.apply(snapshot({}, removed: []))) p.id: p.position.x}, {'1': 1, '3': 3, '4': 40, '6': 60});
+  });
 }

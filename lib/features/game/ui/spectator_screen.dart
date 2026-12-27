@@ -107,7 +107,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void initState() {
     super.initState();
     _client = ref.read(battleClientProvider);
-    _rating = BattleRatingPoller(getProperties: _client.getProperties);
+    _rating = BattleRatingPoller(getRating: _client.getRating);
     _subscription = widget.channel.messages.listen(_onBattle);
     widget.channel.onConnectionLost = _onConnectionLost;
     unawaited(_connect());
@@ -151,7 +151,8 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     if (id != null) _view.follow(id);
     _reconnect.snapshot();
     _view.value = battle;
-    _rating.watch(battle.id);
+    // В бою за базы вместо рейтинга — базы (TASK-237).
+    if (!battle.hasBases) _rating.watch(battle.id);
     _loadProfiles(battle);
   }
 
@@ -211,7 +212,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
       ? TeamsBoard(bases: battle.bases, myTeam: _view.me?.team ?? 0, large: true)
       : ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
-    builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
+    builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles),
   );
 
   @override
@@ -276,7 +277,10 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   onRating: () => setState(() => _showRating = !_showRating),
                   standing: battle.hasBases
                       ? TeamsBoard(bases: battle.bases, myTeam: watched?.team ?? 0)
-                      : Standing(ranked: battle.byVictory, myId: _view.myId, profiles: _profiles),
+                      : ValueListenableBuilder<List<BattleRatingRow>>(
+                            valueListenable: _rating.rating,
+                            builder: (context, rows, _) => Standing(rows: rows, myId: _view.myId, profiles: _profiles),
+                          ),
                 ),
                 SpectatorBar(
                   name: _profiles.nicknameOf(_view.myId) ?? '',

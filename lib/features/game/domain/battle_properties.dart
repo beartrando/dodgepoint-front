@@ -1,4 +1,3 @@
-import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 
 /// Свойства битвы (gateway): состав, статус, карта. Меняются редко, в отличие от
@@ -15,9 +14,6 @@ class BattleProperties {
   final double mapWidth;
   final double mapHeight;
 
-  /// Рейтинг битвы (DODGEPOINT-19): строки участников, которые сейчас в бою.
-  final List<BattleRatingRow> rating;
-
   const BattleProperties({
     required this.id,
     required this.status,
@@ -25,7 +21,6 @@ class BattleProperties {
     this.botIds = const [],
     required this.mapWidth,
     required this.mapHeight,
-    this.rating = const [],
   });
 
   bool get hasMap => mapWidth > 0 && mapHeight > 0;

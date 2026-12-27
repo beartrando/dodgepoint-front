@@ -140,18 +140,23 @@ class BattleConverter {
       botIds: List.unmodifiable(properties.botIds),
       mapWidth: properties.hasMap() ? properties.map.width : 0,
       mapHeight: properties.hasMap() ? properties.map.height : 0,
-      rating: List.unmodifiable(
-        properties.rating.map(
-          (row) => BattleRatingRow(
-            profileId: row.profileId,
-            hitsDealt: row.hitsDealt,
-            hitsTaken: row.hitsTaken,
-            eliminations: row.eliminations,
-          ),
-        ),
-      ),
     );
   }
+
+  static BattleRating ratingFromProto(battle_proto.BattleRating rating) => BattleRating(
+    List.unmodifiable([
+      for (final row in rating.rows)
+        BattleRatingRow(
+          profileId: row.profileId,
+          items: row.items,
+          blades: row.blades,
+          hitsDealt: row.hitsDealt,
+          hitsTaken: row.hitsTaken,
+          eliminations: row.eliminations,
+        ),
+    ]),
+    isFinal: rating.final_2,
+  );
 
   static battle_proto.BattleIntent intentToProto(BattleIntent intent) {
     return battle_proto.BattleIntent()

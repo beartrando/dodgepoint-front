@@ -3,6 +3,7 @@ name: Build & Publish Mobile Apps
 # На пуш в dev / uat / prod: общая версия (тег vX.Y.Z), затем build.yml —
 # по разу на каждое приложение, независимо (падение одного не останавливает другое).
 # dev → Google Play internal, uat → alpha (закрытое тестирование), prod → production.
+# Spin Sword Arena собирается ещё и под Windows (windows.yml, TASK-173).
 # Dodgepoint собирается на dev и uat; на prod — одна Spin Sword Arena. Условие — по имени ветки
 # прямо здесь: ветки продвигаются fast-forward, файл во всех один и тот же.
 
@@ -120,5 +121,12 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       app: ${{ matrix.app }}
+      version: ${{ needs.determine-version.outputs.version }}
+    secrets: inherit
+
+  windows:
+    needs: determine-version
+    uses: ./.github/workflows/windows.yml
+    with:
       version: ${{ needs.determine-version.outputs.version }}
     secrets: inherit

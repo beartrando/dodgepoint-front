@@ -1,25 +1,13 @@
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
-import 'package:front/features/game/infrastructure/zlib/inflate_stub.dart'
-    if (dart.library.io) 'package:front/features/game/infrastructure/zlib/inflate_io.dart';
 
-/// Лутбоксы и снаряды с провода (TASK-175): группы по типу с номерами в бою (лутбоксы от порога —
-/// сжатием) — обратно в pickups / projectiles и removed_*_ids. Дальше снимок разбирается как раньше.
-/// Распаковать сжатое не вышло (браузер, TASK-172) — лутбоксов в снимке нет.
+/// Лутбоксы и снаряды с провода (TASK-175): группы по типу с номерами в бою — обратно в
+/// pickups / projectiles и removed_*_ids. Дальше снимок разбирается как раньше.
 void unwireBattle(battle_proto.BattleObject battle) {
-  battle_proto.BattlePickups? loot;
-  if (battle.pickupsCompressed.isNotEmpty) {
-    final raw = inflate(battle.pickupsCompressed);
-    if (raw != null) loot = battle_proto.BattlePickups.fromBuffer(raw);
-    battle.clearPickupsCompressed();
-  } else if (battle.hasLoot()) {
-    loot = battle.loot;
-  }
-
-  if (loot != null) {
+  if (battle.hasLoot()) {
+    final loot = battle.loot;
     battle.pickups
       ..clear()
-      ..addAll(_pickups(loot.still, moving: false))
-      ..addAll(_pickups(loot.moving, moving: true));
+      ..addAll(unwirePickups(loot));
     battle.removedPickupIds
       ..clear()
       ..addAll(loot.removed.map((id) => '$id'));
@@ -37,6 +25,10 @@ void unwireBattle(battle_proto.BattleObject battle) {
     battle.clearShots();
   }
 }
+
+/// Все лутбоксы списка: лежащие и летящие.
+Iterable<battle_proto.BattlePickup> unwirePickups(battle_proto.BattlePickups loot) =>
+    _pickups(loot.still, moving: false).followedBy(_pickups(loot.moving, moving: true));
 
 battle_proto.Vec2 _vec(List<int> xy, int i) => battle_proto.Vec2()
   ..x = xy[2 * i].toDouble()

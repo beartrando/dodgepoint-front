@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
-import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/battle_state.dart' show WeaponPattern, WeaponRole;
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
@@ -9,17 +9,14 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Таблица рейтинга битвы (DODGEPOINT-19, 20): аватар и ник участника, число предметов
 /// (TASK-187; у «мечей» навсегда — со скрещёнными мечами), исходящие попадания, входящие
-/// (на узком экране не помещаются), выбивания. Своя строка выделена. Порядок — [ranked]
-/// (BattleState.byVictory), ниже — кого в бою уже нет, как в [rows]
-/// ([BattleRatingRow.sorted]). Пока профиль участника
-/// не загружен — заглушка вместо аватара и короткий id вместо ника.
+/// (на узком экране не помещаются), выбивания. Своя строка выделена. Порядок — как в [rows],
+/// места раздаёт сервер (TASK-237). Пока профиль участника не загружен — заглушка вместо аватара и короткий id вместо ника.
 class RatingTable extends StatelessWidget {
   final List<BattleRatingRow> rows;
-  final List<BattleParticipant> ranked;
   final String myId;
   final ParticipantProfiles profiles;
 
-  const RatingTable({super.key, required this.rows, required this.ranked, required this.myId, required this.profiles});
+  const RatingTable({super.key, required this.rows, required this.myId, required this.profiles});
 
   static const double _numberWidth = 56;
 
@@ -41,14 +38,6 @@ class RatingTable extends StatelessWidget {
         child: Text(s.ratingEmpty, key: const ValueKey('ratingEmpty')),
       );
     }
-
-    final places = {for (final (i, p) in ranked.indexed) p.profileId: i};
-    final fighters = {for (final p in ranked) p.profileId: p};
-    final ordered = [
-      ...rows.where((r) => places.containsKey(r.profileId)).toList()
-        ..sort((a, b) => places[a.profileId]!.compareTo(places[b.profileId]!)),
-      ...rows.where((r) => !places.containsKey(r.profileId)),
-    ];
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -80,9 +69,8 @@ class RatingTable extends StatelessWidget {
             Flexible(
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: ordered.length,
-                itemBuilder: (context, index) =>
-                    _row(context, index + 1, ordered[index], fighters[ordered[index].profileId], wide),
+                itemCount: rows.length,
+                itemBuilder: (context, index) => _row(context, index + 1, rows[index], wide),
               ),
             ),
           ],
@@ -91,7 +79,7 @@ class RatingTable extends StatelessWidget {
     );
   }
 
-  Widget _row(BuildContext context, int place, BattleRatingRow row, BattleParticipant? fighter, bool wide) {
+  Widget _row(BuildContext context, int place, BattleRatingRow row, bool wide) {
     final mine = row.profileId == myId;
     final avatar = profiles.avatarOf(row.profileId);
     final nickname = profiles.nicknameOf(row.profileId) ?? shortId(row.profileId);
@@ -128,7 +116,7 @@ class RatingTable extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (fighter?.hasPermanentBlades ?? false) ...[
+                  if (row.blades) ...[
                     WeaponGlyph(
                       WeaponPattern.unknown,
                       color: WeaponVisuals.role(WeaponRole.primary),
@@ -137,7 +125,7 @@ class RatingTable extends StatelessWidget {
                     ),
                     const SizedBox(width: 2),
                   ],
-                  Text(fighter == null ? '–' : '${fighter.itemCount}', style: style),
+                  Text(row.out ? '–' : '${row.items}', style: style),
                 ],
               ),
             ),

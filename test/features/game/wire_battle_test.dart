@@ -1,4 +1,3 @@
-import 'dart:io' show ZLibEncoder;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
@@ -80,15 +79,6 @@ void main() {
     expect([
       for (final id in ['hands', 'blast', 'blades', 'none']) pickups.where((p) => p.isFor(state.participant(id))).length,
     ], [2, 2, 1, 2]);
-  });
-
-  test('TASK-175: сжатые лутбоксы распаковываются и доходят до KnownPickups', () {
-    final battle = battle_proto.BattleObject()
-      ..id = 'b'
-      ..pickupsCompressed = ZLibEncoder().convert(loot().writeToBuffer());
-    unwireBattle(battle);
-
-    expect(KnownPickups().apply(battle).map((p) => p.id), ['1', '2', '3']);
   });
 
   test('TASK-175: снаряды — номера, позиции, скорость, траектории по порядку', () {

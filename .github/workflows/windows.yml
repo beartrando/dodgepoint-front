@@ -1,0 +1,92 @@
+name: Build Windows App
+
+# Сборка Spin Sword Arena под Windows (TASK-173): архив с игрой — в артефактах запуска
+# (SpinSwordArena-<версия>-windows). Без подписи: при первом запуске Windows предупредит.
+# Сервер — по ветке, как у мобильных: uat → UAT. Вызывается из deploy.yml.
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: "Версия X.Y.Z (тег vX.Y.Z)"
+        required: true
+        type: string
+
+jobs:
+  windows:
+    name: spinswordarena
+    runs-on: windows-2022
+    environment: ${{ github.ref_name }}
+
+    env:
+      VERSION: ${{ inputs.version }}
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Плагин jni собирается и под Windows — ему нужен JDK.
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Create .env
+        run: |
+          dart run env/generate.dart
+          cp ".env.$GITHUB_REF_NAME" .env
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Checkout proto repository
+        uses: actions/checkout@v4
+        with:
+          repository: beartrando/dodgepoint-proto
+          ref: ${{ github.ref_name }}
+          path: infra/proto
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Generate protobuf files
+        run: |
+          choco install protoc -y --no-progress
+          dart pub global activate protoc_plugin 25.0.0
+          mkdir -p lib/contracts/proto
+          protoc --dart_out=grpc:lib/contracts/proto --proto_path=infra/proto $(find infra/proto -name "*.proto")
+
+      - name: Build
+        run: |
+          flutter build windows --release \
+            --build-name="$VERSION" \
+            --build-number="$GITHUB_RUN_NUMBER" \
+            --dart-define=APP_VERSION="$VERSION" \
+            --dart-define=GIT_SHA="$GITHUB_SHA" \
+            --dart-define=GAME=spinswordarena
+
+      # Библиотеки Visual C++ рядом с игрой: без них на чистой Windows она не запустится.
+      - name: Add Visual C++ runtime
+        run: |
+          for dll in msvcp140 vcruntime140 vcruntime140_1; do
+            cp "/c/Windows/System32/$dll.dll" build/windows/x64/runner/Release/
+          done
+          test -f build/windows/x64/runner/Release/SpinSwordArena.exe
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpinSwordArena-${{ inputs.version }}-windows
+          path: build/windows/x64/runner/Release
+          if-no-files-found: error

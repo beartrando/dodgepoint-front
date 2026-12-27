@@ -4,6 +4,7 @@ import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/contracts/proto/matchmaking.pb.dart' as matchmaking_proto;
 import 'package:front/features/game/domain/battle_list_item.dart';
 import 'package:front/features/game/domain/battle_properties.dart';
+import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/infrastructure/http/clients/authorized_http_client.dart';
 import 'package:front/infrastructure/http/models/http_response.dart';
@@ -67,6 +68,24 @@ class BattleClient {
     final response = await authorizedHttpClient.get('/battle/getProperties', query: {'battleId': battleId});
 
     return _properties(response);
+  }
+
+  /// Рейтинг битвы (TASK-237); битва неизвестна — null.
+  Future<BattleRating?> getRating(String battleId) async {
+    final response = await authorizedHttpClient.get('/battle/getRating', query: {'battleId': battleId});
+
+    return parseRating(response.body);
+  }
+
+  static BattleRating? parseRating(String? body) {
+    if (body == null || body.isEmpty) return null;
+
+    final proto = battle_proto.BattleRatingResponse()
+      ..mergeFromProto3Json(jsonDecode(body), ignoreUnknownFields: true);
+
+    if (proto.hasError()) throw proto.error;
+
+    return proto.hasRating() ? BattleConverter.ratingFromProto(proto.rating) : null;
   }
 
   /// Явный выход из битвы на любой стадии (TASK-19).

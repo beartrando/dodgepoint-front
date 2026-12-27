@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/domain/profile/value_objects/profile_avatar.dart';
-import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
-import 'package:front/features/game/domain/battle_state.dart';
-import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
@@ -13,32 +11,18 @@ import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Счётчик до конца боя (TASK-121), ближайшие к победе и своё место в углу (TASK-184).
 void main() {
-  /// Предметов и доля пути к победе (0,5 и больше — «мечи» навсегда).
-  List<BattleParticipant> ranked(Map<String, (int, double)> items, {String? out, String? upgrade}) =>
-      BattleConverter.fromProto(
-        battle_proto.BattleObject()
-          ..participants.addAll([
-            for (final MapEntry(:key, value: (count, progress)) in items.entries)
-              battle_proto.BattleParticipant()
-                ..profileId = key
-                ..state = key == out
-                    ? battle_proto.ParticipantState.PARTICIPANT_ELIMINATED
-                    : battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-                ..canUpgrade = key == upgrade
-                ..victoryProgress = progress
-                ..swordRows.addAll([
-                  battle_proto.BattleSwordRow()..count = count ~/ 2,
-                  battle_proto.BattleSwordRow()..count = count - count ~/ 2,
-                ]),
-          ]),
-      ).byVictory;
+  /// Строки по местам, как их прислал сервер: предметов и «мечи» ли навсегда.
+  List<BattleRatingRow> ranked(Map<String, (int, bool)> items, {String? out}) => [
+    for (final MapEntry(:key, value: (count, blades)) in items.entries)
+      BattleRatingRow(profileId: key, items: count, blades: blades, out: key == out),
+  ];
 
-  final rows = ranked({'me': (31, 0.04), 'c': (42, 0.05), 'b': (380, 0.5), 'gone': (300, 0.9), 'a': (57, 0.57)}, out: 'gone', upgrade: 'b');
+  final rows = ranked({'gone': (300, true), 'a': (57, true), 'b': (380, false), 'c': (42, false), 'me': (31, false)}, out: 'gone');
   final profiles = ParticipantProfiles()
     ..set('a', avatar: ProfileAvatar.none(), nickname: 'Очень длинное имя лидера арены')
     ..set('me', avatar: ProfileAvatar.none(), nickname: 'Я');
 
-  Future<void> show(WidgetTester tester, List<BattleParticipant> rows, {Locale locale = const Locale('ru')}) async {
+  Future<void> show(WidgetTester tester, List<BattleRatingRow> rows, {Locale locale = const Locale('ru')}) async {
     tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -53,7 +37,7 @@ void main() {
             lives: 100,
             onBack: () {},
             onRating: () {},
-            standing: Standing(ranked: rows, myId: 'me', profiles: profiles),
+            standing: Standing(rows: rows, myId: 'me', profiles: profiles),
           ),
         ),
       ),
@@ -73,7 +57,7 @@ void main() {
     expect(find.byType(WeaponGlyph), findsOneWidget);
     expect(tester.getTopRight(find.byKey(const ValueKey('standingMe'))).dx, greaterThan(330));
 
-    await show(tester, ranked({'me': (20, 0), 'b': (30, 0), 'c': (10, 0)}));
+    await show(tester, ranked({'b': (30, false), 'me': (20, false), 'c': (10, false)}));
     expect(find.byKey(const ValueKey('standing0')), findsOneWidget);
     expect(find.byKey(const ValueKey('standingMe')), findsOneWidget);
     expect(find.text('10'), findsNothing);
@@ -81,15 +65,6 @@ void main() {
     await show(tester, const []);
     expect(find.byKey(const ValueKey('standingMe')), findsNothing);
     expect(find.byKey(const ValueKey('standing0')), findsNothing);
-  });
-
-  test('порядок (TASK-187): сначала «мечи» навсегда, потом по числу; поровну — постоянный', () {
-    List<String> ids(List<BattleParticipant> list) => [for (final p in list) p.profileId];
-
-    expect(ids(ranked({'stones': (300, 0.4), 'few': (5, 0.507), 'none': (0, 0.5), 'many': (90, 0.62)})), ['many', 'few', 'none', 'stones']);
-    // Шесть рядов камней ждут апгрейда — это ещё не «мечи».
-    expect(ids(ranked({'ready': (378, 0.5), 'blade': (1, 0.501)}, upgrade: 'ready')), ['blade', 'ready']);
-    expect(ids(ranked({'b': (3, 0), 'a': (3, 0), 'c': (3, 0)})), ['a', 'b', 'c']);
   });
 
   testWidgets('верхняя строка помещается на узком телефоне на всех языках', (tester) async {

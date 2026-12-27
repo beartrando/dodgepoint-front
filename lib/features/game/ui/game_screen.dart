@@ -185,7 +185,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _music = ref.read(musicControllerProvider)..play();
 
     _client = ref.read(battleClientProvider);
-    _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
+    _rating = BattleRatingPoller(getRating: _client.getRating, myId: _channel.profileId);
     _join = BattleJoinFlow(
       init: (battleId) => _client.init(battleId, widget.training, _join.isEntering),
       getProperties: _client.getProperties,
@@ -241,7 +241,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _reconnect.snapshot();
     _view.value = battle;
     if (_view.me case final me? when me.isActive) _tutorial?.observe(me, DateTime.now());
-    _rating.watch(battle.id);
+    // В бою за базы вместо рейтинга — базы (TASK-237).
+    if (!battle.hasBases) _rating.watch(battle.id);
     _loadProfiles(battle);
     _feedback(battle);
   }
@@ -467,7 +468,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                     onRating: () => setState(() => _showRating = !_showRating),
                     standing: battle.hasBases
                         ? TeamsBoard(bases: battle.bases, myTeam: me.team)
-                        : Standing(ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
+                        : ValueListenableBuilder<List<BattleRatingRow>>(
+                            valueListenable: _rating.rating,
+                            builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
+                          ),
                   ),
                   if (_tutorial case final tutorial?) _tutorialPanel(tutorial),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
@@ -491,7 +495,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
-      builder: (context, rows, _) => RatingTable(rows: rows, ranked: battle.byVictory, myId: _channel.profileId, profiles: _profiles),
+      builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles),
     );
   }
 

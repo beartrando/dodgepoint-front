@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:front/app_game.dart';
 import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/contracts/proto/common/ping.pb.dart';
 import 'package:front/contracts/proto/streaming.pb.dart' as streaming_proto;
@@ -43,6 +44,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   final _pickups = KnownPickups();
   final _projectiles = KnownProjectiles();
 
+  /// Битва, в которую возвращаемся после обрыва (TASK-220): её лутбоксы известны, вместо полного
+  /// списка сервер шлёт их по частям. До первого снимка.
+  String? _resuming;
+
+  /// Лутбоксы по частям после обрыва — только там, где нет снарядов: их частями не шлют.
+  final bool sections;
+
   /// Номер последнего управляющего пакета по битве (BattleMove.seq): 1, 2, 3, …
   /// в рамках битвы. engine возвращает номер последнего принятого в снимке
   /// (last_intent_seq) — по нему подтверждается сигнал остановки.
@@ -62,8 +70,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   Stream<BattleStartResult> get startResults => _startResults.stream;
 
-  BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry, this.renewToken})
-      : telemetry = telemetry ?? NetworkTelemetry.instance {
+  BattleChannel(super.config, this.profileId, super.accessToken, {NetworkTelemetry? telemetry, this.renewToken, bool? sections})
+      : telemetry = telemetry ?? NetworkTelemetry.instance,
+        sections = sections ?? appGame == AppGame.spinSword {
     _telemetryTimer = Timer.periodic(telemetryInterval, (_) => _sendTelemetry());
   }
 
@@ -80,6 +89,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
 
   @override
   Future<void> reconnect() async {
+    if (sections) _resuming = _pickups.battleId;
     final renew = renewToken;
     if (renew != null) accessToken = await renew();
     await super.reconnect();
@@ -108,6 +118,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
       if (response.hasPong()) {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
+        _resuming = null;
         unwireBattle(response.battle);
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
@@ -119,6 +130,8 @@ class BattleChannel extends WebsocketConnection<BattleState> {
             projectiles: _projectiles.apply(response.battle),
           ),
         );
+      } else if (response.hasSection()) {
+        _pickups.section(response.section);
       } else if (response.hasStart()) {
         if (!_startResults.isClosed) {
           _startResults.add(BattleStartResult(response.start.battleId, response.start.accepted));
@@ -136,7 +149,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     _send(streaming_proto.BattleRequest()..start = (streaming_proto.BattleStart()
       ..battleId = battleId
       ..pickupChanges = true
-      ..projectileChanges = true));
+      ..projectileChanges = true
+      ..pickupSections = sections
+      ..resume = _resuming == battleId));
   }
 
   /// Смотреть битву, не участвуя (TASK-99): пойдут её снимки.
@@ -144,7 +159,9 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     _send(streaming_proto.BattleRequest()..watch = (streaming_proto.BattleWatch()
       ..battleId = battleId
       ..pickupChanges = true
-      ..projectileChanges = true));
+      ..projectileChanges = true
+      ..pickupSections = sections
+      ..resume = _resuming == battleId));
   }
 
   /// Управляющее намерение. Отправляется непрерывно, пока есть ввод; пустое —

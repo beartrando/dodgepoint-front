@@ -3,12 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/domain/profile/value_objects/profile_avatar.dart';
-import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
-import 'package:front/features/game/domain/battle_state.dart';
-import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
@@ -20,62 +17,29 @@ void main() {
   const me = 'me-0000-1111';
   const bot = 'bot-2222-3333';
 
-  BattleProperties properties({List<BattleRatingRow> rating = const [], BattleStatus status = BattleStatus.started}) =>
-      BattleProperties(
-        id: 'b1',
-        status: status,
-        playerIds: const [me, bot],
-        mapWidth: 2000,
-        mapHeight: 2000,
-        rating: rating,
-      );
+  BattleRating rating(List<BattleRatingRow> rows, {bool isFinal = false}) => BattleRating(rows, isFinal: isFinal);
 
-  group('BattleRatingRow.sorted', () {
-    test('по исходящим попаданиям, при равенстве — по выбиваниям, затем по входящим', () {
-      final sorted = BattleRatingRow.sorted(const [
-        BattleRatingRow(profileId: 'a', hitsDealt: 2, eliminations: 0, hitsTaken: 1),
-        BattleRatingRow(profileId: 'b', hitsDealt: 5),
-        BattleRatingRow(profileId: 'c', hitsDealt: 2, eliminations: 1, hitsTaken: 4),
-        BattleRatingRow(profileId: 'd', hitsDealt: 2, eliminations: 0, hitsTaken: 0),
-      ]);
+  test('TASK-237: ответ сервера — строки в его порядке; битва неизвестна или старый ответ — null', () {
+    final parsed = BattleClient.parseRating(
+      '{"rating":{"rows":[{"profileId":"$bot","items":7,"blades":true},'
+      '{"profileId":"$me","hitsDealt":3,"hitsTaken":2,"eliminations":1,"items":40}],"final":true}}',
+    )!;
 
-      expect(sorted.map((r) => r.profileId), ['b', 'c', 'd', 'a']);
-    });
-  });
-
-  group('BattleConverter: рейтинг в свойствах', () {
-    test('строки рейтинга из proto', () {
-      final converted = BattleConverter.propertiesFromProto(
-        battle_proto.BattleProperties()
-          ..id = 'b1'
-          ..status = battle_proto.BattleStatus.STARTED
-          ..rating.add(
-            battle_proto.BattleRatingRow()
-              ..profileId = me
-              ..hitsDealt = 3
-              ..hitsTaken = 2
-              ..eliminations = 1,
-          ),
-      );
-
-      final row = converted.rating.single;
-      expect([row.profileId, row.hitsDealt, row.hitsTaken, row.eliminations], [me, 3, 2, 1]);
-    });
-
-    test('свойства без рейтинга (старый сервер) — пустой список', () {
-      expect(BattleConverter.propertiesFromProto(battle_proto.BattleProperties()..id = 'b1').rating, isEmpty);
-    });
+    expect(
+      [for (final r in parsed.rows) (r.profileId, r.items, r.blades, r.hitsDealt, r.hitsTaken, r.eliminations)],
+      [(bot, 7, true, 0, 0, 0), (me, 40, false, 3, 2, 1)],
+    );
+    expect(parsed.isFinal, isTrue);
+    expect([BattleClient.parseRating('{}'), BattleClient.parseRating('')], [null, null]);
   });
 
   group('BattleRatingPoller', () {
-    test('держит отсортированный рейтинг текущей битвы', () async {
+    test('держит рейтинг текущей битвы в порядке сервера (TASK-237)', () async {
       final poller = BattleRatingPoller(
-        getProperties: (_) async => properties(
-          rating: const [
-            BattleRatingRow(profileId: me, hitsDealt: 1),
-            BattleRatingRow(profileId: bot, hitsDealt: 4),
-          ],
-        ),
+        getRating: (_) async => rating(const [
+            BattleRatingRow(profileId: bot, hitsDealt: 1),
+            BattleRatingRow(profileId: me, hitsDealt: 4),
+          ]),
         interval: const Duration(hours: 1),
       );
 
@@ -87,13 +51,13 @@ void main() {
       poller.dispose();
     });
 
-    test('выбыл — своя строка остаётся с последним счётом, на своём месте, отмечена', () async {
+    test('выбыл — своя строка остаётся с последним счётом, в конце, отмечена', () async {
       var rows = const [
         BattleRatingRow(profileId: me, hitsDealt: 3, eliminations: 1),
         BattleRatingRow(profileId: bot, hitsDealt: 1),
       ];
       final poller = BattleRatingPoller(
-        getProperties: (_) async => properties(rating: rows),
+        getRating: (_) async => rating(rows),
         interval: const Duration(hours: 1),
         myId: me,
       );
@@ -117,9 +81,9 @@ void main() {
     test('ошибка запроса — остаётся прежний рейтинг', () async {
       var fail = false;
       final poller = BattleRatingPoller(
-        getProperties: (_) async {
+        getRating: (_) async {
           if (fail) throw Exception('network');
-          return properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 2)]);
+          return rating(const [BattleRatingRow(profileId: me, hitsDealt: 2)]);
         },
         interval: const Duration(hours: 1),
       );
@@ -134,15 +98,15 @@ void main() {
     });
 
     test('новая битва — рейтинг с нуля; ответ по прежней битве не применяется', () async {
-      final pending = Completer<BattleProperties?>();
+      final pending = Completer<BattleRating?>();
       final poller = BattleRatingPoller(
-        getProperties: (id) => id == 'b1' ? pending.future : Future.value(null),
+        getRating: (id) => id == 'b1' ? pending.future : Future.value(null),
         interval: const Duration(hours: 1),
       );
 
       poller.watch('b1');
       poller.watch('b2');
-      pending.complete(properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 9)]));
+      pending.complete(rating(const [BattleRatingRow(profileId: me, hitsDealt: 9)]));
       await Future<void>.delayed(Duration.zero);
 
       expect(poller.battleId, 'b2');
@@ -151,14 +115,14 @@ void main() {
     });
 
     test('запрос по прежней битве ещё идёт — первый опрос новой не пропускается', () async {
-      final pending = Completer<BattleProperties?>();
+      final pending = Completer<BattleRating?>();
       final requested = <String>[];
       final poller = BattleRatingPoller(
-        getProperties: (id) {
+        getRating: (id) {
           requested.add(id);
           return id == 'b1'
               ? pending.future
-              : Future.value(properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 4)]));
+              : Future.value(rating(const [BattleRatingRow(profileId: me, hitsDealt: 4)]));
         },
         interval: const Duration(hours: 1),
       );
@@ -170,7 +134,7 @@ void main() {
       expect(requested, ['b1', 'b2']);
       expect(poller.rating.value.single.hitsDealt, 4);
 
-      pending.complete(properties(rating: const [BattleRatingRow(profileId: me, hitsDealt: 9)]));
+      pending.complete(rating(const [BattleRatingRow(profileId: me, hitsDealt: 9)]));
       await Future<void>.delayed(Duration.zero);
       expect(poller.rating.value.single.hitsDealt, 4);
       poller.dispose();
@@ -179,12 +143,9 @@ void main() {
     test('битва завершилась — последний рейтинг остаётся, опрос прекращается', () async {
       var calls = 0;
       final poller = BattleRatingPoller(
-        getProperties: (_) async {
+        getRating: (_) async {
           calls++;
-          return properties(
-            status: BattleStatus.finished,
-            rating: const [BattleRatingRow(profileId: me, hitsDealt: 7)],
-          );
+          return rating(const [BattleRatingRow(profileId: me, hitsDealt: 7)], isFinal: true);
         },
         interval: const Duration(milliseconds: 10),
       );
@@ -202,9 +163,8 @@ void main() {
     Future<void> pump(
       WidgetTester tester,
       List<BattleRatingRow> rows,
-      ParticipantProfiles profiles, {
-      List<BattleParticipant> ranked = const [],
-    }) {
+      ParticipantProfiles profiles,
+    ) {
       return tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: const [
@@ -216,7 +176,7 @@ void main() {
           supportedLocales: S.delegate.supportedLocales,
           locale: const Locale('ru'),
           home: Scaffold(
-            body: RatingTable(rows: rows, ranked: ranked, myId: me, profiles: profiles),
+            body: RatingTable(rows: rows, myId: me, profiles: profiles),
           ),
         ),
       );
@@ -254,23 +214,11 @@ void main() {
           ..physicalSize = Size(width, 600)
           ..devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        final battle = BattleConverter.fromProto(
-          battle_proto.BattleObject()
-            ..participants.addAll([
-              for (final (id, count, progress) in [(me, 1378, 0.4), (bot, 25, 0.53)])
-                battle_proto.BattleParticipant()
-                  ..profileId = id
-                  ..state = battle_proto.ParticipantState.PARTICIPANT_ACTIVE
-                  ..victoryProgress = progress
-                  ..swordRows.add(battle_proto.BattleSwordRow()..count = count),
-            ]),
-        );
-
         await pump(tester, const [
-          BattleRatingRow(profileId: 'gone', hitsDealt: 9, out: true),
-          BattleRatingRow(profileId: me, hitsDealt: 5, hitsTaken: 77),
-          BattleRatingRow(profileId: bot, hitsDealt: 1),
-        ], ParticipantProfiles(), ranked: battle.byVictory);
+          BattleRatingRow(profileId: bot, hitsDealt: 1, items: 25, blades: true),
+          BattleRatingRow(profileId: me, hitsDealt: 5, hitsTaken: 77, items: 1378),
+          BattleRatingRow(profileId: 'gone', hitsDealt: 9, items: 3, out: true),
+        ], ParticipantProfiles());
         await tester.pumpAndSettle();
 
         double top(String id) => tester.getTopLeft(find.byKey(ValueKey('ratingRow:$id'))).dy;
