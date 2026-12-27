@@ -974,6 +974,56 @@ class S {
     );
   }
 
+  /// `Spin`
+  String get arenaSpin {
+    return Intl.message('Spin', name: 'arenaSpin', desc: '', args: []);
+  }
+
+  /// `Your hands and swords spin faster for a while`
+  String get arenaSpinInfo {
+    return Intl.message(
+      'Your hands and swords spin faster for a while',
+      name: 'arenaSpinInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Growth`
+  String get arenaGrow {
+    return Intl.message('Growth', name: 'arenaGrow', desc: '', args: []);
+  }
+
+  /// `You grow bigger for a while`
+  String get arenaGrowInfo {
+    return Intl.message(
+      'You grow bigger for a while',
+      name: 'arenaGrowInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hands and swords are twice as strong for a while`
+  String get arenaPowerInfo {
+    return Intl.message(
+      'Hands and swords are twice as strong for a while',
+      name: 'arenaPowerInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You take no damage for a while`
+  String get arenaShieldInfo {
+    return Intl.message(
+      'You take no damage for a while',
+      name: 'arenaShieldInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Boost`
   String get bonusWeaponBoost {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
@@ -1129,36 +1179,6 @@ class S {
     return Intl.message(
       'No battles right now',
       name: 'battleListEmpty',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Create with bots`
-  String get battleCreateWithBots {
-    return Intl.message(
-      'Create with bots',
-      name: 'battleCreateWithBots',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Create without bots`
-  String get battleCreateNoBots {
-    return Intl.message(
-      'Create without bots',
-      name: 'battleCreateNoBots',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `There is an open battle`
-  String get battleFreeExists {
-    return Intl.message(
-      'There is an open battle',
-      name: 'battleFreeExists',
       desc: '',
       args: [],
     );

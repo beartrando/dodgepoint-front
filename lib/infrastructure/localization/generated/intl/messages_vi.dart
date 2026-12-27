@@ -62,6 +62,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Đã xóa tài khoản"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Lớn lên"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Bạn to hơn trong chốc lát",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Tay và kiếm mạnh gấp đôi trong chốc lát",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Bạn không bị sát thương trong chốc lát",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Xoay"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Tay và kiếm xoay nhanh hơn trong chốc lát",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Ảnh đại diện"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Không có"),
@@ -71,11 +85,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Trận đấu đã bị hủy",
-    ),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("Tạo không bot"),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("Tạo có bot"),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "Có trận đấu còn chỗ",
     ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Tham gia"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(

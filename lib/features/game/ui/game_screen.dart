@@ -60,19 +60,13 @@ import 'package:front/infrastructure/server_status/server_status_provider.dart';
 /// к сформированной битве по streaming, отображает снимки арены и отправляет намерения.
 /// Мир считается на сервере.
 class GameScreen extends ConsumerWidget {
-  /// Кнопка «без ботов» (TASK-21): новая арена, куда боты не заходят.
-  final bool noBots;
-
   /// Тренировка (TASK-2): личная арена с ботами, которые не стреляют.
   final bool training;
-
-  /// Создать свой бой (TASK-100), вместе с [noBots] — без ботов.
-  final bool create;
 
   /// Войти именно в этот бой (TASK-100, «Присоединиться»); null — подбор.
   final String? battleId;
 
-  const GameScreen({super.key, this.noBots = false, this.training = false, this.create = false, this.battleId});
+  const GameScreen({super.key, this.training = false, this.battleId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -83,9 +77,7 @@ class GameScreen extends ConsumerWidget {
       body: channel.when(
         data: (channel) => _BattleArena(
           channel: channel,
-          noBots: noBots,
           training: training,
-          create: create,
           battleId: battleId,
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -104,16 +96,12 @@ class GameScreen extends ConsumerWidget {
 
 class _BattleArena extends ConsumerStatefulWidget {
   final BattleChannel channel;
-  final bool noBots;
   final bool training;
-  final bool create;
   final String? battleId;
 
   const _BattleArena({
     required this.channel,
-    this.noBots = false,
     this.training = false,
-    this.create = false,
     this.battleId,
   });
 
@@ -199,7 +187,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getProperties: _client.getProperties, myId: _channel.profileId);
     _join = BattleJoinFlow(
-      init: (battleId) => _client.init(battleId, widget.noBots, widget.training, widget.create, _join.isEntering),
+      init: (battleId) => _client.init(battleId, widget.training, _join.isEntering),
       getProperties: _client.getProperties,
       sendStart: _channel.start,
       onProperties: (properties) => _channel.properties[properties.id] = properties,
@@ -337,11 +325,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     if (battleId != null) unawaited(_client.leave(battleId).catchError((Object _) {}));
   }
 
-  /// Куда «Заново»: из выбранного или своего боя (TASK-100) — в него же, пока он идёт; иначе — подбор.
+  /// Куда «Заново»: из выбранного боя (TASK-100) — в него же, пока он идёт; иначе — подбор.
   String? get _restartBattleId {
     final battle = _view.value;
-    final chosen = widget.create || widget.battleId != null;
-    return chosen && battle != null && !battle.isTerminal ? battle.id : null;
+    return widget.battleId != null && battle != null && !battle.isTerminal ? battle.id : null;
   }
 
   void _restart() {

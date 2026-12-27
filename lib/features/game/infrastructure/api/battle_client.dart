@@ -18,21 +18,17 @@ class BattleClient {
 
   /// Вход в бой и heartbeat очереди: битва, в которой игрок активен, иначе
   /// очередь matchmaking (поставить, подтвердить или принять в идущую битву).
-  /// [noBots] — кнопка «без ботов» (TASK-21): новая битва, куда боты не заходят;
-  /// [training] — тренировка (TASK-2): личная битва с ботами, которые не стреляют.
-  /// Оба флага уходят только с первым запросом, пока битвы ещё нет.
-  /// [create] — создать свой бой (TASK-100), тоже только в первом запросе;
+  /// [training] — тренировка (TASK-2): личная битва с ботами, которые не стреляют;
+  /// уходит только с первым запросом, пока битвы ещё нет.
   /// [rejoin] — войти в битву [battleId], даже если игрок раньше из неё вышел.
   /// Игра сборки (TASK-60) уходит всегда: битвы разных игр не смешиваются.
-  Future<BattleProperties?> init([String? battleId, bool noBots = false, bool training = false, bool create = false, bool rejoin = false]) async {
+  Future<BattleProperties?> init([String? battleId, bool training = false, bool rejoin = false]) async {
     final response = await authorizedHttpClient.post(
       '/battle/init',
       body: {
         'game': game.wire,
         if (battleId != null) 'battleId': battleId,
-        if (battleId == null && noBots) 'noBots': true,
         if (battleId == null && training) 'training': true,
-        if (battleId == null && create) 'create': true,
         if (battleId != null && rejoin) 'rejoin': true,
       },
     );
@@ -61,7 +57,6 @@ class BattleClient {
           players: item.players,
           bots: item.bots,
           size: item.size,
-          noBots: item.noBots,
           teams: item.teams,
           createdAt: item.hasCreatedAt() ? item.createdAt.toDateTime() : null,
         ),

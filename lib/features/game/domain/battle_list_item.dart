@@ -13,9 +13,6 @@ class BattleListItem {
   /// Мест в бою.
   final int size;
 
-  /// Боты в бой не заходят (TASK-210).
-  final bool noBots;
-
   /// Бой с базами (TASK-209): сколько команд; 0 — обычный.
   final int teams;
 
@@ -28,7 +25,6 @@ class BattleListItem {
     required this.players,
     required this.bots,
     required this.size,
-    this.noBots = false,
     this.teams = 0,
     this.createdAt,
   });
@@ -60,9 +56,4 @@ class BattleList {
   final bool maintenance;
 
   const BattleList(this.items, {this.maintenance = false});
-
-  /// Есть бой с местами — такой же, с ботами или без (TASK-210): новый создать нельзя.
-  /// Бой с базами (TASK-209) — другой режим и обычному не мешает.
-  static bool hasFree(Iterable<BattleListItem> items, {required bool noBots}) =>
-      items.any((item) => !item.isFull && item.teams == 0 && item.noBots == noBots);
 }

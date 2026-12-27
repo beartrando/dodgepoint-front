@@ -74,8 +74,25 @@ abstract final class BonusVisuals {
     BonusKind.unknown => s.bonusUnknownInfo,
   };
 
-  /// Значок бонуса; магнит рисуется отдельно ([BonusIcon]).
-  static IconData? icon(BonusKind kind) => switch (kind) {
+  /// Название и действие бонуса в бою на мечах (TASK-236); остальные — как у стрелка.
+  static String swordName(S s, BonusKind kind) => switch (kind) {
+    BonusKind.fireRate => s.arenaSpin,
+    BonusKind.multishot => s.arenaGrow,
+    _ => name(s, kind),
+  };
+
+  static String swordInfo(S s, BonusKind kind) => switch (kind) {
+    BonusKind.fireRate => s.arenaSpinInfo,
+    BonusKind.multishot => s.arenaGrowInfo,
+    BonusKind.weaponBoost => s.arenaPowerInfo,
+    BonusKind.shield => s.arenaShieldInfo,
+    _ => info(s, kind),
+  };
+
+  /// Значок бонуса; магнит рисуется отдельно ([BonusIcon]). [swordsman] — действие бонуса на мечи (TASK-236).
+  static IconData? icon(BonusKind kind, {bool swordsman = false}) => switch (kind) {
+    BonusKind.fireRate when swordsman => Icons.autorenew,
+    BonusKind.multishot when swordsman => Icons.open_in_full,
     BonusKind.heart => Icons.favorite,
     BonusKind.speed => Icons.bolt,
     BonusKind.fireRate => Icons.keyboard_double_arrow_up,
@@ -145,11 +162,14 @@ class BonusIcon extends StatelessWidget {
   final BonusKind kind;
   final double size;
 
-  const BonusIcon(this.kind, {super.key, this.size = 20});
+  /// Действие бонуса на мечи (TASK-236).
+  final bool swordsman;
+
+  const BonusIcon(this.kind, {super.key, this.size = 20, this.swordsman = false});
 
   @override
   Widget build(BuildContext context) {
-    final icon = BonusVisuals.icon(kind);
+    final icon = BonusVisuals.icon(kind, swordsman: swordsman);
     final color = BonusVisuals.bonus(kind);
     if (icon != null) return Icon(icon, size: size, color: color);
     return CustomPaint(size: Size.square(size), painter: _MagnetPainter(color));

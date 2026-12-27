@@ -61,6 +61,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("Hapus akun?"),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Akun dihapus"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Pertumbuhan"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Kamu membesar untuk sementara",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Tangan dan pedang dua kali lebih kuat untuk sementara",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Kamu tidak terkena kerusakan untuk sementara",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Putaran"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Tangan dan pedangmu berputar lebih cepat untuk sementara",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Tidak ada"),
@@ -68,15 +82,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "baseDestroyed": MessageLookupByLibrary.simpleMessage("Markasmu hancur"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Pertarungan dibatalkan",
-    ),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Buat tanpa bot",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Buat dengan bot",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "Ada pertarungan yang tersedia",
     ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Gabung"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(

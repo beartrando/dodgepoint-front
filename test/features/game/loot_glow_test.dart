@@ -8,13 +8,13 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
 
-/// Сгруппированный лутбокс (TASK-191) светится: чем больше в нём одинаковых, тем ярче.
+/// Сгруппированный лутбокс (TASK-191) светится, когда одинаковых больше 20 (TASK-236): чем больше, тем ярче.
 void main() {
-  const counts = [1, 2, 3, 5, 10, 30, 100, 1000];
+  const counts = [20, 21, 40, 60, 100, 160, 400, 5000];
 
-  test('одиночный не светится; больше — ярче и шире, предела нет', () {
-    expect(LootArt.glow(1), 0);
-    expect(LootArt.reach(1), LootArt.extent);
+  test('до 20 не светится (TASK-236); больше — ярче и шире, предела нет', () {
+    expect([1, 2, 20].map(LootArt.glow), everyElement(0));
+    expect(LootArt.reach(20), LootArt.extent);
 
     for (var i = 1; i < counts.length; i++) {
       expect(LootArt.glow(counts[i]), greaterThan(LootArt.glow(counts[i - 1])));
@@ -23,14 +23,14 @@ void main() {
     expect(LootArt.glow(1000000), lessThanOrEqualTo(1));
   });
 
-  test('TASK-211: цвет — по числу, границы 20, 40, 60, 100', () {
-    final colors = [2, 21, 41, 61, 101].map(LootArt.glowColor).toList();
+  test('TASK-211, TASK-236: цвет — по числу, границы 40, 60, 100, 160', () {
+    final colors = [21, 41, 61, 101, 161].map(LootArt.glowColor).toList();
     expect(colors.toSet(), hasLength(5));
-    expect([20, 40, 60, 100, 1000].map(LootArt.glowColor), colors);
+    expect([40, 60, 100, 160, 1000].map(LootArt.glowColor), colors);
     expect(colors.last, const Color(0xFFFFFFFF));
   });
 
-  testWidgets('на экране: вокруг большего светлее', (tester) async {
+  testWidgets('на экране: светятся только группы больше 20, без ореола редкости', (tester) async {
     await tester.runAsync(() async {
       const cell = 240.0;
       final recorder = ui.PictureRecorder();
@@ -45,7 +45,7 @@ void main() {
               BattlePickup(id: '$i', position: Vec2.zero, radius: 14, bonus: bonus, count: count),
               Offset((i + 0.5) * cell / 2, (row + 0.5) * cell / 2),
             ),
-      ], 1, scale: 2);
+      ], 1, scale: 2, swordsman: true);
 
       final image = await recorder.endRecording().toImage((cell * counts.length).toInt(), (cell * 3).toInt());
       final data = (await image.toByteData())!;
@@ -60,8 +60,10 @@ void main() {
         return sum / 3;
       }
 
+      // Фон — (27, 42, 27).
+      expect(light(0), lessThan(45));
       for (var i = 1; i < counts.length; i++) {
-        expect(light(i), greaterThan(light(i - 1)), reason: '${counts[i]} ярче ${counts[i - 1]}');
+        expect(light(i), greaterThan(light(0) + 40), reason: '${counts[i]} светится');
       }
 
       final shot = Platform.environment['LOOT_SHOT'];

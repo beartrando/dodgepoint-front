@@ -16,8 +16,8 @@ class WeaponPickPrompt extends StatelessWidget {
   /// Кто подошёл (TASK-170): мечнику зелёный бонус — «+1» его вида мечей; нет — как прежде.
   final BattleParticipant? me;
 
-  /// Бонусы, которые мечнику дают меч (как loot-table engine).
-  static const swordBonuses = {BonusKind.weaponBoost, BonusKind.fireRate, BonusKind.multishot, BonusKind.sword};
+  /// Бонусы, которые мечнику дают меч (как loot-table engine, TASK-236).
+  static const swordBonuses = {BonusKind.sword};
 
   const WeaponPickPrompt({super.key, required this.pickup, this.me});
 
@@ -54,14 +54,18 @@ class WeaponPickPrompt extends StatelessWidget {
             ? WeaponVisuals.plusOne(s, skin)
             : weapon
                 ? WeaponVisuals.weaponName(s, pattern: pickup.weapon, swords: false)
-                : BonusVisuals.name(s, pickup.bonus);
+                : mine != null && mine.isSwordsman
+                    ? BonusVisuals.swordName(s, pickup.bonus)
+                    : BonusVisuals.name(s, pickup.bonus);
     final info = blades
         ? WeaponVisuals.skinInfo(s, SwordSkin.blade)
         : skin != null
         ? WeaponVisuals.skinInfo(s, skin)
         : weapon
             ? WeaponVisuals.weaponInfo(s, pattern: pickup.weapon, swords: false)
-            : BonusVisuals.info(s, pickup.bonus);
+            : mine != null && mine.isSwordsman
+                ? BonusVisuals.swordInfo(s, pickup.bonus)
+                : BonusVisuals.info(s, pickup.bonus);
     final color = weapon ? WeaponVisuals.role(pickup.role) : BonusVisuals.bonus(pickup.bonus);
 
     return IgnorePointer(
@@ -78,7 +82,7 @@ class WeaponPickPrompt extends StatelessWidget {
             if (weapon || blades)
               WeaponGlyph(pickup.weapon, color: color, size: 26, swords: pickup.isSwords || blades)
             else
-              BonusIcon(pickup.bonus, size: 26),
+              BonusIcon(pickup.bonus, size: 26, swordsman: mine != null && mine.isSwordsman),
             const SizedBox(width: 8),
             Column(
               mainAxisSize: MainAxisSize.min,

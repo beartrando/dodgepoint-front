@@ -61,6 +61,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "खाता मिटा दिया गया",
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("बढ़त"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर आप बड़े हो जाते हैं",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर हाथ और तलवारें दोगुनी ताकतवर",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर आपको नुकसान नहीं होता",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("घुमाव"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर हाथ और तलवारें तेज़ घूमती हैं",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("अवतार"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("कोई नहीं"),
@@ -69,15 +83,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "आपका बेस नष्ट हो गया",
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("मुकाबला रद्द हुआ"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "बिना बॉट बनाएँ",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "बॉट के साथ बनाएँ",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "एक मुकाबला उपलब्ध है",
-    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("शामिल हों"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "मुकाबला खत्म हो गया या भर गया है",

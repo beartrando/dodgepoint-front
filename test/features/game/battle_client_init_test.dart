@@ -18,28 +18,12 @@ class _CapturingClient implements AuthorizedHttpClient {
 }
 
 void main() {
-  group('BattleClient.init: кнопка «без ботов» (TASK-21)', () {
-    test('первый запрос без битвы — noBots в теле', () async {
-      final http = _CapturingClient();
-
-      await BattleClient(http).init(null, true);
-
-      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT', 'noBots': true});
-    });
-
-    test('опрос с battleId — noBots не уходит', () async {
-      final http = _CapturingClient();
-
-      await BattleClient(http).init('b1', true);
-
-      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT', 'battleId': 'b1'});
-    });
-
+  group('BattleClient.init', () {
     test('тренировка (TASK-2): training только в первом запросе', () async {
       final http = _CapturingClient();
 
-      await BattleClient(http).init(null, false, true);
-      await BattleClient(http).init('b1', false, true);
+      await BattleClient(http).init(null, true);
+      await BattleClient(http).init('b1', true);
 
       expect(http.bodies, [
         {'game': 'GAME_DODGEPOINT', 'training': true},
@@ -47,21 +31,15 @@ void main() {
       ]);
     });
 
-    test('создать бой (TASK-100): create только в первом запросе; вход в выбранный — rejoin', () async {
+    test('вход в выбранный бой — rejoin', () async {
       final http = _CapturingClient();
 
-      await BattleClient(http).init(null, true, false, true);
-      await BattleClient(http).init('b1', true, false, true);
-      await BattleClient(http).init('b1', false, false, false, true);
+      await BattleClient(http).init('b1', false, true);
 
-      expect(http.bodies, [
-        {'game': 'GAME_DODGEPOINT', 'noBots': true, 'create': true},
-        {'game': 'GAME_DODGEPOINT', 'battleId': 'b1'},
-        {'game': 'GAME_DODGEPOINT', 'battleId': 'b1', 'rejoin': true},
-      ]);
+      expect(http.bodies.single, {'game': 'GAME_DODGEPOINT', 'battleId': 'b1', 'rejoin': true});
     });
 
-    test('обычный Play — без noBots', () async {
+    test('обычный Play — только игра', () async {
       final http = _CapturingClient();
 
       await BattleClient(http).init();
@@ -73,7 +51,7 @@ void main() {
   test('Spin Sword Arena (TASK-60): игра сборки уходит в каждом запросе входа', () async {
     final http = _CapturingClient();
 
-    await BattleClient(http, game: AppGame.spinSword).init(null, false, true);
+    await BattleClient(http, game: AppGame.spinSword).init(null, true);
 
     expect(http.bodies.single, {'game': 'GAME_SPIN_SWORD', 'training': true});
   });

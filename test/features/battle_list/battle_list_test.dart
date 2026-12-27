@@ -84,43 +84,25 @@ void main() {
 
     await tapAndBack(tester, const ValueKey('watch-b1'));
     await tapAndBack(tester, const ValueKey('join-b1'));
-    await tapAndBack(tester, const Key('createNoBots'));
 
     expect(opened, [
       ('/battle/watch', 'b1'),
       ('/battle/join', 'b1'),
-      ('/battle/create-no-bots', null),
     ]);
   });
 
-  testWidgets('TASK-210: свободный бой есть — такой же не создать; заполненный не мешает', (tester) async {
-    const bots = Key('createWithBots');
-    const noBots = Key('createNoBots');
-    bool active(Key key) => tester.widget<ElevatedButton>(find.byKey(key)).onPressed != null;
-    Future<void> answer(String items) async {
-      http.public = '{"items":[$items]}';
-      await tester.pump(BattleListScreen.refreshInterval);
-      await tester.pumpAndSettle();
-    }
-
+  testWidgets('бой с базами отмечен (TASK-209); пустой бой (TASK-232) — войти можно, смотреть нечего', (tester) async {
     await show(tester);
-    expect((active(bots), active(noBots)), (false, true));
-    expect(find.text('Есть свободный бой'), findsOneWidget);
-    expect(find.byKey(const Key('createWithBots-free')), findsOneWidget);
+    http.public = '{"items":[{"battleId":"t","bots":4,"size":20,"teams":3},{"battleId":"e","size":8}]}';
+    await tester.pump(BattleListScreen.refreshInterval);
+    await tester.pumpAndSettle();
 
-    await answer('{"battleId":"n","players":1,"size":20,"noBots":true}');
-    expect((active(bots), active(noBots)), (true, false));
-
-    await answer('{"battleId":"n","players":2,"size":2,"noBots":true},{"battleId":"b","bots":2,"size":2}');
-    expect((active(bots), active(noBots)), (true, true));
-
-    // Бой с базами (TASK-209) обычному не мешает и в списке отмечен.
-    await answer('{"battleId":"t","bots":4,"size":20,"teams":3}');
-    expect((active(bots), active(noBots)), (true, true));
     expect(tester.widget<Text>(find.byKey(const ValueKey('teams-t'))).data, '3');
-    expect(find.text('Есть свободный бой'), findsNothing);
-    await tapAndBack(tester, bots);
-    expect(opened.last, ('/battle/create', null));
+    expect(tester.widget<OutlinedButton>(find.byKey(const ValueKey('watch-e'))).onPressed, isNull);
+    await tapAndBack(tester, const ValueKey('join-e'));
+    expect(opened.last, ('/battle/join', 'e'));
+    // TASK-233: свой бой не создать.
+    expect(find.byType(ElevatedButton), findsNothing);
   });
 
   testWidgets('пасхалка: 7 быстрых нажатий на заголовок — приватные, только смотреть; ещё 7 — обратно', (tester) async {
@@ -179,9 +161,8 @@ void main() {
     await tester.pump(BattleListScreen.refreshInterval);
     await tester.pumpAndSettle();
     expect(find.text('Сервер будет скоро перезагружен'), findsOneWidget);
-    // Список и кнопки на месте: новые бои можно начинать.
+    // Список на месте.
     expect(find.byKey(const ValueKey('battle-b1')), findsOneWidget);
-    expect(find.byKey(const Key('createWithBots')), findsOneWidget);
 
     http.maintenance = false;
     await tester.pump(BattleListScreen.refreshInterval);

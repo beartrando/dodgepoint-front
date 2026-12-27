@@ -13,10 +13,8 @@ final appRouter = <String, WidgetBuilder>{
   '/settings': (context) => SettingsScreen(),
   '/profile': (context) => const ProfileScreen(),
   '/battle/training': (context) => const GameScreen(training: true),
-  // TASK-100: список активных боёв, свой бой и вход в выбранный (аргумент — id боя).
+  // TASK-100: список активных боёв и вход в выбранный (аргумент — id боя).
   '/battles': (context) => const BattleListScreen(),
-  '/battle/create': (context) => const GameScreen(create: true),
-  '/battle/create-no-bots': (context) => const GameScreen(create: true, noBots: true),
   '/battle/join': (context) => GameScreen(battleId: ModalRoute.of(context)!.settings.arguments as String),
   // TASK-99: зритель (аргумент — id боя).
   '/battle/watch': (context) => SpectatorScreen(battleId: ModalRoute.of(context)!.settings.arguments as String),

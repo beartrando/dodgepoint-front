@@ -162,15 +162,19 @@ void main() {
       expect(find.text('Сильнее бумаги, слабее камня'), findsOneWidget);
     });
 
-    testWidgets('TASK-170: зелёный бонус мечнику — «+1» его вида; стрелку — как прежде', (tester) async {
+    testWidgets('TASK-170, TASK-236: мечнику «+1» — его вида, мультивыстрел — рост; стрелку — как прежде', (tester) async {
       const multishot = BattlePickup(id: 'b', position: Vec2.zero, radius: 14, bonus: BonusKind.multishot);
 
-      await prompt(tester, multishot, who: swordsman);
+      await prompt(tester, const BattlePickup(id: 's', position: Vec2.zero, radius: 14, bonus: BonusKind.sword), who: swordsman);
       expect(find.text('+1 бумага'), findsOneWidget);
       expect(find.text('Сильнее камня, слабее ножниц'), findsOneWidget);
 
       await prompt(tester, const BattlePickup(id: 'h', position: Vec2.zero, radius: 14, bonus: BonusKind.heart), who: swordsman);
       expect(find.text('+1 бумага'), findsNothing);
+
+      await prompt(tester, multishot, who: swordsman);
+      expect(find.text('Рост'), findsOneWidget);
+      expect(find.text('Ты становишься больше на время'), findsOneWidget);
 
       await prompt(tester, multishot, who: me(Vec2.zero));
       expect(find.text('+1 бумага'), findsNothing);
@@ -194,6 +198,8 @@ void main() {
         for (final kind in BonusKind.values) {
           expect(BonusVisuals.name(s, kind), isNotEmpty);
           expect(BonusVisuals.info(s, kind), isNotEmpty);
+          expect(BonusVisuals.swordName(s, kind), isNotEmpty);
+          expect(BonusVisuals.swordInfo(s, kind), isNotEmpty);
         }
       }
     });

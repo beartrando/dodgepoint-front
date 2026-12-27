@@ -63,6 +63,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Account deleted"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Growth"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "You grow bigger for a while",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Hands and swords are twice as strong for a while",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "You take no damage for a while",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Spin"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Your hands and swords spin faster for a while",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("None"),
@@ -71,15 +85,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your base was destroyed",
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Battle cancelled"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Create without bots",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Create with bots",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "There is an open battle",
-    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Join"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "The battle is over or full",

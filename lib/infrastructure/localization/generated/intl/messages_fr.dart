@@ -65,6 +65,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Compte supprimé"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Croissance"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Tu grandis pendant un moment",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Mains et épées deux fois plus fortes pendant un moment",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Tu ne subis aucun dégât pendant un moment",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Rotation"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Tes mains et tes épées tournent plus vite pendant un moment",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Aucun"),
@@ -73,15 +87,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Votre base a été détruite",
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Combat annulé"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Créer sans bots",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Créer avec bots",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "Un combat est disponible",
-    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Rejoindre"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "Le combat est terminé ou complet",

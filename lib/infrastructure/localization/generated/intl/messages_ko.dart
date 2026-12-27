@@ -59,17 +59,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("계정을 삭제할까요?"),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("계정이 삭제되었습니다"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("성장"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 몸집이 커집니다"),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "잠시 동안 손과 검이 두 배 강해집니다",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "잠시 동안 피해를 받지 않습니다",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("회전"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "잠시 동안 손과 검이 더 빨리 돕니다",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("아바타"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("없음"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("메뉴로 돌아가기"),
     "baseDestroyed": MessageLookupByLibrary.simpleMessage("기지가 파괴되었습니다"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("전투가 취소되었습니다"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage("봇 없이 만들기"),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage("봇과 함께 만들기"),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "참가할 수 있는 전투가 있습니다",
-    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("참가"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "전투가 끝났거나 가득 찼습니다",

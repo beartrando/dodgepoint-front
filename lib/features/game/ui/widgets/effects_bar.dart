@@ -4,7 +4,7 @@ import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/weapon_visuals.dart';
 
 /// Действующие бонусы игрока (DODGEPOINT-37): значок, оставшиеся секунды,
-/// у щита — сколько попаданий ещё поглотит. Цвет рамки — редкость.
+/// у щита — сколько попаданий ещё поглотит (мечнику щит не тратится, TASK-236). Цвет рамки — редкость.
 class EffectsBar extends StatelessWidget {
   final List<BattleEffect> effects;
   final DateTime now;
@@ -40,10 +40,10 @@ class EffectsBar extends StatelessWidget {
                   if (swordsman && effect.kind == BonusKind.blast)
                     WeaponGlyph(WeaponPattern.unknown, color: WeaponVisuals.role(WeaponRole.primary), size: 16, swords: true)
                   else
-                    BonusIcon(effect.kind, size: 16),
+                    BonusIcon(effect.kind, size: 16, swordsman: swordsman),
                   const SizedBox(width: 4),
                   Text(
-                    effect.kind == BonusKind.shield
+                    effect.kind == BonusKind.shield && !swordsman
                         ? '×${effect.charges} ${effect.remaining(now).ceil()}'
                         : '${effect.remaining(now).ceil()}',
                     style: style,

@@ -14,6 +14,10 @@ class SwordArt {
   final List<RSTransform> _transforms = [];
   final List<Rect> _rects = [];
 
+  /// Свечение усиленных мечей (TASK-236) — под всеми мечами кадра.
+  final List<RSTransform> _glowTransforms = [];
+  final List<Rect> _glowRects = [];
+
   _SwordAtlas? _atlas;
 
   /// Клинок в точке [at] под углом [angle] от владельца; [radius] — радиус меча,
@@ -45,6 +49,7 @@ class SwordArt {
     double extra = 0,
     double size = 1,
     required bool wounded,
+    bool glowing = false,
     required double scale,
   }) {
     if (scale <= 0) return;
@@ -63,11 +68,24 @@ class SwordArt {
       at.dy - ssin * atlas.anchorX - scos * anchorY,
     ));
     _rects.add(cell);
+
+    if (glowing) {
+      final glow = atlas.glow;
+      final (x, y) = (atlas.glowAnchorX, glow.height / 2);
+
+      _glowTransforms.add(RSTransform(scos, ssin, at.dx - scos * x + ssin * y, at.dy - ssin * x - scos * y));
+      _glowRects.add(glow);
+    }
   }
 
   void flush(Canvas canvas) {
     if (_transforms.isEmpty) return;
 
+    if (_glowTransforms.isNotEmpty) {
+      canvas.drawAtlas(_atlas!.image, _glowTransforms, _glowRects, null, null, null, _paint);
+      _glowTransforms.clear();
+      _glowRects.clear();
+    }
     canvas.drawAtlas(_atlas!.image, _transforms, _rects, null, null, null, _paint);
     _transforms.clear();
     _rects.clear();
@@ -98,7 +116,13 @@ class _SwordAtlas {
   /// Положение точки меча от левого края клетки, пикселей.
   final double anchorX;
   final List<Rect> _cells = [];
+
+  /// Белое свечение вокруг меча: клетка под остальными, шире меча на [_glowMargin] с каждой стороны.
+  late final Rect glow;
+  late final double glowAnchorX;
   late final Image image;
+
+  double get _glowMargin => radius * 0.9;
 
   _SwordAtlas(this.radius, this.extra, this.scale)
     : anchorX =
@@ -133,10 +157,32 @@ class _SwordAtlas {
       }
     }
 
+    final margin = _glowMargin * scale;
+    final light = Offset(width + 2 * margin, radius * 1.5 * scale + 2 * margin);
+
+    glow = Rect.fromLTWH(0, top, light.dx.ceilToDouble(), light.dy.ceilToDouble());
+    glowAnchorX = anchorX + margin;
+    canvas
+      ..save()
+      ..clipRect(glow)
+      ..translate(glow.center.dx, glow.center.dy)
+      ..scale(glow.width / 2, glow.height / 2)
+      ..drawCircle(
+        Offset.zero,
+        1,
+        Paint()
+          ..shader = Gradient.radial(Offset.zero, 1, const [
+            Color(0xE6FFFFFF),
+            Color(0x99FFFFFF),
+            Color(0x00FFFFFF),
+          ], const [0, 0.5, 1]),
+      )
+      ..restore();
+
     final picture = recorder.endRecording();
     image = picture.toImageSync(
-      math.max(1, (width * HandPower.values.length).toInt()),
-      math.max(1, top.toInt()),
+      math.max(1, math.max(width * HandPower.values.length, glow.width).toInt()),
+      math.max(1, glow.bottom.toInt()),
     );
     picture.dispose();
   }

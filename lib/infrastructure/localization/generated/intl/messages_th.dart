@@ -61,6 +61,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountDeleteTitle": MessageLookupByLibrary.simpleMessage("ลบบัญชีไหม?"),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("ลบบัญชีแล้ว"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("ขยายตัว"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "คุณตัวใหญ่ขึ้นชั่วขณะ",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "มือและดาบแรงขึ้นสองเท่าชั่วขณะ",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "คุณไม่ได้รับความเสียหายชั่วขณะ",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("หมุน"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "มือและดาบหมุนเร็วขึ้นชั่วขณะ",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("อวาตาร์"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("ไม่มี"),
@@ -68,15 +82,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "baseDestroyed": MessageLookupByLibrary.simpleMessage("ฐานของคุณถูกทำลาย"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "การต่อสู้ถูกยกเลิก",
-    ),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "สร้างแบบไม่มีบอต",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "สร้างแบบมีบอต",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "มีการต่อสู้ที่เข้าร่วมได้",
     ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("เข้าร่วม"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(

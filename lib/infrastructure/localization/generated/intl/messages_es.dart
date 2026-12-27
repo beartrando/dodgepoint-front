@@ -63,6 +63,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Cuenta eliminada"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Crecimiento"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Te haces más grande durante un tiempo",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Manos y espadas el doble de fuertes durante un tiempo",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "No recibes daño durante un tiempo",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Giro"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Tus manos y espadas giran más rápido durante un tiempo",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Ninguno"),
@@ -72,15 +86,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Batalla cancelada",
-    ),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Crear sin bots",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Crear con bots",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "Hay una batalla disponible",
     ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Unirse"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(

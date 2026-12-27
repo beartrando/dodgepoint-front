@@ -62,6 +62,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Hesap silindi"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Büyüme"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage("Bir süre büyürsün"),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Eller ve kılıçlar bir süre iki kat güçlü",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Bir süre hasar almazsın",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Dönüş"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Ellerin ve kılıçların bir süre daha hızlı döner",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Avatar"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Yok"),
@@ -69,15 +81,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "baseDestroyed": MessageLookupByLibrary.simpleMessage("Üssün yok edildi"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage(
       "Savaş iptal edildi",
-    ),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Botsuz oluştur",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Botlarla oluştur",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "Boş yer olan bir savaş var",
     ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Katıl"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(

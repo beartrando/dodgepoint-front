@@ -61,21 +61,24 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("تم حذف الحساب"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("نمو"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage("يكبر حجمك لفترة"),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "الأيدي والسيوف أقوى مرتين لفترة",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "لا تتلقى ضررًا لفترة",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("دوران"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "تدور يداك وسيوفك أسرع لفترة",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("الصورة الرمزية"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("بدون"),
     "backToMenu": MessageLookupByLibrary.simpleMessage("العودة إلى القائمة"),
     "baseDestroyed": MessageLookupByLibrary.simpleMessage("تم تدمير قاعدتك"),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("أُلغيت المعركة"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "إنشاء بدون بوتات",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "إنشاء مع بوتات",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage(
-      "توجد معركة متاحة",
-    ),
     "battleJoin": MessageLookupByLibrary.simpleMessage("انضم"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "انتهت المعركة أو اكتملت",

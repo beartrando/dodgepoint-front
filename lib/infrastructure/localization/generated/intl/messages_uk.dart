@@ -62,6 +62,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "accountDeleted": MessageLookupByLibrary.simpleMessage("Акаунт видалено"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Dodgepoint"),
+    "arenaGrow": MessageLookupByLibrary.simpleMessage("Ріст"),
+    "arenaGrowInfo": MessageLookupByLibrary.simpleMessage(
+      "Ти стаєш більшим на час",
+    ),
+    "arenaPowerInfo": MessageLookupByLibrary.simpleMessage(
+      "Руки й мечі вдвічі сильніші на час",
+    ),
+    "arenaShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Не отримуєш шкоди на час",
+    ),
+    "arenaSpin": MessageLookupByLibrary.simpleMessage("Обертання"),
+    "arenaSpinInfo": MessageLookupByLibrary.simpleMessage(
+      "Руки й мечі крутяться швидше на час",
+    ),
     "avatarGravatar": MessageLookupByLibrary.simpleMessage("Gravatar"),
     "avatarLabel": MessageLookupByLibrary.simpleMessage("Аватарка"),
     "avatarNone": MessageLookupByLibrary.simpleMessage("Немає"),
@@ -70,13 +84,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Вашу базу зруйновано",
     ),
     "battleCancelled": MessageLookupByLibrary.simpleMessage("Матч скасовано"),
-    "battleCreateNoBots": MessageLookupByLibrary.simpleMessage(
-      "Створити без ботів",
-    ),
-    "battleCreateWithBots": MessageLookupByLibrary.simpleMessage(
-      "Створити з ботами",
-    ),
-    "battleFreeExists": MessageLookupByLibrary.simpleMessage("Є вільний бій"),
     "battleJoin": MessageLookupByLibrary.simpleMessage("Приєднатися"),
     "battleJoinFailed": MessageLookupByLibrary.simpleMessage(
       "Бій закінчився або в ньому немає місць",

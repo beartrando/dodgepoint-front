@@ -103,6 +103,8 @@ class EntitiesComponent extends Component {
     ..color = BonusVisuals.bonus(BonusKind.shield)
     ..style = PaintingStyle.stroke
     ..strokeWidth = 3;
+  final _shieldGlow = Paint()
+    ..shader = Gradient.radial(Offset.zero, 1, const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)], const [0, 0.6, 1]);
   final _targetRing = Paint()
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
@@ -187,7 +189,7 @@ class EntitiesComponent extends Component {
       if (screen.inflate(pickup.radius * LootArt.reach(pickup.count)).contains(at)) visible.add((pickup, at));
     }
 
-    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: (artZoom ?? zoom)() * pixelRatio(), swordsman: view.me?.isSwordsman ?? false);
+    _lootArt.paint(canvas, visible, _time, angle: cameraAngle(), scale: (artZoom ?? zoom)() * pixelRatio(), swordsman: (view.me ?? state.participants.firstOrNull)?.isSwordsman ?? false);
   }
 
   @override
@@ -376,6 +378,8 @@ class EntitiesComponent extends Component {
     if (r <= 0) return;
     final age = view.spinAge(now);
     final power = HandPower.of(owner.skin, view.me);
+    // Усилены — светятся (TASK-236).
+    final glowing = (owner.effect(BonusKind.weaponBoost)?.remaining(now) ?? 0) > 0;
     final scale = (artZoom ?? zoom)() * pixelRatio();
     final base = state.swordLength;
     final extra = math.max(0.0, base - r * 2);
@@ -399,7 +403,7 @@ class EntitiesComponent extends Component {
         final at = center + Offset(cos * orbit, sin * orbit);
         if (!whole && !screen.inflate(margin).contains(at)) return;
         _swordArt.addDirected(at, cos, sin, r,
-            skin: owner.skin, power: power, extra: extra, size: size, wounded: i < row.wounded, scale: scale);
+            skin: owner.skin, power: power, extra: extra, size: size, wounded: i < row.wounded, glowing: glowing, scale: scale);
       }
 
       final key = '${owner.profileId}:$index';
@@ -467,10 +471,23 @@ class EntitiesComponent extends Component {
     required Color nicknameColor,
     bool shaded = false,
   }) {
+    final shield = participant.effect(BonusKind.shield);
+    final shielded = shield != null && shield.remaining(DateTime.now()) > 0;
+
+    // Щит мечника — неуязвимость (TASK-236): белое свечение вокруг кружка.
+    if (shielded && participant.isSwordsman) {
+      final reach = participant.radius * (1.75 + 0.1 * math.sin(_time * 6));
+      canvas
+        ..save()
+        ..translate(center.dx, center.dy)
+        ..scale(reach)
+        ..drawCircle(Offset.zero, 1, _shieldGlow)
+        ..restore();
+    }
+
     canvas.drawCircle(center, participant.radius, color);
 
-    final shield = participant.effect(BonusKind.shield);
-    if (shield != null && shield.remaining(DateTime.now()) > 0) {
+    if (shielded && !participant.isSwordsman) {
       canvas.drawCircle(center, participant.radius + 5 + math.sin(_time * 6), _shield);
     }
 
