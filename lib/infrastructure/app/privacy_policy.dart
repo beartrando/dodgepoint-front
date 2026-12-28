@@ -8,7 +8,11 @@ const _translated = {'ru', 'uk', 'de'};
 /// Политика конфиденциальности игры на сайте (TASK-74.2).
 Uri privacyPolicyUri(String languageCode, {AppGame game = appGame}) {
   final prefix = _translated.contains(languageCode) ? '/$languageCode' : '';
-  final app = game == AppGame.spinSword ? 'spin-sword-arena' : 'dodgepoint';
+  final app = switch (game) {
+    AppGame.spinSword => 'spin-sword-arena',
+    AppGame.shadowCommandos => 'shadowcommandoszone',
+    AppGame.dodgepoint => 'dodgepoint',
+  };
 
   return Uri.https('beartrando.org', '$prefix/privacy/', {'app': app});
 }

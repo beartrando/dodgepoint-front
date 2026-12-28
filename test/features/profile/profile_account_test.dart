@@ -210,6 +210,8 @@ void main() {
         'https://beartrando.org/ru/privacy/?app=spin-sword-arena');
     expect(privacyPolicyUri('en', game: AppGame.spinSword).toString(),
         'https://beartrando.org/privacy/?app=spin-sword-arena');
+    expect(privacyPolicyUri('ru', game: AppGame.shadowCommandos).toString(),
+        'https://beartrando.org/ru/privacy/?app=shadowcommandoszone');
     expect(privacyPolicyUri('fr', game: AppGame.dodgepoint).toString(), 'https://beartrando.org/privacy/?app=dodgepoint');
   });
 }
