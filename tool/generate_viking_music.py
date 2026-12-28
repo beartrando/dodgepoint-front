@@ -8,9 +8,10 @@
 
 Запуск:  python3 tool/generate_viking_music.py 2-oars [папка] [--wav]
          →  build/music/vikings/2-oars.mp3   (имена — ключи SONGS)
+         →  build/music/saga/1-fjord.mp3    (имена — ключи SAGA)
 В хранилище, откуда их берёт игра, — tools/make/music/upload.py корневого репозитория. В git песни не кладём.
 """
-import os, subprocess, sys, wave
+import os, re, subprocess, sys, wave
 import numpy as np
 
 VOW_O = ((430, 90, 1), (760, 110, .6), (2400, 200, .08))
@@ -206,8 +207,61 @@ SONGS["11-ragnarok"] = dict(
     horns=[("G2:4 D3:3 -:1", 0), ("G3:4 D3:3 -:1", 2), ("D3:4 G3:3 -:1", 10), ("G3:4 G2:3 -:1", 16)],
     shouts=[(b, 3) for b in (3, 11, 15)], drums=ragnarok)
 
+# «Бесконечная сага»: песни без начала и конца. Плотность одна и та же от края до края, голоса сменяются
+# по кругу, последние такты подводят к первым. Раз в два такта все вместе переводят дыхание перед ударом —
+# и на стыке тоже, поэтому пауза проигрывателя между концом и началом похожа на любой другой вдох.
+SAGA = {}
+
+
+def saga(name, bar, throat, roots, a, b, plan, big, mid, fill, ticks=8, beats=4, growl=((0, 1.5), (2, 1.5))):
+    """plan — кто ведёт каждые четыре такта: o, a — хор, h — рог, s — струны; строчная — напев a, ЗАГЛАВНАЯ — b."""
+    lines, slots = {False: a, True: b}, list(enumerate(plan))
+    up = " ".join
+    high = {k: re.sub(r"(\d):", lambda m: "%d:" % (int(m[1]) + 1), line) for k, line in lines.items()}
+    SAGA[name] = dict(
+        album="saga", breath=2, bar=bar, bars=4 * len(plan), beats=beats, throat=throat,
+        roots=up(roots[c.isupper()] for _, c in slots),
+        chants=[(lines[c.isupper()], 4 * i, VOW_O if c in "oO" else VOW_A, 10) for i, c in slots if c in "oOaA"],
+        horns=[(lines[c.isupper()], 4 * i) for i, c in slots if c in "hH"],
+        harps=[(high[c.isupper()], 4 * i) for i, c in slots if c in "sS"],
+        # Горло — где молчит хор, и подхватывает в конце каждой фразы.
+        growls=[(4 * i + k, s, d) for i, c in slots for k in range(4) if c in "hHsS" or k == 3 for s, d in growl],
+        drums=lambda n: (big, mid + (fill if n % 4 == 3 else ()), ticks))
+
+
+saga("1-fjord", 158400, "D2", ("D2 C2", "Bb1 D2"),
+     "D3:2 F3:1 G3:1 A3:3 G3:1 F3:2 G3:1 F3:1 D3:4", "F3:2 G3:1 A3:1 C4:2 A3:2 G3:2 F3:1 E3:1 D3:4", "oHsAhOsAhOS",
+     ((0, 1), (2, .85), (3.5, .5)), ((1, .6), (2.5, .45), (3, .8)), ROLL)
+saga("2-runes", 144000, "E2", ("E2 D2", "C2 E2"),
+     "E3:1.5 G3:.5 B3:2 A3:1 G3:1 E3:2 D3:1.5 E3:.5 G3:2 E3:4", "G3:2 A3:1 B3:1 D4:2 B3:2 A3:1 G3:1 F#3:2 E3:4", "aSoHaOsHoAhS",
+     ((0, 1), (1.5, .6), (2, .9)), ((1, .75), (3, .85), (3.5, .45)), ROLL)
+saga("3-wolves", 129600, "C2", ("C2 Bb1", "Ab1 C2"),
+     "C3:1 Eb3:1 G3:2 F3:1 Eb3:1 F3:2 Eb3:1 D3:1 Bb2:2 C3:4", "G3:1 Ab3:1 G3:2 F3:1 Eb3:1 D3:2 Eb3:2 F3:1 D3:1 C3:4", "hAoSaHOsAhoS",
+     ((0, 1), (.75, .55), (2, .9), (2.75, .5)), ((1, .8), (3, .9), (3.5, .5)), ROLL, growl=((0, .7), (1, .7), (2, 1.8)))
+saga("4-north-wind", 96000, "G1", ("G2 F2", "Bb1 G2"),
+     "G3:3 Bb3:2 A3:1 G3:3 F3:3 D3:2 F3:1 A3:2 F3:1 G3:6", "D4:3 C4:2 Bb3:1 A3:3 G3:3 F3:2 G3:1 A3:2 F3:1 G3:6", "oSaHoAsHaOhSoA",
+     ((0, 1), (3, .8)), ((2, .5), (5, .7), (3.5, .3)), ((4, .6), (4.5, .7), (5.5, .8)), 6, 6, ((0, 2.6), (3, 2.6)))
+saga("5-forge", 120000, "E2", ("E2 F2", "D2 E2"),
+     "E3:1 E3:1 G3:1 E3:1 F3:2 E3:2 D3:1 D3:1 F3:1 D3:1 E3:4", "B3:1 B3:1 A3:1 G3:1 A3:2 F3:2 G3:1 F3:1 D3:2 E3:4", "aHoAsOaHSoAh",
+     ((0, 1), (1.5, .7), (2.5, .85)), ((1, .9), (3, .95), (3.75, .5), (2, .4)), ROLL)
+saga("6-storm", 115200, "D2", ("D2 Bb1", "C2 D2"),
+     "A3:1.5 G3:.5 F3:1 G3:1 A3:2 D3:2 F3:1.5 E3:.5 D3:1 C3:1 D3:4", "D4:1.5 C4:.5 A3:1 G3:1 A3:2 F3:2 G3:1 E3:1 C3:2 D3:4", "AohSaOHsaOhS",
+     ((0, 1), (.5, .5), (1.5, .75), (2.5, .85)), ((1, .8), (3, .9), (2.25, .4), (3.5, .55)), ROLL)
+saga("7-long-night", 177600, "A1", ("A1 F2", "G1 A1"),
+     "A2:2 C3:1 D3:1 E3:3 D3:1 C3:2 B2:1 G2:1 A2:4", "E3:2 G3:1 E3:1 A3:3 G3:1 E3:2 D3:1 B2:1 A2:4", "oShOsaHoSA",
+     ((0, 1), (.5, .5), (2, .8)), ((3, .5), (1.5, .3), (3.5, .45)), ((3.25, .4), (3.75, .55)), 4, growl=((0, 3.6),))
+saga("8-valkyries", 136800, "F#2", ("F#2 E2", "D2 F#2"),
+     "F#3:1 A3:1 C#4:2 B3:1 A3:1 B3:2 A3:1 G#3:1 E3:2 F#3:4", "C#4:2 D4:1 C#4:1 B3:2 A3:2 F#3:1 A3:1 G#3:2 F#3:4", "OhSAoHsaOhSa",
+     ((0, 1), (2, .9), (3.5, .5)), ((.75, .5), (1, .8), (2.75, .5), (3, .85)), ROLL)
+saga("9-world-tree", 100800, "D2", ("D2 G2", "C2 D2"),
+     "D3:2 E3:1 G3:3 A3:2 G3:1 E3:3 D3:2 C3:1 E3:2 C3:1 D3:6", "A3:2 B3:1 A3:3 G3:2 E3:1 G3:3 E3:2 D3:1 C3:2 E3:1 D3:6", "sOaHSoAhsOAH",
+     ((0, 1), (3, .75), (5, .4)), ((1.5, .4), (2, .55), (4, .5), (4.5, .4)), ((5, .7), (5.5, .8)), 6, 6, ((0, 2.6), (3, 2.6)))
+saga("10-last-ship", 163200, "C2", ("C2 Ab1", "Bb1 C2"),
+     "G3:2 Eb3:1 F3:1 G3:2 C3:2 Ab3:1 G3:1 F3:1 D3:1 C3:4", "C4:2 Bb3:1 G3:1 Ab3:2 F3:2 G3:1 F3:1 D3:2 C3:4", "OhasOAhSoAH",
+     ((0, 1), (1.5, .5), (2, .85)), ((1, .5), (3, .8), (3.5, .5)), ROLL, 4)
+
 NAME = sys.argv[1]
-SONG = SONGS[NAME]
+SONG = {**SONGS, **SAGA}[NAME]
 SR = 44100
 BARLEN, BARS, BEATS = SONG["bar"], SONG["bars"], SONG.get("beats", 4)
 BEAT = BARLEN // BEATS
@@ -216,7 +270,7 @@ for _line in [c[0] for c in SONG["chants"]] + [h[0] for h in SONG["horns"] + SON
     assert sum(float(x.split(":")[1]) for x in _line.split()) % BEATS == 0, _line
 N = BARS * BARLEN
 rng = np.random.RandomState(8)
-IDX = dict({"C#": 1, "Eb": 3, "F#": 6, "Ab": 8}, C=0, D=2, E=4, F=5, G=7, A=9, Bb=10, B=11)
+IDX = dict({"C#": 1, "Eb": 3, "F#": 6, "G#": 8, "Ab": 8}, C=0, D=2, E=4, F=5, G=7, A=9, Bb=10, B=11)
 def hz(n): return 440 * 2 ** ((12 * (int(n[-1]) + 1) + IDX[n[:-1]] - 69) / 12)
 def put(buf, pos, x):
     buf[(int(pos) + np.arange(len(x))) % N] += x
@@ -231,7 +285,7 @@ def band(x, lo, hi):       # мягкий полосовой фильтр по �
 def tones(freq, n, amps):
     ph = 2 * np.pi * np.cumsum(np.broadcast_to(freq, n)) / SR + rng.rand() * 6.28
     return sum(a * np.sin(k * ph) for k, a in amps if a > 1e-4)
-stem = lambda: np.zeros((2, N))
+stem = lambda: np.zeros((2, N), np.float32)
 sub, harp, throat, choir, horn, big, mid, stick, wind = (stem() for _ in range(9))
 def both(buf, pos, x, l=1, r=1):
     put(buf[0], pos, x * l); put(buf[1], pos, x * r)
@@ -343,26 +397,36 @@ for ch in (0, 1): wind[ch] = band(rng.randn(N), 200, 700) * gust
 PARTS = dict(sub=(sub, -21, .03), harp=(harp, -27, .35), throat=(throat, -23, .4), choir=(choir, -21, .6), horn=(horn, -25, .8),
              big=(big, -16, .22), mid=(mid, -20, .3), stick=(stick, -38, .4), wind=(wind, -38, .3))
 m = int(5 * SR); u = np.arange(m) / SR
-dry, send = stem(), stem()
+dry, send, hits = stem(), stem(), stem()
+# вдох: к границе тише, после неё барабаны — за 8 мс, остальные — за 80
+before, after, strike_in = np.ones(N), np.ones(N), np.ones(N)
+if "breath" in SONG:
+    LOW, k = 10 ** (-20 / 20), int(.35 * SR)
+    for edge in range(0, N, SONG["breath"] * BARLEN):
+        put(before, edge - k, (LOW - 1) * np.sin(np.linspace(0, np.pi / 2, k)) ** 2)
+        for gain, sec in ((after, .08), (strike_in, .008)):
+            r = int(sec * SR); gain[edge:edge + r] = LOW + (1 - LOW) * np.sin(np.linspace(0, np.pi / 2, r)) ** 2
 for name, (x, db, wet) in PARTS.items():
     if not x.any(): continue
     db = SONG.get("levels", {}).get(name, db)
     loud = np.abs(x).max(0) > .02 * np.abs(x).max()
     x *= 10 ** (db / 20) / np.sqrt((x[:, loud] ** 2).mean())
     print("%-6s пик %.2f" % (name, np.abs(x).max()))
-    dry += x; send += x * wet
+    send += x * wet
+    if name in ("big", "mid", "stick"): hits += x
+    else: dry += x
 mix = stem()
 for ch in (0, 1):
     ir = band(rng.randn(m), 110, 2800) * np.exp(-u / .85) * np.minimum(1, u / .02)
     h = np.zeros(N); h[:m] = ir / np.sqrt((ir ** 2).sum())
-    mix[ch] = dry[ch] + .8 * np.fft.irfft(np.fft.rfft(send[ch]) * np.fft.rfft(h), N)
+    mix[ch] = (dry[ch] + .8 * np.fft.irfft(np.fft.rfft(send[ch]) * np.fft.rfft(h), N)) * before * after + hits[ch] * before * strike_in
 mix = np.tanh(mix / np.abs(mix).max() * 1.8); mix *= .84 / np.abs(mix).max()
 P = np.abs(np.fft.rfft(mix.sum(0))) ** 2; fr = np.fft.rfftfreq(N, 1 / SR)
 for lo, hi in ((20, 60), (60, 150), (150, 400), (400, 1500), (1500, 12000)):
     print("%5d-%5d Гц: %4.1f%%" % (lo, hi, 100 * P[(fr >= lo) & (fr < hi)].sum() / P.sum()))
 print("стык цикла: %.4f, макс. шаг: %.4f, конечные: %s" % (np.abs(mix[:, 0] - mix[:, -1]).max(), np.abs(np.diff(mix)).max(), np.isfinite(mix).all()))
 args = [a for a in sys.argv[2:] if a != "--wav"]
-out = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build", "music", "vikings")
+out = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build", "music", SONG.get("album", "vikings"))
 os.makedirs(out, exist_ok=True)
 base = os.path.join(out, NAME)
 with wave.open(base + ".wav", "wb") as w:
