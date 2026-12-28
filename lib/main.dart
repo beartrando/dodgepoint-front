@@ -16,6 +16,8 @@ import 'package:front/infrastructure/auth/auth_service_provider.dart';
 import 'package:front/infrastructure/error/crash_reports.dart';
 import 'package:front/infrastructure/error/error_reporter.dart';
 import 'package:front/infrastructure/error/sentry_error_reporter.dart';
+import 'package:front/infrastructure/http/providers/authorized_http_client_provider.dart';
+import 'package:front/infrastructure/visit/visit_reporter.dart';
 import 'package:logger/logger.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -52,6 +54,8 @@ Future<void> main() async {
     runApp(
       UncontrolledProviderScope(container: container, child: const MyApp()),
     );
+
+    VisitReporter(container.read(authorizedHttpClientProvider)).start();
 
     await AppUpdateService(logger).checkAndUpdate();
   }, _handleZoneError);
