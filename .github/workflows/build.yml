@@ -1,12 +1,12 @@
 name: Build & Publish App
 
 # Сборка и выкладка в Google Play одного приложения. Вызывается из deploy.yml —
-# по разу на каждое приложение (Dodgepoint, Spin Sword Arena), независимо.
+# по разу на каждое приложение (Dodgepoint, Spin Sword Arena, Shadow Commandos Zone), независимо.
 #
 # Секреты — в GitHub environment ветки (dev / uat / prod), с префиксом приложения:
 #   GH_PAT, <APP>_GOOGLE_PLAY_SERVICE_ACCOUNT, <APP>_ANDROID_KEYSTORE_BASE64,
 #   <APP>_ANDROID_STORE_PASSWORD, <APP>_ANDROID_KEY_PASSWORD, <APP>_ANDROID_KEY_ALIAS
-# (<APP> — DODGEPOINT / SPINSWORDARENA). Ставит их secret/set_secrets_for_front_services.pl.
+# (<APP> — DODGEPOINT / SPINSWORDARENA / SHADOWCOMMANDOSZONE). Ставит их secret/set_secrets_for_front_services.pl.
 #
 # Дорожка Google Play по ветке: dev → internal, uat → alpha (закрытое тестирование),
 # prod → production.
@@ -15,7 +15,7 @@ on:
   workflow_call:
     inputs:
       app:
-        description: "dodgepoint | spinswordarena"
+        description: "dodgepoint | spinswordarena | shadowcommandoszone"
         required: true
         type: string
       version:
@@ -32,17 +32,17 @@ jobs:
     env:
       APP: ${{ inputs.app }}
       VERSION: ${{ inputs.version }}
-      PREFIX: ${{ inputs.app == 'spinswordarena' && 'SPINSWORDARENA' || 'DODGEPOINT' }}
-      PACKAGE_NAME: ${{ inputs.app == 'spinswordarena' && 'org.beartrando.spinswordarena' || 'org.beartrando.dodgepoint' }}
-      APP_TITLE: ${{ inputs.app == 'spinswordarena' && 'Spin Sword Arena' || 'Dodgepoint' }}
-      RELEASE_NOTES_DIR: ${{ inputs.app == 'spinswordarena' && 'brand/spinswordarena/release-notes' || 'release-notes' }}
+      PREFIX: ${{ inputs.app == 'spinswordarena' && 'SPINSWORDARENA' || inputs.app == 'shadowcommandoszone' && 'SHADOWCOMMANDOSZONE' || 'DODGEPOINT' }}
+      PACKAGE_NAME: ${{ inputs.app == 'spinswordarena' && 'org.beartrando.spinswordarena' || inputs.app == 'shadowcommandoszone' && 'org.beartrando.shadowcommandoszone' || 'org.beartrando.dodgepoint' }}
+      APP_TITLE: ${{ inputs.app == 'spinswordarena' && 'Spin Sword Arena' || inputs.app == 'shadowcommandoszone' && 'Shadow Commandos Zone' || 'Dodgepoint' }}
+      RELEASE_NOTES_DIR: ${{ inputs.app == 'spinswordarena' && 'brand/spinswordarena/release-notes' || inputs.app == 'shadowcommandoszone' && 'brand/shadowcommandoszone/release-notes' || 'release-notes' }}
       TRACK: ${{ github.ref_name == 'prod' && 'production' || github.ref_name == 'uat' && 'alpha' || 'internal' }}
 
     steps:
       - name: Check app
         run: |
           case "$APP" in
-            dodgepoint|spinswordarena) ;;
+            dodgepoint|spinswordarena|shadowcommandoszone) ;;
             *) echo "Unknown app: $APP" >&2; exit 1 ;;
           esac
 

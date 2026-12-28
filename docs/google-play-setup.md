@@ -110,7 +110,7 @@ https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.co
   (DODGEPOINT_… / SPINSWORDARENA_…).
 
 Положить файл в secret/keys/googlePlay/<app>-google-play-key.json
-(<app> — dodgepoint или spinswordarena).
+(<app> — dodgepoint, spinswordarena или shadowcommandoszone).
 
 Секреты сборки — в GitHub environments dev, uat, prod репозитория фронта (значения
 продублированы). Ставит их secret/set_secrets_for_front_services.pl из файлов:
@@ -121,7 +121,7 @@ https://console.cloud.google.com/iam-admin/serviceaccounts?utm_source=chatgpt.co
   <APP>_ANDROID_STORE_PASSWORD, <APP>_ANDROID_KEY_PASSWORD, <APP>_ANDROID_KEY_ALIAS.
 
 Сборка: .github/workflows/deploy.yml на пуш в dev / uat / prod ставит общую версию
-(тег vX.Y.Z) и дважды вызывает build.yml — для dodgepoint и spinswordarena, независимо.
+(тег vX.Y.Z) и вызывает build.yml для dodgepoint, spinswordarena и shadowcommandoszone, независимо.
 dev → internal, uat → alpha (закрытое тестирование), prod → production.
 
 Теперь добавляем Service Account в Google Play Console, чтобы он получил право публиковать Dodgepoint.

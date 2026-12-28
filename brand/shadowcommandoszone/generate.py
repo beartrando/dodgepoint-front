@@ -2,12 +2,19 @@
 """Иконка Shadow Commandos Zone (TASK-262): боец, его конус обзора и соперник, который спиной.
 
 Запуск из services/front: python3 brand/shadowcommandoszone/generate.py
-Пишет brand/shadowcommandoszone/android/res/... (оверлей ресурсов Android) и icon.png.
+Пишет в brand/shadowcommandoszone:
+  android/res/...      — mipmap и адаптивная иконка (оверлей ресурсов Android)
+  web/...              — иконки и favicon веба (оверлей web/)
+  windows/app_icon.ico — значок программы под Windows
+  icon.png             — иконка 1024 (сайт)
+  play-icon-512.png    — значок для Google Play (512×512)
+  feature-graphic.png  — баннер страницы в Google Play (1024×500)
+  logo.png             — лого: иконка + надпись
 """
 import math
 import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SS = 4
@@ -18,6 +25,7 @@ WALL = (79, 195, 247)
 PLAYER = (76, 175, 80)
 ENEMY = (229, 57, 53)
 STEEL = (224, 230, 234)
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FACING = math.radians(-40)
 HALF = math.radians(38)
 
@@ -65,4 +73,43 @@ def save(img: Image.Image, *parts: str) -> None:
 for folder, scale in {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}.items():
     save(emblem(int(48 * scale), True), "android", "res", f"mipmap-{folder}", "ic_launcher.png")
     save(emblem(int(108 * scale), False), "android", "res", f"drawable-{folder}", "ic_launcher_foreground.png")
-save(emblem(512, True), "icon.png")
+
+
+def square(size: int, share: float = 0.92) -> Image.Image:
+    """Арена на полу во весь квадрат; share — её доля стороны (для maskable — внутри безопасного круга)."""
+    img = Image.new("RGBA", (size, size), FLOOR + (255,))
+    inner = round(size * share)
+    img.alpha_composite(emblem(inner, True), ((size - inner) // 2, (size - inner) // 2))
+    return img
+
+
+def lettering(img: Image.Image, x: int, y: int, size: int) -> None:
+    d = ImageDraw.Draw(img)
+    for i, (word, color) in enumerate((("SHADOW", STEEL), ("COMMANDOS", STEEL), ("ZONE", WALL))):
+        d.text((x, y + round(i * size * 1.25)), word, font=ImageFont.truetype(FONT, size), fill=color)
+
+
+def logo() -> Image.Image:
+    img = Image.new("RGBA", (1600, 560), (0, 0, 0, 0))
+    img.alpha_composite(emblem(512, True), (24, 24))
+    lettering(img, 590, 60, 124)
+    return img
+
+
+def feature() -> Image.Image:
+    img = Image.new("RGBA", (1024, 500), FLOOR + (255,))
+    img.alpha_composite(emblem(420, True), (40, 40))
+    lettering(img, 490, 132, 62)
+    return img.convert("RGB")
+
+
+save(square(1024), "icon.png")
+save(square(512), "play-icon-512.png")
+save(logo(), "logo.png")
+save(feature(), "feature-graphic.png")
+for size in (192, 512):
+    save(emblem(size, True), "web", "icons", f"Icon-{size}.png")
+    save(square(size, 0.78), "web", "icons", f"Icon-maskable-{size}.png")
+save(emblem(64, True), "web", "favicon.png")
+os.makedirs(os.path.join(ROOT, "windows"), exist_ok=True)
+emblem(256, True).save(os.path.join(ROOT, "windows", "app_icon.ico"), sizes=[(n, n) for n in (16, 32, 48, 64, 128, 256)])

@@ -1,12 +1,16 @@
 name: Build Windows App
 
-# Сборка Spin Sword Arena под Windows (TASK-173): архив с игрой — в артефактах запуска
-# (SpinSwordArena-<версия>-windows). Без подписи: при первом запуске Windows предупредит.
+# Сборка Spin Sword Arena или Shadow Commandos Zone под Windows (TASK-173, TASK-272): архив с игрой —
+# в артефактах запуска (<Игра>-<версия>-windows). Без подписи: при первом запуске Windows предупредит.
 # Сервер — по ветке, как у мобильных: uat → UAT. Вызывается из deploy.yml.
 
 on:
   workflow_call:
     inputs:
+      app:
+        description: "spinswordarena | shadowcommandoszone"
+        required: true
+        type: string
       version:
         description: "Версия X.Y.Z (тег vX.Y.Z)"
         required: true
@@ -14,12 +18,14 @@ on:
 
 jobs:
   windows:
-    name: spinswordarena
+    name: ${{ inputs.app }}
     runs-on: windows-2022
     environment: ${{ github.ref_name }}
 
     env:
+      APP: ${{ inputs.app }}
       VERSION: ${{ inputs.version }}
+      EXE: ${{ inputs.app == 'shadowcommandoszone' && 'ShadowCommandosZone' || 'SpinSwordArena' }}
 
     defaults:
       run:
@@ -67,6 +73,14 @@ jobs:
           mkdir -p lib/contracts/proto
           protoc --dart_out=grpc:lib/contracts/proto --proto_path=infra/proto $(find infra/proto -name "*.proto")
 
+      # В проекте Windows записана Spin Sword Arena: другой игре — своё имя, заголовок окна и значок.
+      - name: Brand
+        if: inputs.app == 'shadowcommandoszone'
+        run: |
+          sed -i 's/SpinSwordArena/ShadowCommandosZone/g; s/Spin Sword Arena/Shadow Commandos Zone/g' \
+            windows/CMakeLists.txt windows/runner/Runner.rc windows/runner/main.cpp
+          cp brand/shadowcommandoszone/windows/app_icon.ico windows/runner/resources/app_icon.ico
+
       - name: Build
         run: |
           flutter build windows --release \
@@ -74,7 +88,7 @@ jobs:
             --build-number="$GITHUB_RUN_NUMBER" \
             --dart-define=APP_VERSION="$VERSION" \
             --dart-define=GIT_SHA="$GITHUB_SHA" \
-            --dart-define=GAME=spinswordarena
+            --dart-define=GAME="$APP"
 
       # Библиотеки Visual C++ рядом с игрой: без них на чистой Windows она не запустится.
       - name: Add Visual C++ runtime
@@ -82,11 +96,11 @@ jobs:
           for dll in msvcp140 vcruntime140 vcruntime140_1; do
             cp "/c/Windows/System32/$dll.dll" build/windows/x64/runner/Release/
           done
-          test -f build/windows/x64/runner/Release/SpinSwordArena.exe
+          test -f build/windows/x64/runner/Release/"$EXE".exe
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
-          name: SpinSwordArena-${{ inputs.version }}-windows
+          name: ${{ env.EXE }}-${{ inputs.version }}-windows
           path: build/windows/x64/runner/Release
           if-no-files-found: error

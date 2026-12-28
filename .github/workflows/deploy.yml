@@ -3,8 +3,8 @@ name: Build & Publish Mobile Apps
 # На пуш в dev / uat / prod: общая версия (тег vX.Y.Z), затем build.yml —
 # по разу на каждое приложение, независимо (падение одного не останавливает другое).
 # dev → Google Play internal, uat → alpha (закрытое тестирование), prod → production.
-# Spin Sword Arena собирается ещё и под Windows (windows.yml, TASK-173).
-# Dodgepoint собирается на dev и uat; на prod — одна Spin Sword Arena. Условие — по имени ветки
+# Spin Sword Arena и Shadow Commandos Zone собираются ещё и под Windows (windows.yml, TASK-173, TASK-272).
+# Dodgepoint и Shadow Commandos Zone собираются на dev и uat; на prod — одна Spin Sword Arena. Условие — по имени ветки
 # прямо здесь: ветки продвигаются fast-forward, файл во всех один и тот же.
 
 on:
@@ -109,7 +109,7 @@ jobs:
             echo "### Версия $VERSION (тег \`v$VERSION\`)"
             echo ""
             echo "- Ветка: \`$GITHUB_REF_NAME\`, коммит \`${GITHUB_SHA::7}\`, build number \`$GITHUB_RUN_NUMBER\`"
-            echo "- Приложения: ${{ github.ref_name != 'prod' && 'Dodgepoint, Spin Sword Arena' || 'Spin Sword Arena' }}"
+            echo "- Приложения: ${{ github.ref_name != 'prod' && 'Dodgepoint, Spin Sword Arena, Shadow Commandos Zone' || 'Spin Sword Arena' }}"
           } >> "$GITHUB_STEP_SUMMARY"
 
   build:
@@ -117,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: ${{ fromJSON(github.ref_name != 'prod' && '["dodgepoint", "spinswordarena"]' || '["spinswordarena"]') }}
+        app: ${{ fromJSON(github.ref_name != 'prod' && '["dodgepoint", "spinswordarena", "shadowcommandoszone"]' || '["spinswordarena"]') }}
     uses: ./.github/workflows/build.yml
     with:
       app: ${{ matrix.app }}
@@ -126,7 +126,12 @@ jobs:
 
   windows:
     needs: determine-version
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(github.ref_name != 'prod' && '["spinswordarena", "shadowcommandoszone"]' || '["spinswordarena"]') }}
     uses: ./.github/workflows/windows.yml
     with:
+      app: ${{ matrix.app }}
       version: ${{ needs.determine-version.outputs.version }}
     secrets: inherit
