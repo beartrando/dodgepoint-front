@@ -25,6 +25,7 @@ WALL = (79, 195, 247)
 PLAYER = (76, 175, 80)
 ENEMY = (229, 57, 53)
 STEEL = (224, 230, 234)
+HANDLE = (121, 85, 72)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FACING = math.radians(-40)
 HALF = math.radians(38)
@@ -40,10 +41,27 @@ def emblem(size: int, circle: bool) -> Image.Image:
     def disc(x: float, y: float, r: float, color) -> None:
         d.ellipse((c + (x - r) * k, c + (y - r) * k, c + (x + r) * k, c + (y + r) * k), fill=color + (255,))
 
-    def blade(x: float, y: float, r: float, angle: float) -> None:
-        shape = [(0.9, -0.16), (1.75, -0.16), (2.05, 0), (1.75, 0.16), (0.9, 0.16)]
-        cos, sin = math.cos(angle), math.sin(angle)
-        d.polygon([(c + (x + (a * cos - b * sin) * r) * k, c + (y + (a * sin + b * cos) * r) * k) for a, b in shape], fill=STEEL + (255,))
+    def fighter(x: float, y: float, r: float, facing: float, color) -> None:
+        """Боец смотрит в facing; в правой руке — нож: рукоять в кулаке, клинок вперёд."""
+        cos, sin = math.cos(facing), math.sin(facing)
+        hand = (0.62, 0.98)  # от центра бойца: вперёд, вправо — в радиусах
+
+        def at(a: float, b: float) -> tuple:
+            return c + (x + (a * cos - b * sin) * r) * k, c + (y + (a * sin + b * cos) * r) * k
+
+        def part(points, fill) -> None:
+            d.polygon([at(hand[0] + a, hand[1] + b) for a, b in points], fill=fill + (255,))
+
+        def ball(a: float, b: float, radius: float, fill) -> None:
+            px, py = at(a, b)
+            d.ellipse((px - radius * r * k, py - radius * r * k, px + radius * r * k, py + radius * r * k), fill=fill + (255,))
+
+        disc(x, y, r, color)
+        part([(-0.62, -0.13), (0.5, -0.13), (0.5, 0.13), (-0.62, 0.13)], HANDLE)
+        part([(0.5, -0.17), (1.55, -0.17), (2.0, 0.17), (0.5, 0.17)], STEEL)
+        part([(0.42, -0.3), (0.56, -0.3), (0.56, 0.3), (0.42, 0.3)], HANDLE)
+        ball(*hand, 0.42, DARK)
+        ball(*hand, 0.34, color)
 
     disc(0, 0, 1, WALL if circle else DARK)
     disc(0, 0, 0.93, DARK)
@@ -55,11 +73,9 @@ def emblem(size: int, circle: bool) -> Image.Image:
     arena = Image.new("L", (s, s), 0)
     ImageDraw.Draw(arena).ellipse((c - 0.93 * k, c - 0.93 * k, c + 0.93 * k, c + 0.93 * k), fill=255)
     img.paste(LIGHT + (255,), (0, 0), Image.composite(cone, Image.new("L", (s, s), 0), arena))
-    blade(*me, 0.25, FACING + 0.35)
-    disc(*me, 0.25, PLAYER)
-    foe = (0.36, -0.26)
-    blade(*foe, 0.22, FACING - 0.3)
-    disc(*foe, 0.22, ENEMY)
+    fighter(*me, 0.25, FACING, PLAYER)
+    foe = (0.14, -0.24)
+    fighter(*foe, 0.22, FACING - 0.3, ENEMY)
 
     return img.resize((size, size), Image.LANCZOS)
 
