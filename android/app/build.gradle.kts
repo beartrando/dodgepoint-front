@@ -26,7 +26,8 @@ val dartDefines: Map<String, String> = (project.findProperty("dart-defines") as 
     }
     ?.toMap()
     ?: emptyMap()
-val spinSword = dartDefines["GAME"] == "spinswordarena"
+// Shadow Commandos Zone (TASK-262) — так же, GAME=shadowcommandoszone.
+val brand = dartDefines["GAME"]?.takeIf { it in listOf("spinswordarena", "shadowcommandoszone") }
 
 android {
     namespace = "org.beartrando.dodgepoint"
@@ -39,8 +40,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = if (spinSword) "org.beartrando.spinswordarena" else "org.beartrando.dodgepoint"
-        manifestPlaceholders["appLabel"] = if (spinSword) "Spin Sword Arena" else "Dodgepoint"
+        applicationId = "org.beartrando.${brand ?: "dodgepoint"}"
+        manifestPlaceholders["appLabel"] = when (brand) {
+            "spinswordarena" -> "Spin Sword Arena"
+            "shadowcommandoszone" -> "Shadow Commandos Zone"
+            else -> "Dodgepoint"
+        }
 
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
@@ -58,10 +63,8 @@ android {
     }
 
     // Ресурсы build type перекрывают main без конфликта дубликатов.
-    if (spinSword) {
-        sourceSets.maybeCreate("debug").res.srcDir("../../brand/spinswordarena/android/res")
-        sourceSets.maybeCreate("profile").res.srcDir("../../brand/spinswordarena/android/res")
-        sourceSets.maybeCreate("release").res.srcDir("../../brand/spinswordarena/android/res")
+    if (brand != null) {
+        listOf("debug", "profile", "release").forEach { sourceSets.maybeCreate(it).res.srcDir("../../brand/$brand/android/res") }
     }
 
     buildTypes {

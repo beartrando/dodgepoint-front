@@ -23,6 +23,11 @@ class EnemyIndicators extends Component {
   final Vec2 Function() shift;
   final Vector2 Function() viewportSize;
 
+  /// Противников вне обзора не выдавать (TASK-262).
+  final bool Function() blind;
+
+  static bool _never() => false;
+
   /// Докуда от игрока видны указатели, ед; показаны все, кто ближе, и выбранная цель.
   static const double range = 600;
 
@@ -40,6 +45,7 @@ class EnemyIndicators extends Component {
     required this.anchor,
     required this.shift,
     required this.viewportSize,
+    this.blind = _never,
   });
 
   final _back = Paint()..color = const Color(0xB3101820);
@@ -71,7 +77,7 @@ class EnemyIndicators extends Component {
   void render(Canvas canvas) {
     final me = view.me;
     final state = view.value;
-    if (me == null || state == null || !me.isActive) return;
+    if (me == null || state == null || !me.isActive || blind()) return;
 
     final now = DateTime.now();
     final size = viewportSize();

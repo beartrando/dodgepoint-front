@@ -25,6 +25,12 @@ class BattleArena {
   final double swordRadius;
   final List<SwordRowShape> swordRows;
 
+  /// Ближний бой (TASK-262): конус обзора, градусы (0 — обычный бой), урон без усилений и через сколько секунд
+  /// возвращается выбывший.
+  final double viewAngle;
+  final int meleeDamage;
+  final double respawnDelay;
+
   /// Не та, что у снимка, — параметры боя сменили, свойства нужно перечитать.
   final int version;
 
@@ -36,6 +42,9 @@ class BattleArena {
     this.swordLength = 0,
     this.swordRadius = 0,
     this.swordRows = const [],
+    this.viewAngle = 0,
+    this.meleeDamage = 0,
+    this.respawnDelay = 0,
     this.version = 0,
   });
 }

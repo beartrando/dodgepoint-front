@@ -87,6 +87,7 @@ class BattleConverter {
             armorAngle: p.armorAngle,
             armorArc: p.armorArc,
             armorRadius: p.armorRadius,
+            strikes: p.strikes,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
@@ -124,6 +125,10 @@ class BattleConverter {
           ),
       ],
       winnerTeam: battle.winnerTeam,
+      viewAngle: arena.viewAngle,
+      meleeDamage: arena.meleeDamage,
+      respawnDelay: arena.respawnDelay,
+      remainingMs: battle.remainingMs,
     );
   }
 
@@ -166,6 +171,9 @@ class BattleConverter {
     swordLength: map.swordLength,
     swordRadius: map.swordRadius,
     swordRows: List.unmodifiable(map.swordRows.map(KnownFighters.shapeFromProto)),
+    viewAngle: map.viewAngle,
+    meleeDamage: map.meleeDamage,
+    respawnDelay: map.respawnDelay,
     version: map.version,
   );
 

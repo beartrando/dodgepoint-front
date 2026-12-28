@@ -46,7 +46,10 @@ class EliminationMarks {
     _active.clear();
     for (final p in state.participants) {
       final before = previous.remove(p.profileId);
-      if (p.isActive) {
+      if (state.isDown(p)) {
+        // Ближний бой (TASK-262): разваливается сразу, вернётся через несколько секунд.
+        if (before != null) _marks.add(EliminationMark(before, now, _random.nextDouble() * math.pi));
+      } else if (p.isActive) {
         // Погиб и тут же появился у своей базы (TASK-209): разваливается там, где стоял.
         if (before != null && before.respawns != p.respawns) {
           _marks.add(EliminationMark(before, now, _random.nextDouble() * math.pi));

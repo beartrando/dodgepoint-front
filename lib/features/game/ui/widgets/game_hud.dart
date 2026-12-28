@@ -3,7 +3,7 @@ import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// Верхняя панель: назад, число игроков на арене, рейтинг, жизни; под ней справа —
-/// [standing]. Таймера до конца боя нет (TASK-147).
+/// [standing]. Сколько осталось до конца — только в бою, у которого он есть (TASK-262).
 class GameHud extends StatelessWidget {
   final int players;
   final double lives;
@@ -15,6 +15,9 @@ class GameHud extends StatelessWidget {
   /// Ближайшие к победе и сам игрок (TASK-184).
   final Widget? standing;
 
+  /// Сколько осталось до конца боя, мс; 0 — бой бесконечный.
+  final int remainingMs;
+
   const GameHud({
     super.key,
     required this.players,
@@ -22,7 +25,13 @@ class GameHud extends StatelessWidget {
     required this.onBack,
     required this.onRating,
     this.standing,
+    this.remainingMs = 0,
   });
+
+  static String clock(int ms) {
+    final seconds = (ms / 1000).ceil();
+    return '${seconds ~/ 60}:${'${seconds % 60}'.padLeft(2, '0')}';
+  }
 
   /// Жизни (TASK-146) — целым числом, вверх (TASK-159): 9⅔ → 10, живой с крохой — 1, как BattleParticipant.lives на сервере.
   static String livesText(double lives) => '${(lives - 1e-6).ceil().clamp(0, 1 << 31)}';
@@ -59,6 +68,11 @@ class GameHud extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  if (remainingMs > 0) ...[
+                    const Icon(Icons.timer_outlined, color: Colors.white, size: 20),
+                    const SizedBox(width: 4),
+                    Text(clock(remainingMs), key: const ValueKey('battleClock'), style: style),
+                  ],
                   const SizedBox(width: 4),
                   IconButton(
                     key: const ValueKey('ratingButton'),

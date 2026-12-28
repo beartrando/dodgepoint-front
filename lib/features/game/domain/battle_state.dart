@@ -200,6 +200,9 @@ class BattleParticipant {
   final double armorArc;
   final double armorRadius;
 
+  /// Сколько ударов нанёс в ближнем бою (TASK-262); [armorAngle] там — куда боец смотрит.
+  final int strikes;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -227,6 +230,7 @@ class BattleParticipant {
     this.armorAngle = 0,
     this.armorArc = 0,
     this.armorRadius = 0,
+    this.strikes = 0,
   });
 
   /// Одна команда с [other]; сам себе — тоже свой.
@@ -434,6 +438,14 @@ class BattleState {
   /// Команда-победитель (TASK-209): бой закончен; 0 — её нет.
   final int winnerTeam;
 
+  /// Ближний бой (TASK-262), см. BattleArena; [viewAngle] 0 — обычный бой.
+  final double viewAngle;
+  final int meleeDamage;
+  final double respawnDelay;
+
+  /// Сколько осталось до конца боя на момент снимка, мс; 0 — бой бесконечный.
+  final int remainingMs;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -453,6 +465,10 @@ class BattleState {
     this.championId,
     this.bases = const [],
     this.winnerTeam = 0,
+    this.viewAngle = 0,
+    this.meleeDamage = 0,
+    this.respawnDelay = 0,
+    this.remainingMs = 0,
     this.beams = const [],
   });
 
@@ -474,6 +490,11 @@ class BattleState {
     }
     return null;
   }
+
+  bool get isMelee => viewAngle > 0;
+
+  /// Выбыл в ближнем бою и ждёт возвращения.
+  bool isDown(BattleParticipant p) => isMelee && p.isActive && p.lives <= 0;
 
   bool get isStarted => status == BattleStatus.started;
 

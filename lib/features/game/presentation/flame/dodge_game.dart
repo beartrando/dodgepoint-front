@@ -7,6 +7,7 @@ import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
+import 'package:front/features/game/presentation/sight_cone.dart';
 import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/enemy_indicators.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
@@ -59,6 +60,10 @@ class DodgeGame extends FlameGame {
   /// держится, пока сервер не прислал новую цель взамен выбывшей.
   String? _focusId;
 
+  /// Куда смотрят бойцы и что видит игрок (TASK-262); зритель видит всех — у него [_sight] нет.
+  final _gazes = Gazes();
+  SightCone? _sight;
+
   /// Экран зрителя (TASK-99): выбывшие разваливаются на половины.
   final bool spectator;
 
@@ -86,11 +91,13 @@ class DodgeGame extends FlameGame {
   Future<void> onLoad() async {
     _cameraAnchor = PositionComponent();
     world.addAll([
-      ArenaComponent(view: view, cameraAngle: () => _angle),
+      ArenaComponent(view: view, cameraAngle: () => _angle, sight: () => _sight),
       EntitiesComponent(
         view,
         profiles: profiles,
         cameraAngle: () => _angle,
+        sight: () => _sight,
+        gazes: _gazes,
         zoom: () => camera.viewfinder.zoom,
         artZoom: () => _baseZoom,
         visibleRect: () => camera.visibleWorldRect,
@@ -104,6 +111,7 @@ class DodgeGame extends FlameGame {
     camera.viewport.addAll([
       EnemyIndicators(
         view: view,
+        blind: () => !spectator && (view.value?.isMelee ?? false),
         zoom: () => camera.viewfinder.zoom,
         angle: () => _angle,
         anchor: () => camera.viewfinder.anchor,
@@ -160,13 +168,21 @@ class DodgeGame extends FlameGame {
             );
 
       // Без врагов угол сохраняется; первый угол ставится сразу (CameraTurn).
-      _angle = _turn.update(_focusId, desired, dt);
+      // В ближнем бою (TASK-262) камера не поворачивается: иначе выдавала бы, где невидимый враг.
+      final state = view.value!;
+      _angle = state.isMelee ? 0 : _turn.update(_focusId, desired, dt);
 
       camera.viewfinder.angle = _angle;
       camera.viewfinder.zoom = _zoom();
       final c = p + cameraShift;
       _cameraAnchor.position.setValues(c.x, c.y);
+
+      if (state.isMelee) {
+        _gazes.update(state, dt);
+        if (!spectator) _sight = SightCone.of(state, me, p, _gazes.of(me), camera.visibleWorldRect.longestSide);
+      }
     }
+    if (!(view.value?.isMelee ?? false)) _sight = null;
     super.update(dt);
   }
 }

@@ -239,7 +239,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
       ? TeamsBoard(bases: battle.bases, myTeam: _view.side, large: true)
       : ValueListenableBuilder<List<BattleRatingRow>>(
     valueListenable: _rating.rating,
-    builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles),
+    builder: (context, rows, _) => RatingTable(rows: rows, myId: _view.myId, profiles: _profiles, items: !battle.isMelee),
   );
 
   @override
@@ -300,6 +300,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                 GameHud(
                   players: battle.activeCount,
                   lives: watched != null && watched.isActive ? watched.lives : 0.0,
+                  remainingMs: battle.remainingMs,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
                   standing: battle.hasBases

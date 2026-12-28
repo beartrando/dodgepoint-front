@@ -34,7 +34,9 @@ import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/melee_badge.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
+import 'package:front/features/game/ui/widgets/respawn_countdown.dart';
 import 'package:front/features/game/ui/widgets/upgrade_button.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/winner_panel.dart';
@@ -137,6 +139,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final BattleSnapshotGate _gate;
 
   double? _lastLives;
+
+  /// Когда выбыл в ближнем бою (TASK-262); null — в строю.
+  DateTime? _downAt;
 
   /// Сколько раз игрок появлялся у базы (TASK-209).
   int _lastRespawns = 0;
@@ -242,6 +247,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     if (!_gate.accepts(battle, battleId: _join.battleId, stage: _join.stage.value)) return;
 
     _reconnect.snapshot();
+    _downAt = switch (battle.participant(_channel.profileId)) {
+      final me? when battle.isDown(me) => _downAt ?? DateTime.now(),
+      _ => null,
+    };
     _view.value = battle;
     if (_view.me case final me? when me.isActive) _tutorial?.observe(me, DateTime.now());
     // В бою за базы вместо рейтинга — базы (TASK-237).
@@ -278,7 +287,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     final respawned = lives != null && _lastLives != null && me!.respawns > _lastRespawns;
     _lastRespawns = me?.respawns ?? 0;
 
-    if (respawned) {
+    if (battle.isMelee && me != null) {
+      // Выбывание слышно сразу, а не при возвращении (TASK-262).
+      if (lives! < (_lastLives ?? 0)) feedback.execute(battle.isDown(me) ? const LoseEvent() : const RejectMoveEvent());
+    } else if (respawned) {
       feedback.execute(const LoseEvent());
     } else if (lives != null && _lastLives != null && lives < _lastLives!) {
       feedback.execute(me!.isActive ? const RejectMoveEvent() : const LoseEvent());
@@ -466,6 +478,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   GameHud(
                     players: battle.activeCount,
                     lives: me.lives,
+                    remainingMs: battle.remainingMs,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
                     standing: battle.hasBases
@@ -475,6 +488,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                             builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
                           ),
                   ),
+                  if (_downAt case final at? when battle.isDown(me)) RespawnCountdown(since: at, delay: battle.respawnDelay),
                   if (_tutorial case final tutorial?) _tutorialPanel(tutorial),
                   if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
                 ],
@@ -497,7 +511,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     return ValueListenableBuilder<List<BattleRatingRow>>(
       valueListenable: _rating.rating,
-      builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles),
+      builder: (context, rows, _) => RatingTable(rows: rows, myId: _channel.profileId, profiles: _profiles, items: !battle.isMelee),
     );
   }
 
@@ -519,7 +533,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     );
   }
 
-  /// Левый джойстик — движение; справа стик: у стрелка — броня (TASK-258), у мечника — обзор.
+  /// Левый джойстик — движение; справа стик: у стрелка — броня (TASK-258), у мечника — обзор, в ближнем бою — взгляд (TASK-262).
   /// Оружие берётся касанием лутбокса (TASK-55; в тренировке над кнопкой — описание).
   Widget _buildControls(BattleParticipant me) {
     // Описание предмета рядом — только в тренировке (TASK-55, TASK-79: любой предмет).
@@ -567,7 +581,9 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 Positioned(
                   right: 8,
                   bottom: zoneHeight / 2 - 11,
-                  child: PrimaryWeaponBadge(weapon: primary, power: me.badgePower),
+                  child: (_view.value?.isMelee ?? false)
+                      ? MeleeBadge(damage: _view.value!.meleeDamage + me.power)
+                      : PrimaryWeaponBadge(weapon: primary, power: me.badgePower),
                 ),
               // Справа на этой высоте — ближайшие к победе (TASK-184).
               PositionedDirectional(

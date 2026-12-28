@@ -16,7 +16,10 @@ class RatingTable extends StatelessWidget {
   final String myId;
   final ParticipantProfiles profiles;
 
-  const RatingTable({super.key, required this.rows, required this.myId, required this.profiles});
+  /// Показывать число предметов; в ближнем бою (TASK-262) их нет.
+  final bool items;
+
+  const RatingTable({super.key, required this.rows, required this.myId, required this.profiles, this.items = true});
 
   static const double _numberWidth = 56;
 
@@ -53,7 +56,7 @@ class RatingTable extends StatelessWidget {
                   // Место + отступ + аватар + отступ — как в строке.
                   const SizedBox(width: 60),
                   Expanded(child: Text(s.ratingPlayer, style: header)),
-                  SizedBox(
+                  if (items) SizedBox(
                     width: _numberWidth,
                     child: Align(
                       alignment: AlignmentDirectional.centerEnd,
@@ -108,7 +111,7 @@ class RatingTable extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          SizedBox(
+          if (items) SizedBox(
             width: _numberWidth,
             child: FittedBox(
               fit: BoxFit.scaleDown,

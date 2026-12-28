@@ -66,6 +66,7 @@ class KnownFighters {
       ..armorAngle = f.armor * _turn
       ..armorArc = f.armorArc / 10 * math.pi / 180
       ..armorRadius = f.armorRadius / 10
+      ..strikes = f.strikes
       ..weapon = f.weapon
       ..exitReason = f.exitReason
       ..swordRadius = shapes.isEmpty ? 0 : arena.swordRadius

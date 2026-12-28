@@ -7,6 +7,7 @@ import 'package:flutter/painting.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
+import 'package:front/features/game/presentation/sight_cone.dart';
 
 /// Пол, сетка и стена круглой арены в мировых координатах. Арена — круг,
 /// вписанный в mapWidth × mapHeight из снимка (так её считает сервер); стена — на радиусе
@@ -18,9 +19,15 @@ class ArenaComponent extends Component {
   /// Угол камеры: прочность на базе стоит ровно.
   final double Function() cameraAngle;
 
-  ArenaComponent({required this.view, this.gridStep = 100, this.cameraAngle = _upright}) : super(priority: 0);
+  /// Что видит игрок (TASK-262): остальная арена затемнена. null — видно всё.
+  final SightCone? Function() sight;
+
+  ArenaComponent({required this.view, this.gridStep = 100, this.cameraAngle = _upright, this.sight = _everything}) : super(priority: 0);
 
   static double _upright() => 0;
+  static SightCone? _everything() => null;
+
+  final _shade = Paint()..color = GamePalette.background.withValues(alpha: 0.62);
 
   final _floorPaint = Paint()..color = GamePalette.floor;
   final _outsidePaint = Paint()..color = GamePalette.outside;
@@ -96,6 +103,16 @@ class ArenaComponent extends Component {
     final side = view.side;
     for (final base in state.bases) {
       if (!base.isBroken) _renderBase(canvas, base, GamePalette.team(base.team, side));
+    }
+
+    if (sight() case final cone?) {
+      canvas.drawPath(
+        Path()
+          ..fillType = PathFillType.evenOdd
+          ..addOval(Rect.fromCircle(center: center, radius: fullRadius + _wallPaint.strokeWidth))
+          ..addPolygon([for (final v in cone.outline) Offset(v.x, v.y)], true),
+        _shade,
+      );
     }
   }
 
