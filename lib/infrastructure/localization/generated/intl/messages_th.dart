@@ -129,7 +129,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 กระสุนต่อการยิง นาน 10 วิ",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("โล่"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("ดูดซับการโจมตี"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "เกราะกว้างขึ้นชั่วคราว",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("ความเร็ว"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "วิ่งเร็วขึ้นชั่วขณะ",

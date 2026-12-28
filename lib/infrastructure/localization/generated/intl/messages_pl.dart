@@ -128,7 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Tarcza"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
-      "Pochłania trafienia",
+      "Szerszy pancerz na chwilę",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Szybkość"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(

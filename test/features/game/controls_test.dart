@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/presentation/camera_rotation.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
 
 void main() {
@@ -65,70 +66,39 @@ void main() {
       },
     );
 
-    test(
-      'TASK-248: кнопка зажата — в каждом намерении, нажатие — в одном и сразу',
-      () {
-        var sent = 0;
-        final controls = GameControls()..onPick = () => sent++;
+    test('TASK-258: правый стик и стрелки — броня в координатах арены; отпустил — стоит; у мечника не уходит', () {
+      var now = 0;
+      final controls = GameControls(nowMs: () => now)
+        ..cameraAngle = (() => math.pi / 2)
+        ..rightStick = const Vec2(1, 0);
 
-        controls
-          ..fireHeld = true
-          ..tapFire();
-        expect(sent, 1);
+      final armor = controls.takeIntent().armor;
+      final world = CameraRotation.screenToWorld(const Vec2(1, 0), math.pi / 2);
+      expect([armor.x, armor.y], [closeTo(world.x, 1e-9), closeTo(world.y, 1e-9)]);
 
-        final first = controls.takeIntent();
-        expect(
-          [first.fireHeld, first.fireTap, first.isIdle],
-          [true, true, false],
-        );
+      controls.rightStick = const Vec2(0.1, 0);
+      expect(controls.takeIntent().isIdle, isTrue);
 
-        final second = controls.takeIntent();
-        expect(
-          [second.fireHeld, second.fireTap, second.isIdle],
-          [true, false, false],
-        );
+      controls
+        ..rightStick = Vec2.zero
+        ..cameraAngle = (() => 0)
+        ..keyboardAim = const Vec2(0, -1);
+      now = 1000;
+      expect(controls.takeIntent().armor.y, closeTo(-1, 1e-9));
 
-        controls.fireHeld = false;
-        expect(controls.takeIntent().isIdle, isTrue);
-      },
-    );
+      controls.swordsman = () => true;
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
 
-    test(
-      'TASK-248: пробел — та же кнопка; фокус ушёл — отпущена, экранная остаётся; мечник не стреляет',
-      () {
-        final controls = GameControls()..keyboardFire = true;
-        expect(controls.takeIntent().fireHeld, isTrue);
+    test('без ввода намерение пустое; сброс отпускает стик', () {
+      final controls = GameControls();
+      expect(controls.takeIntent().isIdle, isTrue);
 
-        controls.releaseKeyboard();
-        expect(controls.takeIntent().fireHeld, isFalse);
-
-        controls
-          ..fireHeld = true
-          ..releaseKeyboard();
-        expect(controls.takeIntent().fireHeld, isTrue);
-
-        controls
-          ..swordsman = (() => true)
-          ..tapFire();
-        expect(controls.takeIntent().isIdle, isTrue);
-      },
-    );
-
-    test(
-      'разовых действий нет: без ввода намерение пустое; сброс отпускает кнопку выстрела',
-      () {
-        final controls = GameControls();
-
-        expect(controls.takeIntent().isIdle, isTrue);
-
-        controls
-          ..fireHeld = true
-          ..tapFire()
-          ..reset();
-
-        expect(controls.takeIntent().isIdle, isTrue);
-      },
-    );
+      controls
+        ..rightStick = const Vec2(1, 0)
+        ..reset();
+      expect(controls.takeIntent().isIdle, isTrue);
+    });
     test(
       'DODGEPOINT-38: тап «взять» — в ближайшем намерении один раз, сразу зовёт onPick; сброс снимает',
       () {

@@ -154,9 +154,6 @@ class BattleParticipant {
   final String? targetId;
   final Vec2 aim;
 
-  /// Направление стрельбы правым стиком (TASK-57), координаты арены; ноль — автоприцел.
-  final Vec2 fireDirection;
-
   /// Номер последнего принятого сервером управляющего пакета этого участника
   /// (BattleMove.seq); 0 — не было. Для своего участника — подтверждение сигнала остановки.
   final int lastIntentSeq;
@@ -197,6 +194,12 @@ class BattleParticipant {
   /// Дальность выстрела (TASK-248); у мечника 0.
   final double fireRange;
 
+  /// Броня стрелка (TASK-258): куда смотрит середина дуги и её размер, рад; радиус от центра бойца, ед.
+  /// Размер 0 — брони нет.
+  final double armorAngle;
+  final double armorArc;
+  final double armorRadius;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -208,7 +211,6 @@ class BattleParticipant {
     required this.invulnerableUntil,
     required this.targetId,
     required this.aim,
-    this.fireDirection = Vec2.zero,
     this.lastIntentSeq = 0,
     this.effects = const [],
     this.primary,
@@ -222,6 +224,9 @@ class BattleParticipant {
     this.team = 0,
     this.respawns = 0,
     this.fireRange = 0,
+    this.armorAngle = 0,
+    this.armorArc = 0,
+    this.armorRadius = 0,
   });
 
   /// Одна команда с [other]; сам себе — тоже свой.

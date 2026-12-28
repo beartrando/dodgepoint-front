@@ -123,7 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 طلقة لكل هجوم لمدة 10 ثوانٍ",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("يمتص الضربات"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("درع أوسع لفترة"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("السرعة"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("اركض أسرع لفترة"),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("مكافأة"),

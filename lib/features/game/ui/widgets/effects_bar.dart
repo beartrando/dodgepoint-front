@@ -43,9 +43,7 @@ class EffectsBar extends StatelessWidget {
                     BonusIcon(effect.kind, size: 16, swordsman: swordsman),
                   const SizedBox(width: 4),
                   Text(
-                    effect.kind == BonusKind.shield && !swordsman
-                        ? '×${effect.charges} ${effect.remaining(now).ceil()}'
-                        : '${effect.remaining(now).ceil()}',
+                    '${effect.remaining(now).ceil()}',
                     style: style,
                   ),
                 ],

@@ -5,10 +5,8 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 ///
 /// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
-/// У стрелка справа — кнопка выстрела (TASK-248, [fireHeld], [tapFire]); целится сервер.
-///
-/// С мечами (TASK-134) справа стик: он и стрелки сдвигают
-/// обзор ([viewShift]); на сервер это не уходит.
+/// Правый стик и стрелки: у стрелка поворачивают броню (TASK-258), стреляет и целится сервер;
+/// с мечами (TASK-134) сдвигают обзор ([viewShift]), на сервер это не уходит.
 ///
 /// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
 /// доводит отклонение до упора за [keyboardAimRampUp] с; отпускание возвращает
@@ -20,7 +18,7 @@ class GameControls {
   /// За сколько секунд отклонение с клавиатуры возвращается из упора в центр.
   static const double keyboardAimRampDown = 0.2;
 
-  /// Отклонение правого стика меньше этого — обзор на месте.
+  /// Отклонение правого стика меньше этого — обзор и броня на месте.
   static const double fireDeadZone = 0.2;
 
   /// Монотонные часы, мс (в тестах подменяются).
@@ -33,14 +31,11 @@ class GameControls {
 
   bool _pick = false;
   bool _upgrade = false;
-  bool _fireHeld = false;
-  bool _keyboardFire = false;
-  bool _fireTap = false;
 
   /// Текущий угол камеры (мир повёрнут так, что цель вверху); 0 — без поворота.
   double Function() cameraAngle = () => 0;
 
-  /// Оружие игрока — мечи: правый стик сдвигает обзор (TASK-134).
+  /// Оружие игрока — мечи: правый стик сдвигает обзор (TASK-134), а не броню.
   bool Function() swordsman = () => false;
 
   Vec2 _leftStick = Vec2.zero;
@@ -66,9 +61,7 @@ class GameControls {
       _leftStick == Vec2.zero &&
       _keyboardMove == Vec2.zero &&
       _rightStick == Vec2.zero &&
-      _keyboardAim == Vec2.zero &&
-      !_fireHeld &&
-      !_keyboardFire;
+      _keyboardAim == Vec2.zero;
 
   void _set(Vec2 value, void Function(Vec2) assign) {
     if (_idle && value != Vec2.zero) _inputStarted();
@@ -122,24 +115,6 @@ class GameControls {
     onPick?.call();
   }
 
-  /// Кнопка выстрела зажата (TASK-248).
-  set fireHeld(bool held) {
-    if (_idle && held) _inputStarted();
-    _fireHeld = held;
-  }
-
-  /// То же с клавиатуры.
-  set keyboardFire(bool held) {
-    if (_idle && held) _inputStarted();
-    _keyboardFire = held;
-  }
-
-  /// Нажатие кнопки выстрела: уходит сразу, один раз.
-  void tapFire() {
-    _fireTap = true;
-    onPick?.call();
-  }
-
   /// Нажата кнопка апгрейда (TASK-179): уходит в ближайшем намерении один раз.
   void requestUpgrade() {
     if (_idle) _inputStarted();
@@ -165,13 +140,8 @@ class GameControls {
     final upgrade = _upgrade;
     _pick = false;
     _upgrade = false;
-    final armed = !swordsman();
-    final fireTap = _fireTap;
-    _fireTap = false;
-
     return BattleIntent(
-      fireHeld: armed && (_fireHeld || _keyboardFire),
-      fireTap: armed && fireTap,
+      armor: swordsman() ? Vec2.zero : CameraRotation.screenToWorld(_aim(), cameraAngle()),
       pick: pick,
       upgrade: upgrade,
       move: CameraRotation.screenToWorld(
@@ -182,13 +152,12 @@ class GameControls {
   }
 
   /// Клавиатура больше не доставляет события (фокус ушёл с экрана битвы, окно
-  /// свернули): отпускание клавиш не придёт — движение, обзор и стрельба с клавиатуры
+  /// свернули): отпускание клавиш не придёт — движение, обзор и броня с клавиатуры
   /// сбрасываются, иначе игрок продолжал бы ехать сам. Экранные стики не трогаются.
   void releaseKeyboard() {
     _keyboardMove = Vec2.zero;
     _keyboardAim = Vec2.zero;
     _keyboardAimSmooth = Vec2.zero;
-    _keyboardFire = false;
   }
 
   void reset() {
@@ -199,9 +168,6 @@ class GameControls {
     _keyboardAimSmooth = Vec2.zero;
     _pick = false;
     _upgrade = false;
-    _fireHeld = false;
-    _keyboardFire = false;
-    _fireTap = false;
     _inputStartedAt = null;
   }
 }

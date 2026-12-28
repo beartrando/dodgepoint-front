@@ -113,7 +113,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "10초 동안 한 번에 +1발",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("방패"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("공격을 흡수합니다"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 더 넓은 방어구"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("속도"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 더 빨리 달립니다"),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("보너스"),

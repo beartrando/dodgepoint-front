@@ -17,7 +17,7 @@ void main() {
     expect(find.byKey(const ValueKey('gaugeDown')), findsNothing);
   });
 
-  testWidgets('бонусы: оставшиеся секунды, у щита — заряды; закончившиеся не показываются', (tester) async {
+  testWidgets('бонусы: оставшиеся секунды, у щита тоже (TASK-258); закончившиеся не показываются', (tester) async {
     final now = DateTime.utc(2026, 1, 1);
     await tester.pumpWidget(host(EffectsBar(now: now, effects: [
       BattleEffect(kind: BonusKind.speed, rarity: Rarity.rare, until: now.add(const Duration(milliseconds: 4200))),
@@ -26,7 +26,7 @@ void main() {
     ])));
 
     expect(find.text('5'), findsOneWidget);
-    expect(find.text('×2 9'), findsOneWidget);
+    expect(find.text('9'), findsOneWidget);
     expect(find.byKey(const ValueKey('effect-magnet')), findsNothing);
   });
 }

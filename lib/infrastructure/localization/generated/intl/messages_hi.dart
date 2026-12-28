@@ -127,7 +127,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "10 सेकंड तक हर बार +1 शॉट",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("ढाल"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("वार झेलती है"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ समय के लिए कवच चौड़ा",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("रफ़्तार"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "कुछ देर तेज़ दौड़ें",

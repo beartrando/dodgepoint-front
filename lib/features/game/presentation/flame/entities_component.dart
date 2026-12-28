@@ -5,9 +5,9 @@ import 'package:flame/components.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
-import 'package:front/features/game/presentation/bonus_visuals.dart';
 import 'package:front/features/game/presentation/damage_marks.dart';
 import 'package:front/features/game/presentation/elimination_marks.dart';
+import 'package:front/features/game/presentation/flame/armor_art.dart';
 import 'package:front/features/game/presentation/flame/avatar_painter.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/flame/loot_art.dart';
@@ -100,20 +100,13 @@ class EntitiesComponent extends Component {
   /// Свободные дуги рядов у стен и колонн между кадрами (TASK-155).
   final _arcs = SwordArcsCache();
   final _smooth = SwordAngleSmoother();
-  final _shield = Paint()
-    ..color = BonusVisuals.bonus(BonusKind.shield)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 3;
+  final _armorArt = ArmorArt();
   final _shieldGlow = Paint()
     ..shader = Gradient.radial(Offset.zero, 1, const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)], const [0, 0.6, 1]);
   /// Ровный цвет, без градиента: кольцо большое, градиент на нём дороже всех мечей вместе.
   final _boost = Paint()
     ..color = const Color(0x59FFFFFF)
     ..style = PaintingStyle.stroke;
-  final _range = Paint()
-    ..color = const Color(0x99B0B0B0)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2;
   final _targetRing = Paint()
     ..color = GamePalette.target
     ..style = PaintingStyle.stroke
@@ -464,8 +457,6 @@ class EntitiesComponent extends Component {
     final p = _o(
       view.extrapolate(me.position, me.velocity, now, key: me.profileId),
     );
-    // Радиус поражения стрелка (TASK-248): свой, у зрителя — того, за кем он наблюдает.
-    if (me.fireRange > 0) canvas.drawCircle(p, me.fireRange, _range);
     _renderParticipant(
       canvas,
       me,
@@ -504,9 +495,7 @@ class EntitiesComponent extends Component {
 
     canvas.drawCircle(center, participant.radius, color);
 
-    if (shielded && !participant.isSwordsman) {
-      canvas.drawCircle(center, participant.radius + 5 + math.sin(_time * 6), _shield);
-    }
+    _armorArt.paint(canvas, participant, center, _time, shielded: shielded);
 
     final inner = participant.radius * (1 - avatarRingWidth);
     final painted = _avatarPainter.paint(

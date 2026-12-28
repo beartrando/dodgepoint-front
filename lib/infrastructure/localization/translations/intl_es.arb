@@ -105,7 +105,7 @@
   "bonusFireRate": "Velocidad de ataque",
   "bonusFireRateInfo": "Tu arma golpea más a menudo",
   "bonusShield": "Escudo",
-  "bonusShieldInfo": "Absorbe golpes",
+  "bonusShieldInfo": "Armadura más ancha por un tiempo",
   "bonusMultishot": "Multiataque",
   "bonusMultishotInfo": "+1 disparo por ráfaga durante 10 s",
   "bonusBlast": "Explosión",

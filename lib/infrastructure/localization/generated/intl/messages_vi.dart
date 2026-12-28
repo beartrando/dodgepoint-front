@@ -130,7 +130,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 viên đạn mỗi lần bắn trong 10 giây",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Khiên"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Đỡ đòn"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Giáp rộng hơn trong một lúc",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Tốc độ"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Chạy nhanh hơn trong một lúc",

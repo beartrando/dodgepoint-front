@@ -131,7 +131,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 Schuss pro Salve für 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Schild"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Fängt Treffer ab"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Breitere Panzerung für kurze Zeit",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Tempo"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Eine Zeit lang schneller laufen",

@@ -132,7 +132,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Bouclier"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
-      "Absorbe les coups",
+      "Armure plus large pendant un moment",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Vitesse"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(

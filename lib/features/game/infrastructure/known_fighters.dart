@@ -55,7 +55,6 @@ class KnownFighters {
       ..livesExact = f.lives / 100
       ..targetId = nameOf(f.target)
       ..aim = _vec(f.aimX / 1000, f.aimY / 1000)
-      ..fireDirection = _vec(f.fireX / 1000, f.fireY / 1000)
       ..lastIntentSeq = f.lastIntentSeq
       ..power = f.power
       ..skin = f.skin
@@ -64,6 +63,9 @@ class KnownFighters {
       ..team = f.team
       ..respawns = f.respawns
       ..fireRange = f.fireRange / 10
+      ..armorAngle = f.armor * _turn
+      ..armorArc = f.armorArc / 10 * math.pi / 180
+      ..armorRadius = f.armorRadius / 10
       ..weapon = f.weapon
       ..exitReason = f.exitReason
       ..swordRadius = shapes.isEmpty ? 0 : arena.swordRadius

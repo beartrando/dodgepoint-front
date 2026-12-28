@@ -7,11 +7,8 @@ class BattleIntent {
   /// Направление движения (левый стик), длина ≤ 1.
   final Vec2 move;
 
-  /// Кнопка выстрела зажата (TASK-248): сервер стреляет по ближайшему противнику в радиусе поражения.
-  final bool fireHeld;
-
-  /// Кнопка выстрела нажата: следующий выстрел готов чуть раньше. Уходит в одном пакете.
-  final bool fireTap;
+  /// Куда стрелок поворачивает броню (TASK-258), координаты арены; ноль — стоит на месте.
+  final Vec2 armor;
 
   /// Тап по правому стику (DODGEPOINT-38): взять оружие из лутбокса, которого
   /// касается игрок. Уходит в одном пакете.
@@ -22,13 +19,12 @@ class BattleIntent {
 
   const BattleIntent({
     this.move = Vec2.zero,
-    this.fireHeld = false,
-    this.fireTap = false,
+    this.armor = Vec2.zero,
     this.pick = false,
     this.upgrade = false,
   });
 
   /// Нет ввода. Пустое намерение отправляется только как сигнал остановки (IntentSender).
   bool get isIdle =>
-      move.lengthSquared < 1e-6 && !fireHeld && !fireTap && !pick && !upgrade;
+      move.lengthSquared < 1e-6 && armor.lengthSquared < 1e-6 && !pick && !upgrade;
 }

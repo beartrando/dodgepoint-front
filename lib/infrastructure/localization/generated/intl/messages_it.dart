@@ -133,7 +133,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 colpo a raffica per 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Scudo"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Assorbe i colpi"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Corazza più ampia per un po\'",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Velocità"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Corri più veloce per un po’",

@@ -97,7 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishot": MessageLookupByLibrary.simpleMessage("多重攻击"),
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage("10秒内每次射击+1发子弹"),
     "bonusShield": MessageLookupByLibrary.simpleMessage("护盾"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("抵挡攻击"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("护甲暂时变宽"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("速度"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("短时间内跑得更快"),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("奖励"),

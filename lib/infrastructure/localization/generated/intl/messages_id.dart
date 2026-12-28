@@ -130,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Perisai"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
-      "Menyerap serangan",
+      "Zirah lebih lebar sementara",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Kecepatan"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(

@@ -839,10 +839,10 @@ class S {
     return Intl.message('Shield', name: 'bonusShield', desc: '', args: []);
   }
 
-  /// `Absorbs hits`
+  /// `Wider armor for a while`
   String get bonusShieldInfo {
     return Intl.message(
-      'Absorbs hits',
+      'Wider armor for a while',
       name: 'bonusShieldInfo',
       desc: '',
       args: [],

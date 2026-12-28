@@ -18,8 +18,6 @@ import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/flame/game_palette.dart';
 import 'package:front/features/game/presentation/game_controls.dart';
-import 'package:front/features/game/presentation/weapon_visuals.dart';
-import 'package:front/features/game/ui/widgets/fire_button.dart';
 import 'package:front/features/game/infrastructure/telemetry/client_telemetry_probes.dart';
 import 'package:front/features/game/presentation/intent_sender.dart';
 import 'package:front/features/game/presentation/keyboard_bindings.dart';
@@ -368,14 +366,11 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     final keys = HardwareKeyboard.instance.logicalKeysPressed;
     _controls.keyboardMove = KeyboardBindings.move(keys);
     _controls.keyboardAim = KeyboardBindings.aim(keys);
-    _controls.keyboardFire = KeyboardBindings.fire(keys);
 
     if (event is KeyDownEvent) {
       switch (KeyboardBindings.action(event.logicalKey)) {
         case GameKeyAction.toggleRating:
           if (_playing) setState(() => _showRating = !_showRating);
-        case GameKeyAction.fire:
-          if (_playing) _controls.tapFire();
         case GameKeyAction.upgrade:
           if (_playing && (_view.me?.canUpgrade ?? false)) _controls.requestUpgrade();
         case null:
@@ -524,7 +519,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     );
   }
 
-  /// Левый джойстик — движение; справа у стрелка кнопка выстрела (TASK-248), у мечника стик обзора.
+  /// Левый джойстик — движение; справа стик: у стрелка — броня (TASK-258), у мечника — обзор.
   /// Оружие берётся касанием лутбокса (TASK-55; в тренировке над кнопкой — описание).
   Widget _buildControls(BattleParticipant me) {
     // Описание предмета рядом — только в тренировке (TASK-55, TASK-79: любой предмет).
@@ -548,24 +543,12 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 bottom: 0,
                 width: constraints.maxWidth / 2,
                 height: zoneHeight,
-                child: me.isSwordsman
-                    ? VirtualJoystick(
-                        key: const ValueKey('rightStick'),
-                        color: Colors.amberAccent,
-                        onChanged: (o) =>
-                            _controls.rightStick = Vec2(o.dx, o.dy),
-                        onTap: _controls.requestPick,
-                      )
-                    : FireButton(
-                        key: const ValueKey('fireButton'),
-                        onHeld: (held) => _controls.fireHeld = held,
-                        onTap: _controls.tapFire,
-                        child: WeaponGlyph(
-                          me.primary?.pattern ?? WeaponPattern.single,
-                          color: Colors.white,
-                          size: 44,
-                        ),
-                      ),
+                child: VirtualJoystick(
+                  key: const ValueKey('rightStick'),
+                  color: Colors.amberAccent,
+                  onChanged: (o) => _controls.rightStick = Vec2(o.dx, o.dy),
+                  onTap: _controls.requestPick,
+                ),
               ),
               if (me.canUpgrade)
                 Positioned(

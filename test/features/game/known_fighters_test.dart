@@ -34,7 +34,9 @@ void main() {
       ..radius = 2450
       ..lives = 110
       ..target = 2
-      ..fireX = 500
+      ..armor = 16384
+      ..armorArc = 900
+      ..armorRadius = 320
       ..growth = 250
       ..spinRate = 1500
       ..swordRows.addAll([
@@ -48,7 +50,8 @@ void main() {
     KnownFighters().apply(battle, arena);
     final a = BattleConverter.fromProto(battle).participant('A')!;
 
-    expect((a.position, a.velocity, a.radius, a.lives, a.targetId, a.fireDirection), (const Vec2(100.3, -3), const Vec2(-12.3, 0), 24.5, 1.1, 'B', const Vec2(0.5, 0)));
+    expect((a.position, a.velocity, a.radius, a.lives, a.targetId, a.armorRadius), (const Vec2(100.3, -3), const Vec2(-12.3, 0), 24.5, 1.1, 'B', 32.0));
+    expect([a.armorAngle, a.armorArc], everyElement(closeTo(math.pi / 2, 1e-9)));
     expect((a.connected, a.state, a.swordRadius, a.swordReach), (true, ParticipantState.active, 5.0, 232.5));
     final [even, exact] = a.swords;
     expect((even.count, even.capacity, even.hilt, even.length, even.spin, even.angles.length), (12, 12, 32.5, 100.0, 6.0, 0));

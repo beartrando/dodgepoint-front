@@ -6,9 +6,6 @@ enum GameKeyAction {
   /// Показать / скрыть рейтинг.
   toggleRating,
 
-  /// Выстрел (TASK-248).
-  fire,
-
   /// Апгрейд (как кнопка над правым джойстиком, TASK-179).
   upgrade,
 }
@@ -18,8 +15,7 @@ enum GameKeyAction {
 /// | Клавиши            | Действие                                                    |
 /// |--------------------|-------------------------------------------------------------|
 /// | WASD               | движение (как левый джойстик)                               |
-/// | Стрелки            | с мечами — сдвиг обзора (правый джойстик), плавно           |
-/// | Пробел             | стрелку — кнопка выстрела (TASK-248)                        |
+/// | Стрелки            | правый джойстик: с мечами — обзор, у стрелка — броня        |
 /// | E                  | апгрейд, когда есть кнопка (TASK-179)                       |
 /// | Tab                | рейтинг                                                     |
 class KeyboardBindings {
@@ -27,7 +23,6 @@ class KeyboardBindings {
 
   static final Map<LogicalKeyboardKey, GameKeyAction> _actions = {
     LogicalKeyboardKey.tab: GameKeyAction.toggleRating,
-    LogicalKeyboardKey.space: GameKeyAction.fire,
     LogicalKeyboardKey.keyE: GameKeyAction.upgrade,
   };
 
@@ -45,10 +40,6 @@ class KeyboardBindings {
 
   static double _axis(Set<LogicalKeyboardKey> keys, LogicalKeyboardKey neg, LogicalKeyboardKey pos) =>
       (keys.contains(pos) ? 1.0 : 0.0) - (keys.contains(neg) ? 1.0 : 0.0);
-
-  /// Зажата кнопка выстрела.
-  static bool fire(Set<LogicalKeyboardKey> keys) =>
-      keys.contains(LogicalKeyboardKey.space);
 
   /// Действие для нажатой клавиши или null.
   static GameKeyAction? action(LogicalKeyboardKey key) => _actions[key];

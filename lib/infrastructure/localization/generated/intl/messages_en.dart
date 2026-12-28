@@ -129,7 +129,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "+1 shot per volley for 10 s",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Shield"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("Absorbs hits"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
+      "Wider armor for a while",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Speed"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Run faster for a while",

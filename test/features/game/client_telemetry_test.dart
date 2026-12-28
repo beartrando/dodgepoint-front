@@ -231,7 +231,7 @@ void main() {
 
       controls.leftStick = Vec2.zero;
       sender.flush(); // сигнал остановки — не ввод
-      controls.fireHeld = true; // кнопка выстрела после покоя — новое касание
+      controls.rightStick = const Vec2(1, 0); // правый стик после покоя — новое касание
       sender.flush();
 
       expect(latencies, hasLength(2));

@@ -137,30 +137,29 @@ void main() {
       expect(state.pickups[1].bonus, BonusKind.unknown);
     });
 
-    test('намерение → proto: движение и кнопка выстрела (TASK-248), она есть и в пустом', () {
-      final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), fireHeld: true, fireTap: true));
+    test('намерение → proto: движение и броня (TASK-258)', () {
+      final proto = BattleConverter.intentToProto(const BattleIntent(move: Vec2(0.6, -0.8), armor: Vec2(-1, 0.5)));
 
-      expect(proto.move.x, closeTo(0.6, 1e-9));
-      expect(proto.move.y, closeTo(-0.8, 1e-9));
-      expect([proto.fireHeld.value, proto.fireTap], [true, true]);
-      expect([proto.hasAim(), proto.hasFireDirection()], [false, false]);
-
-      final idle = BattleConverter.intentToProto(const BattleIntent());
-      expect([idle.hasFireHeld(), idle.fireHeld.value], [true, false]);
+      expect([proto.move.x, proto.move.y], [0.6, -0.8]);
+      expect([proto.armorDirection.x, proto.armorDirection.y], [-1, 0.5]);
+      expect(proto.hasAim(), isFalse);
     });
 
-    test('снимок: направление стрельбы участника (TASK-57); нет поля — ноль', () {
+    test('снимок: броня стрелка (TASK-258); нет полей — брони нет', () {
       final state = BattleConverter.fromProto(battle_proto.BattleObject()
         ..id = 'b1'
         ..participants.addAll([
           battle_proto.BattleParticipant()
             ..profileId = 'me'
-            ..fireDirection = (battle_proto.Vec2()..x = -1),
+            ..armorAngle = -1.5
+            ..armorArc = 0.75
+            ..armorRadius = 32,
           battle_proto.BattleParticipant()..profileId = 'other',
         ]));
 
-      expect(state.participant('me')!.fireDirection, const Vec2(-1, 0));
-      expect(state.participant('other')!.fireDirection, Vec2.zero);
+      final me = state.participant('me')!;
+      expect([me.armorAngle, me.armorArc, me.armorRadius], [-1.5, 0.75, 32]);
+      expect(state.participant('other')!.armorArc, 0);
     });
 
     test('снимок: действующие бонусы, лутбоксы с редкостью (DODGEPOINT-37); способности игнорируются (TASK-61)', () {

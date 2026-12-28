@@ -105,7 +105,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "10秒間、1回の発射が+1発",
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("シールド"),
-    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("攻撃を防ぎます"),
+    "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("しばらく装甲が広がる"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("スピード"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("しばらく速く走れます"),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("ボーナス"),

@@ -105,7 +105,7 @@
   "bonusFireRate": "공격 속도",
   "bonusFireRateInfo": "무기가 더 자주 공격합니다",
   "bonusShield": "방패",
-  "bonusShieldInfo": "공격을 흡수합니다",
+  "bonusShieldInfo": "잠시 동안 더 넓은 방어구",
   "bonusMultishot": "다중 공격",
   "bonusMultishotInfo": "10초 동안 한 번에 +1발",
   "bonusBlast": "폭발",

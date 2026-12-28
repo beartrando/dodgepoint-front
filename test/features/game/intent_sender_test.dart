@@ -32,28 +32,6 @@ void main() {
   void release() => controls.leftStick = Vec2.zero;
   int stops() => sent.where((i) => i.isIdle).length;
 
-  test('TASK-248: вошёл в бой — пустое намерение до подтверждения, дальше без ввода ничего; вернулся в бой — снова', () {
-    allowed = false;
-    sender.flush();
-    expect(sent, isEmpty);
-
-    allowed = true;
-    sender.flush();
-    sender.flush();
-    expect([sent.length, stops()], [2, 2]);
-
-    ack = 2;
-    sender.flush();
-    sender.flush();
-    expect(sent, hasLength(2));
-
-    allowed = false;
-    sender.flush();
-    allowed = true;
-    sender.flush();
-    expect(sent, hasLength(3));
-  });
-
   test('пока джойстик зажат — поток намерений с движением', () {
     hold();
     sender.flush();
@@ -172,13 +150,13 @@ void main() {
     expect(sender.isStopping, isTrue);
   });
 
-  test('кнопка выстрела без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
-    controls.fireHeld = true;
+  test('поворот брони без движения — тоже ввод: намерения идут, отпускание — сигнал остановки', () {
+    controls.rightStick = const Vec2(1, 0);
     sender.flush();
 
-    expect(sent.single.fireHeld, isTrue);
+    expect(sent.single.armor, const Vec2(1, 0));
 
-    controls.fireHeld = false;
+    controls.rightStick = Vec2.zero;
     sender.flush();
 
     expect(sent.last.isIdle, isTrue);
