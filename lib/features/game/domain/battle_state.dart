@@ -496,6 +496,26 @@ class BattleState {
   /// Выбыл в ближнем бою и ждёт возвращения.
   bool isDown(BattleParticipant p) => isMelee && p.isActive && p.lives <= 0;
 
+  /// Место круга радиуса [radius], не заходящее за стену и в колонны (TASK-271): между снимками он нарисовал бы себя в них.
+  Vec2 outOfWalls(Vec2 position, double radius) {
+    final center = Vec2(mapWidth / 2, mapHeight / 2);
+    var result = position;
+
+    void push(Vec2 from, double keep) {
+      final away = result - from;
+      final distance = away.length;
+      if (distance < keep && distance > 1e-9) result = from + away * (keep / distance);
+    }
+
+    if (columnRadius > 0) push(center, columnRadius + radius);
+    for (final c in columns) {
+      push(c.center, c.radius + radius);
+    }
+    final out = result - center;
+    final limit = math.max(0.0, wallRadius - radius);
+    return out.length > limit && wallRadius > 0 ? center + out * (limit / out.length) : result;
+  }
+
   bool get isStarted => status == BattleStatus.started;
 
   bool get isTerminal =>

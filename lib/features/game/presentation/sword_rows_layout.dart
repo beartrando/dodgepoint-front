@@ -79,6 +79,25 @@ class SwordRowsLayout {
     return arcs;
   }
 
+  /// Угол, на котором меч можно нарисовать (TASK-271): в стене — ближайший край свободной дуги;
+  /// null — свободного места нет совсем.
+  static double? outOfWall(double angle, List<SwordArc>? arcs) {
+    if (arcs == null) return angle;
+
+    double? best;
+    var least = double.infinity;
+    for (final arc in arcs) {
+      final into = _wrap(angle - arc.from);
+      if (into <= arc.width) return angle;
+      for (final edge in [arc.from, arc.from + arc.width]) {
+        final off = _wrap(angle - edge);
+        final distance = math.min(off, _full - off);
+        if (distance < least) (best, least) = (edge, distance);
+      }
+    }
+    return best;
+  }
+
   /// Углы [n] мечей ряда с углом [phase]; [arcs] — свободные дуги у стены.
   static List<double> angles(int n, double phase, List<SwordArc>? arcs) {
     final step = _full / math.max(1, n);

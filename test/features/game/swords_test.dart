@@ -165,6 +165,24 @@ void main() {
       }
     });
 
+    test('TASK-271: в стене меч рисуется у её края, а не сквозь неё; лутбокс — тоже', () {
+      const arcs = [(from: 1.0, width: 2.0), (from: 4.0, width: 1.0)];
+      expect(SwordRowsLayout.outOfWall(7, null), 7);
+      expect(SwordRowsLayout.outOfWall(2, arcs), 2);
+      expect(SwordRowsLayout.outOfWall(0.8, arcs), 1.0);
+      expect(SwordRowsLayout.outOfWall(3.2, arcs), 3.0);
+      expect(SwordRowsLayout.outOfWall(3.8, arcs), 4.0);
+      expect(SwordRowsLayout.outOfWall(3.8, const []), isNull);
+
+      final state = BattleState(
+        id: 'b', status: BattleStatus.started, mapWidth: 2000, mapHeight: 2000, participants: const [], projectiles: const [],
+        pickups: const [], receivedAt: DateTime(2026), columns: const [BattleColumn(Vec2(1500, 1000), 100)],
+      );
+      expect(state.outOfWalls(const Vec2(1420, 1000), 10).x, closeTo(1390, 1e-6));
+      expect(state.outOfWalls(const Vec2(1995, 1000), 10).x, closeTo(1990, 1e-6));
+      expect(state.outOfWalls(const Vec2(700, 1000), 10), const Vec2(700, 1000));
+    });
+
     test('у стены — мечи только на свободной дуге и в стену не входят (TASK-135)', () {
       const center = Vec2(1000, 1000);
       const owner = Vec2(1000 + 940, 1000);

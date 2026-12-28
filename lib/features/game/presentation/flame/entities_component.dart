@@ -231,7 +231,10 @@ class EntitiesComponent extends Component {
 
     for (final pickup in state.pickups) {
       if (!near.contains(_o(pickup.position)) || !pickup.isFor(me)) continue;
-      final at = _o(view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id));
+      var place = view.extrapolate(pickup.position, pickup.velocity, now, key: pickup.id);
+      // Летящий и притянутый магнитом — не сквозь стены (TASK-271).
+      if (pickup.velocity.lengthSquared > 0) place = state.outOfWalls(place, pickup.radius);
+      final at = _o(place);
 
       if (cone != null && !cone.touches(Vec2(at.dx, at.dy), pickup.radius)) continue;
       if (screen.inflate(pickup.radius * LootArt.reach(pickup.count)).contains(at)) visible.add((pickup, at));
@@ -441,6 +444,15 @@ class EntitiesComponent extends Component {
       // Запас на клинок за точкой меча: рукоять к центру, острие наружу.
       final margin = row.length + r;
 
+      final arcs = _arcs.of(owner.profileId, index, position, from, to, r,
+          center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
+
+      // Угол — от снимка, и между снимками меч зашёл бы в стену (TASK-271).
+      void putAt(int i, double angle, void Function(int, double, double) put) {
+        final free = SwordRowsLayout.outOfWall(angle, arcs);
+        if (free != null) put(i, math.cos(free), math.sin(free));
+      }
+
       void put(int i, double cos, double sin) {
         final at = center + Offset(cos * orbit, sin * orbit);
         if (!whole && !screen.inflate(margin).contains(at)) return;
@@ -456,14 +468,12 @@ class EntitiesComponent extends Component {
         final target = [for (var i = 0; i < row.count; i++) row.angles[i] + row.velocities[i] * age];
         final angles = _smooth.apply(key, target, row.spin, now, velocities: row.velocities);
         for (var i = 0; i < angles.length; i++) {
-          put(i, math.cos(angles[i]), math.sin(angles[i]));
+          putAt(i, angles[i], put);
         }
         continue;
       }
 
-      final arcs = _arcs.of(owner.profileId, index, position, from, to, r,
-          center: mapCenter, wall: state.wallRadius, column: state.columnRadius, columns: state.columns);
-      final uniform = arcs == null || arcs.isEmpty;
+      final uniform = arcs == null;
 
       if (uniform && !_smooth.has(key)) {
         // Поровну по кругу (TASK-155): направление следующего меча — поворот предыдущего на шаг.
@@ -485,7 +495,7 @@ class EntitiesComponent extends Component {
       // У стены и сразу после неё — со сглаживанием скачков (TASK-167).
       final angles = _smooth.apply(key, SwordRowsLayout.angles(row.count, phase, arcs), row.spin, now, uniform: uniform);
       for (var i = 0; i < angles.length; i++) {
-        put(i, math.cos(angles[i]), math.sin(angles[i]));
+        putAt(i, angles[i], put);
       }
     }
   }

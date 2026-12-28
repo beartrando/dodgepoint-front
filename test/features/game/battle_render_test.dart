@@ -11,8 +11,9 @@ import 'package:front/features/game/presentation/participant_profiles.dart';
 BattleState _state({double lives = 5, List<BattleSwordRow> swords = const [], List<BattleEffect> effects = const []}) => BattleState(
   id: 'b',
   status: BattleStatus.started,
-  mapWidth: 200,
-  mapHeight: 200,
+  // Стены далеко: в стене мечи не рисуются (TASK-271).
+  mapWidth: 2000,
+  mapHeight: 2000,
   projectiles: const [],
   pickups: const [],
   receivedAt: DateTime.now(),
@@ -21,7 +22,7 @@ BattleState _state({double lives = 5, List<BattleSwordRow> swords = const [], Li
       profileId: 'enemy',
       state: ParticipantState.active,
       connected: true,
-      position: const Vec2(100, 100),
+      position: const Vec2(1000, 1000),
       velocity: Vec2.zero,
       radius: 18,
       lives: lives,
@@ -40,7 +41,8 @@ BattleState _state({double lives = 5, List<BattleSwordRow> swords = const [], Li
 void main() {
   Future<Color Function(int x, int y)> draw(BattleView view, EntitiesComponent entities) async {
     final recorder = ui.PictureRecorder();
-    entities.render(Canvas(recorder));
+    // Боец — в центре арены, на картинке — в (100, 100).
+    entities.render(Canvas(recorder)..translate(-900, -900));
     final data = (await (await recorder.endRecording().toImage(200, 200)).toByteData())!;
 
     return (x, y) {
@@ -151,7 +153,7 @@ void main() {
   testWidgets('за экраном не рисуется ни боец, ни его мечи', (tester) async {
     await tester.runAsync(() async {
       final view = BattleView('me')..value = _state(swords: const [BattleSwordRow(count: 1, capacity: 12)]);
-      final pixel = await draw(view, entities(view, screen: const Rect.fromLTWH(500, 500, 100, 100)));
+      final pixel = await draw(view, entities(view, screen: const Rect.fromLTWH(1400, 1400, 100, 100)));
 
       expect(pixel(100, 100).a, 0);
       expect(pixel(165, 100).a, 0);
@@ -164,7 +166,7 @@ void main() {
         ..value = _state(swords: const [BattleSwordRow(count: 12, capacity: 12, hilt: 27, length: 100)]);
       // Правый меч ряда (камень — в середине клинка) — около (170, 100), дальше кружка бойца; экран — полоса слева.
       final all = await draw(view(), entities(view()));
-      final left = await draw(view(), entities(view(), screen: const Rect.fromLTWH(0, 0, 20, 200)));
+      final left = await draw(view(), entities(view(), screen: const Rect.fromLTWH(900, 900, 20, 200)));
 
       expect(all(170, 100).a, greaterThan(0));
       expect(left(170, 100).a, 0);
