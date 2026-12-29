@@ -90,6 +90,37 @@ void main() {
       expect(controls.takeIntent().isIdle, isTrue);
     });
 
+    test('TASK-280: карта поворачивается — броня едет с ней, пока стик не двинут', () {
+      var angle = 0.0;
+      final controls = GameControls()
+        ..cameraAngle = (() => angle)
+        ..rightStick = const Vec2(1, 0);
+      double armor() {
+        final a = controls.takeIntent().armor;
+        return math.atan2(a.y, a.x);
+      }
+
+      expect(armor(), closeTo(0, 1e-9));
+      angle = 1;
+      expect(armor(), closeTo(0, 1e-9));
+      // Палец дрогнул — броня чуть сдвинулась, а не прыгнула за экраном.
+      controls.rightStick = const Vec2(1, 0).rotated(0.05);
+      expect(armor(), closeTo(0.05, 1e-9));
+      // Двинули стик — броня там, куда он указывает на экране.
+      controls.rightStick = const Vec2(0, 1);
+      expect(armor(), closeTo(math.pi / 2 + 1, 1e-9));
+      // Отпустили и взяли снова — тоже по экрану.
+      controls.rightStick = Vec2.zero;
+      expect(controls.takeIntent().isIdle, isTrue);
+      angle = 0.5;
+      controls.rightStick = const Vec2(0, 1);
+      expect(armor(), closeTo(math.pi / 2 + 0.5, 1e-9));
+      // Движение по-прежнему относительно экрана.
+      controls.leftStick = const Vec2(1, 0);
+      final move = controls.takeIntent().move;
+      expect(math.atan2(move.y, move.x), closeTo(0.5, 1e-9));
+    });
+
     test('без ввода намерение пустое; сброс отпускает стик', () {
       final controls = GameControls();
       expect(controls.takeIntent().isIdle, isTrue);

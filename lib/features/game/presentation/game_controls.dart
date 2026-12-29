@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:front/features/game/domain/battle_intent.dart';
 import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/camera_rotation.dart';
@@ -5,7 +7,8 @@ import 'package:front/features/game/presentation/camera_rotation.dart';
 /// Состояние ввода: экранные контролы и клавиатура пишут, отправитель намерений читает.
 ///
 /// Левый стик — движение относительно экрана (переводится в мировое по углу камеры).
-/// Правый стик и стрелки: у стрелка поворачивают броню (TASK-258), стреляет и целится сервер;
+/// Правый стик и стрелки: у стрелка поворачивают броню (TASK-258), стреляет и целится сервер. Карта, поворачиваясь,
+/// тянет броню за собой, даже если стик держат (TASK-280);
 /// с мечами (TASK-134) сдвигают обзор ([viewShift]), на сервер это не уходит.
 ///
 /// Стрелки (правый стик с клавиатуры, DODGEPOINT-38) действуют плавно: удержание
@@ -20,6 +23,9 @@ class GameControls {
 
   /// Отклонение правого стика меньше этого — обзор и броня на месте.
   static const double fireDeadZone = 0.2;
+
+  /// Стик, повёрнутый меньше этого, рад, считается неподвижным: палец на экране дрожит.
+  static const double armorHold = 0.15;
 
   /// Монотонные часы, мс (в тестах подменяются).
   final int Function() _nowMs;
@@ -134,6 +140,25 @@ class GameControls {
   /// Только с мечами; иначе ноль.
   Vec2 get viewShift => swordsman() ? _aim() : Vec2.zero;
 
+  /// Куда на экране указывал стик, когда его повернули в последний раз, и угол камеры тогда; null — отпущен.
+  (Vec2 stick, double angle)? _armorHeld;
+
+  /// Куда повернуть броню, мировые оси. Стик двигают — броня там, куда он указывает на экране; держат неподвижно —
+  /// считается от прежнего угла камеры, и броня поворачивается вместе с картой (TASK-280).
+  Vec2 _armor() {
+    final aim = swordsman() ? Vec2.zero : _aim();
+    if (aim == Vec2.zero) {
+      _armorHeld = null;
+      return Vec2.zero;
+    }
+    var held = _armorHeld;
+    if (held == null || _between(held.$1, aim) >= armorHold) held = _armorHeld = (aim, cameraAngle());
+
+    return CameraRotation.screenToWorld(aim, held.$2);
+  }
+
+  static double _between(Vec2 a, Vec2 b) => math.atan2(a.x * b.y - a.y * b.x, a.x * b.x + a.y * b.y).abs();
+
   /// Намерение на ближайший срок; тап «взять» и апгрейд забираются.
   BattleIntent takeIntent() {
     final pick = _pick;
@@ -141,7 +166,7 @@ class GameControls {
     _pick = false;
     _upgrade = false;
     return BattleIntent(
-      armor: swordsman() ? Vec2.zero : CameraRotation.screenToWorld(_aim(), cameraAngle()),
+      armor: _armor(),
       pick: pick,
       upgrade: upgrade,
       move: CameraRotation.screenToWorld(
@@ -166,6 +191,7 @@ class GameControls {
     _keyboardMove = Vec2.zero;
     _keyboardAim = Vec2.zero;
     _keyboardAimSmooth = Vec2.zero;
+    _armorHeld = null;
     _pick = false;
     _upgrade = false;
     _inputStartedAt = null;
