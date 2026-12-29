@@ -1,0 +1,28 @@
+Đấu trường ẩn nấp: chỉ thấy phía trước mặt. Hãy lẻn tới và đánh từ phía sau!
+
+Bạn chỉ thấy những gì ở trước mặt. Mọi người khác cũng vậy.
+
+Shadow Commandos Zone là đấu trường ẩn nấp trực tuyến miễn phí với góc nhìn từ trên xuống. Hãy lẻn đi, canh chừng sau lưng và hạ đối thủ ở cự ly gần trước khi họ phát hiện ra bạn.
+
+TẦM NHÌN GIỚI HẠN
+Đấu sĩ của bạn thấy một vùng hình nón phía trước. Ai ở ngoài vùng đó đều bị ẩn, và các cột che khuất tầm nhìn. Hãy quay lại kịp lúc, nếu không sẽ có người đứng sau lưng bạn.
+
+ĐÁNH TỪ PHÍA SAU
+Hãy áp sát, đấu sĩ sẽ tự đâm hoặc chém bằng dao. Nếu đối thủ không thấy bạn, đòn đánh gây sát thương gấp đôi.
+
+DẤU VẾT TRÊN ĐẤU TRƯỜNG
+Đấu sĩ bị hạ sẽ vỡ thành nhiều mảnh, và chúng nằm lại đó cho đến khi người ấy trở lại. Bạn thấy chúng? Một đối thủ nguy hiểm đang ở gần.
+
+MẠNH HƠN
+Nhặt trái tim để có thêm mạng và nâng cấp vũ khí để đánh mạnh hơn. Cẩn thận: khi bị hạ, bạn đánh rơi một phần những gì đã nhặt.
+
+TRẬN ĐẤU NHANH
+- Mỗi người tự chiến đấu
+- Trở lại trận đấu 3 giây sau khi bị hạ
+- Ai hạ được nhiều nhất sẽ thắng
+- Đấu với người chơi khác và bot, hoặc khởi động trong chế độ luyện tập
+
+ĐIỀU KHIỂN ĐƠN GIẢN
+Cần trái để di chuyển, cần phải để nhìn quanh. Không chạm cần phải thì bạn nhìn theo hướng đi.
+
+Không quảng cáo, không mua hàng, không cần đăng ký. Trò chơi cần kết nối internet.

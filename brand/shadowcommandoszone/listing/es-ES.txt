@@ -1,0 +1,28 @@
+Arena de sigilo: solo ves lo que tienes delante. ¡Acércate y ataca por detrás!
+
+Solo ves lo que tienes delante. Los demás, también.
+
+Shadow Commandos Zone es una arena de sigilo en línea, gratuita y con vista cenital. Muévete con sigilo, vigila tu espalda y elimina a tus rivales de cerca antes de que te descubran.
+
+VISIÓN LIMITADA
+Tu luchador ve un cono hacia delante. Quien está fuera queda oculto, y las columnas tapan la vista. Date la vuelta a tiempo o alguien aparecerá detrás de ti.
+
+ATAQUE POR LA ESPALDA
+Acércate y tu luchador ataca solo con el cuchillo, con una estocada o un tajo. Si tu rival no te ve, el golpe hace el doble de daño.
+
+PISTAS EN LA ARENA
+Un luchador derrotado se rompe en pedazos, que se quedan ahí hasta que vuelve. ¿Los has encontrado? Hay un rival peligroso cerca.
+
+HAZTE MÁS FUERTE
+Recoge corazones para tener más vidas y mejoras de arma para golpear más fuerte. Cuidado: si te eliminan, sueltas parte de lo que has reunido.
+
+BATALLAS RÁPIDAS
+- Todos contra todos
+- Vuelves al combate 3 segundos después de caer
+- Gana quien consiga más eliminaciones
+- Juega contra otros jugadores y bots, o calienta en el entrenamiento
+
+CONTROLES SENCILLOS
+Stick izquierdo para moverte, stick derecho para mirar. Si no tocas el derecho, miras hacia donde caminas.
+
+Sin anuncios, sin compras y sin registro. El juego necesita conexión a internet.

@@ -1,0 +1,28 @@
+Stealth-Arena: Du siehst nur, was vor dir ist. Schleich dich an, schlag zu!
+
+Du siehst nur, was vor dir ist. Alle anderen auch.
+
+Shadow Commandos Zone ist eine kostenlose Online-Stealth-Arena in der Draufsicht. Schleich dich an, achte auf deinen Rücken und schalte Gegner aus nächster Nähe aus, bevor sie dich bemerken.
+
+BEGRENZTE SICHT
+Dein Kämpfer sieht einen Kegel vor sich. Wer außerhalb ist, bleibt verborgen, und Säulen versperren die Sicht. Dreh dich rechtzeitig um, sonst steht jemand hinter dir.
+
+ANGRIFF VON HINTEN
+Komm nah heran, und dein Kämpfer sticht oder schlägt automatisch mit dem Messer zu. Sieht dich der Gegner nicht, ist der Schaden doppelt so hoch.
+
+SPUREN IN DER ARENA
+Ein besiegter Kämpfer zerfällt in Teile, die bis zu seiner Rückkehr liegen bleiben. Welche gefunden? Dann ist ein gefährlicher Gegner in der Nähe.
+
+WERDE STÄRKER
+Sammle Herzen für zusätzliche Leben und Waffen-Upgrades für härtere Treffer. Vorsicht: Wirst du ausgeschaltet, verlierst du einen Teil davon.
+
+SCHNELLE KÄMPFE
+- Jeder gegen jeden
+- 3 Sekunden nach dem Ausscheiden bist du wieder dabei
+- Die meisten Ausschaltungen gewinnen
+- Spiel gegen andere Spieler und Bots oder wärm dich im Training auf
+
+EINFACHE STEUERUNG
+Linker Stick: bewegen, rechter Stick: umsehen. Ohne den rechten Stick blickst du in Laufrichtung.
+
+Keine Werbung, keine Käufe, keine Anmeldung. Das Spiel braucht eine Internetverbindung.
