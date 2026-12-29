@@ -31,6 +31,9 @@ class BattleArena {
   final int meleeDamage;
   final double respawnDelay;
 
+  /// Доля обзора у идущего спиной вперёд (TASK-275).
+  final double backward;
+
   /// Не та, что у снимка, — параметры боя сменили, свойства нужно перечитать.
   final int version;
 
@@ -45,6 +48,7 @@ class BattleArena {
     this.viewAngle = 0,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
+    this.backward = 1,
     this.version = 0,
   });
 }

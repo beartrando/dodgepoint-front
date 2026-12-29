@@ -49,6 +49,12 @@ class DodgeGame extends FlameGame {
   static double zoomForRange(double zoom, double longest, double range) =>
       range > 0 ? math.min(zoom, math.max(zoom / 2, longest / (2 * (range + 15)))) : zoom;
 
+  /// Сколько от середины экрана до его края по направлению [angle], ед.
+  static double edgeAlong(Rect rect, double angle) => math.min(
+    rect.width / 2 / math.max(1e-6, math.cos(angle).abs()),
+    rect.height / 2 / math.max(1e-6, math.sin(angle).abs()),
+  );
+
   late final PositionComponent _cameraAnchor;
 
   double _angle = 0;
@@ -179,7 +185,11 @@ class DodgeGame extends FlameGame {
 
       if (state.isMelee) {
         _gazes.update(state, dt);
-        if (!spectator) _sight = SightCone.of(state, me, p, _gazes.of(me), camera.visibleWorldRect.longestSide);
+        if (!spectator) {
+          final rect = camera.visibleWorldRect;
+          final facing = _gazes.of(me);
+          _sight = SightCone.of(state, me, p, facing, rect.longestSide, stray: _gazes.strayOf(me), edge: edgeAlong(rect, facing));
+        }
       }
     }
     if (!(view.value?.isMelee ?? false)) _sight = null;

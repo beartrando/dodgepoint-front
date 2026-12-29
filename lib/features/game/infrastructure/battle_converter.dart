@@ -128,6 +128,7 @@ class BattleConverter {
       viewAngle: arena.viewAngle,
       meleeDamage: arena.meleeDamage,
       respawnDelay: arena.respawnDelay,
+      backward: arena.backward,
       remainingMs: battle.remainingMs,
     );
   }
@@ -174,6 +175,7 @@ class BattleConverter {
     viewAngle: map.viewAngle,
     meleeDamage: map.meleeDamage,
     respawnDelay: map.respawnDelay,
+    backward: map.backward > 0 ? map.backward : 1,
     version: map.version,
   );
 
