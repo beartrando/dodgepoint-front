@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "武器の攻撃が速くなります",
   "bonusShield": "シールド",
   "bonusShieldInfo": "しばらく装甲が広がる",
+  "bonusShieldStrikeInfo": "攻撃を1回防ぐ",
   "bonusMultishot": "マルチアタック",
   "bonusMultishotInfo": "10秒間、1回の発射が+1発",
   "bonusBlast": "爆発",

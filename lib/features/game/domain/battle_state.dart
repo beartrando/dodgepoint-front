@@ -38,6 +38,9 @@ enum BonusKind {
   sense,
   trap,
   haste,
+
+  /// Ловушка-вспышка (TASK-290): не лутбокс; эффект — бойца видят все.
+  reveal,
 }
 
 /// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
@@ -301,7 +304,7 @@ class BattleProjectile {
   });
 }
 
-/// Капкан на арене (TASK-281).
+/// Капкан (TASK-281) или ловушка-вспышка (TASK-290) на арене.
 class BattleZone {
   final BonusKind kind;
   final String ownerId;
@@ -466,6 +469,7 @@ class BattleState {
 
   /// Ближний бой (TASK-262), см. BattleArena; [viewAngle] 0 — обычный бой.
   final double viewAngle;
+  final double shieldGlow;
 
   final int meleeDamage;
   final double respawnDelay;
@@ -496,6 +500,7 @@ class BattleState {
     this.bases = const [],
     this.winnerTeam = 0,
     this.viewAngle = 0,
+    this.shieldGlow = 1,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.remainingMs = 0,
@@ -527,9 +532,10 @@ class BattleState {
   /// Конус обзора бойца, градусы: с лутбоксом «угол обзора» шире (TASK-281).
   double viewAngleOf(BattleParticipant p) => math.max(viewAngle, p.effect(BonusKind.view)?.strength ?? 0);
 
-  /// Чует ли [viewer] бойца [p]: рядом виден каждый — за спиной, за колонной и невидимый.
+  /// Чует ли [viewer] бойца [p]: рядом виден каждый — за спиной, за колонной и невидимый; наступивший
+  /// на ловушку-вспышку (TASK-290) — всем и отовсюду.
   static bool senses(BattleParticipant viewer, BattleParticipant p) =>
-      (p.position - viewer.position).length <= (viewer.effect(BonusKind.sense)?.strength ?? 0);
+      p.effect(BonusKind.reveal) != null || (p.position - viewer.position).length <= (viewer.effect(BonusKind.sense)?.strength ?? 0);
 
   /// Невидим ли [p] для [viewer]; свои видят своих.
   static bool hides(BattleParticipant p, BattleParticipant viewer) =>

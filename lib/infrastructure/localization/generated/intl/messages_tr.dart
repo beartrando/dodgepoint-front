@@ -145,6 +145,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süreliğine daha geniş zırh",
     ),
+    "bonusShieldStrikeInfo": MessageLookupByLibrary.simpleMessage(
+      "Bir darbeden korur",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Hız"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süre daha hızlı koş",

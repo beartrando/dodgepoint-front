@@ -149,6 +149,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Giáp rộng hơn trong một lúc",
     ),
+    "bonusShieldStrikeInfo": MessageLookupByLibrary.simpleMessage(
+      "Đỡ một đòn đánh",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Tốc độ"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Chạy nhanh hơn trong một lúc",

@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "हथियार ज़्यादा बार वार करता है",
   "bonusShield": "ढाल",
   "bonusShieldInfo": "कुछ समय के लिए कवच चौड़ा",
+  "bonusShieldStrikeInfo": "एक वार से बचाता है",
   "bonusMultishot": "मल्टी-अटैक",
   "bonusMultishotInfo": "10 सेकंड तक हर बार +1 शॉट",
   "bonusBlast": "धमाका",

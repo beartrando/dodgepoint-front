@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "Votre arme frappe plus souvent",
   "bonusShield": "Bouclier",
   "bonusShieldInfo": "Armure plus large pendant un moment",
+  "bonusShieldStrikeInfo": "Protège d’un coup",
   "bonusMultishot": "Attaque multiple",
   "bonusMultishotInfo": "+1 tir par salve pendant 10 s",
   "bonusBlast": "Explosion",

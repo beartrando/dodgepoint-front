@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "Оружие бьёт чаще",
   "bonusShield": "Щит",
   "bonusShieldInfo": "Броня шире на время",
+  "bonusShieldStrikeInfo": "Спасает от одного удара",
   "bonusMultishot": "Мультиатака",
   "bonusMultishotInfo": "+1 снаряд в выстреле на 10 с",
   "bonusBlast": "Взрыв",

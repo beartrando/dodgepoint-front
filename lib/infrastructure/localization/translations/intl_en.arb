@@ -154,6 +154,7 @@
   "bonusFireRateInfo": "Your weapon hits more often",
   "bonusShield": "Shield",
   "bonusShieldInfo": "Wider armor for a while",
+  "bonusShieldStrikeInfo": "Saves you from one strike",
   "bonusMultishot": "Multi-attack",
   "bonusMultishotInfo": "+1 shot per volley for 10 s",
   "bonusBlast": "Blast",

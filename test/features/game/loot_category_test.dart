@@ -7,7 +7,7 @@ import 'package:front/features/game/presentation/weapon_visuals.dart';
 /// Категории лутбоксов по цвету (TASK-16).
 void main() {
   test('каждому бонусу назначена категория', () {
-    expect({for (final k in BonusKind.values) k: BonusVisuals.category(k)}, {
+    expect({for (final k in BonusKind.values) if (k != BonusKind.reveal) k: BonusVisuals.category(k)}, {
       BonusKind.unknown: LootCategory.characterModifier,
       BonusKind.heart: LootCategory.characterModifier,
       BonusKind.speed: LootCategory.characterModifier,

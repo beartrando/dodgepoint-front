@@ -128,6 +128,7 @@ class BattleConverter {
       ],
       winnerTeam: battle.winnerTeam,
       viewAngle: arena.viewAngle,
+      shieldGlow: arena.shieldGlow,
       meleeDamage: arena.meleeDamage,
       respawnDelay: arena.respawnDelay,
       remainingMs: battle.remainingMs,
@@ -178,6 +179,7 @@ class BattleConverter {
     swordRadius: map.swordRadius,
     swordRows: List.unmodifiable(map.swordRows.map(KnownFighters.shapeFromProto)),
     viewAngle: map.viewAngle,
+    shieldGlow: map.shieldGlow > 0 ? map.shieldGlow : 1,
     meleeDamage: map.meleeDamage,
     respawnDelay: map.respawnDelay,
     version: map.version,
@@ -245,6 +247,7 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_SENSE => BonusKind.sense,
     battle_proto.BonusKind.BONUS_TRAP => BonusKind.trap,
     battle_proto.BonusKind.BONUS_HASTE => BonusKind.haste,
+    battle_proto.BonusKind.BONUS_REVEAL => BonusKind.reveal,
     _ => BonusKind.unknown,
   };
 

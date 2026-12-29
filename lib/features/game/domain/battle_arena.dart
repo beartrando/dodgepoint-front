@@ -28,6 +28,9 @@ class BattleArena {
   /// Ближний бой (TASK-262): конус обзора, градусы (0 — обычный бой), урон без усилений и через сколько секунд
   /// возвращается выбывший.
   final double viewAngle;
+
+  /// Свечение щитов меняется на числах Фибоначчи, умноженных на это (TASK-291).
+  final double shieldGlow;
   final int meleeDamage;
   final double respawnDelay;
 
@@ -43,6 +46,7 @@ class BattleArena {
     this.swordRadius = 0,
     this.swordRows = const [],
     this.viewAngle = 0,
+    this.shieldGlow = 1,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.version = 0,

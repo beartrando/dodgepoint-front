@@ -18,6 +18,7 @@ import 'package:front/features/game/presentation/sword_rows_layout.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/flame/blade_art.dart';
 import 'package:front/features/game/presentation/flame/zone_art.dart';
+import 'package:front/features/game/presentation/flame/shield_art.dart';
 import 'package:front/features/game/presentation/sight_cone.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
@@ -166,10 +167,7 @@ class EntitiesComponent extends Component {
         for (final p in state.participants)
           if (BattleState.senses(viewer, p)) p,
     };
-    _renderFighters(canvas, state, screen, now, [
-      for (final p in state.participants)
-        if (!sensed.contains(p) && (viewer == null || !BattleState.hides(p, viewer))) p,
-    ]);
+    if (cone == null) _renderFighters(canvas, state, screen, now, state.participants);
 
     // Свечение усиленных — под мечами всех.
     for (final p in state.participants) {
@@ -188,6 +186,10 @@ class EntitiesComponent extends Component {
 
     if (cone != null) {
       canvas.restore();
+      _renderFighters(canvas, state, screen, now, [
+        for (final p in state.participants)
+          if (!sensed.contains(p) && (viewer == null || !BattleState.hides(p, viewer))) p,
+      ], cone: cone);
       _renderFighters(canvas, state, screen, now, sensed);
       // Лежащий не видит ничего, кроме себя (TASK-273).
       _renderEliminations(canvas, screen, now, mine: true);
@@ -221,15 +223,33 @@ class EntitiesComponent extends Component {
     canvas.restore();
   }
 
-  /// Все бойцы из [participants], кроме меня, выбывших и лежащих.
-  void _renderFighters(Canvas canvas, BattleState state, Rect screen, DateTime now, Iterable<BattleParticipant> participants) {
-    final armed = <(BattleParticipant, Offset)>[];
+  /// Рисует только то, что видно; [seen] null — всё.
+  void _seen(Canvas canvas, Path? seen, void Function() paint) {
+    if (seen == null) return paint();
+    canvas
+      ..save()
+      ..clipPath(seen);
+    paint();
+    canvas.restore();
+  }
+
+  /// Все бойцы из [participants], кроме меня, выбывших и лежащих. [cone] — что видно: бойца закрывают другие, но не он сам (TASK-292).
+  void _renderFighters(Canvas canvas, BattleState state, Rect screen, DateTime now, Iterable<BattleParticipant> participants, {SightCone? cone}) {
+    final armed = <(BattleParticipant, Offset, Path?)>[];
     for (final p in participants) {
       if (!p.isActive || p.profileId == view.myId || state.isDown(p)) continue;
       if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
       final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
       // Запас — на щит и ник под кружком.
       if (!screen.inflate(p.radius + NicknamePainter.screenMaxWidth / zoom()).contains(center)) continue;
+      Path? seen;
+      if (cone != null) {
+        final at = Vec2(center.dx, center.dy);
+        final own = cone.without(at);
+        // Запас — на нож и имя: они бывают видны и у того, чей кружок закрыт.
+        if (!own.touches(at, p.radius) && !own.touches(at, p.radius * 2.5)) continue;
+        seen = Path()..addPolygon([for (final v in own.outline) _o(v)], true);
+      }
       void body() => _renderParticipant(
         canvas,
         p,
@@ -242,12 +262,12 @@ class EntitiesComponent extends Component {
                 ? _nickname
                 : _disconnectedNickname,
       );
-      _ghosted(canvas, p, center, body);
-      if (state.isMelee) armed.add((p, center));
+      _seen(canvas, seen, () => _ghosted(canvas, p, center, body));
+      if (state.isMelee) armed.add((p, center, seen));
     }
     // Руки с ножами (TASK-273) — поверх всех: выпад не прячется под тем, кого бьют.
-    for (final (p, center) in armed) {
-      _ghosted(canvas, p, center, () => _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p)));
+    for (final (p, center, seen) in armed) {
+      _seen(canvas, seen, () => _ghosted(canvas, p, center, () => _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p))));
     }
   }
 
@@ -257,7 +277,7 @@ class EntitiesComponent extends Component {
       if (!p.isActive || state.isDown(p)) continue;
       final at = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
       if (!screen.inflate(_gazeLength).contains(_o(at))) continue;
-      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, angle: gazes?.angleOf(p));
+      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, angle: gazes?.angleOf(p), place: (o) => view.extrapolate(o.position, o.velocity, now, key: o.profileId));
       canvas.drawPath(Path()..addPolygon([for (final v in cone.outline) _o(v)], true), _gaze..color = _paintOf(p).color.withValues(alpha: 0.14));
     }
   }
@@ -266,6 +286,7 @@ class EntitiesComponent extends Component {
   final _gaze = Paint();
   final _bladeArt = BladeArt();
   final _zoneArt = ZoneArt();
+  final _shieldArt = ShieldArt();
 
   double _gazeOf(BattleParticipant p) => gazes?.of(p) ?? p.armorAngle;
 
@@ -617,8 +638,14 @@ class EntitiesComponent extends Component {
     final shield = participant.effect(BonusKind.shield);
     final shielded = shield != null && shield.remaining(DateTime.now()) > 0;
 
-    // Щит мечника — неуязвимость (TASK-236): белое свечение вокруг кружка.
-    if (shielded && participant.isSwordsman) {
+    if (participant.effect(BonusKind.reveal) case final reveal?) _zoneArt.paintRevealed(canvas, center, ringOuter(participant), reveal, DateTime.now());
+
+    // Щиты в ближнем бою (TASK-291): сколько их — видно по свечению.
+    final state = view.value;
+    if (shielded && state != null && state.isMelee) {
+      _shieldArt.paint(canvas, center, ringOuter(participant), ShieldArt.level(shield.charges, state.shieldGlow), _time);
+    } else if (shielded && participant.isSwordsman) {
+      // Щит мечника — неуязвимость (TASK-236): белое свечение вокруг кружка.
       final reach = participant.radius * (1.75 + 0.1 * math.sin(_time * 6));
       canvas
         ..save()

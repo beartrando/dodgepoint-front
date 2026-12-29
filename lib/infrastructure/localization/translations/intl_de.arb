@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "Deine Waffe trifft öfter",
   "bonusShield": "Schild",
   "bonusShieldInfo": "Breitere Panzerung für kurze Zeit",
+  "bonusShieldStrikeInfo": "Schützt vor einem Treffer",
   "bonusMultishot": "Mehrfachangriff",
   "bonusMultishotInfo": "+1 Schuss pro Salve für 10 s",
   "bonusBlast": "Explosion",

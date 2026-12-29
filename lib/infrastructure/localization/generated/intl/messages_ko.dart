@@ -126,6 +126,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusSenseInfo": MessageLookupByLibrary.simpleMessage("등 뒤까지 근처의 모두를 봅니다"),
     "bonusShield": MessageLookupByLibrary.simpleMessage("방패"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 더 넓은 방어구"),
+    "bonusShieldStrikeInfo": MessageLookupByLibrary.simpleMessage(
+      "공격을 한 번 막아 줍니다",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("속도"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("잠시 동안 더 빨리 달립니다"),
     "bonusTrap": MessageLookupByLibrary.simpleMessage("덫"),

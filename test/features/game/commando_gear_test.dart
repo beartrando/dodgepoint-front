@@ -15,6 +15,7 @@ import 'package:front/features/game/presentation/flame/arena_component.dart';
 import 'package:front/features/game/presentation/flame/blade_art.dart';
 import 'package:front/features/game/presentation/flame/entities_component.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/flame/shield_art.dart';
 import 'package:front/features/game/presentation/sight_cone.dart';
 import 'package:front/features/game/ui/widgets/melee_badge.dart';
 import 'package:front/infrastructure/audio/adaptive/score.dart';
@@ -42,6 +43,31 @@ BattleState _state(List<BattleParticipant> participants, {List<BattleZone> zones
 SightCone _cone(BattleState state) => SightCone.of(state, state.participant('me')!, const Vec2(200, 200), 0, 600);
 
 void main() {
+  test('за бойцом не видно, сам он виден (TASK-292); невидимый и лежащий не закрывают', () {
+    SightCone past(BattleParticipant other) => _cone(_state([_fighter('me', 200, 200), other]));
+    final shaded = past(_fighter('a', 280, 200));
+    expect([shaded.contains(const Vec2(280, 200)), shaded.contains(const Vec2(340, 200)), shaded.contains(const Vec2(340, 260))], [true, false, true]);
+    expect(past(_fighter('a', 280, 200, effects: [_effect(BonusKind.invisibility)])).contains(const Vec2(340, 200)), isTrue);
+    // Край тени — по спине бойца.
+    expect(shaded.outline.skip(1).where((p) => (p.y - 200).abs() < 1 && p.x > 200).map((p) => p.x.round()), everyElement(298));
+  });
+
+  test('щиты (TASK-291): свечение меняется на числах Фибоначчи, пороги — с коэффициентом', () {
+    expect([for (final n in [1, 2, 3, 4, 5, 7, 8, 12, 13, 21]) ShieldArt.level(n)], [0, 1, 2, 2, 3, 3, 4, 4, 5, 6]);
+    expect([for (final n in [1, 3, 4, 6, 10]) ShieldArt.level(n, 2)], [0, 0, 1, 2, 3]);
+    expect({for (var level = 0; level < 8; level++) ShieldArt.color(level)}, hasLength(8));
+    expect(ShieldArt.color(ShieldArt.level(1000)), isNotNull);
+  });
+
+  test('наступившего на вспышку видят все, и невидимого (TASK-290)', () {
+    final [me, plain, flashed] = [
+      _fighter('me', 200, 200),
+      _fighter('a', 100, 200, effects: [_effect(BonusKind.invisibility)]),
+      _fighter('b', 100, 200, effects: [_effect(BonusKind.invisibility), _effect(BonusKind.reveal, 0.5)]),
+    ];
+    expect([BattleState.hides(plain, me), BattleState.hides(flashed, me), BattleState.senses(me, flashed)], [true, false, true]);
+  });
+
   test('«угол обзора» расширяет конус', () {
     expect(_cone(_state([_fighter('me', 200, 200)])).half, closeTo(math.pi / 4, 1e-9));
     expect(_cone(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)])])).half, closeTo(math.pi / 2, 1e-9));
@@ -113,7 +139,9 @@ void main() {
       final trap = _zone(BonusKind.trap, 260, 170, 14, 'ghost');
 
       final plain = await draw(_state([_fighter('me', 200, 200), hidden, behind], zones: [trap]));
-      expect([plain(300, 200), plain(100, 200), plain(260, 170)], [0, 0, 0]);
+      expect([plain(300, 200), plain(100, 200)], [0, 0]);
+      // Чужая ловушка заметна, но плохо (TASK-290).
+      expect(plain(260, 170), inInclusiveRange(30, 110));
 
       final sense = await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), hidden, behind]));
       expect(sense(300, 200), inInclusiveRange(60, 160));
@@ -148,6 +176,21 @@ void main() {
         ),
         spectator: true,
         name: 'gear',
+      );
+      BattleEffect shields(int n) => BattleEffect(kind: BonusKind.shield, rarity: Rarity.common, until: _later, strength: 1, charges: n);
+      await draw(
+        _state([
+          _fighter('me', 60, 200),
+          for (final (i, n) in const [1, 2, 3, 5, 8, 13].indexed) _fighter('s$n', 50.0 + i % 3 * 130, i < 3 ? 90 : 320, effects: [shields(n)]),
+          _fighter('lit', 240, 200, effects: [_effect(BonusKind.reveal, 0.5)]),
+        ], zones: [_zone(BonusKind.reveal, 120, 210, 14, ''), _zone(BonusKind.trap, 160, 210, 14)]),
+        spectator: true,
+        name: 'shields',
+      );
+      await draw(
+        _state([_fighter('me', 200, 200), _fighter('near', 270, 190), _fighter('far', 340, 180), _fighter('side', 300, 250)],
+            zones: [_zone(BonusKind.reveal, 260, 225, 14, ''), _zone(BonusKind.trap, 330, 215, 14, 'far')]),
+        name: 'shade',
       );
       await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)]), _fighter('a', 300, 160, facing: math.pi)]), name: 'gear_view');
     });

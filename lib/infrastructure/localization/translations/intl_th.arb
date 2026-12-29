@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "อาวุธโจมตีถี่ขึ้น",
   "bonusShield": "โล่",
   "bonusShieldInfo": "เกราะกว้างขึ้นชั่วคราว",
+  "bonusShieldStrikeInfo": "กันการโจมตีได้หนึ่งครั้ง",
   "bonusMultishot": "โจมตีหลายครั้ง",
   "bonusMultishotInfo": "+1 กระสุนต่อการยิง นาน 10 วิ",
   "bonusBlast": "ระเบิด",

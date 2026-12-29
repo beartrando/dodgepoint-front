@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:front/features/game/domain/battle_state.dart';
 
-/// Капканы на арене (TASK-281).
+/// Капканы (TASK-281) и ловушки-вспышки (TASK-290) на арене.
 class ZoneArt {
   final _iron = Paint()
     ..color = const Color(0xFF90A4AE)
@@ -11,18 +11,46 @@ class ZoneArt {
   final _teeth = Paint()..color = const Color(0xFFCFD8DC);
   final _plate = Paint()..color = const Color(0xFF455A64);
 
-  /// Капканы, которые [viewer] знает: свои и своей команды; null — зритель, видит все.
+  /// Чужой капкан и ловушка-вспышка (TASK-290) заметны плохо: тень на полу.
+  static const double _faint = 0.28;
+  final _dim = Paint()..color = const Color.fromRGBO(0, 0, 0, _faint);
+  final _lamp = Paint()..color = const Color(0xFFFFF59D);
+
+  /// Капканы и вспышки. Свои и своей команды [viewer] видит ясно, остальные — еле; null — зритель, ясно всё.
   void paintTraps(Canvas canvas, BattleState state, BattleParticipant? viewer, DateTime now) {
     for (final zone in state.zones) {
-      if (zone.kind != BonusKind.trap || !zone.until.isAfter(now)) continue;
-      if (viewer != null && zone.ownerId != viewer.profileId) {
-        final owner = state.participant(zone.ownerId);
-        if (owner == null || !viewer.isFriend(owner)) continue;
-      }
+      if (zone.kind != BonusKind.trap && zone.kind != BonusKind.reveal || !zone.until.isAfter(now)) continue;
       final at = Offset(zone.center.x, zone.center.y);
-      _jaws(canvas, at, zone.radius);
-      canvas.drawCircle(at, zone.radius * 0.35, _plate);
+      final owner = state.participant(zone.ownerId);
+      final clear = viewer == null || zone.ownerId == viewer.profileId || owner != null && viewer.isFriend(owner);
+      if (!clear) canvas.saveLayer(Rect.fromCircle(center: at, radius: zone.radius * 1.2), _dim);
+      if (zone.kind == BonusKind.trap) {
+        _jaws(canvas, at, zone.radius);
+        canvas.drawCircle(at, zone.radius * 0.35, _plate);
+      } else {
+        canvas
+          ..drawCircle(at, zone.radius, _plate)
+          ..drawCircle(at, zone.radius * 0.85, _iron..strokeWidth = zone.radius * 0.12)
+          ..drawCircle(at, zone.radius * 0.4, _lamp);
+      }
+      if (!clear) canvas.restore();
     }
+  }
+
+  final _flash = Paint()
+    ..shader = Gradient.radial(Offset.zero, 1, const [Color(0xE6FFF59D), Color(0x99FFF176), Color(0x00FFF176)], const [0, 0.5, 1]);
+
+  /// Наступивший на вспышку: светится, пока его видят все.
+  void paintRevealed(Canvas canvas, Offset center, double radius, BattleEffect reveal, DateTime now) {
+    final hold = reveal.strength > 0 ? reveal.strength : 0.5;
+    final left = reveal.remaining(now).clamp(0.0, hold) / hold;
+    if (left <= 0) return;
+    canvas
+      ..save()
+      ..translate(center.dx, center.dy)
+      ..scale(radius * (1.8 + 1.4 * left))
+      ..drawCircle(Offset.zero, 1, _flash)
+      ..restore();
   }
 
   /// За сколько секунд капкан захлопывается.

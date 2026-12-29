@@ -864,6 +864,16 @@ class S {
     );
   }
 
+  /// `Saves you from one strike`
+  String get bonusShieldStrikeInfo {
+    return Intl.message(
+      'Saves you from one strike',
+      name: 'bonusShieldStrikeInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Multi-attack`
   String get bonusMultishot {
     return Intl.message(

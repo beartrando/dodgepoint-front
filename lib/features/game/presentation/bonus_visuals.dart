@@ -58,6 +58,7 @@ abstract final class BonusVisuals {
     BonusKind.sense => const Color(0xFFFFAB91),
     BonusKind.trap => const Color(0xFFFF8A65),
     BonusKind.haste => const Color(0xFFFFA726),
+    BonusKind.reveal => const Color(0xFFFFF59D),
     BonusKind.unknown => Colors.white,
   };
 
@@ -78,7 +79,7 @@ abstract final class BonusVisuals {
     BonusKind.sense => s.bonusSense,
     BonusKind.trap => s.bonusTrap,
     BonusKind.haste => s.bonusHaste,
-    BonusKind.unknown => s.bonusUnknown,
+    BonusKind.reveal || BonusKind.unknown => s.bonusUnknown,
   };
 
   /// Что даёт бонус стрелку и мечнику (TASK-79).
@@ -86,7 +87,7 @@ abstract final class BonusVisuals {
     BonusKind.heart => s.bonusHeartInfo(appGame == AppGame.dodgepoint ? 5 : 1),
     BonusKind.speed => s.bonusSpeedInfo,
     BonusKind.fireRate => s.bonusFireRateInfo,
-    BonusKind.shield => s.bonusShieldInfo,
+    BonusKind.shield => appGame == AppGame.shadowCommandos ? s.bonusShieldStrikeInfo : s.bonusShieldInfo,
     BonusKind.multishot => s.bonusMultishotInfo,
     BonusKind.blast => s.bonusBlastInfo,
     BonusKind.magnet => s.bonusMagnetInfo,
@@ -98,7 +99,7 @@ abstract final class BonusVisuals {
     BonusKind.sense => s.bonusSenseInfo,
     BonusKind.trap => s.bonusTrapInfo,
     BonusKind.haste => s.bonusHasteInfo,
-    BonusKind.unknown => s.bonusUnknownInfo,
+    BonusKind.reveal || BonusKind.unknown => s.bonusUnknownInfo,
   };
 
   /// Название и действие бонуса в бою на мечах (TASK-236); остальные — как у стрелка.
@@ -135,6 +136,7 @@ abstract final class BonusVisuals {
     BonusKind.sense => Icons.sensors,
     BonusKind.trap => Icons.pan_tool,
     BonusKind.haste => Icons.keyboard_double_arrow_up,
+    BonusKind.reveal => Icons.flash_on,
     BonusKind.unknown => Icons.help_outline,
   };
 

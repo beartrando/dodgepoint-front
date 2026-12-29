@@ -185,7 +185,7 @@ class DodgeGame extends FlameGame {
       if (state.isMelee) {
         _gazes.update(state, dt);
         if (_blind) {
-          _sight = SightCone.of(state, me, p, _gazes.of(me), camera.visibleWorldRect.longestSide, angle: _gazes.angleOf(me));
+          _sight = SightCone.of(state, me, p, _gazes.of(me), camera.visibleWorldRect.longestSide, angle: _gazes.angleOf(me), place: (o) => view.extrapolate(o.position, o.velocity, now, key: o.profileId));
         }
       }
     }

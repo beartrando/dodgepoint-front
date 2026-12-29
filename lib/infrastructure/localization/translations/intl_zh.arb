@@ -109,6 +109,7 @@
   "bonusFireRateInfo": "武器攻击更频繁",
   "bonusShield": "护盾",
   "bonusShieldInfo": "护甲暂时变宽",
+  "bonusShieldStrikeInfo": "抵挡一次攻击",
   "bonusMultishot": "多重攻击",
   "bonusMultishotInfo": "10秒内每次射击+1发子弹",
   "bonusBlast": "爆炸",
