@@ -59,6 +59,14 @@ class EntitiesComponent extends Component {
   /// Толщина цветного кольца вокруг аватарки — доля радиуса.
   static const double avatarRingWidth = 0.2;
 
+  /// Кольцо команды (TASK-277) втрое шире: часть внутрь, за счёт аватарки, часть наружу, за край кружка.
+  static const double teamRingOut = 0.25;
+  static const double teamRingIn = 0.35;
+
+  /// Край кольца и край аватарки участника, ед.
+  static double ringOuter(BattleParticipant p) => p.radius * (p.team > 0 ? 1 + teamRingOut : 1);
+  static double ringInner(BattleParticipant p) => p.radius * (1 - (p.team > 0 ? teamRingIn : avatarRingWidth));
+
   /// Поворот выстрела при aim.x = ±1, радианы (параметр оружия на сервере, 45°).
 
   double _time = 0;
@@ -294,7 +302,8 @@ class EntitiesComponent extends Component {
       final opacity = mark.lying ? (1 - 0.4 * t) * mark.presence(now) : 1 - t * t;
       final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 3);
       final fade = Paint()..color = Color.fromRGBO(255, 255, 255, opacity);
-      final half = Rect.fromLTRB(-p.radius, 0, p.radius, p.radius);
+      final outer = ringOuter(p);
+      final half = Rect.fromLTRB(-outer, 0, outer, outer);
 
       canvas.save();
       canvas.translate(p.position.x, p.position.y);
@@ -306,16 +315,16 @@ class EntitiesComponent extends Component {
         canvas.translate(0, apart);
         canvas.rotate(side * t * 0.7);
         canvas.clipRect(half);
-        canvas.drawCircle(Offset.zero, p.radius, _paintOf(p));
+        canvas.drawCircle(Offset.zero, outer, _paintOf(p));
         // Аватарка стоит ровно относительно экрана, как у живого участника; повороты половины — поверх.
         _avatarPainter.paint(
           canvas,
           profiles.avatarOf(p.profileId),
           Offset.zero,
-          p.radius * (1 - avatarRingWidth),
+          ringInner(p),
           cameraAngle() - mark.cut - (side < 0 ? math.pi : 0),
         );
-        canvas.drawLine(Offset(-p.radius, 0), Offset(p.radius, 0), _cutEdge);
+        canvas.drawLine(Offset(-outer, 0), Offset(outer, 0), _cutEdge);
         canvas.restore();
       }
       canvas.restore();
@@ -342,15 +351,15 @@ class EntitiesComponent extends Component {
     final ease = 1 - (1 - t) * (1 - t);
     final scale = 1 - ease;
     if (scale <= 0) return;
-    final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 1.2);
+    final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 1.4);
 
     canvas
       ..save()
       ..translate(p.position.x, p.position.y)
       ..scale(scale)
       ..saveLayer(bounds, Paint()..color = Color.fromRGBO(255, 255, 255, 1 - ease))
-      ..drawCircle(Offset.zero, p.radius, _paintOf(p));
-    _avatarPainter.paint(canvas, profiles.avatarOf(p.profileId), Offset.zero, p.radius * (1 - avatarRingWidth), cameraAngle());
+      ..drawCircle(Offset.zero, ringOuter(p), _paintOf(p));
+    _avatarPainter.paint(canvas, profiles.avatarOf(p.profileId), Offset.zero, ringInner(p), cameraAngle());
     canvas
       ..restore()
       ..restore();
@@ -580,11 +589,11 @@ class EntitiesComponent extends Component {
         ..restore();
     }
 
-    canvas.drawCircle(center, participant.radius, color);
+    canvas.drawCircle(center, ringOuter(participant), color);
 
     _armorArt.paint(canvas, participant, center, _time, shielded: shielded);
 
-    final inner = participant.radius * (1 - avatarRingWidth);
+    final inner = ringInner(participant);
     final painted = _avatarPainter.paint(
       canvas,
       profiles.avatarOf(participant.profileId),
@@ -598,7 +607,7 @@ class EntitiesComponent extends Component {
       canvas,
       profiles.nicknameOf(participant.profileId),
       center,
-      participant.radius,
+      ringOuter(participant),
       cameraAngle(),
       zoom(),
       nicknameColor,
