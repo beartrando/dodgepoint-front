@@ -632,7 +632,6 @@ class EntitiesComponent extends Component {
 
     canvas.drawCircle(center, ringOuter(participant), color);
 
-    if (participant.effect(BonusKind.trap) != null) _zoneArt.paintCaught(canvas, center, ringOuter(participant));
     _armorArt.paint(canvas, participant, center, _time, shielded: shielded);
 
     final inner = ringInner(participant);
@@ -644,6 +643,7 @@ class EntitiesComponent extends Component {
       cameraAngle(),
     );
     if (painted && shaded) canvas.drawCircle(center, inner, _disconnectedShade);
+    if (participant.effect(BonusKind.trap) case final trap?) _zoneArt.paintCaught(canvas, center, ringOuter(participant), trap, DateTime.now(), _time);
 
     _nicknamePainter.paint(
       canvas,

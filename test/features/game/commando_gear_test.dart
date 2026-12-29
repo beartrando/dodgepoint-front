@@ -130,6 +130,15 @@ void main() {
       final own = await draw(_state([_fighter('me', 200, 200)], zones: [_zone(BonusKind.trap, 260, 170, 14), _zone(BonusKind.smoke, 100, 100, 50)]));
       expect([own(260, 170), own(100, 100)], everyElement(greaterThan(150)));
 
+      BattleState caught(double left) => _state([
+        _fighter('me', 200, 200, effects: [BattleEffect(kind: BonusKind.trap, rarity: Rarity.common, strength: 2, until: DateTime.now().add(Duration(milliseconds: (left * 1000).round())))]),
+      ]);
+      // Дуга вокруг попавшегося (TASK-282) убывает по часовой: в начале полная, под конец слева пусто.
+      final fresh = await draw(caught(1.9), name: 'caught');
+      final late = await draw(caught(0.7), name: 'caught_late');
+      expect([fresh(171, 200), fresh(200, 171)], everyElement(greaterThan(200)));
+      expect(late(171, 200), lessThan(fresh(171, 200)));
+
       const kinds = [BonusKind.heart, BonusKind.weaponBoost, BonusKind.haste, BonusKind.view, BonusKind.invisibility, BonusKind.dash, BonusKind.sense, BonusKind.smoke, BonusKind.trap];
       await draw(
         _state(
