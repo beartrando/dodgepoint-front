@@ -116,12 +116,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Tirs deux fois plus gros pendant 10 s",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Ruée"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Courez plus vite, même à reculons",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Vitesse d’attaque"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Votre arme frappe plus souvent",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Rapidité"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Frappez 10 % plus vite jusqu\'à votre chute",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Cœur"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Invisibilité"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Personne ne vous voit tant que vous ne frappez pas",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Aimant"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Attire les bonus pendant un moment",
@@ -130,16 +142,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 tir par salve pendant 10 s",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Instinct"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Voyez tous ceux qui sont proches, même derrière",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Bouclier"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Armure plus large pendant un moment",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Fumigène"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Personne ne voit à travers le nuage",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Vitesse"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Courez plus vite pendant un moment",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Piège"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Celui qui marche dessus reste immobile 2 secondes",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Bonus inconnu"),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Vue large"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "Voyez plus large pendant un moment",
+    ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Renfort"),
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Annulé"),

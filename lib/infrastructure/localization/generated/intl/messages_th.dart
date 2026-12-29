@@ -114,12 +114,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "กระสุนใหญ่ขึ้นสองเท่า นาน 10 วิ",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("พุ่งตัว"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "วิ่งเร็วขึ้น แม้ถอยหลัง",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("ความเร็วโจมตี"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "อาวุธโจมตีถี่ขึ้น",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("ความไว"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "โจมตีเร็วขึ้น 10% จนกว่าจะล้ม",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("หัวใจ"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("ล่องหน"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "ไม่มีใครเห็นคุณจนกว่าคุณจะโจมตี",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("แม่เหล็ก"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "ดึงโบนัสเข้าหาคุณชั่วขณะ",
@@ -128,17 +140,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 กระสุนต่อการยิง นาน 10 วิ",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("สัมผัส"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "เห็นทุกคนที่อยู่ใกล้ แม้ด้านหลัง",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("โล่"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "เกราะกว้างขึ้นชั่วคราว",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("ระเบิดควัน"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "ไม่มีใครมองทะลุกลุ่มควันได้",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("ความเร็ว"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "วิ่งเร็วขึ้นชั่วขณะ",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("กับดัก"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "ใครเหยียบจะหยุดนิ่ง 2 วินาที",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("โบนัส"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "โบนัสที่ไม่รู้จัก",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("มุมมองกว้าง"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "มองเห็นกว้างขึ้นชั่วขณะ",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("เสริมพลัง"),
     "bonusWeaponBoostInfo": m3,

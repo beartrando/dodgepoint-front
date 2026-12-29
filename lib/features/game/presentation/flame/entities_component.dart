@@ -17,6 +17,7 @@ import 'package:front/features/game/presentation/flame/sword_art.dart';
 import 'package:front/features/game/presentation/sword_rows_layout.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
 import 'package:front/features/game/presentation/flame/blade_art.dart';
+import 'package:front/features/game/presentation/flame/zone_art.dart';
 import 'package:front/features/game/presentation/sight_cone.dart';
 
 Offset _o(Vec2 v) => Offset(v.x, v.y);
@@ -154,34 +155,21 @@ class EntitiesComponent extends Component {
     }
 
     _renderEliminations(canvas, screen, now, mine: cone == null ? null : false);
+    _zoneArt.paintTraps(canvas, state, cone == null ? null : view.me, now);
 
     _renderPickups(canvas, state, screen, now);
 
-    final armed = <(BattleParticipant, Offset)>[];
-    for (final p in state.participants) {
-      if (!p.isActive || p.profileId == view.myId || state.isDown(p)) continue;
-      if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
-      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
-      // Запас — на щит и ник под кружком.
-      if (!screen.inflate(p.radius + NicknamePainter.screenMaxWidth / zoom()).contains(center)) continue;
-      _renderParticipant(
-        canvas,
-        p,
-        center,
-        _paintOf(p),
-        shaded: !p.connected,
-        nicknameColor: p.team > 0
-            ? _paintOf(p).color
-            : p.connected
-                ? _nickname
-                : _disconnectedNickname,
-      );
-      if (state.isMelee) armed.add((p, center));
-    }
-    // Руки с ножами (TASK-273) — поверх всех: выпад не прячется под тем, кого бьют.
-    for (final (p, center) in armed) {
-      _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p));
-    }
+    // Чутьё (TASK-281) показывает рядом всех, и вне конуса; невидимого — только оно и свои.
+    final viewer = cone == null ? null : view.me;
+    final sensed = <BattleParticipant>{
+      if (viewer != null)
+        for (final p in state.participants)
+          if (BattleState.senses(viewer, p)) p,
+    };
+    _renderFighters(canvas, state, screen, now, [
+      for (final p in state.participants)
+        if (!sensed.contains(p) && (viewer == null || !BattleState.hides(p, viewer))) p,
+    ]);
 
     // Свечение усиленных — под мечами всех.
     for (final p in state.participants) {
@@ -200,9 +188,12 @@ class EntitiesComponent extends Component {
 
     if (cone != null) {
       canvas.restore();
+      _renderFighters(canvas, state, screen, now, sensed);
       // Лежащий не видит ничего, кроме себя (TASK-273).
       _renderEliminations(canvas, screen, now, mine: true);
     }
+    // Облако видно всем: оно само ничего о бойцах не говорит.
+    _zoneArt.paintSmoke(canvas, state, screen, now, _time);
     if (!state.isMelee) _renderTarget(canvas, now);
 
     for (final beam in state.beams) {
@@ -221,13 +212,54 @@ class EntitiesComponent extends Component {
     _renderDamage(canvas, state, screen, now);
   }
 
+  static const double _ghost = 0.4;
+  final _ghostPaint = Paint()..color = const Color.fromRGBO(0, 0, 0, _ghost);
+
+  /// Невидимый (TASK-281) тем, кто его всё же видит, — полупрозрачный.
+  void _ghosted(Canvas canvas, BattleParticipant p, Offset center, void Function() paint) {
+    if (p.effect(BonusKind.invisibility) == null) return paint();
+    canvas.saveLayer(Rect.fromCircle(center: center, radius: p.radius * 5 + NicknamePainter.screenMaxWidth / zoom()), _ghostPaint);
+    paint();
+    canvas.restore();
+  }
+
+  /// Все бойцы из [participants], кроме меня, выбывших и лежащих.
+  void _renderFighters(Canvas canvas, BattleState state, Rect screen, DateTime now, Iterable<BattleParticipant> participants) {
+    final armed = <(BattleParticipant, Offset)>[];
+    for (final p in participants) {
+      if (!p.isActive || p.profileId == view.myId || state.isDown(p)) continue;
+      if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
+      final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
+      // Запас — на щит и ник под кружком.
+      if (!screen.inflate(p.radius + NicknamePainter.screenMaxWidth / zoom()).contains(center)) continue;
+      void body() => _renderParticipant(
+        canvas,
+        p,
+        center,
+        _paintOf(p),
+        shaded: !p.connected,
+        nicknameColor: p.team > 0
+            ? _paintOf(p).color
+            : p.connected
+                ? _nickname
+                : _disconnectedNickname,
+      );
+      _ghosted(canvas, p, center, body);
+      if (state.isMelee) armed.add((p, center));
+    }
+    // Руки с ножами (TASK-273) — поверх всех: выпад не прячется под тем, кого бьют.
+    for (final (p, center) in armed) {
+      _ghosted(canvas, p, center, () => _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p)));
+    }
+  }
+
   /// Зрителю (TASK-262) — куда смотрит каждый.
   void _renderGazes(Canvas canvas, BattleState state, Rect screen, DateTime now) {
     for (final p in state.participants) {
       if (!p.isActive || state.isDown(p)) continue;
       final at = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
       if (!screen.inflate(_gazeLength).contains(_o(at))) continue;
-      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, stray: gazes?.strayOf(p) ?? 0);
+      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, stray: gazes?.strayOf(p) ?? 0, angle: gazes?.angleOf(p));
       canvas.drawPath(Path()..addPolygon([for (final v in cone.outline) _o(v)], true), _gaze..color = _paintOf(p).color.withValues(alpha: 0.14));
     }
   }
@@ -235,6 +267,7 @@ class EntitiesComponent extends Component {
   static const double _gazeLength = 260;
   final _gaze = Paint();
   final _bladeArt = BladeArt();
+  final _zoneArt = ZoneArt();
 
   double _gazeOf(BattleParticipant p) => gazes?.of(p) ?? p.armorAngle;
 
@@ -274,7 +307,11 @@ class EntitiesComponent extends Component {
       final p = state.participant(mark.profileId);
       if (p == null || state.isDown(p)) continue;
       final center = _o(view.extrapolate(p.position, p.velocity, now, key: p.profileId));
-      if (p.profileId != view.myId && !(sight()?.contains(Vec2(center.dx, center.dy)) ?? true)) continue;
+      if (sight() case final cone? when p.profileId != view.myId) {
+        final me = view.me;
+        if (me != null && BattleState.hides(p, me)) continue;
+        if (!cone.contains(Vec2(center.dx, center.dy)) && (me == null || !BattleState.senses(me, p))) continue;
+      }
       final radius = p.radius * 1.15;
       if (!screen.inflate(radius).contains(center)) continue;
       canvas.drawCircle(center, radius, _flash..color = _flashColor.withValues(alpha: 0.85 * (1 - mark.progress(now))));
@@ -342,7 +379,7 @@ class EntitiesComponent extends Component {
       ..rotate(p.armorAngle + rest.angle)
       ..translate(reach, 0)
       ..rotate(-rest.angle + 2.6 * t);
-    _bladeArt.paintKnife(canvas, p.radius, _paintOf(p));
+    _bladeArt.paintKnife(canvas, p.radius, _paintOf(p), grow: BladeArt.growth(p.power));
     canvas.restore();
   }
 
@@ -548,6 +585,10 @@ class EntitiesComponent extends Component {
     final p = _o(
       view.extrapolate(me.position, me.velocity, now, key: me.profileId),
     );
+    _ghosted(canvas, me, p, () => _paintMe(canvas, me, p));
+  }
+
+  void _paintMe(Canvas canvas, BattleParticipant me, Offset p) {
     _renderParticipant(
       canvas,
       me,
@@ -591,6 +632,7 @@ class EntitiesComponent extends Component {
 
     canvas.drawCircle(center, ringOuter(participant), color);
 
+    if (participant.effect(BonusKind.trap) != null) _zoneArt.paintCaught(canvas, center, ringOuter(participant));
     _armorArt.paint(canvas, participant, center, _time, shielded: shielded);
 
     final inner = ringInner(participant);

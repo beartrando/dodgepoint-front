@@ -35,6 +35,9 @@ class KnownFighters {
     for (final beam in battle.beams) {
       beam.ownerId = nameOf(beam.owner);
     }
+    for (final zone in battle.zones) {
+      zone.ownerId = nameOf(zone.owner);
+    }
   }
 
   battle_proto.BattleParticipant _participant(battle_proto.BattleFighter f, BattleArena arena) {
@@ -67,6 +70,7 @@ class KnownFighters {
       ..armorArc = f.armorArc / 10 * math.pi / 180
       ..armorRadius = f.armorRadius / 10
       ..strikes = f.strikes
+      ..haste = f.haste
       ..weapon = f.weapon
       ..exitReason = f.exitReason
       ..swordRadius = shapes.isEmpty ? 0 : arena.swordRadius

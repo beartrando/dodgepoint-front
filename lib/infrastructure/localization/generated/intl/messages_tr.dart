@@ -111,12 +111,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Mermiler 10 sn boyunca iki kat büyük",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Atılma"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Geri giderken bile daha hızlı koş",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Saldırı hızı"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Silahın daha sık vurur",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Çabukluk"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Düşene kadar %10 daha hızlı vur",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Kalp"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Görünmezlik"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Vurana kadar kimse seni görmez",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Mıknatıs"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süre bonusları sana çeker",
@@ -125,17 +137,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "10 sn boyunca atış başına +1 mermi",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Sezgi"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Yakındaki herkesi gör, arkandakileri bile",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Kalkan"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süreliğine daha geniş zırh",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Sis bombası"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Bulutun içinden kimse göremez",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Hız"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Bir süre daha hızlı koş",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Tuzak"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Basan 2 saniye yerinde kalır",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "Bilinmeyen bonus",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Geniş görüş"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "Bir süre daha geniş gör",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Güçlendirme"),
     "bonusWeaponBoostInfo": m3,

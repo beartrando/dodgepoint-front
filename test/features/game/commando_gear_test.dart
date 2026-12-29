@@ -1,0 +1,151 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
+import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/vec2.dart';
+import 'package:front/features/game/infrastructure/battle_converter.dart';
+import 'package:front/features/game/infrastructure/known_fighters.dart';
+import 'package:front/features/game/presentation/battle_heat.dart';
+import 'package:front/features/game/presentation/battle_view.dart';
+import 'package:front/features/game/presentation/flame/arena_component.dart';
+import 'package:front/features/game/presentation/flame/blade_art.dart';
+import 'package:front/features/game/presentation/flame/entities_component.dart';
+import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/sight_cone.dart';
+import 'package:front/features/game/ui/widgets/melee_badge.dart';
+import 'package:front/infrastructure/audio/adaptive/score.dart';
+
+/// Лутбоксы и рост в Shadow Commandos Zone (TASK-281): «я» в центре арены 400×400, смотрю вправо, обзор 90°.
+
+final _later = DateTime.now().add(const Duration(minutes: 1));
+
+BattleEffect _effect(BonusKind kind, [double strength = 1]) => BattleEffect(kind: kind, rarity: Rarity.common, until: _later, strength: strength);
+
+BattleParticipant _fighter(String id, double x, double y, {double facing = 0, int power = 0, double radius = 18, double haste = 1, int strikes = 0, List<BattleEffect> effects = const []}) =>
+    BattleParticipant(
+      profileId: id, state: ParticipantState.active, connected: true, position: Vec2(x, y), velocity: Vec2.zero, radius: radius, lives: 3,
+      invulnerableUntil: null, targetId: null, aim: Vec2.zero, armorAngle: facing, power: power, haste: haste, strikes: strikes, effects: effects,
+    );
+
+BattleZone _zone(BonusKind kind, double x, double y, double radius, [String owner = 'me']) =>
+    BattleZone(kind: kind, ownerId: owner, center: Vec2(x, y), radius: radius, until: _later);
+
+BattleState _state(List<BattleParticipant> participants, {List<BattleZone> zones = const [], List<BattlePickup> pickups = const []}) => BattleState(
+  id: 'b', status: BattleStatus.started, mapWidth: 400, mapHeight: 400, projectiles: const [], pickups: pickups,
+  receivedAt: DateTime.now(), participants: participants, viewAngle: 90, zones: zones,
+);
+
+SightCone _cone(BattleState state) => SightCone.of(state, state.participant('me')!, const Vec2(200, 200), 0, 600);
+
+void main() {
+  test('«угол обзора» расширяет конус; дым закрывает его, а внутри дыма не видно ничего', () {
+    expect(_cone(_state([_fighter('me', 200, 200)])).half, closeTo(math.pi / 4, 1e-9));
+    expect(_cone(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)])])).half, closeTo(math.pi / 2, 1e-9));
+
+    final smoke = _cone(_state([_fighter('me', 200, 200)], zones: [_zone(BonusKind.smoke, 290, 200, 40), _zone(BonusKind.trap, 230, 200, 14)]));
+    expect([smoke.contains(const Vec2(240, 200)), smoke.contains(const Vec2(290, 200)), smoke.contains(const Vec2(360, 200))], [true, false, false]);
+    expect(_cone(_state([_fighter('me', 200, 200)], zones: [_zone(BonusKind.smoke, 210, 200, 40)])).contains(const Vec2(230, 200)), isFalse);
+  });
+
+  test('музыка не выдаёт невидимого и того, кто за дымом, а чутьё слышит и за спиной', () {
+    Heat heat(BattleParticipant me, BattleParticipant other, [List<BattleZone> zones = const []]) => BattleHeat().observe(_state([me, other], zones: zones), me, DateTime.now());
+    final me = _fighter('me', 200, 200);
+
+    expect(heat(me, _fighter('a', 300, 200)), Heat.fight);
+    expect(heat(me, _fighter('a', 300, 200, effects: [_effect(BonusKind.invisibility)])), Heat.calm);
+    expect(heat(me, _fighter('a', 330, 200), [_zone(BonusKind.smoke, 270, 200, 30)]), Heat.calm);
+    expect(heat(_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), _fighter('a', 100, 200, effects: [_effect(BonusKind.invisibility)])), Heat.fight);
+  });
+
+  test('нож больше на 8 % за усиление, не больше чем вдвое; чаще удары — короче взмах', () {
+    expect([BladeArt.growth(0), BladeArt.growth(5), BladeArt.growth(50)], [1, closeTo(1.4, 1e-9), 2]);
+    final art = BladeArt()..progress(_fighter('a', 0, 0, haste: 2), 0);
+    art.progress(_fighter('a', 0, 0, haste: 2, strikes: 1), 1);
+    expect(art.progress(_fighter('a', 0, 0, haste: 2, strikes: 1), 1 + BladeArt.swing / 2), closeTo(1, 1e-9));
+  });
+
+  test('с провода: дым и капканы с хозяином, сила бонуса, частота ударов', () {
+    final battle = battle_proto.BattleObject()
+      ..id = 'b'
+      ..zones.add(battle_proto.BattleZone()..kind = battle_proto.BonusKind.BONUS_TRAP..owner = 1..radius = 14..center = (battle_proto.Vec2()..x = 5..y = 6))
+      ..fighters = (battle_proto.BattleFighters()
+        ..names.add(battle_proto.BattleFighterName()..number = 1..profileId = 'me')
+        ..list.add(battle_proto.BattleFighter()..number = 1..haste = 130..effects.add(battle_proto.BattleEffect()..kind = battle_proto.BonusKind.BONUS_SENSE..strength = 600)));
+    final properties = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()..id = 'b'..map = (battle_proto.BattleMap()..width = 400..height = 400..viewAngle = 90));
+    KnownFighters().apply(battle, properties.arena);
+    final state = BattleConverter.fromProto(battle, properties: properties);
+
+    expect(state.zones.single, isA<BattleZone>().having((z) => (z.kind, z.ownerId, z.radius, z.center.x), 'зона', (BonusKind.trap, 'me', 14, 5)));
+    expect(state.participants.single.haste, 1.3);
+    expect(state.participants.single.effect(BonusKind.sense)!.strength, 600);
+  });
+
+  testWidgets('«скорость» видна рядом с уроном, пока её нет — ничего лишнего', (tester) async {
+    Future<void> show(double haste) => tester.pumpWidget(MaterialApp(home: MeleeBadge(damage: 4, haste: haste)));
+    await show(1);
+    expect(find.byKey(const ValueKey('meleeHaste')), findsNothing);
+    await show(1.3);
+    expect(find.text('+30%'), findsOneWidget);
+  });
+
+  testWidgets('видно только то, что положено: невидимый, чужой капкан, чутьё, дым', (tester) async {
+    await tester.runAsync(() async {
+      Future<int Function(int, int)> draw(BattleState state, {bool spectator = false, String? name}) async {
+        final view = BattleView('me')..value = state;
+        final cone = spectator ? null : _cone(state);
+        final entities = EntitiesComponent(view, profiles: ParticipantProfiles(), cameraAngle: () => 0, zoom: () => 1, visibleRect: () => Rect.largest,
+            pixelRatio: () => 1, sight: () => cone);
+        if (Platform.environment['SHOTS'] case final dir? when name != null) {
+          final shot = ui.PictureRecorder();
+          final canvas = Canvas(shot)..scale(2);
+          ArenaComponent(view: view, sight: () => cone).render(canvas);
+          entities.render(canvas);
+          final png = await (await shot.endRecording().toImage(800, 800)).toByteData(format: ui.ImageByteFormat.png);
+          File('$dir/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
+        }
+        final bare = ui.PictureRecorder();
+        entities.render(Canvas(bare));
+        final data = (await (await bare.endRecording().toImage(400, 400)).toByteData())!;
+        return (x, y) => data.getUint8((y * 400 + x) * 4 + 3);
+      }
+
+      final hidden = _fighter('ghost', 300, 200, effects: [_effect(BonusKind.invisibility)]);
+      final behind = _fighter('behind', 100, 200);
+      final trap = _zone(BonusKind.trap, 260, 170, 14, 'ghost');
+
+      final plain = await draw(_state([_fighter('me', 200, 200), hidden, behind], zones: [trap]));
+      expect([plain(300, 200), plain(100, 200), plain(260, 170)], [0, 0, 0]);
+
+      final sense = await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), hidden, behind]));
+      expect(sense(300, 200), inInclusiveRange(60, 160));
+      expect(sense(100, 200), greaterThan(200));
+
+      final all = await draw(_state([_fighter('me', 200, 200), hidden, behind], zones: [trap]), spectator: true);
+      expect([all(300, 200), all(100, 200), all(260, 170)], everyElement(greaterThan(60)));
+
+      final own = await draw(_state([_fighter('me', 200, 200)], zones: [_zone(BonusKind.trap, 260, 170, 14), _zone(BonusKind.smoke, 100, 100, 50)]));
+      expect([own(260, 170), own(100, 100)], everyElement(greaterThan(150)));
+
+      const kinds = [BonusKind.heart, BonusKind.weaponBoost, BonusKind.haste, BonusKind.view, BonusKind.invisibility, BonusKind.dash, BonusKind.sense, BonusKind.smoke, BonusKind.trap];
+      await draw(
+        _state(
+          [
+            _fighter('me', 200, 230, power: 10, radius: 18 * 1.6),
+            _fighter('small', 110, 230),
+            _fighter('ghost', 290, 230, effects: [_effect(BonusKind.invisibility)]),
+            _fighter('caught', 110, 300, effects: [_effect(BonusKind.trap, 2)]),
+          ],
+          zones: [_zone(BonusKind.smoke, 290, 320, 45), _zone(BonusKind.trap, 200, 310, 14)],
+          pickups: [for (var i = 0; i < kinds.length; i++) BattlePickup(id: '$i', position: Vec2(60 + i * 35, 140), radius: 14, bonus: kinds[i])],
+        ),
+        spectator: true,
+        name: 'gear',
+      );
+      await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)]), _fighter('a', 300, 160, facing: math.pi)], zones: [_zone(BonusKind.smoke, 290, 250, 45)]), name: 'gear_view');
+    });
+  });
+}

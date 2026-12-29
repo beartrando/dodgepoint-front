@@ -112,12 +112,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Strzały dwa razy większe przez 10 s",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Zryw"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Biegasz szybciej, nawet tyłem",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Szybkość ataku"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Broń uderza częściej",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Szybkość"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Uderzasz o 10% szybciej, aż padniesz",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Serce"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Niewidzialność"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Nikt cię nie widzi, dopóki nie uderzysz",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnes"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Przez chwilę przyciąga bonusy",
@@ -126,16 +138,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 strzał w salwie przez 10 s",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Wyczucie"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Widzisz wszystkich w pobliżu, nawet za plecami",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Tarcza"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Szerszy pancerz na chwilę",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Granat dymny"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Nikt nie widzi przez chmurę",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Szybkość"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Przez chwilę biegasz szybciej",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Pułapka"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Kto na nią wejdzie, stoi 2 sekundy",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Nieznany bonus"),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Szeroki widok"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "Przez chwilę widzisz szerzej",
+    ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Wzmocnienie"),
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Anulowano"),

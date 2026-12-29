@@ -58,6 +58,7 @@ class BattleConverter {
                   rarity: _rarity(e.rarity),
                   until: _timestamp.from(e.until),
                   charges: e.charges,
+                  strength: e.strength,
                 ),
             ],
             primary: p.hasPrimary() ? _weapon(p.primary) : null,
@@ -88,6 +89,7 @@ class BattleConverter {
             armorArc: p.armorArc,
             armorRadius: p.armorRadius,
             strikes: p.strikes,
+            haste: p.haste > 0 ? p.haste / 100 : 1,
           ),
       ],
       projectiles: projectiles ?? battle.projectiles.map(projectileFromProto).toList(),
@@ -130,6 +132,10 @@ class BattleConverter {
       respawnDelay: arena.respawnDelay,
       backward: arena.backward,
       remainingMs: battle.remainingMs,
+      zones: [
+        for (final z in battle.zones)
+          BattleZone(kind: _bonus(z.kind), ownerId: z.ownerId, center: _vec(z.center), radius: z.radius, until: _timestamp.from(z.until)),
+      ],
     );
   }
 
@@ -235,6 +241,13 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_MAGNET => BonusKind.magnet,
     battle_proto.BonusKind.BONUS_WEAPON_BOOST => BonusKind.weaponBoost,
     battle_proto.BonusKind.BONUS_SWORD => BonusKind.sword,
+    battle_proto.BonusKind.BONUS_VIEW => BonusKind.view,
+    battle_proto.BonusKind.BONUS_INVISIBILITY => BonusKind.invisibility,
+    battle_proto.BonusKind.BONUS_DASH => BonusKind.dash,
+    battle_proto.BonusKind.BONUS_SENSE => BonusKind.sense,
+    battle_proto.BonusKind.BONUS_SMOKE => BonusKind.smoke,
+    battle_proto.BonusKind.BONUS_TRAP => BonusKind.trap,
+    battle_proto.BonusKind.BONUS_HASTE => BonusKind.haste,
     _ => BonusKind.unknown,
   };
 

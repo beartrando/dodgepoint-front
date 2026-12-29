@@ -112,12 +112,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "10 सेकंड तक शॉट दोगुने बड़े",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("दौड़"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "तेज़ दौड़ें, उल्टा चलते हुए भी",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("हमले की रफ़्तार"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "हथियार ज़्यादा बार वार करता है",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("फुर्ती"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "गिरने तक 10% तेज़ वार करें",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("दिल"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("अदृश्यता"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "जब तक आप वार न करें, कोई आपको नहीं देखता",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("चुंबक"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "कुछ देर बोनस आपकी ओर खींचता है",
@@ -126,16 +138,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "10 सेकंड तक हर बार +1 शॉट",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("आभास"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "पास के सभी को देखें, पीछे वालों को भी",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("ढाल"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "कुछ समय के लिए कवच चौड़ा",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("धुआँ बम"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "धुएँ के पार कोई नहीं देख सकता",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("रफ़्तार"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "कुछ देर तेज़ दौड़ें",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("जाल"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "जो इस पर कदम रखे, 2 सेकंड रुक जाता है",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("बोनस"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("अनजान बोनस"),
+    "bonusView": MessageLookupByLibrary.simpleMessage("चौड़ी नज़र"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "कुछ देर तक ज़्यादा चौड़ा देखें",
+    ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("बूस्ट"),
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("रद्द"),

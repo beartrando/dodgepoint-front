@@ -114,12 +114,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Tembakan dua kali lebih besar selama 10 dtk",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Lari cepat"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Lari lebih cepat, bahkan mundur",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Kecepatan serangan"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Senjatamu menyerang lebih sering",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Kecepatan"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Menyerang 10% lebih cepat sampai gugur",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Hati"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Tak terlihat"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Tak ada yang melihatmu sampai kamu menyerang",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnet"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Menarik bonus untuk sementara",
@@ -128,17 +140,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 tembakan per serangan selama 10 dtk",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Naluri"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Lihat semua di dekatmu, bahkan di belakang",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Perisai"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Zirah lebih lebar sementara",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Bom asap"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Tak ada yang bisa melihat menembus asap",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Kecepatan"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Lari lebih cepat untuk sementara",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Jebakan"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Yang menginjak diam 2 detik",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "Bonus tidak dikenal",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Pandangan luas"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "Melihat lebih lebar untuk sementara",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Penguat"),
     "bonusWeaponBoostInfo": m3,

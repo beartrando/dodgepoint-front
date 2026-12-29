@@ -111,12 +111,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Снаряды вдвое крупнее на 10 с",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Рывок"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Быстрее бегаешь, и спиной вперёд",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Скорость атаки"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Оружие бьёт чаще",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Скорость"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Удары чаще на 10 %, до гибели",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Сердце"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Невидимость"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Тебя не видно, пока не ударишь",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Магнит"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Притягивает бонусы к тебе на время",
@@ -125,17 +137,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 снаряд в выстреле на 10 с",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Чутьё"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Видишь всех рядом, даже за спиной",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Броня шире на время",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Дымовая шашка"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Сквозь облако никто не видит",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Скорость"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Быстрее бегаешь на время",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Капкан"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Кто наступит — стоит 2 секунды",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Бонус"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "Неизвестный бонус",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Угол обзора"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "На время видишь шире",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Усиление"),
     "bonusWeaponBoostInfo": m3,

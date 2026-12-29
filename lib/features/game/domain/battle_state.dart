@@ -30,6 +30,15 @@ enum BonusKind {
 
   /// «+1» со сломанного меча (TASK-178).
   sword,
+
+  /// Shadow Commandos Zone (TASK-281): шире обзор, невидимость, рывок, чутьё, дым, капкан, чаще удары.
+  view,
+  invisibility,
+  dash,
+  sense,
+  smoke,
+  trap,
+  haste,
 }
 
 /// Тип оружия (TASK-56): стрельба паттерном или вращающиеся мечи.
@@ -134,7 +143,10 @@ class BattleEffect {
   /// Щит: сколько попаданий ещё поглотит.
   final int charges;
 
-  const BattleEffect({required this.kind, required this.rarity, required this.until, this.charges = 0});
+  /// Сила: у обзора — градусов, у чутья — радиус, ед (TASK-281).
+  final double strength;
+
+  const BattleEffect({required this.kind, required this.rarity, required this.until, this.charges = 0, this.strength = 0});
 
   /// Секунд до конца (по часам клиента).
   double remaining(DateTime now) => until.difference(now).inMilliseconds / 1000;
@@ -203,6 +215,9 @@ class BattleParticipant {
   /// Сколько ударов нанёс в ближнем бою (TASK-262); [armorAngle] там — куда боец смотрит.
   final int strikes;
 
+  /// Во сколько раз чаще обычного бьёт (TASK-281).
+  final double haste;
+
   const BattleParticipant({
     required this.profileId,
     required this.state,
@@ -231,6 +246,7 @@ class BattleParticipant {
     this.armorArc = 0,
     this.armorRadius = 0,
     this.strikes = 0,
+    this.haste = 1,
   });
 
   /// Одна команда с [other]; сам себе — тоже свой.
@@ -284,6 +300,17 @@ class BattleProjectile {
     this.pattern = WeaponPattern.single,
     this.damage = 1,
   });
+}
+
+/// Дым или капкан на арене (TASK-281).
+class BattleZone {
+  final BonusKind kind;
+  final String ownerId;
+  final Vec2 center;
+  final double radius;
+  final DateTime until;
+
+  const BattleZone({required this.kind, required this.ownerId, required this.center, required this.radius, required this.until});
 }
 
 /// Луч лазера: отрезок from → to шириной width, горит до until.
@@ -449,6 +476,9 @@ class BattleState {
   /// Сколько осталось до конца боя на момент снимка, мс; 0 — бой бесконечный.
   final int remainingMs;
 
+  /// Дым и капканы (TASK-281).
+  final List<BattleZone> zones;
+
   const BattleState({
     required this.id,
     required this.status,
@@ -473,6 +503,7 @@ class BattleState {
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.remainingMs = 0,
+    this.zones = const [],
     this.beams = const [],
   });
 
@@ -496,6 +527,17 @@ class BattleState {
   }
 
   bool get isMelee => viewAngle > 0;
+
+  /// Конус обзора бойца, градусы: с лутбоксом «угол обзора» шире (TASK-281).
+  double viewAngleOf(BattleParticipant p) => math.max(viewAngle, p.effect(BonusKind.view)?.strength ?? 0);
+
+  /// Чует ли [viewer] бойца [p]: рядом виден каждый — за спиной, за колонной и невидимый.
+  static bool senses(BattleParticipant viewer, BattleParticipant p) =>
+      (p.position - viewer.position).length <= (viewer.effect(BonusKind.sense)?.strength ?? 0);
+
+  /// Невидим ли [p] для [viewer]; свои видят своих.
+  static bool hides(BattleParticipant p, BattleParticipant viewer) =>
+      p.effect(BonusKind.invisibility) != null && !viewer.isFriend(p) && !senses(viewer, p);
 
   /// Насколько боец отвёрнут от своего хода: 0 — смотрит вперёд или стоит, 1 — идёт спиной.
   double strayOf(BattleParticipant p) {

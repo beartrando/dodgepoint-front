@@ -188,7 +188,7 @@ class DodgeGame extends FlameGame {
         if (!spectator) {
           final rect = camera.visibleWorldRect;
           final facing = _gazes.of(me);
-          _sight = SightCone.of(state, me, p, facing, rect.longestSide, stray: _gazes.strayOf(me), edge: edgeAlong(rect, facing));
+          _sight = SightCone.of(state, me, p, facing, rect.longestSide, stray: _gazes.strayOf(me), angle: _gazes.angleOf(me), edge: edgeAlong(rect, facing));
         }
       }
     }

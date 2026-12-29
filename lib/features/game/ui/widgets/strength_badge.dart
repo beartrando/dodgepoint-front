@@ -14,7 +14,7 @@ class StrengthBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final fighter = this.fighter;
     if (fighter == null || !fighter.isActive) return const SizedBox.shrink();
-    if (battle.isMelee) return MeleeBadge(damage: battle.meleeDamage + fighter.power);
+    if (battle.isMelee) return MeleeBadge(damage: battle.meleeDamage + fighter.power, haste: fighter.haste);
 
     final weapon = fighter.primary;
     return weapon == null ? const SizedBox.shrink() : PrimaryWeaponBadge(weapon: weapon, power: fighter.badgePower);

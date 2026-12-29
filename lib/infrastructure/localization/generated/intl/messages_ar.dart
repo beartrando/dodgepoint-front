@@ -108,12 +108,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "الطلقات أكبر بمرتين لمدة 10 ثوانٍ",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("اندفاع"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "تركض أسرع، حتى إلى الخلف",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("سرعة الهجوم"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "سلاحك يضرب بوتيرة أسرع",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("سرعة الضرب"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "تضرب أسرع بنسبة 10% حتى تسقط",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("قلب"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("اختفاء"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "لا يراك أحد حتى تضرب",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("مغناطيس"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "يجذب المكافآت إليك لفترة",
@@ -122,13 +134,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 طلقة لكل هجوم لمدة 10 ثوانٍ",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("حدس"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "ترى كل من بقربك، حتى خلفك",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("درع أوسع لفترة"),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("قنبلة دخان"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "لا أحد يرى عبر السحابة",
+    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("السرعة"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("اركض أسرع لفترة"),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("فخ"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "من يدوس عليه يتوقف ثانيتين",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("مكافأة"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "مكافأة غير معروفة",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("رؤية واسعة"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "ترى أوسع لبعض الوقت",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("تعزيز"),
     "bonusWeaponBoostInfo": m3,

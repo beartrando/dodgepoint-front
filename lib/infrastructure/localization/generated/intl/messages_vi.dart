@@ -115,12 +115,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Đạn to gấp đôi trong 10 giây",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Bứt tốc"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Chạy nhanh hơn, kể cả khi lùi",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Tốc độ tấn công"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Vũ khí tấn công thường xuyên hơn",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Nhanh tay"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Đánh nhanh hơn 10% cho đến khi gục",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Trái tim"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Tàng hình"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Không ai thấy bạn cho đến khi bạn đánh",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Nam châm"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Hút phần thưởng trong một lúc",
@@ -129,17 +141,33 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 viên đạn mỗi lần bắn trong 10 giây",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Giác quan"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Thấy mọi người ở gần, kể cả sau lưng",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Khiên"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Giáp rộng hơn trong một lúc",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Bom khói"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Không ai nhìn xuyên qua đám khói",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Tốc độ"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Chạy nhanh hơn trong một lúc",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Bẫy"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Ai giẫm phải sẽ đứng yên 2 giây",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Phần thưởng"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage(
       "Phần thưởng không xác định",
+    ),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Tầm nhìn rộng"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "Nhìn rộng hơn trong một lúc",
     ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Tăng cường"),
     "bonusWeaponBoostInfo": m3,

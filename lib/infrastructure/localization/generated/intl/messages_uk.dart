@@ -111,12 +111,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Снаряди вдвічі більші на 10 с",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Ривок"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Швидше бігаєш, навіть спиною вперед",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Швидкість атаки"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Зброя б’є частіше",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Швидкість"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Удари частіші на 10 %, до загибелі",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Серце"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Невидимість"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Тебе не видно, доки не вдариш",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Магніт"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Притягує бонуси до тебе на час",
@@ -125,16 +137,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 снаряд у пострілі на 10 с",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Чуття"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "Бачиш усіх поруч, навіть за спиною",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Щит"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Броня ширша на час",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Димова шашка"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Крізь хмару ніхто не бачить",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Швидкість"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Швидше бігаєш на час",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Капкан"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Хто наступить — стоїть 2 секунди",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Бонус"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Невідомий бонус"),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Кут огляду"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage("На час бачиш ширше"),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Посилення"),
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),

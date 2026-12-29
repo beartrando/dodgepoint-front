@@ -969,6 +969,116 @@ class S {
     return Intl.message('Boost', name: 'bonusWeaponBoost', desc: '', args: []);
   }
 
+  /// `Wide view`
+  String get bonusView {
+    return Intl.message('Wide view', name: 'bonusView', desc: '', args: []);
+  }
+
+  /// `See wider for a while`
+  String get bonusViewInfo {
+    return Intl.message(
+      'See wider for a while',
+      name: 'bonusViewInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invisibility`
+  String get bonusInvisibility {
+    return Intl.message(
+      'Invisibility',
+      name: 'bonusInvisibility',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nobody sees you until you strike`
+  String get bonusInvisibilityInfo {
+    return Intl.message(
+      'Nobody sees you until you strike',
+      name: 'bonusInvisibilityInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dash`
+  String get bonusDash {
+    return Intl.message('Dash', name: 'bonusDash', desc: '', args: []);
+  }
+
+  /// `Run faster, even backwards`
+  String get bonusDashInfo {
+    return Intl.message(
+      'Run faster, even backwards',
+      name: 'bonusDashInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sense`
+  String get bonusSense {
+    return Intl.message('Sense', name: 'bonusSense', desc: '', args: []);
+  }
+
+  /// `See everyone nearby, even behind you`
+  String get bonusSenseInfo {
+    return Intl.message(
+      'See everyone nearby, even behind you',
+      name: 'bonusSenseInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Smoke bomb`
+  String get bonusSmoke {
+    return Intl.message('Smoke bomb', name: 'bonusSmoke', desc: '', args: []);
+  }
+
+  /// `Nobody sees through the cloud`
+  String get bonusSmokeInfo {
+    return Intl.message(
+      'Nobody sees through the cloud',
+      name: 'bonusSmokeInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trap`
+  String get bonusTrap {
+    return Intl.message('Trap', name: 'bonusTrap', desc: '', args: []);
+  }
+
+  /// `Whoever steps on it stands still for 2 seconds`
+  String get bonusTrapInfo {
+    return Intl.message(
+      'Whoever steps on it stands still for 2 seconds',
+      name: 'bonusTrapInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Haste`
+  String get bonusHaste {
+    return Intl.message('Haste', name: 'bonusHaste', desc: '', args: []);
+  }
+
+  /// `Strike 10% faster until you fall`
+  String get bonusHasteInfo {
+    return Intl.message(
+      'Strike 10% faster until you fall',
+      name: 'bonusHasteInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `+{count} damage per shot, permanent`
   String bonusWeaponBoostInfo(Object count) {
     return Intl.message(

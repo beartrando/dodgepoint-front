@@ -114,12 +114,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusBlastInfo": MessageLookupByLibrary.simpleMessage(
       "Shots are twice as big for 10 s",
     ),
+    "bonusDash": MessageLookupByLibrary.simpleMessage("Dash"),
+    "bonusDashInfo": MessageLookupByLibrary.simpleMessage(
+      "Run faster, even backwards",
+    ),
     "bonusFireRate": MessageLookupByLibrary.simpleMessage("Attack speed"),
     "bonusFireRateInfo": MessageLookupByLibrary.simpleMessage(
       "Your weapon hits more often",
     ),
+    "bonusHaste": MessageLookupByLibrary.simpleMessage("Haste"),
+    "bonusHasteInfo": MessageLookupByLibrary.simpleMessage(
+      "Strike 10% faster until you fall",
+    ),
     "bonusHeart": MessageLookupByLibrary.simpleMessage("Heart"),
     "bonusHeartInfo": m2,
+    "bonusInvisibility": MessageLookupByLibrary.simpleMessage("Invisibility"),
+    "bonusInvisibilityInfo": MessageLookupByLibrary.simpleMessage(
+      "Nobody sees you until you strike",
+    ),
     "bonusMagnet": MessageLookupByLibrary.simpleMessage("Magnet"),
     "bonusMagnetInfo": MessageLookupByLibrary.simpleMessage(
       "Pulls bonuses to you for a while",
@@ -128,16 +140,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusMultishotInfo": MessageLookupByLibrary.simpleMessage(
       "+1 shot per volley for 10 s",
     ),
+    "bonusSense": MessageLookupByLibrary.simpleMessage("Sense"),
+    "bonusSenseInfo": MessageLookupByLibrary.simpleMessage(
+      "See everyone nearby, even behind you",
+    ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("Shield"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Wider armor for a while",
+    ),
+    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Smoke bomb"),
+    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
+      "Nobody sees through the cloud",
     ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Speed"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Run faster for a while",
     ),
+    "bonusTrap": MessageLookupByLibrary.simpleMessage("Trap"),
+    "bonusTrapInfo": MessageLookupByLibrary.simpleMessage(
+      "Whoever steps on it stands still for 2 seconds",
+    ),
     "bonusUnknown": MessageLookupByLibrary.simpleMessage("Bonus"),
     "bonusUnknownInfo": MessageLookupByLibrary.simpleMessage("Unknown bonus"),
+    "bonusView": MessageLookupByLibrary.simpleMessage("Wide view"),
+    "bonusViewInfo": MessageLookupByLibrary.simpleMessage(
+      "See wider for a while",
+    ),
     "bonusWeaponBoost": MessageLookupByLibrary.simpleMessage("Boost"),
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),

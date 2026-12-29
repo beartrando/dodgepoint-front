@@ -76,7 +76,8 @@ class BattleHeat {
     for (final p in state.participants) {
       if (!p.isActive || state.isDown(p) || me.isFriend(p)) continue;
       final distance = (p.position - me.position).length;
-      if (distance < nearest && (sight == null || sight.touches(p.position, p.radius))) nearest = distance;
+      final seen = sight == null || BattleState.senses(me, p) || !BattleState.hides(p, me) && sight.touches(p.position, p.radius);
+      if (distance < nearest && seen) nearest = distance;
     }
     return nearest;
   }
