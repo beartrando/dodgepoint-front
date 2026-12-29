@@ -444,7 +444,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 final mine = _view.side;
                 return WinnerPanel(
                   name: () => null,
-                  title: battle.winnerTeam == mine ? s.teamVictory : s.teamDefeat,
+                  // Цвета — от прежней команды, итог — по нынешней: администратор мог перевести в другую (TASK-274).
+                  title: battle.winnerTeam == (me != null && me.team > 0 ? me.team : mine) ? s.teamVictory : s.teamDefeat,
                   color: GamePalette.team(battle.winnerTeam, mine),
                   onExit: _exit,
                   rating: _ratingTable(battle),
