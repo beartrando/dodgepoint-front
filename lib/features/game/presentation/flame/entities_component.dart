@@ -145,10 +145,11 @@ class EntitiesComponent extends Component {
       _renderGazes(canvas, state, screen, now);
     }
 
-    _renderEliminations(canvas, screen, now);
+    _renderEliminations(canvas, screen, now, mine: cone == null ? null : false);
 
     _renderPickups(canvas, state, screen, now);
 
+    final armed = <(BattleParticipant, Offset)>[];
     for (final p in state.participants) {
       if (!p.isActive || p.profileId == view.myId || state.isDown(p)) continue;
       if (p.isInvulnerable(now) && (_time * 12).floor().isEven) continue;
@@ -167,6 +168,11 @@ class EntitiesComponent extends Component {
                 ? _nickname
                 : _disconnectedNickname,
       );
+      if (state.isMelee) armed.add((p, center));
+    }
+    // Руки с ножами (TASK-273) — поверх всех: выпад не прячется под тем, кого бьют.
+    for (final (p, center) in armed) {
+      _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p));
     }
 
     // Свечение усиленных — под мечами всех.
@@ -184,7 +190,11 @@ class EntitiesComponent extends Component {
     }
     _swordArt.flush(canvas);
 
-    if (cone != null) canvas.restore();
+    if (cone != null) {
+      canvas.restore();
+      // Лежащий не видит ничего, кроме себя (TASK-273).
+      _renderEliminations(canvas, screen, now, mine: true);
+    }
     if (!state.isMelee) _renderTarget(canvas, now);
 
     for (final beam in state.beams) {
@@ -267,23 +277,29 @@ class EntitiesComponent extends Component {
   final _flash = Paint();
 
   /// Разрезанный кружок (TASK-99): половины разъезжаются от разреза, поворачиваются и гаснут.
-  void _renderEliminations(Canvas canvas, Rect screen, DateTime now) {
+  /// [mine] — только свой, только чужие; null — все.
+  void _renderEliminations(Canvas canvas, Rect screen, DateTime now, {bool? mine}) {
     for (final mark in _eliminations.active(now)) {
       final p = mark.participant;
+      if (mine != null && mine != (p.profileId == view.myId)) continue;
       if (!screen.inflate(p.radius * 3).contains(_o(p.position))) continue;
       final t = mark.progress(now);
       if (mark.left) {
         _renderLeave(canvas, p, t);
         continue;
       }
-      final apart = p.radius * 1.4 * (1 - (1 - t) * (1 - t));
+      final ease = 1 - (1 - t) * (1 - t);
+      // Лежащий (TASK-273) не гаснет: половины рядом, тусклее живого, нож отлетел в сторону.
+      final apart = p.radius * (mark.lying ? 0.3 : 1.4) * ease;
+      final opacity = mark.lying ? (1 - 0.4 * t) * mark.presence(now) : 1 - t * t;
       final bounds = Rect.fromCircle(center: Offset.zero, radius: p.radius * 3);
-      final fade = Paint()..color = Color.fromRGBO(255, 255, 255, 1 - t * t);
+      final fade = Paint()..color = Color.fromRGBO(255, 255, 255, opacity);
       final half = Rect.fromLTRB(-p.radius, 0, p.radius, p.radius);
 
       canvas.save();
       canvas.translate(p.position.x, p.position.y);
       canvas.saveLayer(bounds, fade);
+      if (mark.lying) _renderDroppedKnife(canvas, p, ease);
       for (final side in const [1.0, -1.0]) {
         canvas.save();
         canvas.rotate(mark.cut + (side < 0 ? math.pi : 0));
@@ -305,6 +321,20 @@ class EntitiesComponent extends Component {
       canvas.restore();
       canvas.restore();
     }
+  }
+
+  /// Рука с ножом убитого (TASK-273): отлетает вбок и ложится; [t] — 0..1.
+  void _renderDroppedKnife(Canvas canvas, BattleParticipant p, double t) {
+    const rest = BladeArt.rest;
+    final reach = p.radius * (rest.reach + 0.45 * t);
+
+    canvas
+      ..save()
+      ..rotate(p.armorAngle + rest.angle)
+      ..translate(reach, 0)
+      ..rotate(-rest.angle + 2.6 * t);
+    _bladeArt.paintKnife(canvas, p.radius, _paintOf(p));
+    canvas.restore();
   }
 
   /// Вышел из боя (TASK-160): кружок с аватаркой сжимается и гаснет на месте.
@@ -517,7 +547,10 @@ class EntitiesComponent extends Component {
       nicknameColor: me.team > 0 ? _paintOf(me).color : _myNickname,
     );
 
-    if (view.value!.isMelee) return;
+    if (view.value!.isMelee) {
+      _bladeArt.paint(canvas, me, p, _gazeOf(me), _time, _paintOf(me));
+      return;
+    }
 
     final heading = me.velocity.lengthSquared > 1e-6 ? me.velocity.normalized() : const Vec2(0, -1);
     canvas.drawLine(p, p + Offset(heading.x, heading.y) * (me.radius * 0.9), _heading);
@@ -550,7 +583,6 @@ class EntitiesComponent extends Component {
     canvas.drawCircle(center, participant.radius, color);
 
     _armorArt.paint(canvas, participant, center, _time, shielded: shielded);
-    if (view.value?.isMelee ?? false) _bladeArt.paint(canvas, participant, center, _gazeOf(participant), _time);
 
     final inner = participant.radius * (1 - avatarRingWidth);
     final painted = _avatarPainter.paint(
