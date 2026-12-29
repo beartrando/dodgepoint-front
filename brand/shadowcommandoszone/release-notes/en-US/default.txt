@@ -1,1 +1,5 @@
-Shadow Commandos Zone: a stealth arena. You see only what is in front of you — sneak up and strike from behind.
+- Fighters now block the view: hide behind others.
+- The bigger knife strikes first.
+- Traps in the arena: step on one and everyone sees you for half a second.
+- A shield from a loot box saves you from a strike. Shields stack, and the glow shows how many. A backstab breaks two.
+- No more smoke, and spectators can watch through a fighter's eyes.

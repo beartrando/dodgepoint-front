@@ -23,7 +23,7 @@ EN
 ### Spin Sword Arena, Dodgepoint
 
 RU
-- Одинаковые лутбоксы больше не летают по арене: сразу появляются одной кучей.
+- Лутбоксы на арене сразу появляются одной кучей.
 
 EN
-- Matching loot boxes no longer fly across the arena: they appear in one pile right away.
+- Loot boxes on the arena now appear in one pile right away.

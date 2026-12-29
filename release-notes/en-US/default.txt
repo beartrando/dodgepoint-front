@@ -1,1 +1,1 @@
-release notes example
+Loot boxes on the arena now appear in one pile right away.
