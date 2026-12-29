@@ -176,6 +176,37 @@ void main() {
     expect(player.log[4], isNot(player.log[1]));
   });
 
+  test('other songs chosen during the battle (TASK-284): the song changes once, without silence', () async {
+    await music.play(screen, 'one', const ['main/battle-1']);
+    slow = Completer();
+    final change = music.play(screen, 'one', const ['raid/a-1']);
+    unawaited(music.play(screen, 'one', const ['raid/a-1']));
+    expect(player.log, hasLength(2));
+    slow!.complete();
+    await change;
+    expect(player.log.skip(2), ['loop', '$base/raid/a-1.mp3']);
+
+    // Прежняя осталась отмеченной и выпала снова — не прерывается.
+    await music.play(screen, 'one', const ['raid/a-1', 'raid/a-1']);
+    expect(player.log, hasLength(4));
+
+    online = false;
+    await music.play(screen, 'one', const ['raid/b-1']);
+    expect(player.log, hasLength(4));
+
+    online = true;
+    await music.play(screen, 'one', const []);
+    expect(player.log.last, startsWith('$base/vikings/'));
+  });
+
+  test('songs changed twice while loading: the last choice wins', () async {
+    slow = Completer();
+    final loads = [for (final song in ['main/battle-1', 'raid/a-1', 'raid/b-1']) music.play(screen, 'one', [song])];
+    slow!.complete();
+    await Future.wait(loads);
+    expect(player.log.where((line) => line.startsWith(base)), ['$base/raid/b-1.mp3']);
+  });
+
   test('the closing battle screen does not stop the music of the spectator screen', () async {
     final battle = Object(), spectator = Object();
     await music.play(battle, 'one', songs);

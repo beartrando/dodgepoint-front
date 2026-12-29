@@ -17,21 +17,28 @@ class Soundtrack {
   /// Бой, под который играет адаптивная; null — она молчит.
   String? _battleId;
 
+  /// Адаптивная не запустилась: в этом бою играют песни.
+  bool _fellBack = false;
+
   Soundtrack({required MusicMode Function() mode, required BattleMusic songs, required AdaptiveMusic adaptive})
     : _mode = mode,
       _songs = songs,
       _adaptive = adaptive;
 
-  /// Повторный вызов для того же боя ничего не меняет.
+  /// Повторный вызов для того же боя с теми же песнями ничего не меняет.
   Future<void> play(Object owner, String battleId, List<String> tracks) async {
     _owner = owner;
     if (_mode() != MusicMode.adaptive) return _songs.play(owner, battleId, tracks);
-    if (battleId == _battleId) return;
+    if (battleId == _battleId) return _fellBack ? _songs.play(owner, battleId, tracks) : null;
 
     _battleId = battleId;
+    _fellBack = false;
     final started = await _adaptive.start(BattleMusic.hash(battleId));
     // Не получилось — играет песня, если бой ещё идёт.
-    if (!started && identical(owner, _owner) && battleId == _battleId) return _songs.play(owner, battleId, tracks);
+    if (!started && identical(owner, _owner) && battleId == _battleId) {
+      _fellBack = true;
+      return _songs.play(owner, battleId, tracks);
+    }
   }
 
   void setHeat(Object owner, Heat heat) {

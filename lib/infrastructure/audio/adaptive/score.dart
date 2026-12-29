@@ -92,9 +92,9 @@ class Score {
   List<ScoreNote> next(Heat heat) {
     if (_beat % _theme == 0) _compose();
 
-    // Разгоняемся за несколько долей, остываем вдвое медленнее.
+    // Разгоняемся за пару секунд, остываем вчетверо медленнее.
     final goal = tempos[heat.index];
-    _bpm += (goal - _bpm).clamp(-1.5, 3);
+    _bpm += (goal - _bpm).clamp(-1.5, 6);
 
     final at = _beat++;
     final beat = at % beatsInBar;

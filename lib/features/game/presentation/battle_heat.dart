@@ -8,8 +8,13 @@ import 'package:front/infrastructure/audio/adaptive/score.dart';
 /// Считается только по тому, что боец видит: невидимого врага музыка не выдаёт.
 class BattleHeat {
   /// Враг рядом — схватка; на виду — тревога, ед.
-  static const double close = 240;
+  static const double close = 360;
   static const double visible = 600;
+
+  /// Сближаемся (TASK-285): расстояние — каким оно станет через столько секунд. Музыке нужно время разойтись,
+  /// к столкновению она уже в полную силу. Дальше [far] не в счёт; в ближнем бою дальше [visible] врага не видно.
+  static const double ahead = 2;
+  static const double far = 900;
 
   /// Чужой снаряд ближе этого и летит к бойцу, ед.
   static const double shot = 200;
@@ -58,7 +63,7 @@ class BattleHeat {
   }
 
   Heat _now(BattleState state, BattleParticipant me, DateTime now) {
-    final nearest = _nearest(state, me);
+    final nearest = _nearing(state, me);
     final hit = _hitAt != null && now.difference(_hitAt!) < hitMemory;
     final fight = hit || nearest < close || _underFire(state, me);
     final dying = _best > 1 && me.lives <= math.max(1, _best * 0.35);
@@ -70,12 +75,18 @@ class BattleHeat {
     return nearest < visible || dying ? Heat.tense : Heat.calm;
   }
 
-  double _nearest(BattleState state, BattleParticipant me) {
+  /// Расстояние до ближайшего видимого врага, с поправкой на сближение.
+  double _nearing(BattleState state, BattleParticipant me) {
     final sight = state.isMelee ? SightCone.of(state, me, me.position, me.armorAngle, visible, stray: state.strayOf(me)) : null;
     var nearest = double.infinity;
     for (final p in state.participants) {
       if (!p.isActive || state.isDown(p) || me.isFriend(p)) continue;
-      final distance = (p.position - me.position).length;
+      final way = p.position - me.position;
+      final length = way.length;
+      if (length > far) continue;
+      final speed = p.velocity - me.velocity;
+      final closing = length > 0 ? -(way.x * speed.x + way.y * speed.y) / length : 0.0;
+      final distance = length - math.max(0, closing) * ahead;
       final seen = sight == null || BattleState.senses(me, p) || !BattleState.hides(p, me) && sight.touches(p.position, p.radius);
       if (distance < nearest && seen) nearest = distance;
     }

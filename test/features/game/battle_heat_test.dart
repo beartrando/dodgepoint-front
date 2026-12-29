@@ -4,8 +4,8 @@ import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/presentation/battle_heat.dart';
 import 'package:front/infrastructure/audio/adaptive/score.dart';
 
-BattleParticipant _fighter(String id, double x, {double lives = 100, int strikes = 0, int team = 0}) => BattleParticipant(
-  profileId: id, state: ParticipantState.active, connected: true, position: Vec2(x, 500), velocity: Vec2.zero, radius: 18,
+BattleParticipant _fighter(String id, double x, {double lives = 100, int strikes = 0, int team = 0, double speed = 0}) => BattleParticipant(
+  profileId: id, state: ParticipantState.active, connected: true, position: Vec2(x, 500), velocity: Vec2(speed, 0), radius: 18,
   lives: lives, invulnerableUntil: null, targetId: null, aim: Vec2.zero, strikes: strikes, team: team,
 );
 
@@ -26,6 +26,15 @@ void main() {
     expect(once(_state([_fighter('me', 1000), _fighter('e', 1500)])), Heat.tense);
     expect(once(_state([_fighter('me', 1000), _fighter('e', 1100)])), Heat.fight);
     expect(once(_state([_fighter('me', 1000, team: 1), _fighter('e', 1100, team: 1)])), Heat.calm);
+  });
+
+  test('сближаемся — музыка разгорается заранее, расходимся — нет (TASK-285)', () {
+    Heat meet(double distance, double mine, double his, {double viewAngle = 0}) =>
+        once(_state([_fighter('me', 1000, speed: mine), _fighter('e', 1000 + distance, speed: his)], viewAngle: viewAngle));
+    expect([meet(850, 0, 0), meet(850, 195, 0), meet(850, 195, -195)], [Heat.calm, Heat.tense, Heat.fight]);
+    expect([meet(550, 0, 0), meet(550, 195, 0), meet(550, -195, 195)], [Heat.tense, Heat.fight, Heat.tense]);
+    // В ближнем бою того, кого ещё не видно, музыка не выдаёт.
+    expect(meet(850, 195, -195, viewAngle: 90), Heat.calm);
   });
 
   test('врага за спиной музыка не выдаёт; без конуса обзора он на виду', () {

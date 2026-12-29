@@ -166,7 +166,10 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     _refresh = Timer(const Duration(seconds: 1), () async {
       try {
         final properties = await _client.getProperties(battleId);
-        if (mounted && properties != null) widget.channel.properties[battleId] = properties;
+        if (!mounted || properties == null) return;
+        widget.channel.properties[battleId] = properties;
+        // Песни могли сменить (TASK-284).
+        if (!properties.isTerminal) unawaited(_music.play(this, properties.id, properties.musicTracks));
       } catch (_) {
         // Следующий снимок попросит снова.
       }
