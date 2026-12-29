@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/presentation/bonus_visuals.dart';
 
 /// Капканы (TASK-281) и ловушки-вспышки (TASK-290) на арене.
 class ZoneArt {
@@ -14,9 +15,11 @@ class ZoneArt {
   /// Чужой капкан и ловушка-вспышка (TASK-290) заметны плохо: тень на полу.
   static const double _faint = 0.28;
   final _dim = Paint()..color = const Color.fromRGBO(0, 0, 0, _faint);
+  final _mark = Paint()..style = PaintingStyle.stroke;
   final _lamp = Paint()..color = const Color(0xFFFFF59D);
 
-  /// Капканы и вспышки. Свои и своей команды [viewer] видит ясно, остальные — еле; null — зритель, ясно всё.
+  /// Капканы и вспышки. Свои и своей команды [viewer] видит ясно, остальные — еле; null — зритель без теней:
+  /// ясно всё, и с яркой обводкой.
   void paintTraps(Canvas canvas, BattleState state, BattleParticipant? viewer, DateTime now) {
     for (final zone in state.zones) {
       if (zone.kind != BonusKind.trap && zone.kind != BonusKind.reveal || !zone.until.isAfter(now)) continue;
@@ -34,6 +37,7 @@ class ZoneArt {
           ..drawCircle(at, zone.radius * 0.4, _lamp);
       }
       if (!clear) canvas.restore();
+      if (viewer == null) canvas.drawCircle(at, zone.radius * 1.3, _mark..color = BonusVisuals.bonus(zone.kind)..strokeWidth = zone.radius * 0.28);
     }
   }
 

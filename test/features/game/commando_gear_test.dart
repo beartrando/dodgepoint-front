@@ -150,6 +150,13 @@ void main() {
       final all = await draw(_state([_fighter('me', 200, 200), hidden, behind], zones: [trap]), spectator: true);
       expect([all(300, 200), all(100, 200), all(260, 170)], everyElement(greaterThan(60)));
 
+      // Зрителю без теней ловушки — с яркой обводкой, с тенями — еле заметны.
+      final watched = _state([_fighter('me', 200, 200), _fighter('far', 330, 230)], zones: [trap, _zone(BonusKind.reveal, 280, 215, 14, '')]);
+      final open = await draw(watched, spectator: true, name: 'traps_open');
+      final dark = await draw(watched, name: 'traps_dark');
+      expect([open(278, 170), open(298, 215)], everyElement(greaterThan(200)));
+      expect([dark(278, 170), dark(298, 215)], everyElement(lessThan(60)));
+
       final own = await draw(_state([_fighter('me', 200, 200)], zones: [_zone(BonusKind.trap, 260, 170, 14)]));
       expect(own(260, 170), greaterThan(150));
 
