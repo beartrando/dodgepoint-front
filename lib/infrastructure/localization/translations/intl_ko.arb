@@ -160,6 +160,8 @@
   "nextBattleWaiting": "다음 전투를 기다리는 중…",
   "watchPrevious": "이전 플레이어",
   "watchNext": "다음 플레이어",
+  "watchAuto": "자동 카메라: 선두와 무작위 플레이어",
+  "watchShadows": "플레이어의 시야로 보기",
   "serverRestartSoon": "곧 서버가 재시작됩니다",
   "skinRock": "바위",
   "skinScissors": "가위",

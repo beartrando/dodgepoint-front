@@ -257,7 +257,7 @@ class EntitiesComponent extends Component {
       if (!p.isActive || state.isDown(p)) continue;
       final at = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
       if (!screen.inflate(_gazeLength).contains(_o(at))) continue;
-      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, stray: gazes?.strayOf(p) ?? 0, angle: gazes?.angleOf(p));
+      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, angle: gazes?.angleOf(p));
       canvas.drawPath(Path()..addPolygon([for (final v in cone.outline) _o(v)], true), _gaze..color = _paintOf(p).color.withValues(alpha: 0.14));
     }
   }

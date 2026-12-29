@@ -14,6 +14,9 @@ class Soundtrack {
   /// Чей экран сейчас играет: экран зрителя (TASK-113) открывается раньше, чем закрывается экран боя.
   Object? _owner;
 
+  /// Последний [play] этого экрана.
+  (String, List<String>)? _battle;
+
   /// Бой, под который играет адаптивная; null — она молчит.
   String? _battleId;
 
@@ -28,6 +31,7 @@ class Soundtrack {
   /// Повторный вызов для того же боя с теми же песнями ничего не меняет.
   Future<void> play(Object owner, String battleId, List<String> tracks) async {
     _owner = owner;
+    _battle = (battleId, tracks);
     if (_mode() != MusicMode.adaptive) return _songs.play(owner, battleId, tracks);
     if (battleId == _battleId) return _fellBack ? _songs.play(owner, battleId, tracks) : null;
 
@@ -43,6 +47,15 @@ class Soundtrack {
 
   void setHeat(Object owner, Heat heat) {
     if (identical(owner, _owner)) _adaptive.heat = heat;
+  }
+
+  /// Настройку сменили посреди боя (TASK-288): прежняя музыка замолкает, играет выбранная.
+  Future<void> modeChanged() async {
+    final (owner, battle) = (_owner, _battle);
+    if (owner == null || battle == null) return;
+    await stop(owner);
+    // Пока замолкала, открыли другой экран.
+    if (_owner == null) await play(owner, battle.$1, battle.$2);
   }
 
   /// Экран закрыт; играет уже другой — не мешаем.

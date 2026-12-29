@@ -160,6 +160,8 @@
   "nextBattleWaiting": "En attente du prochain combat…",
   "watchPrevious": "Joueur précédent",
   "watchNext": "Joueur suivant",
+  "watchAuto": "Caméra automatique : le leader et des joueurs au hasard",
+  "watchShadows": "Voir par les yeux du joueur",
   "serverRestartSoon": "Le serveur va bientôt redémarrer",
   "skinRock": "Pierre",
   "skinScissors": "Ciseaux",

@@ -160,6 +160,8 @@
   "nextBattleWaiting": "Ждём следующий бой…",
   "watchPrevious": "Предыдущий игрок",
   "watchNext": "Следующий игрок",
+  "watchAuto": "Автокамера: лидер и случайные игроки",
+  "watchShadows": "Глазами игрока, с тенями",
   "serverRestartSoon": "Сервер будет скоро перезагружен",
   "skinRock": "Камень",
   "skinScissors": "Ножницы",

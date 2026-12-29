@@ -322,8 +322,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("ضد"),
     "vibration": MessageLookupByLibrary.simpleMessage("الاهتزاز"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "كاميرا تلقائية: المتصدر ولاعبون عشوائيون",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("اللاعب التالي"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("اللاعب السابق"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage("الرؤية بعيني اللاعب"),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "المعركة غير متاحة",
     ),

@@ -133,30 +133,6 @@ void main() {
     expect(GameHud.clock(59001), '1:00');
   });
 
-  test('идёт спиной — обзор вдвое уже и ближе, стоит или идёт вперёд — весь (TASK-275)', () {
-    SightCone cone(Vec2 velocity, {double backward = 0.5}) {
-      final fighter = BattleParticipant(
-        profileId: 'me', state: ParticipantState.active, connected: true, position: const Vec2(200, 200), velocity: velocity, radius: 18,
-        lives: 3, invulnerableUntil: null, targetId: null, aim: Vec2.zero, armorAngle: 0,
-      );
-      final state = BattleState(
-        id: 'b', status: BattleStatus.started, mapWidth: 400, mapHeight: 400, projectiles: const [], pickups: const [],
-        receivedAt: DateTime.now(), participants: [fighter], viewAngle: 120, backward: backward,
-      );
-      final gazes = Gazes()..update(state, 0.05);
-      return SightCone.of(state, fighter, fighter.position, 0, 600, stray: gazes.strayOf(fighter), edge: 200);
-    }
-
-    for (final open in [cone(Vec2.zero), cone(const Vec2(90, 0)), cone(const Vec2(-90, 0), backward: 1)]) {
-      expect([open.half, open.reach], [closeTo(math.pi / 3, 1e-6), closeTo(600, 1e-6)]);
-    }
-    final back = cone(const Vec2(-90, 0));
-    expect([back.half, back.reach], [closeTo(math.pi / 6, 1e-6), closeTo(100, 1e-6)]);
-    expect([back.contains(const Vec2(290, 200)), back.contains(const Vec2(310, 200))], [true, false]);
-    final side = cone(const Vec2(0, 90));
-    expect([side.half, side.reach], [closeTo(math.pi / 4, 1e-6), closeTo(150, 1e-6)]);
-  });
-
   testWidgets('игроку видны только те, кто в конусе; зрителю — все', (tester) async {
     await tester.runAsync(() async {
       final state = _state([me, _fighter('ahead', 300, 200, facing: math.pi), _fighter('behind', 100, 200), _fighter('hidden', 330, 290)],

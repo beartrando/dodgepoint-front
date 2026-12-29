@@ -314,8 +314,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("การสั่น"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "กล้องอัตโนมัติ: ผู้นำและผู้เล่นแบบสุ่ม",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("ผู้เล่นถัดไป"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("ผู้เล่นก่อนหน้า"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage("มองผ่านสายตาผู้เล่น"),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "การต่อสู้ไม่พร้อมใช้งาน",
     ),

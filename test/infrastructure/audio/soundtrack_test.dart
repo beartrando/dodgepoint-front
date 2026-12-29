@@ -88,4 +88,25 @@ void main() {
     await music.stop(next);
     expect(log, ['song stop', 'adaptive stop']);
   });
+
+  test('настройку сменили посреди боя (TASK-288) — прежняя замолкает, играет выбранная', () async {
+    await music.modeChanged();
+    expect(log, isEmpty);
+
+    mode = MusicMode.static;
+    await music.play(screen, 'a', const []);
+    mode = MusicMode.adaptive;
+    await music.modeChanged();
+    expect(log, ['song a', 'song stop', 'adaptive stop', 'adaptive']);
+    log.clear();
+    mode = MusicMode.silence;
+    await music.modeChanged();
+    // Песни сами знают, что выбрана тишина.
+    expect(log, ['song stop', 'adaptive stop', 'song a']);
+
+    await music.stop(screen);
+    log.clear();
+    await music.modeChanged();
+    expect(log, isEmpty);
+  });
 }

@@ -160,6 +160,8 @@
   "nextBattleWaiting": "Menunggu pertarungan berikutnya…",
   "watchPrevious": "Pemain sebelumnya",
   "watchNext": "Pemain berikutnya",
+  "watchAuto": "Kamera otomatis: pemimpin dan pemain acak",
+  "watchShadows": "Lihat dari mata pemain",
   "serverRestartSoon": "Server akan segera dimulai ulang",
   "skinRock": "Batu",
   "skinScissors": "Gunting",

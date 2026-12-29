@@ -1294,6 +1294,26 @@ class S {
     return Intl.message('Next player', name: 'watchNext', desc: '', args: []);
   }
 
+  /// `Auto camera: the leader and random players`
+  String get watchAuto {
+    return Intl.message(
+      'Auto camera: the leader and random players',
+      name: 'watchAuto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See through the player's eyes`
+  String get watchShadows {
+    return Intl.message(
+      'See through the player\'s eyes',
+      name: 'watchShadows',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `The server will restart soon`
   String get serverRestartSoon {
     return Intl.message(

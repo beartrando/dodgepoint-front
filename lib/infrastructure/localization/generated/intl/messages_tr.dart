@@ -329,8 +329,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Titreşim"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "Otomatik kamera: lider ve rastgele oyuncular",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("Sonraki oyuncu"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Önceki oyuncu"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage(
+      "Oyuncunun gözünden gör",
+    ),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Savaşa ulaşılamıyor",
     ),

@@ -205,6 +205,8 @@
   "nextBattleWaiting": "Waiting for the next battle…",
   "watchPrevious": "Previous player",
   "watchNext": "Next player",
+  "watchAuto": "Auto camera: the leader and random players",
+  "watchShadows": "See through the player's eyes",
   "serverRestartSoon": "The server will restart soon",
   "@serverRestartSoon": {
     "description": "TASK-156: a service is being deployed"

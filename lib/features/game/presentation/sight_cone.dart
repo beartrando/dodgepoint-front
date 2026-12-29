@@ -22,24 +22,18 @@ class SightCone {
           if ((c.center - from).length < reach + c.radius) c,
       ];
 
-  /// Конус бойца [p], стоящего в [at] и глядящего на [facing]; лежащий не видит ничего. [stray] — насколько он
-  /// отвёрнут от своего хода, 0..1 (TASK-275): конус уже и ближе, до доли state.backward у идущего спиной.
-  /// [angle] — конус без отворота, градусы; нет — по снимку.
-  /// [edge] — сколько до края экрана по взгляду, от него и считается доля; [reach] — весь экран с углами.
-  factory SightCone.of(BattleState state, BattleParticipant p, Vec2 at, double facing, double reach, {double stray = 0, double? edge, double? angle}) => SightCone(
+  /// Конус бойца [p], стоящего в [at] и глядящего на [facing]; лежащий не видит ничего.
+  /// [angle] — конус, градусы; нет — по снимку.
+  factory SightCone.of(BattleState state, BattleParticipant p, Vec2 at, double facing, double reach, {double? angle}) => SightCone(
     from: at,
     facing: facing,
-    angle: state.isDown(p) ? 0 : (angle ?? state.viewAngleOf(p)) * (1 - (1 - state.backward) * stray) * math.pi / 180,
-    reach: _reach(state.backward, stray, reach, edge ?? reach),
+    angle: state.isDown(p) ? 0 : (angle ?? state.viewAngleOf(p)) * math.pi / 180,
+    reach: reach,
     columns: [
       if (state.columnRadius > 0) BattleColumn(Vec2(state.mapWidth / 2, state.mapHeight / 2), state.columnRadius),
       ...state.columns,
     ],
   );
-
-  /// Углы экрана за [edge] темнеют за первые 45° отворота, а не рывком.
-  static double _reach(double backward, double stray, double reach, double edge) =>
-      backward < 1 ? edge * (1 - (1 - backward) * stray) + (reach - edge) * math.max(0, 1 - 4 * stray) : reach;
 
   bool get isBlind => half <= 0;
 
@@ -115,24 +109,19 @@ class SightCone {
 class Gazes {
   static const double _tau = 0.04;
 
-  /// Обзор сужается и раскрывается медленнее поворота: рывок края тени сбивает с толку.
-  static const double _strayTau = 0.15;
+  /// Обзор раскрывается и сужается медленнее поворота: рывок края тени сбивает с толку.
+  static const double _angleTau = 0.15;
 
   final Map<String, double> _shown = {};
-  final Map<String, double> _strays = {};
   final Map<String, double> _angles = {};
 
   void update(BattleState state, double dt) {
     _shown.removeWhere((id, _) => state.participant(id) == null);
-    _strays.removeWhere((id, _) => state.participant(id) == null);
     _angles.removeWhere((id, _) => state.participant(id) == null);
     for (final p in state.participants) {
       final angle = state.viewAngleOf(p);
       final wide = _angles[p.profileId] ?? angle;
-      _angles[p.profileId] = wide + (angle - wide) * (1 - math.exp(-dt / _strayTau));
-      final stray = state.strayOf(p);
-      final before = _strays[p.profileId] ?? stray;
-      _strays[p.profileId] = before + (stray - before) * (1 - math.exp(-dt / _strayTau));
+      _angles[p.profileId] = wide + (angle - wide) * (1 - math.exp(-dt / _angleTau));
       final last = _shown[p.profileId];
       _shown[p.profileId] = last == null
           ? p.armorAngle
@@ -144,7 +133,4 @@ class Gazes {
 
   /// Конус обзора, градусы (TASK-281); null — боец ещё не показан.
   double? angleOf(BattleParticipant p) => _angles[p.profileId];
-
-  /// Насколько отвёрнут от хода, 0..1 (TASK-275).
-  double strayOf(BattleParticipant p) => _strays[p.profileId] ?? 0;
 }

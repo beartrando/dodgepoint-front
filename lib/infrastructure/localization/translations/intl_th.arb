@@ -160,6 +160,8 @@
   "nextBattleWaiting": "กำลังรอการต่อสู้ครั้งถัดไป…",
   "watchPrevious": "ผู้เล่นก่อนหน้า",
   "watchNext": "ผู้เล่นถัดไป",
+  "watchAuto": "กล้องอัตโนมัติ: ผู้นำและผู้เล่นแบบสุ่ม",
+  "watchShadows": "มองผ่านสายตาผู้เล่น",
   "serverRestartSoon": "เซิร์ฟเวอร์จะรีสตาร์ทเร็ว ๆ นี้",
   "skinRock": "ค้อน",
   "skinScissors": "กรรไกร",

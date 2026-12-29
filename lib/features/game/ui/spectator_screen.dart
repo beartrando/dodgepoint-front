@@ -16,6 +16,7 @@ import 'package:front/features/game/presentation/battle_reconnect.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/flame/dodge_game.dart';
 import 'package:front/features/game/presentation/participant_profiles.dart';
+import 'package:front/features/game/presentation/spectator_mode.dart';
 import 'package:front/features/game/presentation/watched_player.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
@@ -30,6 +31,7 @@ import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
+import 'package:front/features/setting/application/setting_provider.dart';
 import 'package:front/infrastructure/audio/soundtrack.dart';
 import 'package:front/infrastructure/audio/soundtrack_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
@@ -89,6 +91,8 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   late final BattleView _view = BattleView('', viewerId: widget.channel.profileId);
   final ParticipantProfiles _profiles = ParticipantProfiles();
   final WatchedPlayer _watched = WatchedPlayer();
+  final AutoWatch _auto = AutoWatch();
+  late final SpectatorMode _mode;
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
   late final BattleClient _client;
   late final Soundtrack _music;
@@ -117,6 +121,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     super.initState();
     _client = ref.read(battleClientProvider);
     _music = ref.read(soundtrackProvider);
+    ref.listenManual(settingProvider.select((setting) => setting.musicMode), (_, _) => unawaited(_music.modeChanged()));
+    _mode = ref.read(spectatorModeProvider)..addListener(_onMode);
+    _onMode();
     _rating = BattleRatingPoller(getRating: _client.getRating);
     _subscription = widget.channel.messages.listen(_onBattle);
     widget.channel.onConnectionLost = _onConnectionLost;
@@ -126,6 +133,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
 
   @override
   void dispose() {
+    _mode.removeListener(_onMode);
     _retry?.cancel();
     _subscription?.cancel();
     _reconnect.dispose();
@@ -179,7 +187,12 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void _onBattle(BattleState battle) {
     if (battle.id != widget.battleId) return;
 
-    final id = _watched.update(battle.participants, DateTime.now());
+    var id = _watched.update(battle.participants, DateTime.now());
+    if (_mode.auto) {
+      final leader = _rating.rating.value.where((row) => !row.out).firstOrNull?.profileId;
+      final next = _auto.pick(battle.participants, id, leader, DateTime.now());
+      if (next != null) id = _watched.choose(next);
+    }
     if (id != null) _view.follow(id);
     _reconnect.snapshot();
     _view.value = battle;
@@ -218,7 +231,14 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
+  void _onMode() {
+    _game.shadows = _mode.shadows;
+    if (_mode.auto) _auto.restart();
+  }
+
+  /// Выбрал сам — режиссёр больше не вмешивается.
   void _switch(String? id) {
+    _mode.auto = false;
     if (id != null) _view.follow(id);
   }
 
@@ -322,6 +342,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   name: _profiles.nicknameOf(_view.myId) ?? '',
                   onPrevious: () => _switch(_watched.previous()),
                   onNext: () => _switch(_watched.next()),
+                  hasShadows: battle.isMelee,
                 ),
                 if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
               ],

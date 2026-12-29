@@ -77,7 +77,7 @@ class BattleHeat {
 
   /// Расстояние до ближайшего видимого врага, с поправкой на сближение.
   double _nearing(BattleState state, BattleParticipant me) {
-    final sight = state.isMelee ? SightCone.of(state, me, me.position, me.armorAngle, visible, stray: state.strayOf(me)) : null;
+    final sight = state.isMelee ? SightCone.of(state, me, me.position, me.armorAngle, visible) : null;
     var nearest = double.infinity;
     for (final p in state.participants) {
       if (!p.isActive || state.isDown(p) || me.isFriend(p)) continue;

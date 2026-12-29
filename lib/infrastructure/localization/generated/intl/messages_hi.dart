@@ -316,8 +316,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("कंपन"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "स्वचालित कैमरा: लीडर और यादृच्छिक खिलाड़ी",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("अगला खिलाड़ी"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("पिछला खिलाड़ी"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage(
+      "खिलाड़ी की नज़र से देखें",
+    ),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "मुकाबला उपलब्ध नहीं है",
     ),

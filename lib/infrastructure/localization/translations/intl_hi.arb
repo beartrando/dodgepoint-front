@@ -160,6 +160,8 @@
   "nextBattleWaiting": "अगले मुकाबले का इंतज़ार…",
   "watchPrevious": "पिछला खिलाड़ी",
   "watchNext": "अगला खिलाड़ी",
+  "watchAuto": "स्वचालित कैमरा: लीडर और यादृच्छिक खिलाड़ी",
+  "watchShadows": "खिलाड़ी की नज़र से देखें",
   "serverRestartSoon": "सर्वर जल्द ही रीस्टार्ट होगा",
   "skinRock": "पत्थर",
   "skinScissors": "कैंची",

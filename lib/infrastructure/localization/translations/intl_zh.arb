@@ -160,6 +160,8 @@
   "nextBattleWaiting": "正在等待下一场战斗…",
   "watchPrevious": "上一位玩家",
   "watchNext": "下一位玩家",
+  "watchAuto": "自动镜头：领先者与随机玩家",
+  "watchShadows": "以玩家视角观看",
   "serverRestartSoon": "服务器即将重启",
   "skinRock": "石头",
   "skinScissors": "剪刀",

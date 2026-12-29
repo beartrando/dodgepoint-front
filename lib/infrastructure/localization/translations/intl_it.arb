@@ -160,6 +160,8 @@
   "nextBattleWaiting": "In attesa della prossima battaglia…",
   "watchPrevious": "Giocatore precedente",
   "watchNext": "Giocatore successivo",
+  "watchAuto": "Telecamera automatica: il leader e giocatori a caso",
+  "watchShadows": "Vedi con gli occhi del giocatore",
   "serverRestartSoon": "Il server verrà riavviato a breve",
   "skinRock": "Sasso",
   "skinScissors": "Forbici",

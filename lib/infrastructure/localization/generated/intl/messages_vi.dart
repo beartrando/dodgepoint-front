@@ -321,8 +321,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Rung"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "Camera tự động: người dẫn đầu và người chơi ngẫu nhiên",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("Người chơi tiếp theo"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Người chơi trước"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage(
+      "Nhìn bằng mắt người chơi",
+    ),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "Trận đấu không khả dụng",
     ),

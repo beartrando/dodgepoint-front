@@ -160,6 +160,8 @@
   "nextBattleWaiting": "Sonraki savaş bekleniyor…",
   "watchPrevious": "Önceki oyuncu",
   "watchNext": "Sonraki oyuncu",
+  "watchAuto": "Otomatik kamera: lider ve rastgele oyuncular",
+  "watchShadows": "Oyuncunun gözünden gör",
   "serverRestartSoon": "Sunucu birazdan yeniden başlatılacak",
   "skinRock": "Taş",
   "skinScissors": "Makas",

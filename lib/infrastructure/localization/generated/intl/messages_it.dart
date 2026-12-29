@@ -340,9 +340,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibrazione"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "Telecamera automatica: il leader e giocatori a caso",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("Giocatore successivo"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage(
       "Giocatore precedente",
+    ),
+    "watchShadows": MessageLookupByLibrary.simpleMessage(
+      "Vedi con gli occhi del giocatore",
     ),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage(
       "La battaglia non è disponibile",

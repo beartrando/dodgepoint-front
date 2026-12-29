@@ -467,8 +467,6 @@ class BattleState {
   /// Ближний бой (TASK-262), см. BattleArena; [viewAngle] 0 — обычный бой.
   final double viewAngle;
 
-  /// Доля обзора у идущего спиной вперёд (TASK-275).
-  final double backward;
   final int meleeDamage;
   final double respawnDelay;
 
@@ -498,7 +496,6 @@ class BattleState {
     this.bases = const [],
     this.winnerTeam = 0,
     this.viewAngle = 0,
-    this.backward = 1,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.remainingMs = 0,
@@ -537,13 +534,6 @@ class BattleState {
   /// Невидим ли [p] для [viewer]; свои видят своих.
   static bool hides(BattleParticipant p, BattleParticipant viewer) =>
       p.effect(BonusKind.invisibility) != null && !viewer.isFriend(p) && !senses(viewer, p);
-
-  /// Насколько боец отвёрнут от своего хода: 0 — смотрит вперёд или стоит, 1 — идёт спиной.
-  double strayOf(BattleParticipant p) {
-    if (p.velocity.lengthSquared < 1e-6) return 0;
-    final turn = math.atan2(p.velocity.y, p.velocity.x) - p.armorAngle;
-    return math.atan2(math.sin(turn), math.cos(turn)).abs() / math.pi;
-  }
 
   /// Выбыл в ближнем бою и ждёт возвращения.
   bool isDown(BattleParticipant p) => isMelee && p.isActive && p.lives <= 0;

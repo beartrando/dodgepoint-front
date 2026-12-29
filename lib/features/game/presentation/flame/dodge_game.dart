@@ -49,12 +49,6 @@ class DodgeGame extends FlameGame {
   static double zoomForRange(double zoom, double longest, double range) =>
       range > 0 ? math.min(zoom, math.max(zoom / 2, longest / (2 * (range + 15)))) : zoom;
 
-  /// Сколько от середины экрана до его края по направлению [angle], ед.
-  static double edgeAlong(Rect rect, double angle) => math.min(
-    rect.width / 2 / math.max(1e-6, math.cos(angle).abs()),
-    rect.height / 2 / math.max(1e-6, math.sin(angle).abs()),
-  );
-
   late final PositionComponent _cameraAnchor;
 
   double _angle = 0;
@@ -66,12 +60,17 @@ class DodgeGame extends FlameGame {
   /// держится, пока сервер не прислал новую цель взамен выбывшей.
   String? _focusId;
 
-  /// Куда смотрят бойцы и что видит игрок (TASK-262); зритель видит всех — у него [_sight] нет.
+  /// Куда смотрят бойцы и что видит игрок (TASK-262); зритель видит всех, пока не включил [shadows].
   final _gazes = Gazes();
   SightCone? _sight;
 
   /// Экран зрителя (TASK-99): выбывшие разваливаются на половины.
   final bool spectator;
+
+  /// Зритель видит то же, что наблюдаемый: вне его конуса — тень (TASK-288).
+  bool shadows = false;
+
+  bool get _blind => !spectator || shadows;
 
   DodgeGame({required this.view, required this.profiles, this.spectator = false});
 
@@ -117,7 +116,7 @@ class DodgeGame extends FlameGame {
     camera.viewport.addAll([
       EnemyIndicators(
         view: view,
-        blind: () => !spectator && (view.value?.isMelee ?? false),
+        blind: () => _blind && (view.value?.isMelee ?? false),
         zoom: () => camera.viewfinder.zoom,
         angle: () => _angle,
         anchor: () => camera.viewfinder.anchor,
@@ -185,14 +184,12 @@ class DodgeGame extends FlameGame {
 
       if (state.isMelee) {
         _gazes.update(state, dt);
-        if (!spectator) {
-          final rect = camera.visibleWorldRect;
-          final facing = _gazes.of(me);
-          _sight = SightCone.of(state, me, p, facing, rect.longestSide, stray: _gazes.strayOf(me), angle: _gazes.angleOf(me), edge: edgeAlong(rect, facing));
+        if (_blind) {
+          _sight = SightCone.of(state, me, p, _gazes.of(me), camera.visibleWorldRect.longestSide, angle: _gazes.angleOf(me));
         }
       }
     }
-    if (!(view.value?.isMelee ?? false)) _sight = null;
+    if (!_blind || spectator && me == null || !(view.value?.isMelee ?? false)) _sight = null;
     super.update(dt);
   }
 }

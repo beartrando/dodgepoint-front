@@ -160,6 +160,8 @@
   "nextBattleWaiting": "次のバトルを待っています…",
   "watchPrevious": "前のプレイヤー",
   "watchNext": "次のプレイヤー",
+  "watchAuto": "自動カメラ：首位とランダムなプレイヤー",
+  "watchShadows": "プレイヤーの視界で見る",
   "serverRestartSoon": "まもなくサーバーを再起動します",
   "skinRock": "グー",
   "skinScissors": "チョキ",

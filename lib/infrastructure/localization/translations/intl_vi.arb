@@ -160,6 +160,8 @@
   "nextBattleWaiting": "Đang chờ trận đấu tiếp theo…",
   "watchPrevious": "Người chơi trước",
   "watchNext": "Người chơi tiếp theo",
+  "watchAuto": "Camera tự động: người dẫn đầu và người chơi ngẫu nhiên",
+  "watchShadows": "Nhìn bằng mắt người chơi",
   "serverRestartSoon": "Máy chủ sẽ sớm khởi động lại",
   "skinRock": "Búa",
   "skinScissors": "Kéo",

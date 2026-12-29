@@ -331,8 +331,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
+    "watchAuto": MessageLookupByLibrary.simpleMessage(
+      "Автокамера: лидер и случайные игроки",
+    ),
     "watchNext": MessageLookupByLibrary.simpleMessage("Следующий игрок"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Предыдущий игрок"),
+    "watchShadows": MessageLookupByLibrary.simpleMessage(
+      "Глазами игрока, с тенями",
+    ),
     "watchUnavailable": MessageLookupByLibrary.simpleMessage("Бой недоступен"),
     "weaponLaser": MessageLookupByLibrary.simpleMessage("Лазер"),
     "weaponLaserInfo": MessageLookupByLibrary.simpleMessage(
