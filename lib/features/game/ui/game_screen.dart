@@ -30,11 +30,10 @@ import 'package:front/features/game/ui/widgets/standing.dart';
 import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/domain/battle_rating.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
-import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
+import 'package:front/features/game/ui/widgets/strength_badge.dart';
 import 'package:front/features/game/ui/widgets/effects_bar.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
-import 'package:front/features/game/ui/widgets/melee_badge.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/upgrade_button.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
@@ -471,6 +470,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   GameHud(
                     players: battle.activeCount,
                     lives: me.lives,
+                    strength: StrengthBadge(battle: battle, fighter: me),
                     remainingMs: battle.remainingMs,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
@@ -568,14 +568,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   right: 40,
                   bottom: zoneHeight + 8,
                   child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon, me: me),
-                ),
-              if (me.primary case final primary?)
-                Positioned(
-                  right: 8,
-                  bottom: zoneHeight / 2 - 11,
-                  child: (_view.value?.isMelee ?? false)
-                      ? MeleeBadge(damage: _view.value!.meleeDamage + me.power)
-                      : PrimaryWeaponBadge(weapon: primary, power: me.badgePower),
                 ),
               // Справа на этой высоте — ближайшие к победе (TASK-184).
               PositionedDirectional(

@@ -24,6 +24,7 @@ import 'package:front/features/game/ui/widgets/next_battle_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/standing.dart';
+import 'package:front/features/game/ui/widgets/strength_badge.dart';
 import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
@@ -300,6 +301,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                 GameHud(
                   players: battle.activeCount,
                   lives: watched != null && watched.isActive ? watched.lives : 0.0,
+                  strength: StrengthBadge(battle: battle, fighter: watched),
                   remainingMs: battle.remainingMs,
                   onBack: _exit,
                   onRating: () => setState(() => _showRating = !_showRating),
@@ -312,8 +314,6 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                 ),
                 SpectatorBar(
                   name: _profiles.nicknameOf(_view.myId) ?? '',
-                  weapon: watched != null && watched.isActive ? watched.primary : null,
-                  power: watched?.badgePower ?? 0,
                   onPrevious: () => _switch(_watched.previous()),
                   onNext: () => _switch(_watched.next()),
                 ),

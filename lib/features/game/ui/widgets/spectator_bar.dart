@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:front/features/game/domain/battle_state.dart';
-import 'package:front/features/game/ui/widgets/primary_weapon_badge.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
 /// За кем наблюдает зритель и кнопки «предыдущий» / «следующий» (TASK-99).
 class SpectatorBar extends StatelessWidget {
   final String name;
-
-  /// Оружие того, за кем наблюдаем, и его сила — число мечей (TASK-119).
-  final BattleWeapon? weapon;
-  final int power;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
 
@@ -18,8 +12,6 @@ class SpectatorBar extends StatelessWidget {
     required this.name,
     required this.onPrevious,
     required this.onNext,
-    this.weapon,
-    this.power = 0,
   });
 
   @override
@@ -60,7 +52,6 @@ class SpectatorBar extends StatelessWidget {
                         shadows: [Shadow(blurRadius: 4, color: Colors.black)],
                       ),
                     ),
-                    if (weapon case final weapon?) PrimaryWeaponBadge(weapon: weapon, power: power),
                   ],
                 ),
               ),
