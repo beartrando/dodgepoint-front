@@ -192,6 +192,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "تعذّر تحميل اللغة. حاول لاحقًا.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("انتهت المباراة"),
+    "music": MessageLookupByLibrary.simpleMessage("الموسيقى"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("متكيفة"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("صمت"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("ثابتة"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "هل تريد مشاهدة المعركة التالية؟",
     ),
@@ -263,7 +267,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "يغلب الورقة ويخسر أمام الحجر",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("الصوت"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("المعارك"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("الإقصاءات"),

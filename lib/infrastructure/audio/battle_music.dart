@@ -124,13 +124,15 @@ class BattleMusic {
     }
   });
 
+  /// Свой хеш: String.hashCode на разных платформах разный.
+  static int hash(String battleId) => battleId.codeUnits.fold(7, (hash, unit) => (hash * 31 + unit) % 1000003);
+
   /// Песня боя [battleId]; та же, что в прошлом бою, — берётся следующая. Песен нет — null.
   static String? pick(List<String> songs, String battleId, {String? previous}) {
     if (songs.isEmpty) return null;
 
     final tracks = [...songs]..sort();
-    // Свой хеш: String.hashCode на разных платформах разный.
-    final index = battleId.codeUnits.fold(7, (hash, unit) => (hash * 31 + unit) % 1000003) % tracks.length;
+    final index = hash(battleId) % tracks.length;
 
     return tracks[index] == previous ? tracks[(index + 1) % tracks.length] : tracks[index];
   }

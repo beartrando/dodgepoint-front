@@ -144,6 +144,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "loading": MessageLookupByLibrary.simpleMessage("加载中..."),
     "localeLoadingError": MessageLookupByLibrary.simpleMessage("语言加载失败，请稍后重试。"),
     "matchFinished": MessageLookupByLibrary.simpleMessage("比赛结束"),
+    "music": MessageLookupByLibrary.simpleMessage("音乐"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("自适应"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("静音"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("固定"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage("观看下一场战斗？"),
     "nextBattleWaiting": MessageLookupByLibrary.simpleMessage("正在等待下一场战斗…"),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
@@ -193,7 +197,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinRockInfo": MessageLookupByLibrary.simpleMessage("赢剪刀，输给布"),
     "skinScissors": MessageLookupByLibrary.simpleMessage("剪刀"),
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("赢布，输给石头"),
-    "sound": MessageLookupByLibrary.simpleMessage("声音"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("战斗"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("击杀"),

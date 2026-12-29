@@ -3,8 +3,8 @@ import 'package:front/domain/setting/setting_domain.dart';
 import 'package:front/domain/setting/value_objects/crash_reports_enabled.dart';
 import 'package:front/domain/setting/value_objects/effects_sound_enabled.dart';
 import 'package:front/domain/setting/value_objects/landscape_enabled.dart';
+import 'package:front/domain/setting/value_objects/music_mode.dart';
 import 'package:front/domain/setting/value_objects/setting.dart';
-import 'package:front/domain/setting/value_objects/sound_enabled.dart';
 import 'package:front/domain/setting/value_objects/vibration_enabled.dart';
 import 'package:front/features/setting/infrastructure/setting_storage.dart';
 import 'package:front/infrastructure/app/screen_orientation.dart';
@@ -18,8 +18,8 @@ class SettingNotifier extends StateNotifier<Setting> {
 
   SettingNotifier(this._settingDomain, [this._settingStorage, this._crashReports]) : super(_settingDomain.setting);
 
-  Future<void> setSoundEnabled(bool value) async {
-    _settingDomain.setSoundEnabled(SoundEnabled(value));
+  Future<void> setMusicMode(MusicMode value) async {
+    _settingDomain.setMusicMode(value);
     state = _settingDomain.setting;
     await _settingStorage?.save(state);
   }

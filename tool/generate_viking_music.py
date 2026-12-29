@@ -9,6 +9,7 @@
 Запуск:  python3 tool/generate_viking_music.py 2-oars [папка] [--wav]
          →  build/music/vikings/2-oars.mp3   (имена — ключи SONGS)
          →  build/music/saga/1-fjord.mp3    (имена — ключи SAGA)
+         →  build/music/raid/1-charge.mp3   (имена — ключи RAID)
 В хранилище, откуда их берёт игра, — tools/make/music/upload.py корневого репозитория. В git песни не кладём.
 """
 import os, re, subprocess, sys, wave
@@ -260,8 +261,74 @@ saga("10-last-ship", 163200, "C2", ("C2 Ab1", "Bb1 C2"),
      "G3:2 Eb3:1 F3:1 G3:2 C3:2 Ab3:1 G3:1 F3:1 D3:1 C3:4", "C4:2 Bb3:1 G3:1 Ab3:2 F3:2 G3:1 F3:1 D3:2 C3:4", "OhasOAhSoAH",
      ((0, 1), (1.5, .5), (2, .85)), ((1, .5), (3, .8), (3.5, .5)), ROLL, 4)
 
+# «Набег»: те же низы, но быстро. Вместо тянущегося гула — рубленый рифф, барабан на каждую долю, удары короче,
+# остальное чуть приседает под каждый большой удар; вдох — раз в восемь тактов.
+RAID = {}
+MINOR, PHRYGIAN, DORIAN = (0, 2, 3, 5, 7, 8, 10), (0, 1, 3, 5, 7, 8, 10), (0, 2, 3, 5, 7, 9, 10)
+
+
+def raid(name, bpm, throat, roots, a, b, plan, riff, turn, big, mid, scale=MINOR, beats=4, growl=((0, .9), (1.5, .5), (2, 1.8)), voices=10):
+    """plan — как у saga, ещё: r — один рифф с горлом, b — провал: барабаны почти молчат и раскатом зовут назад.
+    riff — удары баса на такт, (доля, ступень от корня, сила); turn — такой же для каждого четвёртого такта."""
+    lines, slots = {False: a, True: b}, list(enumerate(plan))
+    per_minute = bpm * (1 if beats == 4 else 3)      # на шесть восьмых bpm — четверти с точкой
+    fill = ROLL if beats == 4 else ((4, .6), (4.5, .7), (5, .8), (5.5, .9))
+
+    def drums(n):
+        lead, last = plan[n // 4], n % 4 == 3
+        if lead == "b":
+            return ((0, 1),) + (((beats / 2, .7),) if n % 4 > 1 else ()), fill if last else (), 2 * beats if n % 4 > 1 else 0
+        return big, mid + (fill if last else ()), 2 * beats if lead in "aAoOhH" else beats
+
+    RAID[name] = dict(
+        album="raid", breath=8, tight=.55, pump=.4, drive=2.3, scale=scale, bar=round(44100 * 60 / per_minute) * beats, bars=4 * len(plan), beats=beats,
+        throat=throat, roots=" ".join(roots[c.isupper()] for _, c in slots), levels=dict(sub=-25, harp=-32, throat=-24, choir=-23, horn=-26),
+        riff=lambda n: tuple((s, d, v * (.75 if plan[n // 4] == "b" else 1)) for s, d, v in (turn if n % 4 == 3 else riff)),
+        chants=[(lines[c.isupper()], 4 * i, VOW_O if c in "oO" else VOW_A, voices) for i, c in slots if c in "oOaA"],
+        horns=[(lines[c.isupper()], 4 * i) for i, c in slots if c in "hH"],
+        harps=[(re.sub(r"(\d):", lambda m: "%d:" % (int(m[1]) + 1), lines[c.isupper()]), 4 * i) for i, c in slots if c in "sS"],
+        growls=[(4 * i + k, s, d) for i, c in slots for k in range(4) if c in "rb" or c in "hHsS" and k % 2 or k == 3 for s, d in growl],
+        shouts=[(4 * i + 3, beats - 1) for i, c in slots if c in "aArb"] + [(4 * i + k, 0) for i, c in slots if c == "r" for k in (0, 2)],
+        drums=drums)
+
+
+def gallop(*steps):    # раз-и-раз: доля и две шестнадцатые после неё
+    return tuple(x for q, d in enumerate(steps) for x in ((q, d, 1), (q + .5, d, .6), (q + .75, d, .7)))
+def eighths(*steps):
+    return tuple((q / 2, d, 1 if q % 2 == 0 else .7) for q, d in enumerate(steps) if d is not None)
+
+
+FLOOR = ((0, 1), (1, .8), (2, .95), (3, .8))
+raid("1-charge", 140, "D2", ("D2 Bb1", "F2 C2"),
+     "D3:2 A3:2 G3:1 F3:1 E3:2 F3:2 D3:2 C3:1 E3:1 D3:2", "F3:2 A3:2 C4:3 A3:1 G3:2 E3:2 C3:2 E3:2", "roahOAsbroAHoaOA",
+     eighths(0, 0, 7, 0, 0, 7, 6, 4), eighths(0, 0, 7, 0, 4, 4, 6, 7), FLOOR, ((1, .8), (3, .9), (2.5, .4), (3.5, .5)))
+raid("2-hooves", 150, "E2", ("E2 F2", "G2 D2"),
+     "E3:1 E3:1 G3:2 F3:1 E3:1 D3:2 F3:2 A3:2 G3:1 F3:1 E3:2", "G3:2 B3:2 D4:2 B3:1 A3:1 A3:2 F3:2 G3:1 F3:1 D3:2", "rhoAsOabrHaOsoAO",
+     gallop(0, 0, 0, 0), gallop(0, 0, 4, 2), FLOOR, ((.5, .4), (.75, .5), (1, .8), (2.5, .4), (2.75, .5), (3, .9)), PHRYGIAN)
+raid("3-axes", 132, "C2", ("C2 Ab1", "Eb2 Bb1"),
+     "C3:1 G3:1 G3:2 F3:1 Eb3:1 D3:2 Eb3:1 C3:1 Ab2:2 C3:4", "Eb3:2 G3:2 Bb3:2 G3:2 F3:1 G3:1 F3:1 D3:1 Bb2:4", "raoSAhObraHsoAOA",
+     eighths(0, None, 0, 7, None, 0, 4, 6), eighths(0, None, 0, 7, 6, 4, 2, 1), ((0, 1), (1, .7), (1.5, .6), (2, .95), (3, .75)),
+     ((1, .9), (3, .95), (3.75, .5)))
+raid("4-chase", 160, "A1", ("A1 F2", "C2 G2"),
+     "A2:2 E3:2 D3:1 C3:1 B2:2 C3:2 F3:2 E3:1 D3:1 C3:2", "C3:2 E3:2 G3:3 E3:1 D3:2 G3:2 F3:1 E3:1 D3:2", "rsohAObSraoHAsOA",
+     eighths(0, 0, 0, 7, 0, 0, 4, 6), eighths(0, 0, 7, 6, 4, 2, 4, 6), FLOOR, ((1, .85), (3, .9), (1.75, .4), (3.5, .5)))
+raid("5-thunder", 144, "F#2", ("F#2 D2", "A1 E2"),
+     "F#3:3 E3:1 C#3:2 F#3:2 A3:2 F#3:2 E3:1 D3:1 F#3:2", "C#4:3 B3:1 A3:2 C#4:2 B3:2 G#3:2 E3:2 G#3:2", "rraohOArbAsoHAOa",
+     eighths(0, None, None, 0, 0, None, 7, None), eighths(0, None, 0, None, 4, 4, 6, 6),
+     ((0, 1), (.75, .6), (1, .7), (2, .95), (2.75, .6), (3, .8)), ((.5, .5), (1, .8), (1.5, .55), (2.25, .45), (2.5, .5), (3, .9), (3.5, .6)))
+raid("6-fire-ships", 136, "G1", ("G1 Eb2", "Bb1 F2"),
+     "G2:2 D3:2 Bb2:1 C3:1 D3:2 Eb3:2 D3:1 C3:1 Bb2:2 G2:2", "D3:2 F3:2 Bb3:2 A3:1 F3:1 C3:2 F3:2 A3:1 G3:1 F3:2", "roAhsaObrAoHOasA",
+     gallop(0, 0, 4, 0), gallop(0, 4, 6, 7), FLOOR, ((1, .85), (3, .9), (.75, .4), (2.75, .45)))
+raid("7-squall", 104, "D2", ("D2 C2", "G2 F2"),
+     "D3:3 F3:2 G3:1 A3:3 G3:2 F3:1 E3:3 C3:2 E3:1 D3:6", "G3:3 B3:2 A3:1 G3:3 D3:3 F3:2 G3:1 A3:2 C4:1 A3:6", "rohASarboHAOsAoA",
+     ((0, 0, 1), (1, 0, .6), (2, 0, .7), (3, 0, .95), (4, 4, .6), (5, 6, .7)), ((0, 0, 1), (1, 2, .6), (2, 4, .7), (3, 7, .95), (4, 6, .7), (5, 4, .7)),
+     ((0, 1), (3, .9)), ((2, .5), (3, .8), (5, .6), (4.5, .35)), DORIAN, 6, ((0, 1.4), (3, 2.6)))
+raid("8-breakthrough", 165, "B1", ("B1 G2", "D2 A1"),
+     "B2:2 F#3:2 E3:1 D3:1 C#3:2 D3:2 G3:2 F#3:1 E3:1 D3:2", "F#3:2 A3:2 D4:3 A3:1 A3:2 E3:2 C#3:2 E3:2", "raohAOsbrOAHoasA",
+     gallop(0, 0, 0, 4), eighths(0, 7, 6, 7, 4, 6, 2, 4), FLOOR, ((1, .85), (3, .9), (.5, .35), (2.5, .4), (3.5, .5)))
+
 NAME = sys.argv[1]
-SONG = {**SONGS, **SAGA}[NAME]
+SONG = {**SONGS, **SAGA, **RAID}[NAME]
 SR = 44100
 BARLEN, BARS, BEATS = SONG["bar"], SONG["bars"], SONG.get("beats", 4)
 BEAT = BARLEN // BEATS
@@ -286,7 +353,7 @@ def tones(freq, n, amps):
     ph = 2 * np.pi * np.cumsum(np.broadcast_to(freq, n)) / SR + rng.rand() * 6.28
     return sum(a * np.sin(k * ph) for k, a in amps if a > 1e-4)
 stem = lambda: np.zeros((2, N), np.float32)
-sub, harp, throat, choir, horn, big, mid, stick, wind = (stem() for _ in range(9))
+sub, harp, throat, choir, horn, big, mid, stick, wind, riff = (stem() for _ in range(10))
 def both(buf, pos, x, l=1, r=1):
     put(buf[0], pos, x * l); put(buf[1], pos, x * r)
 
@@ -303,6 +370,20 @@ for i, root in enumerate(SONG["roots"].split()):
                 am = [(k, (1 / k) * (1 + 1.5 * np.exp(-((k * f * ratio - 520) / 200) ** 2)) / (1 + (k * f * ratio / 1300) ** 4)) for k in range(1, 26)]
                 e = env(m, .12, .3) * (.65 + .35 * np.exp(-t / .5))
                 put(harp[side], pos + h * BARLEN // 2, tones(g, m, am) * e * v)
+
+# рифф «Набега»: короткие удары смычком по низкой струне с лёгким перегрузом, ступени — по ладу песни
+def chop(bar, s, step, v):
+    root = SONG["roots"].split()[bar // 2]
+    key, low = IDX[SONG["throat"][:-1]], IDX[root[:-1]]
+    degree = SONG["scale"].index((low - key) % 12) + step
+    semis = SONG["scale"][degree % 7] + 12 * (degree // 7) - (low - key) % 12
+    f = hz(root) * 2 ** (semis / 12); n = int(.42 * BEAT * (1 if BEATS == 4 else 2) + .05 * SR); t = np.arange(n) / SR
+    for side in (0, 1):
+        g = f * 2 ** (rng.uniform(-7, 7) / 1200) * (1 + .02 * np.exp(-t / .02))
+        x = tones(g / 2, n, [(1, .35), (2, 1)] + [(2 * k, (.8 / k) * (1 + 1.2 * np.exp(-((k * f - 480) / 200) ** 2)) / (1 + (k * f / 1100) ** 4)) for k in range(2, 16)])
+        put(riff[side], bar * BARLEN + s * BEAT, np.tanh(1.6 * x * (.45 + .55 * np.exp(-t / .07))) * env(n, .004, .05) * v)
+for bar in range(BARS if "riff" in SONG else 0):
+    for hit in SONG["riff"](bar): chop(bar, *hit)
 
 def formant(f, F):
     return sum(g / (1 + ((f - c) / w) ** 2) for c, w, g in F)
@@ -386,8 +467,8 @@ def strike(buf, bar, s, v, f, dec, hit):
         both(buf, bar * BARLEN + s * BEAT + rng.randint(0, 700), x, np.cos(p * np.pi / 2), np.sin(p * np.pi / 2))
 for bar in range(BARS):
     bigs, mids, ticks = SONG["drums"](bar)
-    for s, v in bigs: strike(big, bar, s, v, 52, .42, .35)
-    for s, v in mids: strike(mid, bar, s, v, 84, .24, .55)
+    for s, v in bigs: strike(big, bar, s, v, 52, .42 * SONG.get("tight", 1), .35)
+    for s, v in mids: strike(mid, bar, s, v, 84, .24 * SONG.get("tight", 1), .55)
     for q in range(ticks):
         m = int(.08 * SR); u = np.arange(m) / SR
         both(stick, bar * BARLEN + q * BEAT * BEATS / ticks + rng.randint(0, 300), band(rng.randn(m), 900, 2600) * np.exp(-u / .012) * (1 if q % 2 else .5), 1, .6)
@@ -395,7 +476,7 @@ gust = 1 + .8 * np.sin(2 * np.pi * 3 * np.arange(N) / N - 1.5)
 for ch in (0, 1): wind[ch] = band(rng.randn(N), 200, 700) * gust
 
 PARTS = dict(sub=(sub, -21, .03), harp=(harp, -27, .35), throat=(throat, -23, .4), choir=(choir, -21, .6), horn=(horn, -25, .8),
-             big=(big, -16, .22), mid=(mid, -20, .3), stick=(stick, -38, .4), wind=(wind, -38, .3))
+             big=(big, -16, .22), mid=(mid, -20, .3), riff=(riff, -17, .08), stick=(stick, -38, .4), wind=(wind, -38, .3))
 m = int(5 * SR); u = np.arange(m) / SR
 dry, send, hits = stem(), stem(), stem()
 # вдох: к границе тише, после неё барабаны — за 8 мс, остальные — за 80
@@ -406,6 +487,12 @@ if "breath" in SONG:
         put(before, edge - k, (LOW - 1) * np.sin(np.linspace(0, np.pi / 2, k)) ** 2)
         for gain, sec in ((after, .08), (strike_in, .008)):
             r = int(sec * SR); gain[edge:edge + r] = LOW + (1 - LOW) * np.sin(np.linspace(0, np.pi / 2, r)) ** 2
+if "pump" in SONG:
+    duck, m1 = np.zeros(N), int(.3 * SR); fall = np.exp(-np.arange(m1) / SR / .09)
+    for bar in range(BARS):
+        for s, v in SONG["drums"](bar)[0]: put(duck, bar * BARLEN + s * BEAT, v * fall)
+    dip = 1 - SONG["pump"] * np.minimum(duck, 1)
+else: dip = 1
 for name, (x, db, wet) in PARTS.items():
     if not x.any(): continue
     db = SONG.get("levels", {}).get(name, db)
@@ -419,8 +506,8 @@ mix = stem()
 for ch in (0, 1):
     ir = band(rng.randn(m), 110, 2800) * np.exp(-u / .85) * np.minimum(1, u / .02)
     h = np.zeros(N); h[:m] = ir / np.sqrt((ir ** 2).sum())
-    mix[ch] = (dry[ch] + .8 * np.fft.irfft(np.fft.rfft(send[ch]) * np.fft.rfft(h), N)) * before * after + hits[ch] * before * strike_in
-mix = np.tanh(mix / np.abs(mix).max() * 1.8); mix *= .84 / np.abs(mix).max()
+    mix[ch] = (dry[ch] + .8 * np.fft.irfft(np.fft.rfft(send[ch]) * np.fft.rfft(h), N)) * before * after * dip + hits[ch] * before * strike_in
+mix = np.tanh(mix / np.abs(mix).max() * SONG.get("drive", 1.8)); mix *= .84 / np.abs(mix).max()
 P = np.abs(np.fft.rfft(mix.sum(0))) ** 2; fr = np.fft.rfftfreq(N, 1 / SR)
 for lo, hi in ((20, 60), (60, 150), (150, 400), (400, 1500), (1500, 12000)):
     print("%5d-%5d Гц: %4.1f%%" % (lo, hi, 100 * P[(fr >= lo) & (fr < hi)].sum() / P.sum()))

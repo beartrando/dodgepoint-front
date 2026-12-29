@@ -192,6 +192,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Failed to load locale. Please try again later.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Match finished"),
+    "music": MessageLookupByLibrary.simpleMessage("Music"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Adaptive"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Silence"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Static"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Watch the next battle?",
     ),
@@ -259,7 +263,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Beats paper, loses to rock",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Sound"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Battles"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminations"),

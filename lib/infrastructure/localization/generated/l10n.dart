@@ -74,9 +74,24 @@ class S {
     return Intl.message('Settings', name: 'settings', desc: '', args: []);
   }
 
-  /// `Sound`
-  String get sound {
-    return Intl.message('Sound', name: 'sound', desc: '', args: []);
+  /// `Music`
+  String get music {
+    return Intl.message('Music', name: 'music', desc: '', args: []);
+  }
+
+  /// `Static`
+  String get musicStatic {
+    return Intl.message('Static', name: 'musicStatic', desc: '', args: []);
+  }
+
+  /// `Adaptive`
+  String get musicAdaptive {
+    return Intl.message('Adaptive', name: 'musicAdaptive', desc: '', args: []);
+  }
+
+  /// `Silence`
+  String get musicSilence {
+    return Intl.message('Silence', name: 'musicSilence', desc: '', args: []);
   }
 
   /// `Effects`

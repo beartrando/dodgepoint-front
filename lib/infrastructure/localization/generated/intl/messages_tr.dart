@@ -195,6 +195,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Dil yüklenemedi. Lütfen daha sonra tekrar dene.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Maç bitti"),
+    "music": MessageLookupByLibrary.simpleMessage("Müzik"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Uyarlanabilir"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Sessiz"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Sabit"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Sonraki savaşı izle?",
     ),
@@ -270,7 +274,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Kâğıdı yener, taşa yenilir",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Ses"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Savaşlar"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Elemeler"),

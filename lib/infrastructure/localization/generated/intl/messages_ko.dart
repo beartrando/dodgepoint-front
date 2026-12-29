@@ -162,6 +162,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "언어를 불러오지 못했습니다. 나중에 다시 시도하세요.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("경기 종료"),
+    "music": MessageLookupByLibrary.simpleMessage("음악"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("적응형"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("무음"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("고정"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage("다음 전투를 관전할까요?"),
     "nextBattleWaiting": MessageLookupByLibrary.simpleMessage("다음 전투를 기다리는 중…"),
     "nicknameHint": MessageLookupByLibrary.simpleMessage(
@@ -217,7 +221,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinRockInfo": MessageLookupByLibrary.simpleMessage("가위를 이기고 보에 진다"),
     "skinScissors": MessageLookupByLibrary.simpleMessage("가위"),
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage("보를 이기고 바위에 진다"),
-    "sound": MessageLookupByLibrary.simpleMessage("소리"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("전투"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("처치"),

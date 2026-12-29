@@ -190,6 +190,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "भाषा लोड नहीं हो सकी। बाद में फिर से कोशिश करें।",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("मैच खत्म"),
+    "music": MessageLookupByLibrary.simpleMessage("संगीत"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("अनुकूली"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("मौन"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("स्थिर"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "अगला मुकाबला देखें?",
     ),
@@ -259,7 +263,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "कागज़ को हराती है, पत्थर से हारती है",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("आवाज़"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("किल"),

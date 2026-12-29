@@ -195,6 +195,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не вдалося завантажити мову. Спробуйте ще раз пізніше.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Матч завершено"),
+    "music": MessageLookupByLibrary.simpleMessage("Музика"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Адаптивна"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Тиша"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Статична"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Підключитися до наступного бою?",
     ),
@@ -266,7 +270,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Сильніші за папір, слабші за камінь",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боїв"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Вибивань"),

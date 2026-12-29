@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:front/domain/setting/value_objects/music_mode.dart';
 import 'package:front/domain/setting/setting_domain.dart';
 import 'package:front/domain/setting/setting_domain_provider.dart';
 import 'package:front/features/setting/infrastructure/setting_storage.dart';
@@ -76,7 +77,7 @@ void main() {
     final setting = await SettingStorage(await SharedPreferences.getInstance()).load();
 
     expect(setting.crashReportsEnabled.value, isTrue);
-    expect(setting.soundEnabled.value, isFalse);
+    expect(setting.musicMode, MusicMode.silence);
   });
 
   testWidgets('переключатель сохраняет выбор и останавливает отправку', (tester) async {

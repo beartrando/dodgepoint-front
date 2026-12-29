@@ -10,6 +10,7 @@ import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
+import 'package:front/features/game/presentation/battle_heat.dart';
 import 'package:front/features/game/presentation/battle_join_flow.dart';
 import 'package:front/features/game/presentation/battle_reconnect.dart';
 import 'package:front/features/game/presentation/battle_snapshot_gate.dart';
@@ -46,8 +47,8 @@ import 'package:front/features/onboarding/tutorial.dart';
 import 'package:front/features/onboarding/tutorial_panel.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
-import 'package:front/infrastructure/audio/battle_music.dart';
-import 'package:front/infrastructure/audio/battle_music_provider.dart';
+import 'package:front/infrastructure/audio/soundtrack.dart';
+import 'package:front/infrastructure/audio/soundtrack_provider.dart';
 import 'package:front/infrastructure/audio/sword_break_sound.dart';
 import 'package:front/infrastructure/feedback/event_feedback_service_provider.dart';
 import 'package:front/infrastructure/feedback/events/lose_event.dart';
@@ -116,7 +117,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final IntentSender _sender;
   late final ClientTelemetryProbes _probes;
   late final DodgeGame _game;
-  late final BattleMusic _music;
+  late final Soundtrack _music;
+  final BattleHeat _heat = BattleHeat();
   final FocusNode _focusNode = FocusNode();
   StreamSubscription<BattleState>? _subscription;
   StreamSubscription<BattleStartResult>? _startSubscription;
@@ -182,7 +184,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _controls.cameraAngle = () => _game.cameraAngle;
     _controls.swordsman = () => _view.me?.isSwordsman ?? false;
     _game.viewShift = () => _controls.viewShift;
-    _music = ref.read(battleMusicProvider);
+    _music = ref.read(soundtrackProvider);
 
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getRating: _client.getRating, myId: _channel.profileId);
@@ -243,6 +245,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
 
     _reconnect.snapshot();
     _view.value = battle;
+    _music.setHeat(this, _heat.observe(battle, _view.me, DateTime.now()));
     if (_view.me case final me? when me.isActive) _tutorial?.observe(me, DateTime.now());
     // В бою за базы вместо рейтинга — базы (TASK-237).
     _rating.delay = _channel.delay;

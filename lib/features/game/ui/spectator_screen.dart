@@ -10,6 +10,7 @@ import 'package:front/features/game/infrastructure/api/battle_client.dart';
 import 'package:front/features/game/infrastructure/api/battle_client_provider.dart';
 import 'package:front/features/game/infrastructure/battle_channel.dart';
 import 'package:front/features/game/infrastructure/battle_channel_provider.dart';
+import 'package:front/features/game/presentation/battle_heat.dart';
 import 'package:front/features/game/presentation/battle_rating_poller.dart';
 import 'package:front/features/game/presentation/battle_reconnect.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
@@ -29,8 +30,8 @@ import 'package:front/features/game/ui/widgets/teams_board.dart';
 import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
-import 'package:front/infrastructure/audio/battle_music.dart';
-import 'package:front/infrastructure/audio/battle_music_provider.dart';
+import 'package:front/infrastructure/audio/soundtrack.dart';
+import 'package:front/infrastructure/audio/soundtrack_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 import 'package:front/infrastructure/server_status/server_banner.dart';
 import 'package:front/infrastructure/server_status/server_status_provider.dart';
@@ -90,7 +91,8 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   final WatchedPlayer _watched = WatchedPlayer();
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
   late final BattleClient _client;
-  late final BattleMusic _music;
+  late final Soundtrack _music;
+  final BattleHeat _heat = BattleHeat();
   late final BattleRatingPoller _rating;
   late final BattleReconnect _reconnect = BattleReconnect(
     connect: widget.channel.reconnect,
@@ -114,7 +116,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void initState() {
     super.initState();
     _client = ref.read(battleClientProvider);
-    _music = ref.read(battleMusicProvider);
+    _music = ref.read(soundtrackProvider);
     _rating = BattleRatingPoller(getRating: _client.getRating);
     _subscription = widget.channel.messages.listen(_onBattle);
     widget.channel.onConnectionLost = _onConnectionLost;
@@ -178,6 +180,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     if (id != null) _view.follow(id);
     _reconnect.snapshot();
     _view.value = battle;
+    _music.setHeat(this, _heat.observe(battle, _view.me, DateTime.now()));
     // В бою за базы вместо рейтинга — базы (TASK-237).
     _rating.delay = widget.channel.delay;
     if (!battle.hasBases) _rating.watch(battle.id);

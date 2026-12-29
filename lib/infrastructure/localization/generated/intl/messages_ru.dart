@@ -199,6 +199,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось загрузить язык. Попробуйте ещё раз позже.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Матч завершён"),
+    "music": MessageLookupByLibrary.simpleMessage("Музыка"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Адаптивная"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Тишина"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Статичная"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Подключиться к следующему бою?",
     ),
@@ -270,7 +274,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Сильнее бумаги, слабее камня",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Звук"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боёв"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Выбиваний"),

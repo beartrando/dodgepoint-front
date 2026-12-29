@@ -192,6 +192,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "โหลดภาษาไม่สำเร็จ โปรดลองใหม่ภายหลัง",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("จบแมตช์แล้ว"),
+    "music": MessageLookupByLibrary.simpleMessage("เพลง"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("ปรับตามการต่อสู้"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("เงียบ"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("คงที่"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "รับชมการต่อสู้ครั้งถัดไปไหม",
     ),
@@ -257,7 +261,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "ชนะกระดาษ แพ้ค้อน",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("เสียง"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("การต่อสู้"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("การกำจัด"),

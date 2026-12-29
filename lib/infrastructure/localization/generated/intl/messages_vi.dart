@@ -195,6 +195,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Không tải được ngôn ngữ. Vui lòng thử lại sau.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Trận đấu kết thúc"),
+    "music": MessageLookupByLibrary.simpleMessage("Âm nhạc"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Thích ứng"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Im lặng"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Cố định"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Xem trận đấu tiếp theo?",
     ),
@@ -262,7 +266,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Thắng bao, thua búa",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Âm thanh"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Trận đấu"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Số lần hạ gục"),

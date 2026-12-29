@@ -6,6 +6,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var pcm: PcmOutput? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
@@ -16,5 +18,27 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        // Адаптивная музыка (TASK-279).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dodgepoint/pcm").setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "open" -> { pcm?.close(); pcm = null; pcm = PcmOutput(call.arguments as Int); result.success(null) }
+                    "write" -> { pcm?.write(call.arguments as ByteArray); result.success(null) }
+                    "queued" -> result.success(pcm?.queued() ?: 0)
+                    "pause" -> { pcm?.pause(call.arguments as Boolean); result.success(null) }
+                    "close" -> { pcm?.close(); pcm = null; result.success(null) }
+                    else -> result.notImplemented()
+                }
+            } catch (error: RuntimeException) {
+                result.error("pcm", error.message, null)
+            }
+        }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        pcm?.close()
+        pcm = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 }

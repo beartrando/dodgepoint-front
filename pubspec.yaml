@@ -54,6 +54,8 @@ flutter:
     - .env
     # Запасная: песни боя — в хранилище (TASK-254)
     - assets/audio/music/battle.mp3
+    # Удары и ноты адаптивной музыки (TASK-279)
+    - assets/audio/music/kit.pcm
     - assets/audio/effects/win.wav
     - assets/audio/effects/lose.wav
     - assets/audio/effects/move.wav

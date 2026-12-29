@@ -1,8 +1,8 @@
 import 'value_objects/crash_reports_enabled.dart';
 import 'value_objects/effects_sound_enabled.dart';
 import 'value_objects/landscape_enabled.dart';
+import 'value_objects/music_mode.dart';
 import 'value_objects/setting.dart';
-import 'value_objects/sound_enabled.dart';
 import 'value_objects/vibration_enabled.dart';
 
 class SettingDomain {
@@ -12,8 +12,8 @@ class SettingDomain {
 
   Setting get setting => _setting;
 
-  void setSoundEnabled(SoundEnabled value) {
-    _setting = _setting.copyWith(soundEnabled: value);
+  void setMusicMode(MusicMode value) {
+    _setting = _setting.copyWith(musicMode: value);
   }
 
   void setEffectsSoundEnabled(EffectsSoundEnabled value) {

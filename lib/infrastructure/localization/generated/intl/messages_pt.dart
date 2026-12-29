@@ -212,6 +212,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Não foi possível carregar o idioma. Tente mais tarde.",
     ),
     "matchFinished": MessageLookupByLibrary.simpleMessage("Partida encerrada"),
+    "music": MessageLookupByLibrary.simpleMessage("Música"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Adaptativa"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Silêncio"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Estática"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Assistir à próxima batalha?",
     ),
@@ -281,7 +285,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Vence o papel, perde para a pedra",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Som"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Batalhas"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminações"),

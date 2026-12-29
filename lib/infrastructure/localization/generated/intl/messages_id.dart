@@ -200,6 +200,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "matchFinished": MessageLookupByLibrary.simpleMessage(
       "Pertandingan selesai",
     ),
+    "music": MessageLookupByLibrary.simpleMessage("Musik"),
+    "musicAdaptive": MessageLookupByLibrary.simpleMessage("Adaptif"),
+    "musicSilence": MessageLookupByLibrary.simpleMessage("Hening"),
+    "musicStatic": MessageLookupByLibrary.simpleMessage("Statis"),
     "nextBattleQuestion": MessageLookupByLibrary.simpleMessage(
       "Tonton pertarungan berikutnya?",
     ),
@@ -269,7 +273,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "skinScissorsInfo": MessageLookupByLibrary.simpleMessage(
       "Mengalahkan kertas, kalah dari batu",
     ),
-    "sound": MessageLookupByLibrary.simpleMessage("Suara"),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Pertarungan"),
     "statsBest": m14,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Eliminasi"),
