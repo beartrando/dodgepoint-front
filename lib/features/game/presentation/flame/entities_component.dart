@@ -192,8 +192,6 @@ class EntitiesComponent extends Component {
       // Лежащий не видит ничего, кроме себя (TASK-273).
       _renderEliminations(canvas, screen, now, mine: true);
     }
-    // Облако видно всем: оно само ничего о бойцах не говорит.
-    _zoneArt.paintSmoke(canvas, state, screen, now, _time);
     if (!state.isMelee) _renderTarget(canvas, now);
 
     for (final beam in state.beams) {

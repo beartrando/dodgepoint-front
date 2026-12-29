@@ -130,8 +130,6 @@
   "bonusDashInfo": "뒤로 갈 때도 더 빨리 달립니다",
   "bonusSense": "감지",
   "bonusSenseInfo": "등 뒤까지 근처의 모두를 봅니다",
-  "bonusSmoke": "연막탄",
-  "bonusSmokeInfo": "연기 너머는 아무도 볼 수 없습니다",
   "bonusTrap": "덫",
   "bonusTrapInfo": "밟으면 2초간 멈춥니다",
   "bonusHaste": "민첩",

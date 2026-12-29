@@ -1034,21 +1034,6 @@ class S {
     );
   }
 
-  /// `Smoke bomb`
-  String get bonusSmoke {
-    return Intl.message('Smoke bomb', name: 'bonusSmoke', desc: '', args: []);
-  }
-
-  /// `Nobody sees through the cloud`
-  String get bonusSmokeInfo {
-    return Intl.message(
-      'Nobody sees through the cloud',
-      name: 'bonusSmokeInfo',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Trap`
   String get bonusTrap {
     return Intl.message('Trap', name: 'bonusTrap', desc: '', args: []);

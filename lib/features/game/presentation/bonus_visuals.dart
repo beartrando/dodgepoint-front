@@ -22,7 +22,6 @@ abstract final class BonusVisuals {
     BonusKind.invisibility ||
     BonusKind.dash ||
     BonusKind.sense ||
-    BonusKind.smoke ||
     BonusKind.trap => LootCategory.gear,
     _ => LootCategory.characterModifier,
   };
@@ -57,7 +56,6 @@ abstract final class BonusVisuals {
     BonusKind.invisibility => const Color(0xFFB39DDB),
     BonusKind.dash => const Color(0xFFFFEE58),
     BonusKind.sense => const Color(0xFFFFAB91),
-    BonusKind.smoke => const Color(0xFFCFD8DC),
     BonusKind.trap => const Color(0xFFFF8A65),
     BonusKind.haste => const Color(0xFFFFA726),
     BonusKind.unknown => Colors.white,
@@ -78,7 +76,6 @@ abstract final class BonusVisuals {
     BonusKind.invisibility => s.bonusInvisibility,
     BonusKind.dash => s.bonusDash,
     BonusKind.sense => s.bonusSense,
-    BonusKind.smoke => s.bonusSmoke,
     BonusKind.trap => s.bonusTrap,
     BonusKind.haste => s.bonusHaste,
     BonusKind.unknown => s.bonusUnknown,
@@ -99,7 +96,6 @@ abstract final class BonusVisuals {
     BonusKind.invisibility => s.bonusInvisibilityInfo,
     BonusKind.dash => s.bonusDashInfo,
     BonusKind.sense => s.bonusSenseInfo,
-    BonusKind.smoke => s.bonusSmokeInfo,
     BonusKind.trap => s.bonusTrapInfo,
     BonusKind.haste => s.bonusHasteInfo,
     BonusKind.unknown => s.bonusUnknownInfo,
@@ -137,7 +133,6 @@ abstract final class BonusVisuals {
     BonusKind.invisibility => Icons.visibility_off,
     BonusKind.dash => Icons.directions_run,
     BonusKind.sense => Icons.sensors,
-    BonusKind.smoke => Icons.cloud,
     BonusKind.trap => Icons.pan_tool,
     BonusKind.haste => Icons.keyboard_double_arrow_up,
     BonusKind.unknown => Icons.help_outline,

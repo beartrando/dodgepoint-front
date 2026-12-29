@@ -106,8 +106,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusSenseInfo": MessageLookupByLibrary.simpleMessage("看见附近所有人,包括身后"),
     "bonusShield": MessageLookupByLibrary.simpleMessage("护盾"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("护甲暂时变宽"),
-    "bonusSmoke": MessageLookupByLibrary.simpleMessage("烟雾弹"),
-    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage("没人能看穿烟雾"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("速度"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("短时间内跑得更快"),
     "bonusTrap": MessageLookupByLibrary.simpleMessage("陷阱"),

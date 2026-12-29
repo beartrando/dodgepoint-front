@@ -116,8 +116,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusSenseInfo": MessageLookupByLibrary.simpleMessage("近くの全員が見えます。背後も"),
     "bonusShield": MessageLookupByLibrary.simpleMessage("シールド"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("しばらく装甲が広がる"),
-    "bonusSmoke": MessageLookupByLibrary.simpleMessage("煙幕"),
-    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage("煙の向こうは誰にも見えません"),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("スピード"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("しばらく速く走れます"),
     "bonusTrap": MessageLookupByLibrary.simpleMessage("わな"),

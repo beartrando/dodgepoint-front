@@ -31,12 +31,11 @@ enum BonusKind {
   /// «+1» со сломанного меча (TASK-178).
   sword,
 
-  /// Shadow Commandos Zone (TASK-281): шире обзор, невидимость, рывок, чутьё, дым, капкан, чаще удары.
+  /// Shadow Commandos Zone (TASK-281): шире обзор, невидимость, рывок, чутьё, капкан, чаще удары.
   view,
   invisibility,
   dash,
   sense,
-  smoke,
   trap,
   haste,
 }
@@ -302,7 +301,7 @@ class BattleProjectile {
   });
 }
 
-/// Дым или капкан на арене (TASK-281).
+/// Капкан на арене (TASK-281).
 class BattleZone {
   final BonusKind kind;
   final String ownerId;
@@ -476,7 +475,7 @@ class BattleState {
   /// Сколько осталось до конца боя на момент снимка, мс; 0 — бой бесконечный.
   final int remainingMs;
 
-  /// Дым и капканы (TASK-281).
+  /// Капканы (TASK-281).
   final List<BattleZone> zones;
 
   const BattleState({

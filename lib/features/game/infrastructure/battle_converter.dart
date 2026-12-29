@@ -245,7 +245,6 @@ class BattleConverter {
     battle_proto.BonusKind.BONUS_INVISIBILITY => BonusKind.invisibility,
     battle_proto.BonusKind.BONUS_DASH => BonusKind.dash,
     battle_proto.BonusKind.BONUS_SENSE => BonusKind.sense,
-    battle_proto.BonusKind.BONUS_SMOKE => BonusKind.smoke,
     battle_proto.BonusKind.BONUS_TRAP => BonusKind.trap,
     battle_proto.BonusKind.BONUS_HASTE => BonusKind.haste,
     _ => BonusKind.unknown,

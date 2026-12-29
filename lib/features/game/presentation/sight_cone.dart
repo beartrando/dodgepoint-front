@@ -15,11 +15,8 @@ class SightCone {
   final double reach;
   final List<BattleColumn> columns;
 
-  /// Стоит в дыму (TASK-281): не видит ничего.
-  final bool choked;
-
-  SightCone({required this.from, required this.facing, required double angle, required this.reach, required Iterable<BattleColumn> columns, this.choked = false})
-    : half = choked ? 0 : angle / 2,
+  SightCone({required this.from, required this.facing, required double angle, required this.reach, required Iterable<BattleColumn> columns})
+    : half = angle / 2,
       columns = [
         for (final c in columns)
           if ((c.center - from).length < reach + c.radius) c,
@@ -27,7 +24,7 @@ class SightCone {
 
   /// Конус бойца [p], стоящего в [at] и глядящего на [facing]; лежащий не видит ничего. [stray] — насколько он
   /// отвёрнут от своего хода, 0..1 (TASK-275): конус уже и ближе, до доли state.backward у идущего спиной.
-  /// [angle] — конус без отворота, градусы; нет — по снимку. Дым (TASK-281) закрывает обзор, как колонна.
+  /// [angle] — конус без отворота, градусы; нет — по снимку.
   /// [edge] — сколько до края экрана по взгляду, от него и считается доля; [reach] — весь экран с углами.
   factory SightCone.of(BattleState state, BattleParticipant p, Vec2 at, double facing, double reach, {double stray = 0, double? edge, double? angle}) => SightCone(
     from: at,
@@ -37,10 +34,7 @@ class SightCone {
     columns: [
       if (state.columnRadius > 0) BattleColumn(Vec2(state.mapWidth / 2, state.mapHeight / 2), state.columnRadius),
       ...state.columns,
-      for (final zone in state.zones)
-        if (zone.kind == BonusKind.smoke) BattleColumn(zone.center, zone.radius),
     ],
-    choked: state.zones.any((zone) => zone.kind == BonusKind.smoke && (zone.center - at).length < zone.radius),
   );
 
   /// Углы экрана за [edge] темнеют за первые 45° отворота, а не рывком.

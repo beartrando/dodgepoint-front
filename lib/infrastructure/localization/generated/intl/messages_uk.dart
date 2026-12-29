@@ -145,10 +145,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage(
       "Броня ширша на час",
     ),
-    "bonusSmoke": MessageLookupByLibrary.simpleMessage("Димова шашка"),
-    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
-      "Крізь хмару ніхто не бачить",
-    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("Швидкість"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage(
       "Швидше бігаєш на час",

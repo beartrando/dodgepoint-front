@@ -19,7 +19,7 @@ void main() {
       BonusKind.weaponBoost: LootCategory.weaponModifier,
       BonusKind.sword: LootCategory.weaponModifier,
       BonusKind.haste: LootCategory.weaponModifier,
-      for (final gear in [BonusKind.view, BonusKind.invisibility, BonusKind.dash, BonusKind.sense, BonusKind.smoke, BonusKind.trap]) gear: LootCategory.gear,
+      for (final gear in [BonusKind.view, BonusKind.invisibility, BonusKind.dash, BonusKind.sense, BonusKind.trap]) gear: LootCategory.gear,
     });
   });
 

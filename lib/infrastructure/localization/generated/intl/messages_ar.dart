@@ -140,10 +140,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bonusShield": MessageLookupByLibrary.simpleMessage("درع"),
     "bonusShieldInfo": MessageLookupByLibrary.simpleMessage("درع أوسع لفترة"),
-    "bonusSmoke": MessageLookupByLibrary.simpleMessage("قنبلة دخان"),
-    "bonusSmokeInfo": MessageLookupByLibrary.simpleMessage(
-      "لا أحد يرى عبر السحابة",
-    ),
     "bonusSpeed": MessageLookupByLibrary.simpleMessage("السرعة"),
     "bonusSpeedInfo": MessageLookupByLibrary.simpleMessage("اركض أسرع لفترة"),
     "bonusTrap": MessageLookupByLibrary.simpleMessage("فخ"),
