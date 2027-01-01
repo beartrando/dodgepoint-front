@@ -14,6 +14,7 @@ import 'package:front/features/game/infrastructure/ghost_pickups.dart';
 import 'package:front/features/game/infrastructure/known_fighters.dart';
 import 'package:front/features/game/infrastructure/known_pickups.dart';
 import 'package:front/features/game/infrastructure/known_projectiles.dart';
+import 'package:front/features/game/infrastructure/latest_snapshot.dart';
 import 'package:front/features/game/infrastructure/telemetry/network_telemetry.dart';
 import 'package:front/infrastructure/auth/value_objects/access_token.dart';
 import 'package:front/infrastructure/proto/converters/timestamp_converter.dart';
@@ -49,6 +50,10 @@ class BattleChannel extends WebsocketConnection<BattleState> {
   final _pickups = KnownPickups();
   final _projectiles = KnownProjectiles();
   final _ghosts = GhostPickups();
+  final _latest = LatestSnapshot();
+
+  /// Вернулись в бой, а снимка после этого ещё не показали.
+  bool _resumed = false;
 
   /// Битва, в которую возвращаемся после обрыва (TASK-220): её лутбоксы известны, полный
   /// список не нужен — просим участками. До первого снимка.
@@ -132,7 +137,7 @@ class BattleChannel extends WebsocketConnection<BattleState> {
         telemetry.pongReceived(const TimestampConverter().from(response.pong.timestamp));
       } else if (response.hasBattle()) {
         delay = Duration(milliseconds: response.delayMs);
-        final resumed = _resuming == response.battle.id && response.battle.pickupChanges;
+        if (_resuming == response.battle.id && response.battle.pickupChanges) _resumed = true;
         _resuming = null;
         final arena = properties[response.battle.id]?.arena ?? const BattleArena();
         _fighters.apply(response.battle, arena);
@@ -141,14 +146,23 @@ class BattleChannel extends WebsocketConnection<BattleState> {
         if (version != 0 && version != arena.version) onArenaChanged?.call(response.battle.id);
         telemetry.snapshot(response.battle.id, response.battle.tick);
         _observeBattle(response.battle);
-        final battle = BattleConverter.fromProto(
-          response.battle,
-          properties: properties[response.battle.id],
-          pickups: _pickups.apply(response.battle),
-          projectiles: _projectiles.apply(response.battle),
-        );
-        safeAdd(battle);
-        if (sections) _sync(battle, resumed: resumed);
+        // Изменения лутбоксов и снарядов — из каждого снимка, а собирается и показывается только последний.
+        final receivedAt = DateTime.now();
+        final pickups = _pickups.apply(response.battle);
+        final projectiles = _projectiles.apply(response.battle);
+        _latest.add(response.battle.id, () {
+          final battle = BattleConverter.fromProto(
+            response.battle,
+            properties: properties[response.battle.id],
+            receivedAt: receivedAt,
+            pickups: pickups,
+            projectiles: projectiles,
+          );
+          safeAdd(battle);
+          if (!sections) return;
+          _sync(battle, resumed: _resumed);
+          _resumed = false;
+        });
       } else if (response.hasSection()) {
         _pickups.section(response.section);
         if (response.section.rest == 0) _ghosts.refreshed();
