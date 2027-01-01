@@ -14,7 +14,11 @@ class AudioPlayer {
 
   final ap.AudioPlayer _player;
 
-  AudioPlayer({ap.AudioPlayer? player}) : _player = player ?? ap.AudioPlayer();
+  AudioPlayer({ap.AudioPlayer? player}) : _player = player ?? withoutPosition();
+
+  /// Плеер без опроса позиции (TASK-314): сам он спрашивает её у системы в каждом кадре, а прерванный новым звуком
+  /// заводит ещё один такой опрос. Позиция никому не нужна.
+  static ap.AudioPlayer withoutPosition() => ap.AudioPlayer()..positionUpdater = null;
 
   Future<void> play(String asset, {bool loop = false, double volume = 1}) async {
     try {

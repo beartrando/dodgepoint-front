@@ -1,3 +1,4 @@
+- Smoother battles.
 - Each fighter has a circle of sight: you see who comes close, even from behind. Sense widens it, but not through columns.
 - The knife glows: the color shows how much speed is collected. Shields use the same colors: grey, green, blue, purple, white.
 - A killed fighter drops half of what they have, except lives and shields.

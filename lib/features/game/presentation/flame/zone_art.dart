@@ -19,11 +19,12 @@ class ZoneArt {
   final _lamp = Paint()..color = const Color(0xFFFFF59D);
 
   /// Капканы и вспышки. Свои и своей команды [viewer] видит ясно, остальные — еле; null — зритель без теней:
-  /// ясно всё, и с яркой обводкой.
-  void paintTraps(Canvas canvas, BattleState state, BattleParticipant? viewer, DateTime now) {
+  /// ясно всё, и с яркой обводкой. За экраном [screen] — не рисуются (TASK-314): к концу боя их десятки.
+  void paintTraps(Canvas canvas, BattleState state, BattleParticipant? viewer, DateTime now, Rect screen) {
     for (final zone in state.zones) {
       if (zone.kind != BonusKind.trap && zone.kind != BonusKind.reveal || !zone.until.isAfter(now)) continue;
       final at = Offset(zone.center.x, zone.center.y);
+      if (!screen.inflate(zone.radius * 1.5).contains(at)) continue;
       final owner = state.participant(zone.ownerId);
       final clear = viewer == null || zone.ownerId == viewer.profileId || owner != null && viewer.isFriend(owner);
       if (!clear) canvas.saveLayer(Rect.fromCircle(center: at, radius: zone.radius * 1.2), _dim);

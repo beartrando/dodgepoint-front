@@ -2,6 +2,16 @@
 
 Запись на каждую версию, 3–5 пунктов на игру. Тексты для Google Play — в `release-notes` и `brand/*/release-notes`, до 500 символов на язык.
 
+## 1.96.0
+
+### Shadow Commandos Zone
+
+RU
+- Бой идёт плавнее: игра не должна замедляться, когда рядом много бойцов и ловушек.
+
+EN
+- Smoother battles: the game should not slow down with many fighters and traps around.
+
 ## 1.95.0
 
 ### Shadow Commandos Zone, Dodgepoint

@@ -156,7 +156,7 @@ class EntitiesComponent extends Component {
     }
 
     _renderEliminations(canvas, screen, now, mine: cone == null ? null : false);
-    _zoneArt.paintTraps(canvas, state, cone == null ? null : view.me, now);
+    _zoneArt.paintTraps(canvas, state, cone == null ? null : view.me, now, screen);
 
     _renderPickups(canvas, state, screen, now);
 
