@@ -341,9 +341,9 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   remainingMs: battle.remainingMs,
                   onBack: _clean ? null : _exit,
                   onRating: _clean ? null : () => setState(() => _showRating = !_showRating),
-                  teams: battle.hasBases && !_clean ? TeamsBoard(bases: battle.bases, myTeam: _view.side) : null,
+                  teams: battle.hasBases ? TeamsBoard(bases: battle.bases, myTeam: _view.side) : null,
                   kills: KillFeed(battle: battle, view: _view, profiles: _profiles),
-                  standing: battle.hasBases || _clean
+                  standing: battle.hasBases
                       ? null
                       : ValueListenableBuilder<List<BattleRatingRow>>(
                             valueListenable: _rating.rating,

@@ -2,6 +2,26 @@
 
 Запись на каждую версию, 3–5 пунктов на игру. Тексты для Google Play — в `release-notes` и `brand/*/release-notes`, до 500 символов на язык.
 
+## 1.95.0
+
+### Shadow Commandos Zone, Dodgepoint
+
+RU
+- Из убитого выпадает половина того, что у него есть в момент гибели: усиления, скорость, временные бонусы. Жизни и щиты не выпадают.
+- «Чистый экран» наблюдателя оставляет лучших и счёт баз.
+
+EN
+- A killed fighter drops half of what they have at that moment: upgrades, speed, temporary bonuses. Lives and shields do not drop.
+- The spectators' Clean screen keeps the leaders and the base score.
+
+### Spin Sword Arena
+
+RU
+- «Чистый экран» наблюдателя оставляет лучших и счёт баз.
+
+EN
+- The spectators' Clean screen keeps the leaders and the base score.
+
 ## 1.94.0
 
 ### Shadow Commandos Zone
