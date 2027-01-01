@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:front/features/game/domain/battle_state.dart';
 import 'package:front/features/game/domain/vec2.dart';
 
-/// Что видит боец в бою с конусом обзора (TASK-262): сектор перед ним, за колоннами и
+/// Что видит боец в бою с конусом обзора (TASK-262): сектор перед ним и круг вокруг (TASK-307), за колоннами и
 /// другими бойцами (TASK-292) — тень.
 class SightCone {
   final Vec2 from;
@@ -14,12 +14,15 @@ class SightCone {
 
   /// Докуда считать, ед: до края экрана.
   final double reach;
+
+  /// Круг, в котором видно и за спиной, ед; 0 — его нет.
+  final double near;
   final List<BattleColumn> columns;
 
   /// Бойцы на пути взгляда: сами видны, за ними — тень.
   final List<BattleColumn> bodies;
 
-  SightCone({required this.from, required this.facing, required double angle, required this.reach, required Iterable<BattleColumn> columns, Iterable<BattleColumn> bodies = const []})
+  SightCone({required this.from, required this.facing, required double angle, required this.reach, this.near = 0, required Iterable<BattleColumn> columns, Iterable<BattleColumn> bodies = const []})
     : half = angle / 2,
       bodies = [
         for (final b in bodies)
@@ -33,11 +36,13 @@ class SightCone {
   /// Конус бойца [p], стоящего в [at] и глядящего на [facing]; лежащий не видит ничего.
   /// [angle] — конус, градусы; нет — по снимку. [place] — где показаны остальные; нет — по снимку.
   /// Лежащий и невидимый не закрывают: тень выдала бы невидимого.
-  factory SightCone.of(BattleState state, BattleParticipant p, Vec2 at, double facing, double reach, {double? angle, Vec2 Function(BattleParticipant)? place}) => SightCone(
+  /// [near] — круг видимости; нет — по снимку.
+  factory SightCone.of(BattleState state, BattleParticipant p, Vec2 at, double facing, double reach, {double? angle, double? near, Vec2 Function(BattleParticipant)? place}) => SightCone(
     from: at,
     facing: facing,
     angle: state.isDown(p) ? 0 : (angle ?? state.viewAngleOf(p)) * math.pi / 180,
     reach: reach,
+    near: state.isDown(p) ? 0 : near ?? state.nearOf(p),
     columns: [
       if (state.columnRadius > 0) BattleColumn(Vec2(state.mapWidth / 2, state.mapHeight / 2), state.columnRadius),
       ...state.columns,
@@ -49,14 +54,16 @@ class SightCone {
     ],
   );
 
-  bool get isBlind => half <= 0;
+  bool get isBlind => half <= 0 && near <= 0;
 
-  /// То же без тени бойца, стоящего в [at]: сам себя — нож, имя — он не закрывает.
-  SightCone without(Vec2 at) => SightCone(
+  /// То же для бойца радиуса [radius], стоящего в [at]: сам себя — нож, имя — он не закрывает, а вошёл в круг
+  /// краем — виден целиком.
+  SightCone without(Vec2 at, double radius) => SightCone(
     from: from,
     facing: facing,
     angle: half * 2,
     reach: reach,
+    near: near > 0 && (at - from).length - radius <= near ? math.max(near, (at - from).length + radius * 3) : near,
     columns: columns,
     bodies: bodies.where((b) => (b.center - at).length > b.radius / 2),
   );
@@ -68,7 +75,7 @@ class SightCone {
     final way = point - from;
     final distance = way.length;
     if (distance < 1e-9) return true;
-    return distance <= reach && signed(math.atan2(way.y, way.x) - facing).abs() <= half && _cast(way * (1 / distance), distance) >= distance;
+    return (distance <= near || distance <= reach && signed(math.atan2(way.y, way.x) - facing).abs() <= half) && _cast(way * (1 / distance), distance) >= distance;
   }
 
   /// Виден ли хотя бы край круга.
@@ -77,6 +84,7 @@ class SightCone {
     final way = center - from;
     final distance = way.length;
     if (distance < 1e-9) return !isBlind;
+    if (near > 0 && distance - radius <= near && contains(from + way * (math.max(0, distance - radius - 1e-6) / distance))) return true;
     final side = Vec2(-way.y, way.x) * (radius * 0.9 / distance);
     return contains(center + side) || contains(center - side);
   }
@@ -87,7 +95,10 @@ class SightCone {
   List<Vec2> _outline() {
     if (isBlind) return const [];
     const steps = 32;
-    final offsets = [for (var i = 0; i <= steps; i++) -half + 2 * half * i / steps];
+    // Конус и, если есть круг, остаток оборота вокруг бойца.
+    final offsets = [if (half > 0) for (var i = 0; i <= steps; i++) -half + 2 * half * i / steps];
+    final back = 2 * math.pi - 2 * half;
+    final around = [if (near > 0 && back > 0) for (var i = 0; i <= steps; i++) half + back * i / steps];
 
     for (final c in columns.followedBy(bodies)) {
       final way = c.center - from;
@@ -98,20 +109,27 @@ class SightCone {
       // Касательные — по обе стороны, между ними — изгиб колонны.
       for (final part in const [-1.001, -0.999, -0.95, -0.8, -0.5, 0.0, 0.5, 0.8, 0.95, 0.999, 1.001]) {
         final offset = middle + edge * part;
-        if (offset.abs() < half) offsets.add(offset);
+        final turn = signed(offset);
+        if (turn.abs() < half) {
+          offsets.add(turn);
+        } else if (around.isNotEmpty) {
+          around.add(turn < 0 ? turn + 2 * math.pi : turn);
+        }
       }
     }
     offsets.sort();
+    around.sort();
 
     return [
-      from,
-      for (final offset in offsets) _end(facing + offset),
+      if (around.isEmpty) from,
+      for (final offset in offsets) _end(facing + offset, reach),
+      for (final offset in around) _end(facing + offset, near),
     ];
   }
 
-  Vec2 _end(double angle) {
+  Vec2 _end(double angle, double limit) {
     final direction = Vec2(math.cos(angle), math.sin(angle));
-    return from + direction * _cast(direction, reach);
+    return from + direction * _cast(direction, limit);
   }
 
   /// Сколько проходит взгляд до ближайшей колонны или спины бойца, не дальше [limit].

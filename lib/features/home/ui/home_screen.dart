@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/features/onboarding/newcomer.dart';
 import 'package:front/features/onboarding/pointing_arrow.dart';
@@ -32,10 +34,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     await setLocale(ref, option.locale);
   }
 
+  /// Закрыть приложение самому можно на Android и на компьютере; в браузере и на iOS — нельзя.
+  static bool get _closable => !kIsWeb && defaultTargetPlatform != TargetPlatform.iOS;
+
   void _handleMenuSelection(BuildContext context, String value) {
     switch (value) {
       case 'settings':
         Navigator.pushNamed(context, '/settings');
+        break;
+      case 'close':
+        SystemNavigator.pop();
         break;
       // case 'google':
       //   // TODO: авторизация через Google
@@ -92,6 +100,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             icon: const Icon(Icons.menu),
             itemBuilder: (context) => [
               PopupMenuItem(value: 'settings', child: Text('⚙️ ${S.of(context).settings}')),
+              if (_closable) PopupMenuItem(key: const Key('closeGame'), value: 'close', child: Text('🚪 ${S.of(context).closeGame}')),
               // const PopupMenuDivider(),
               // const PopupMenuItem(
               //   value: 'google',

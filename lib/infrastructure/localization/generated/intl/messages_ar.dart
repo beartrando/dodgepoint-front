@@ -30,27 +30,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "خطأ: ${error}";
 
-  static String m5(count) => "اللاعبون: ${count}";
+  static String m5(minutes, seconds) => "${minutes} د ${seconds} ث";
 
-  static String m6(minutes, seconds) => "${minutes} د ${seconds} ث";
+  static String m6(count) => "المشاركون: ${count}";
 
-  static String m7(count) => "المشاركون: ${count}";
+  static String m7(experience) => "الخبرة: ${experience}";
 
-  static String m8(experience) => "الخبرة: ${experience}";
+  static String m8(id) => "المعرّف: ${id}";
 
-  static String m9(id) => "المعرّف: ${id}";
+  static String m9(level) => "المستوى: ${level}";
 
-  static String m10(level) => "المستوى: ${level}";
+  static String m10(nickname) => "اللقب: ${nickname}";
 
-  static String m11(nickname) => "اللقب: ${nickname}";
+  static String m11(rating) => "التقييم: ${rating}";
 
-  static String m12(rating) => "التقييم: ${rating}";
+  static String m12(seconds) => "(${seconds} ث)";
 
-  static String m13(seconds) => "(${seconds} ث)";
+  static String m13(eliminations) => "أفضل معركة، الإقصاءات: ${eliminations}";
 
-  static String m14(eliminations) => "أفضل معركة، الإقصاءات: ${eliminations}";
-
-  static String m15(button) => "املأ عدة صفوف ليظهر زر «${button}»";
+  static String m14(button) => "املأ عدة صفوف ليظهر زر «${button}»";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -161,6 +159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("أُلغيت"),
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("إغلاق اللعبة"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "انقطع الاتصال بالخادم",
     ),
@@ -198,7 +197,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "لقد خرجت من المعركة",
     ),
     "gameOver": MessageLookupByLibrary.simpleMessage("انتهت اللعبة"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("الترتيب"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("العب مجددًا"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("ترقية"),
@@ -206,10 +204,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "قف عليه لتبديل السلاح",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("الموجّهة"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("تم إقصاؤهم"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("لا توجد معارك بعد"),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("المتلقاة"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("سجل المعارك"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("شاشة أفقية"),
@@ -252,13 +250,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 مقص"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("تم نسخ المعرّف"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("نسخ المعرّف"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("تم حفظ الملف الشخصي"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("الإقصاءات"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("لا توجد بيانات بعد"),
@@ -271,7 +269,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "سيُعاد تشغيل الخادم قريبًا",
     ),
@@ -295,7 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "يغلب الورقة ويخسر أمام الحجر",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("المعارك"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("الإقصاءات"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("الإصابات الموجّهة"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("الإصابات المتلقاة"),
@@ -316,7 +314,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "الأيدي البنفسجية أقوى: اهرب",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "يفوز أول من يجمع العدد المطلوب من السيوف",
     ),
@@ -325,9 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("ضد"),
     "vibration": MessageLookupByLibrary.simpleMessage("الاهتزاز"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "كاميرا تلقائية: المتصدر ولاعبون عشوائيون",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("شاشة نظيفة"),
     "watchNext": MessageLookupByLibrary.simpleMessage("اللاعب التالي"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("اللاعب السابق"),
     "watchShadows": MessageLookupByLibrary.simpleMessage("الرؤية بعيني اللاعب"),

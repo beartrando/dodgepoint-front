@@ -31,6 +31,10 @@ class BladeArt {
   final _trail = Paint()
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
+  /// Двумя обводками, без размытия: оно дорого, а ножей на экране бывает много.
+  final _glow = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeJoin = StrokeJoin.round;
   final math.Random _random;
   final Map<String, ({int strikes, double at, BladeMove move})> _seen = {};
 
@@ -72,8 +76,8 @@ class BladeArt {
     blade: a.blade + (b.blade - a.blade) * t,
   );
 
-  /// Рука бойца [p] в [center], глядящего на [angle]; [color] — цвет кулака.
-  void paint(Canvas canvas, BattleParticipant p, Offset center, double angle, double time, Paint color) {
+  /// Рука бойца [p] в [center], глядящего на [angle]; [color] — цвет кулака, [glow] — свечение клинка.
+  void paint(Canvas canvas, BattleParticipant p, Offset center, double angle, double time, Paint color, {Color? glow}) {
     final t = progress(p, time);
     final move = moveOf(p.profileId)!;
     final at = pose(move, t);
@@ -87,7 +91,7 @@ class BladeArt {
     canvas
       ..translate(math.cos(at.angle) * at.reach * r, math.sin(at.angle) * at.reach * r)
       ..rotate(at.blade);
-    paintKnife(canvas, r, color, grow: growth(p.power));
+    paintKnife(canvas, r, color, grow: growth(p.power), glow: glow);
     canvas.restore();
   }
 
@@ -107,16 +111,21 @@ class BladeArt {
     }
   }
 
-  /// Нож в кулаке: кулак в начале координат, клинок — вправо; [r] — радиус бойца, [grow] — во сколько раз больше сам нож.
-  void paintKnife(Canvas canvas, double r, Paint fist, {double grow = 1}) {
+  /// Нож в кулаке: кулак в начале координат, клинок — вправо; [r] — радиус бойца, [grow] — во сколько раз больше сам нож,
+  /// [glow] — цвет свечения клинка (TASK-297).
+  void paintKnife(Canvas canvas, double r, Paint fist, {double grow = 1, Color? glow}) {
+    final blade = Path()..addPolygon([Offset(r * 0.4, -r * 0.15), Offset(r * 1.1, -r * 0.15), Offset(r * 1.45, r * 0.15), Offset(r * 0.4, r * 0.15)], true);
     canvas
       ..save()
-      ..scale(grow)
+      ..scale(grow);
+    if (glow != null) {
+      canvas
+        ..drawPath(blade, _glow..color = glow.withValues(alpha: 0.45)..strokeWidth = r * 0.55)
+        ..drawPath(blade, _glow..color = glow.withValues(alpha: 0.9)..strokeWidth = r * 0.25);
+    }
+    canvas
       ..drawRect(Rect.fromLTRB(-r * 0.5, -r * 0.11, r * 0.4, r * 0.11), _wood)
-      ..drawPath(
-        Path()..addPolygon([Offset(r * 0.4, -r * 0.15), Offset(r * 1.1, -r * 0.15), Offset(r * 1.45, r * 0.15), Offset(r * 0.4, r * 0.15)], true),
-        _steel,
-      )
+      ..drawPath(blade, _steel)
       ..drawRect(Rect.fromLTRB(r * 0.36, -r * 0.27, r * 0.48, r * 0.27), _wood)
       ..restore()
       ..drawCircle(Offset.zero, r * 0.38, _outline)

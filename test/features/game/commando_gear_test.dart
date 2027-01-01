@@ -35,9 +35,9 @@ BattleParticipant _fighter(String id, double x, double y, {double facing = 0, in
 BattleZone _zone(BonusKind kind, double x, double y, double radius, [String owner = 'me']) =>
     BattleZone(kind: kind, ownerId: owner, center: Vec2(x, y), radius: radius, until: _later);
 
-BattleState _state(List<BattleParticipant> participants, {List<BattleZone> zones = const [], List<BattlePickup> pickups = const []}) => BattleState(
+BattleState _state(List<BattleParticipant> participants, {List<BattleZone> zones = const [], List<BattlePickup> pickups = const [], double sight = 0, double hasteStep = 0}) => BattleState(
   id: 'b', status: BattleStatus.started, mapWidth: 400, mapHeight: 400, projectiles: const [], pickups: pickups,
-  receivedAt: DateTime.now(), participants: participants, viewAngle: 90, zones: zones,
+  receivedAt: DateTime.now(), participants: participants, viewAngle: 90, zones: zones, sight: sight, hasteStep: hasteStep,
 );
 
 SightCone _cone(BattleState state) => SightCone.of(state, state.participant('me')!, const Vec2(200, 200), 0, 600);
@@ -52,11 +52,44 @@ void main() {
     expect(shaded.outline.skip(1).where((p) => (p.y - 200).abs() < 1 && p.x > 200).map((p) => p.x.round()), everyElement(298));
   });
 
-  test('щиты (TASK-291): свечение меняется на числах Фибоначчи, пороги — с коэффициентом', () {
-    expect([for (final n in [1, 2, 3, 4, 5, 7, 8, 12, 13, 21]) ShieldArt.level(n)], [0, 1, 2, 2, 3, 3, 4, 4, 5, 6]);
-    expect([for (final n in [1, 3, 4, 6, 10]) ShieldArt.level(n, 2)], [0, 0, 1, 2, 3]);
-    expect({for (var level = 0; level < 8; level++) ShieldArt.color(level)}, hasLength(8));
-    expect(ShieldArt.color(ShieldArt.level(1000)), isNotNull);
+  test('щиты (TASK-302): серый, зелёный, синий, фиолетовый, белый — границы 2, 3, 5, 8 на коэффициент, дальше белый', () {
+    final colors = [for (final n in [1, 2, 3, 4, 5, 6, 8, 9, 1000]) ShieldArt.color(n)];
+    expect(colors.toSet(), hasLength(5));
+    expect([for (final c in colors) colors.indexOf(c)], [0, 0, 2, 3, 3, 5, 5, 7, 7]);
+    expect([for (final n in [4, 6, 10, 16, 17]) ShieldArt.color(n, 2)], [for (final n in [2, 3, 5, 8, 9]) ShieldArt.color(n)]);
+    expect([for (final n in [2, 3, 5, 8]) ShieldArt.reach(n + 1) > ShieldArt.reach(n)], everyElement(isTrue));
+  });
+
+  test('«скорости» считаются по частоте ударов (TASK-297)', () {
+    int count(double haste, double step) => BattleState(
+      id: 'b', status: BattleStatus.started, mapWidth: 1, mapHeight: 1, projectiles: const [], pickups: const [], receivedAt: DateTime.now(), participants: const [], hasteStep: step,
+    ).hastesOf(_fighter('a', 0, 0, haste: haste));
+    expect([count(1, 0.1), count(1.3, 0.1), count(2, 0.1), count(1.3, 0)], [0, 3, 10, 0]);
+  });
+
+  group('круг видимости (TASK-307)', () {
+    SightCone around(List<BattleParticipant> others, {double sight = 1.5, List<BattleEffect> effects = const []}) =>
+        _cone(_state([_fighter('me', 200, 200, effects: effects), ...others], sight: sight));
+
+    test('за спиной видно в круге, дальше — нет; растёт с чутьём; лежащий не видит', () {
+      final cone = around(const []);
+      expect([for (final x in [174.0, 172.0]) cone.contains(Vec2(x, 200))], [true, false]);
+      expect(around(const [], effects: [_effect(BonusKind.sense, 100)]).contains(const Vec2(101, 200)), isTrue);
+      expect(around(const [], sight: 0).contains(const Vec2(199, 200)), isFalse);
+      // Край видимого — одной линией вокруг: впереди до края, сзади по кругу.
+      final ends = cone.outline.map((p) => (p - const Vec2(200, 200)).length.round()).toSet();
+      expect(ends, {27, 600});
+    });
+
+    test('вошёл краем — виден целиком; за колонной и за другим — нет', () {
+      SightCone own(SightCone cone, double x) => cone.without(Vec2(x, 200), 18);
+      expect([own(around(const []), 156).touches(const Vec2(156, 200), 18), own(around(const []), 154).touches(const Vec2(154, 200), 18)], [true, false]);
+      expect(own(around(const []), 156).contains(const Vec2(139, 200)), isTrue);
+
+      final sense = [_effect(BonusKind.sense, 150)];
+      final behind = around([_fighter('a', 140, 200)], effects: sense);
+      expect([behind.contains(const Vec2(140, 200)), behind.contains(const Vec2(90, 200)), behind.contains(const Vec2(140, 260))], [true, false, true]);
+    });
   });
 
   test('наступившего на вспышку видят все, и невидимого (TASK-290)', () {
@@ -65,7 +98,7 @@ void main() {
       _fighter('a', 100, 200, effects: [_effect(BonusKind.invisibility)]),
       _fighter('b', 100, 200, effects: [_effect(BonusKind.invisibility), _effect(BonusKind.reveal, 0.5)]),
     ];
-    expect([BattleState.hides(plain, me), BattleState.hides(flashed, me), BattleState.senses(me, flashed)], [true, false, true]);
+    expect([BattleState.hides(plain, me), BattleState.hides(flashed, me), BattleState.isRevealed(flashed)], [true, false, true]);
   });
 
   test('«угол обзора» расширяет конус', () {
@@ -73,13 +106,14 @@ void main() {
     expect(_cone(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)])])).half, closeTo(math.pi / 2, 1e-9));
   });
 
-  test('музыка не выдаёт невидимого, а чутьё слышит и за спиной', () {
+  test('музыка не выдаёт невидимого, и с чутьём; видимого чутьё слышит и за спиной', () {
     Heat heat(BattleParticipant me, BattleParticipant other) => BattleHeat().observe(_state([me, other]), me, DateTime.now());
     final me = _fighter('me', 200, 200);
 
     expect(heat(me, _fighter('a', 300, 200)), Heat.fight);
     expect(heat(me, _fighter('a', 300, 200, effects: [_effect(BonusKind.invisibility)])), Heat.calm);
-    expect(heat(_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), _fighter('a', 100, 200, effects: [_effect(BonusKind.invisibility)])), Heat.fight);
+    expect(heat(_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), _fighter('a', 100, 200)), Heat.fight);
+    expect(heat(_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), _fighter('a', 100, 200, effects: [_effect(BonusKind.invisibility)])), Heat.calm);
   });
 
   test('нож больше на 8 % за усиление, не больше чем вдвое; чаще удары — короче взмах', () {
@@ -92,16 +126,19 @@ void main() {
   test('с провода: капканы с хозяином, сила бонуса, частота ударов', () {
     final battle = battle_proto.BattleObject()
       ..id = 'b'
+      ..kills.add(battle_proto.BattleKill()..id = 7..killerId = 'me'..victimId = 'a'..weapon = battle_proto.KillWeapon.KILL_WEAPON_KNIFE)
       ..zones.add(battle_proto.BattleZone()..kind = battle_proto.BonusKind.BONUS_TRAP..owner = 1..radius = 14..center = (battle_proto.Vec2()..x = 5..y = 6))
       ..fighters = (battle_proto.BattleFighters()
         ..names.add(battle_proto.BattleFighterName()..number = 1..profileId = 'me')
         ..list.add(battle_proto.BattleFighter()..number = 1..haste = 130..effects.add(battle_proto.BattleEffect()..kind = battle_proto.BonusKind.BONUS_SENSE..strength = 600)));
-    final properties = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()..id = 'b'..map = (battle_proto.BattleMap()..width = 400..height = 400..viewAngle = 90));
+    final properties = BattleConverter.propertiesFromProto(battle_proto.BattleProperties()..id = 'b'..map = (battle_proto.BattleMap()..width = 400..height = 400..viewAngle = 90..sight = 1.5..hasteGlow = 2..hasteStep = 0.1..shieldGlow = 3));
     KnownFighters().apply(battle, properties.arena);
     final state = BattleConverter.fromProto(battle, properties: properties);
 
     expect(state.zones.single, isA<BattleZone>().having((z) => (z.kind, z.ownerId, z.radius, z.center.x), 'зона', (BonusKind.trap, 'me', 14, 5)));
     expect(state.participants.single.haste, 1.3);
+    expect([state.sight, state.hasteGlow, state.hasteStep, state.shieldGlow, state.hastesOf(state.participants.single)], [1.5, 2, closeTo(0.1, 1e-6), 3, 3]);
+    expect(state.kills.single, isA<BattleKill>().having((k) => (k.id, k.killerId, k.victimId, k.weapon), 'строка', (7, 'me', 'a', KillWeapon.knife)));
     expect(state.participants.single.effect(BonusKind.sense)!.strength, 600);
   });
 
@@ -144,7 +181,7 @@ void main() {
       expect(plain(260, 170), inInclusiveRange(30, 110));
 
       final sense = await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 600)]), hidden, behind]));
-      expect(sense(300, 200), inInclusiveRange(60, 160));
+      expect(sense(300, 200), 0);
       expect(sense(100, 200), greaterThan(200));
 
       final all = await draw(_state([_fighter('me', 200, 200), hidden, behind], zones: [trap]), spectator: true);
@@ -199,6 +236,17 @@ void main() {
             zones: [_zone(BonusKind.reveal, 260, 225, 14, ''), _zone(BonusKind.trap, 330, 215, 14, 'far')]),
         name: 'shade',
       );
+      // Круг видимости (TASK-307): кто коснулся его краем — виден целиком и за спиной; свечение ножа — по «скоростям» (TASK-297).
+      final near = await draw(
+        _state([_fighter('me', 200, 200, effects: [_effect(BonusKind.sense, 90)]), _fighter('touch', 95, 200), _fighter('beyond', 200, 320),
+          for (final (i, n) in const [1, 3, 5, 8, 9].indexed) _fighter('h$n', 290.0 + i % 2 * 40, 130.0 + i * 35, haste: 1 + n * 0.1)], sight: 1.5, hasteStep: 0.1),
+        name: 'circle',
+      );
+      expect([near(95, 200), near(80, 200)], everyElement(greaterThan(200)));
+      expect(near(200, 320), 0);
+      final blades = await draw(_state([for (final (i, n) in const [0, 1, 3, 5, 8, 9].indexed) _fighter('h$n', 60.0 + i * 55, 200, haste: 1 + n * 0.1)], hasteStep: 0.1), spectator: true, name: 'blades');
+      // Сбоку от клинка: у «скорости» светится, без неё — пол.
+      expect([blades(85, 210), blades(140, 210)], [lessThan(60), greaterThan(60)]);
       await draw(_state([_fighter('me', 200, 200, effects: [_effect(BonusKind.view, 180)]), _fighter('a', 300, 160, facing: math.pi)]), name: 'gear_view');
     });
   });

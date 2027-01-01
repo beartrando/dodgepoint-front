@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,6 +53,31 @@ void main() {
     }
     expect(opened, ['/battles', '/battle/training']);
   });
+
+  for (final (platform, shown) in [(TargetPlatform.android, true), (TargetPlatform.windows, true), (TargetPlatform.iOS, false)]) {
+    testWidgets('«Закрыть игру» в меню под «Настройками»: $platform — $shown', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        calls.add(call.method);
+        return null;
+      });
+      await show(tester, []);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      final close = find.textContaining('Закрыть игру');
+      expect(close, shown ? findsOneWidget : findsNothing);
+      if (shown) {
+        expect(tester.getTopLeft(close).dy, greaterThan(tester.getTopLeft(find.textContaining('Настройки')).dy));
+        await tester.tap(close);
+        await tester.pumpAndSettle();
+        expect(calls, contains('SystemNavigator.pop'));
+      }
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null);
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
 
   testWidgets('TASK-196: сервер недоступен — полоска, кнопки не нажимаются; вернулся — всё само', (tester) async {
     final opened = <String?>[];

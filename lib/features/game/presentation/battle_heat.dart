@@ -87,7 +87,7 @@ class BattleHeat {
       final speed = p.velocity - me.velocity;
       final closing = length > 0 ? -(way.x * speed.x + way.y * speed.y) / length : 0.0;
       final distance = length - math.max(0, closing) * ahead;
-      final seen = sight == null || BattleState.senses(me, p) || !BattleState.hides(p, me) && sight.touches(p.position, p.radius);
+      final seen = sight == null || BattleState.isRevealed(p) || !BattleState.hides(p, me) && sight.touches(p.position, p.radius);
       if (distance < nearest && seen) nearest = distance;
     }
     return nearest;

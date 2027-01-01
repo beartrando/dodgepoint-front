@@ -37,6 +37,7 @@ import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
 import 'package:front/features/game/ui/widgets/reconnect_overlay.dart';
 import 'package:front/features/game/ui/widgets/upgrade_button.dart';
+import 'package:front/features/game/ui/widgets/kill_feed.dart';
 import 'package:front/features/game/ui/widgets/weapon_pick_prompt.dart';
 import 'package:front/features/game/ui/widgets/winner_panel.dart';
 import 'package:front/features/game/ui/widgets/virtual_joystick.dart';
@@ -47,6 +48,7 @@ import 'package:front/features/onboarding/tutorial.dart';
 import 'package:front/features/onboarding/tutorial_panel.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
+import 'package:front/features/game/presentation/combat_sounds.dart';
 import 'package:front/infrastructure/audio/soundtrack.dart';
 import 'package:front/infrastructure/audio/soundtrack_provider.dart';
 import 'package:front/infrastructure/audio/sword_break_sound.dart';
@@ -118,6 +120,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
   late final ClientTelemetryProbes _probes;
   late final DodgeGame _game;
   late final Soundtrack _music;
+  late final CombatSounds _sounds;
   final BattleHeat _heat = BattleHeat();
   final FocusNode _focusNode = FocusNode();
   StreamSubscription<BattleState>? _subscription;
@@ -184,7 +187,8 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     _controls.cameraAngle = () => _game.cameraAngle;
     _controls.swordsman = () => _view.me?.isSwordsman ?? false;
     _game.viewShift = () => _controls.viewShift;
-    _music = ref.read(soundtrackProvider);
+    _music = ref.read(soundtrackProvider)..onSong = _channel.music;
+    _sounds = ref.read(combatSoundsProvider)..reset();
 
     _client = ref.read(battleClientProvider);
     _rating = BattleRatingPoller(getRating: _client.getRating, myId: _channel.profileId);
@@ -281,9 +285,10 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
     final respawned = lives != null && _lastLives != null && me!.respawns > _lastRespawns;
     _lastRespawns = me?.respawns ?? 0;
 
-    if (battle.isMelee && me != null) {
-      // Выбывание слышно сразу, а не при возвращении (TASK-262).
-      if (lives! < (_lastLives ?? 0)) feedback.execute(battle.isDown(me) ? const LoseEvent() : const RejectMoveEvent());
+    if (battle.isMelee) {
+      // Звуки — свои (TASK-311), здесь только вибрация; выбывание — сразу, а не при возвращении (TASK-262).
+      _sounds.observe(battle, me);
+      if (me != null && lives! < (_lastLives ?? 0)) feedback.vibrate(battle.isDown(me) ? const LoseEvent() : const RejectMoveEvent());
     } else if (respawned) {
       feedback.execute(const LoseEvent());
     } else if (lives != null && _lastLives != null && lives < _lastLives!) {
@@ -471,14 +476,16 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                 children: [
                   _buildControls(me),
                   GameHud(
-                    players: battle.activeCount,
                     lives: me.lives,
                     strength: StrengthBadge(battle: battle, fighter: me),
                     remainingMs: battle.remainingMs,
                     onBack: _exit,
                     onRating: () => setState(() => _showRating = !_showRating),
+                    teams: battle.hasBases ? TeamsBoard(bases: battle.bases, myTeam: _view.side) : null,
+                    effects: EffectsBar(effects: me.effects, now: DateTime.now(), swordsman: me.isSwordsman),
+                    kills: KillFeed(battle: battle, view: _view, profiles: _profiles),
                     standing: battle.hasBases
-                        ? TeamsBoard(bases: battle.bases, myTeam: _view.side)
+                        ? null
                         : ValueListenableBuilder<List<BattleRatingRow>>(
                             valueListenable: _rating.rating,
                             builder: (context, rows, _) => Standing(rows: rows, myId: _channel.profileId, profiles: _profiles),
@@ -522,7 +529,7 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
               child: FractionallySizedBox(widthFactor: 0.34, child: Column(mainAxisSize: MainAxisSize.min, children: [panel, const SizedBox(height: 8)])),
             )
           : Padding(
-              padding: const EdgeInsets.fromLTRB(12, 140, 12, 0),
+              padding: const EdgeInsets.fromLTRB(12, 190, 12, 0),
               child: Align(alignment: Alignment.topCenter, child: panel),
             ),
     );
@@ -572,16 +579,6 @@ class _BattleArenaState extends ConsumerState<_BattleArena> with WidgetsBindingO
                   bottom: zoneHeight + 8,
                   child: WeaponPickPrompt(key: const ValueKey('weaponPickPrompt'), pickup: weapon, me: me),
                 ),
-              // Справа на этой высоте — ближайшие к победе (TASK-184).
-              PositionedDirectional(
-                start: 12,
-                end: 180,
-                top: 52,
-                child: Align(
-                  alignment: AlignmentDirectional.topStart,
-                  child: EffectsBar(effects: me.effects, now: DateTime.now(), swordsman: me.isSwordsman),
-                ),
-              ),
             ],
           );
         },

@@ -4,6 +4,7 @@
   "play": "Play",
   "playTraining": "Training",
   "settings": "Settings",
+  "closeGame": "Close the game",
   "music": "Music",
   "musicStatic": "Static",
   "musicAdaptive": "Adaptive",
@@ -78,7 +79,6 @@
     }
   },
   "localeLoadingError": "Failed to load locale. Please try again later.",
-  "gamePlayers": "Players: {count}",
   "@gameLevel": {
     "placeholders": {
       "level": {}
@@ -206,7 +206,7 @@
   "nextBattleWaiting": "Waiting for the next battle…",
   "watchPrevious": "Previous player",
   "watchNext": "Next player",
-  "watchAuto": "Auto camera: the leader and random players",
+  "watchClean": "Clean screen",
   "watchShadows": "See through the player's eyes",
   "serverRestartSoon": "The server will restart soon",
   "@serverRestartSoon": {

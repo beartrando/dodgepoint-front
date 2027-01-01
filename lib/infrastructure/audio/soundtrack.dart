@@ -28,6 +28,9 @@ class Soundtrack {
       _songs = songs,
       _adaptive = adaptive;
 
+  /// Кому сообщать, какая песня заиграла (TASK-309): бой и песня.
+  set onSong(void Function(String battleId, String track)? listener) => _songs.onSong = listener;
+
   /// Повторный вызов для того же боя с теми же песнями ничего не меняет.
   Future<void> play(Object owner, String battleId, List<String> tracks) async {
     _owner = owner;

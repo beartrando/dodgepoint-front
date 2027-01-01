@@ -6,6 +6,7 @@ import 'package:front/contracts/proto/battle.pb.dart' as battle_proto;
 import 'package:front/features/game/domain/battle_properties.dart';
 import 'package:front/features/game/domain/battle_arena.dart';
 import 'package:front/features/game/domain/battle_state.dart';
+import 'package:front/features/game/domain/vec2.dart';
 import 'package:front/features/game/infrastructure/battle_converter.dart';
 import 'package:front/features/game/presentation/battle_view.dart';
 import 'package:front/features/game/presentation/elimination_marks.dart';
@@ -19,7 +20,7 @@ const _active = battle_proto.ParticipantState.PARTICIPANT_ACTIVE;
 const _out = battle_proto.ParticipantState.PARTICIPANT_ELIMINATED;
 const _left = battle_proto.ParticipantState.PARTICIPANT_LEFT;
 
-BattleState _state(Map<String, battle_proto.ParticipantState> participants, {double column = 0}) => BattleConverter.fromProto(
+BattleState _state(Map<String, battle_proto.ParticipantState> participants, {double column = 0, Map<String, double> places = const {}}) => BattleConverter.fromProto(
   battle_proto.BattleObject()
     ..id = 'b'
     ..status = battle_proto.BattleStatus.STARTED
@@ -30,7 +31,7 @@ BattleState _state(Map<String, battle_proto.ParticipantState> participants, {dou
           ..state = e.value
           ..radius = 18
           ..position = (battle_proto.Vec2()
-            ..x = 300
+            ..x = places[e.key] ?? 300
             ..y = 300),
     ]),
   properties: BattleProperties(
@@ -48,39 +49,58 @@ void main() {
     test('сначала — первый активный; кнопки — по кругу, мимо выбывших', () {
       final watched = WatchedPlayer();
 
-      expect(watched.update(const [], at(0)), isNull);
-      expect(watched.update(_state({'x': _out, 'a': _active, 'b': _active, 'c': _active}).participants, at(0)), 'a');
+      expect(watched.update(_state({}), at(0)), isNull);
+      expect(watched.update(_state({'x': _out, 'a': _active, 'b': _active, 'c': _active}), at(0)), 'a');
       expect(watched.next(), 'b');
       expect(watched.next(), 'c');
       expect(watched.next(), 'a');
       expect(watched.previous(), 'c');
     });
 
-    test('выбыл — 2 секунды на месте, потом следующий по списку', () {
-      final watched = WatchedPlayer()..update(_state({'a': _active, 'b': _active, 'c': _active}).participants, at(0));
+    test('выбыл — 2 секунды на месте, потом ближайший к месту гибели (TASK-298)', () {
+      final watched = WatchedPlayer()..update(_state({'a': _active, 'b': _active, 'c': _active}), at(0));
       watched.next();
-      final lost = _state({'a': _active, 'b': _out, 'c': _active}).participants;
+      final lost = _state({'a': _active, 'b': _out, 'c': _active}, places: {'a': 500, 'c': 400});
 
       expect(watched.update(lost, at(100)), 'b');
       expect(watched.update(lost, at(2000)), 'b');
       expect(watched.update(lost, at(2100)), 'c');
     });
 
-    test('пропал из снимка — следующий, никого не пропуская', () {
-      final watched = WatchedPlayer()..update(_state({'a': _active, 'b': _active, 'c': _active}).participants, at(0));
+    test('пропал из снимка — ближайший', () {
+      final watched = WatchedPlayer()..update(_state({'a': _active, 'b': _active, 'c': _active}), at(0));
       watched.next();
-      final gone = _state({'a': _active, 'c': _active}).participants;
+      final gone = _state({'a': _active, 'c': _active}, places: {'a': 500, 'c': 400});
 
       expect(watched.update(gone, at(100)), 'b');
       expect(watched.update(gone, at(2200)), 'c');
     });
 
-    test('вернулся за время паузы — остаёмся с ним; больше никого нет — на месте', () {
-      final watched = WatchedPlayer()..update(_state({'a': _active}).participants, at(0));
+    test('в ближнем бою лежащий — погиб: 2 секунды и к ближайшему; стрелки работают и тогда', () {
+      BattleState melee(double lives) => BattleState(
+        id: 'b', status: BattleStatus.started, mapWidth: 1000, mapHeight: 1000, projectiles: const [], pickups: const [], receivedAt: t0, viewAngle: 90,
+        participants: [
+          for (final (id, x, hp) in [('a', 0.0, lives), ('b', 500.0, 1.0), ('c', 100.0, 1.0), ('d', 50.0, 0.0)])
+            BattleParticipant(profileId: id, state: ParticipantState.active, connected: true, position: Vec2(x, 0), velocity: Vec2.zero, radius: 18,
+                lives: hp, invulnerableUntil: null, targetId: null, aim: Vec2.zero),
+        ],
+      );
+      final watched = WatchedPlayer()..update(melee(1), at(0));
+      expect([watched.id, watched.update(melee(0), at(50)), watched.update(melee(0), at(2050))], ['a', 'a', 'c']);
+      expect(watched.update(melee(1), at(9000)), 'c');
 
-      expect(watched.update(_state({'a': _out}).participants, at(100)), 'a');
-      expect(watched.update(_state({'a': _out}).participants, at(5000)), 'a');
-      expect(watched.update(_state({'a': _active}).participants, at(5100)), 'a');
+      final other = WatchedPlayer()
+        ..update(melee(1), at(0))
+        ..update(melee(0), at(50));
+      expect(other.next(), 'b');
+    });
+
+    test('вернулся за время паузы — остаёмся с ним; больше никого нет — на месте', () {
+      final watched = WatchedPlayer()..update(_state({'a': _active}), at(0));
+
+      expect(watched.update(_state({'a': _out}), at(100)), 'a');
+      expect(watched.update(_state({'a': _out}), at(5000)), 'a');
+      expect(watched.update(_state({'a': _active}), at(5100)), 'a');
       expect(watched.next(), 'a');
     });
   });

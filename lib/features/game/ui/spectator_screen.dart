@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:front/domain/profile/value_objects/profile_id.dart';
 import 'package:front/features/game/domain/battle_list_item.dart';
@@ -21,6 +22,7 @@ import 'package:front/features/game/presentation/watched_player.dart';
 import 'package:front/features/game/ui/widgets/arena_canvas.dart';
 import 'package:front/features/game/ui/widgets/game_hud.dart';
 import 'package:front/features/game/ui/widgets/game_over_panel.dart';
+import 'package:front/features/game/ui/widgets/kill_feed.dart';
 import 'package:front/features/game/ui/widgets/maintenance_banner.dart';
 import 'package:front/features/game/ui/widgets/next_battle_panel.dart';
 import 'package:front/features/game/ui/widgets/rating_table.dart';
@@ -32,6 +34,7 @@ import 'package:front/features/game/ui/widgets/spectator_bar.dart';
 import 'package:front/features/profile/providers/my_profile_provider.dart';
 import 'package:front/features/profile/providers/profile_provider.dart';
 import 'package:front/features/setting/application/setting_provider.dart';
+import 'package:front/features/game/presentation/combat_sounds.dart';
 import 'package:front/infrastructure/audio/soundtrack.dart';
 import 'package:front/infrastructure/audio/soundtrack_provider.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
@@ -91,11 +94,11 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   late final BattleView _view = BattleView('', viewerId: widget.channel.profileId);
   final ParticipantProfiles _profiles = ParticipantProfiles();
   final WatchedPlayer _watched = WatchedPlayer();
-  final AutoWatch _auto = AutoWatch();
   late final SpectatorMode _mode;
   late final DodgeGame _game = DodgeGame(view: _view, profiles: _profiles, spectator: true);
   late final BattleClient _client;
   late final Soundtrack _music;
+  late final CombatSounds _sounds;
   final BattleHeat _heat = BattleHeat();
   late final BattleRatingPoller _rating;
   late final BattleReconnect _reconnect = BattleReconnect(
@@ -116,11 +119,15 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   bool _ended = false;
   bool _showRating = false;
 
+  /// «Чистый экран» (TASK-296): органов управления нет, нажатие возвращает их.
+  bool _clean = false;
+
   @override
   void initState() {
     super.initState();
     _client = ref.read(battleClientProvider);
-    _music = ref.read(soundtrackProvider);
+    _music = ref.read(soundtrackProvider)..onSong = widget.channel.music;
+    _sounds = ref.read(combatSoundsProvider)..reset();
     ref.listenManual(settingProvider.select((setting) => setting.musicMode), (_, _) => unawaited(_music.modeChanged()));
     _mode = ref.read(spectatorModeProvider)..addListener(_onMode);
     _onMode();
@@ -134,6 +141,7 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   @override
   void dispose() {
     _mode.removeListener(_onMode);
+    if (_clean) _showSystemPanels(true);
     _retry?.cancel();
     _subscription?.cancel();
     _reconnect.dispose();
@@ -187,15 +195,11 @@ class _SpectatorState extends ConsumerState<_Spectator> {
   void _onBattle(BattleState battle) {
     if (battle.id != widget.battleId) return;
 
-    var id = _watched.update(battle.participants, DateTime.now());
-    if (_mode.auto) {
-      final leader = _rating.rating.value.where((row) => !row.out).firstOrNull?.profileId;
-      final next = _auto.pick(battle.participants, id, leader, DateTime.now());
-      if (next != null) id = _watched.choose(next);
-    }
+    final id = _watched.update(battle, DateTime.now());
     if (id != null) _view.follow(id);
     _reconnect.snapshot();
     _view.value = battle;
+    _sounds.observe(battle, _view.me);
     _music.setHeat(this, _heat.observe(battle, _view.me, DateTime.now()));
     // В бою за базы вместо рейтинга — базы (TASK-237).
     _rating.delay = widget.channel.delay;
@@ -231,14 +235,21 @@ class _SpectatorState extends ConsumerState<_Spectator> {
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  void _onMode() {
-    _game.shadows = _mode.shadows;
-    if (_mode.auto) _auto.restart();
+  void _onMode() => _game.shadows = _mode.shadows;
+
+  void _setClean(bool clean) {
+    setState(() {
+      _clean = clean;
+      _showRating = false;
+    });
+    _showSystemPanels(!clean);
   }
 
-  /// Выбрал сам — режиссёр больше не вмешивается.
+  /// Часы, связь и кнопки телефона.
+  void _showSystemPanels(bool shown) =>
+      unawaited(SystemChrome.setEnabledSystemUIMode(shown ? SystemUiMode.edgeToEdge : SystemUiMode.immersiveSticky));
+
   void _switch(String? id) {
-    _mode.auto = false;
     if (id != null) _view.follow(id);
   }
 
@@ -325,14 +336,15 @@ class _SpectatorState extends ConsumerState<_Spectator> {
               fit: StackFit.expand,
               children: [
                 GameHud(
-                  players: battle.activeCount,
                   lives: watched != null && watched.isActive ? watched.lives : 0.0,
                   strength: StrengthBadge(battle: battle, fighter: watched),
                   remainingMs: battle.remainingMs,
-                  onBack: _exit,
-                  onRating: () => setState(() => _showRating = !_showRating),
-                  standing: battle.hasBases
-                      ? TeamsBoard(bases: battle.bases, myTeam: _view.side)
+                  onBack: _clean ? null : _exit,
+                  onRating: _clean ? null : () => setState(() => _showRating = !_showRating),
+                  teams: battle.hasBases && !_clean ? TeamsBoard(bases: battle.bases, myTeam: _view.side) : null,
+                  kills: KillFeed(battle: battle, view: _view, profiles: _profiles),
+                  standing: battle.hasBases || _clean
+                      ? null
                       : ValueListenableBuilder<List<BattleRatingRow>>(
                             valueListenable: _rating.rating,
                             builder: (context, rows, _) => Standing(rows: rows, myId: _view.myId, profiles: _profiles),
@@ -343,7 +355,11 @@ class _SpectatorState extends ConsumerState<_Spectator> {
                   onPrevious: () => _switch(_watched.previous()),
                   onNext: () => _switch(_watched.next()),
                   hasShadows: battle.isMelee,
+                  clean: _clean,
+                  onClean: () => _setClean(true),
                 ),
+                if (_clean)
+                  GestureDetector(key: const ValueKey('leaveClean'), behavior: HitTestBehavior.opaque, onTap: () => _setClean(false)),
                 if (_showRating) RatingOverlay(onClose: () => setState(() => _showRating = false), child: _ratingTable(battle)),
               ],
             );

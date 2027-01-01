@@ -61,6 +61,14 @@ flutter:
     - assets/audio/effects/move.wav
     - assets/audio/effects/reject-move.wav
     - assets/audio/effects/sword-break.wav
+    # Звуки событий в командосах (TASK-311), tool/generate_combat_sounds.py
+    - assets/audio/effects/combat-hit.wav
+    - assets/audio/effects/combat-shield.wav
+    - assets/audio/effects/combat-kill.wav
+    - assets/audio/effects/combat-death.wav
+    - assets/audio/effects/combat-flash.wav
+    - assets/audio/effects/combat-trap.wav
+    - assets/audio/effects/combat-pickup.wav
 
 flutter_intl:
   enabled: true

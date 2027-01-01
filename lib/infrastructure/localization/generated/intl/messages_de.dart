@@ -30,28 +30,26 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "Fehler: ${error}";
 
-  static String m5(count) => "Spieler: ${count}";
+  static String m5(minutes, seconds) => "${minutes} Min ${seconds} s";
 
-  static String m6(minutes, seconds) => "${minutes} Min ${seconds} s";
+  static String m6(count) => "Teilnehmer: ${count}";
 
-  static String m7(count) => "Teilnehmer: ${count}";
+  static String m7(experience) => "Erfahrung: ${experience}";
 
-  static String m8(experience) => "Erfahrung: ${experience}";
+  static String m8(id) => "ID: ${id}";
 
-  static String m9(id) => "ID: ${id}";
+  static String m9(level) => "Level: ${level}";
 
-  static String m10(level) => "Level: ${level}";
+  static String m10(nickname) => "Nickname: ${nickname}";
 
-  static String m11(nickname) => "Nickname: ${nickname}";
+  static String m11(rating) => "Wertung: ${rating}";
 
-  static String m12(rating) => "Wertung: ${rating}";
+  static String m12(seconds) => "(${seconds} s)";
 
-  static String m13(seconds) => "(${seconds} s)";
-
-  static String m14(eliminations) =>
+  static String m13(eliminations) =>
       "Bester Kampf: ${eliminations} Ausschaltungen";
 
-  static String m15(button) =>
+  static String m14(button) =>
       "Fülle mehrere Reihen, dann erscheint die Taste „${button}“";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -173,6 +171,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Abgebrochen"),
     "close": MessageLookupByLibrary.simpleMessage("Schließen"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("Spiel beenden"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Verbindung zum Server verloren",
     ),
@@ -204,7 +203,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Du bist raus"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Spiel vorbei"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Rangliste"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Nochmal"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Upgrade"),
@@ -212,12 +210,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Drauftreten – Waffe wechselt",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Ausgeteilt"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage(
       "Ausgeschaltet",
     ),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Noch keine Kämpfe"),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Eingesteckt"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Kampfverlauf"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Querformat"),
@@ -262,13 +260,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Datenschutzerklärung",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID kopiert"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("ID kopieren"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil gespeichert"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Kills"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Noch keine Daten"),
@@ -281,7 +279,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Erneut versuchen"),
     "save": MessageLookupByLibrary.simpleMessage("Speichern"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Der Server wird bald neu gestartet",
     ),
@@ -305,7 +303,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Schlägt Papier, verliert gegen Stein",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Kämpfe"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Ausschaltungen"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage(
       "Treffer ausgeteilt",
@@ -334,7 +332,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Violette Hände sind stärker: lauf weg",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Wer zuerst genug Schwerter sammelt, gewinnt",
     ),
@@ -343,9 +341,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("gegen"),
     "vibration": MessageLookupByLibrary.simpleMessage("Vibration"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "Automatische Kamera: Führender und zufällige Spieler",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("Freier Bildschirm"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Nächster Spieler"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Vorheriger Spieler"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

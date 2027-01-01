@@ -1,33 +1,16 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-/// Свечение щитов в ближнем бою (TASK-291). Меняется на числах Фибоначчи — 1, 2, 3, 5, 8, 13… щитов, между ними прежнее;
-/// чем больше щитов, тем шире.
+import 'package:front/features/game/presentation/flame/loot_art.dart';
+
+/// Свечение щитов в ближнем бою (TASK-291). Цвета — по шкале лута (TASK-302): серый, зелёный, синий, фиолетовый, белый;
+/// границы — 2, 3, 5 и 8 щитов, умноженные на коэффициент. Чем больше щитов, тем шире.
 class ShieldArt {
-  static const _colors = [
-    Color(0xFF40C4FF), // 1
-    Color(0xFF00E676), // 2
-    Color(0xFFFFC400), // 3
-    Color(0xFFE040FB), // 5
-    Color(0xFFFF6D00), // 8
-    Color(0xFFFFFFFF), // 13
-    Color(0xFF7C4DFF), // 21
-    Color(0xFFFF4081), // 34
-  ];
+  static Color color(int shields, [double scale = 1]) => LootArt.rankColor(shields, scale);
 
-  /// Которое по счёту свечение у [shields] щитов, с нуля; числа Фибоначчи умножаются на [scale].
-  static int level(int shields, [double scale = 1]) {
-    var result = 0;
-    for (var (a, b) = (2, 3); a * scale <= shields; (a, b) = (b, a + b)) {
-      result++;
-    }
-    return result;
-  }
-
-  /// Дальше последнего цвета — по кругу.
-  static Color color(int level) => _colors[level % _colors.length];
-
-  static double reach(int level) => math.min(1.65 + 0.2 * level, 3);
+  /// Радиус свечения в радиусах бойца.
+  static double reach(int shields, [double scale = 1]) =>
+      1.65 + 0.25 * const [2, 3, 5, 8].where((border) => shields > border * scale).length;
 
   final Map<Color, Paint> _paints = {};
 
@@ -39,12 +22,12 @@ class ShieldArt {
       const [0, 0.62, 1],
     );
 
-  void paint(Canvas canvas, Offset center, double radius, int level, double time) {
+  void paint(Canvas canvas, Offset center, double radius, int shields, double scale, double time) {
     canvas
       ..save()
       ..translate(center.dx, center.dy)
-      ..scale(radius * (reach(level) + 0.06 * math.sin(time * 5)))
-      ..drawCircle(Offset.zero, 1, _paint(color(level)))
+      ..scale(radius * (reach(shields, scale) + 0.06 * math.sin(time * 5)))
+      ..drawCircle(Offset.zero, 1, _paint(color(shields, scale)))
       ..restore();
   }
 }

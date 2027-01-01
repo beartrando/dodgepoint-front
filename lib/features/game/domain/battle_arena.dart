@@ -31,6 +31,13 @@ class BattleArena {
 
   /// Свечение щитов меняется на числах Фибоначчи, умноженных на это (TASK-291).
   final double shieldGlow;
+
+  /// Свечение клинка (TASK-297) — так же, по числу «скоростей»; одна «скорость» чаще обычного на [hasteStep].
+  final double hasteGlow;
+  final double hasteStep;
+
+  /// Круг видимости вокруг бойца (TASK-307), в его радиусах; 0 — его нет.
+  final double sight;
   final int meleeDamage;
   final double respawnDelay;
 
@@ -47,6 +54,9 @@ class BattleArena {
     this.swordRows = const [],
     this.viewAngle = 0,
     this.shieldGlow = 1,
+    this.hasteGlow = 1,
+    this.hasteStep = 0,
+    this.sight = 0,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.version = 0,

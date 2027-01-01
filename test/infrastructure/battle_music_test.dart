@@ -119,6 +119,25 @@ void main() {
     expect(player.log.last, startsWith(base));
   });
 
+  test('TASK-309: о заигравшей песне сообщается один раз, и о запасной', () async {
+    final told = <(String, String)>[];
+    music.onSong = (battleId, track) => told.add((battleId, track));
+    await music.play(screen, 'one', const ['main/battle-1']);
+    await music.play(screen, 'one', const ['main/battle-1']);
+    await music.setHidden(true);
+    await music.setHidden(false);
+    expect(told, [('one', 'main/battle-1')]);
+
+    await music.play(screen, 'one', const ['vikings/a-1']);
+    online = false;
+    await music.play(screen, 'two', const ['vikings/b-1']);
+    expect(told.skip(1), [('one', 'vikings/a-1'), ('two', 'battle.mp3')]);
+
+    enabled = false;
+    await music.play(screen, 'three', const ['main/battle-1']);
+    expect(told, hasLength(3));
+  });
+
   test('left the battle or started another one while the song was loading', () async {
     slow = Completer();
     final first = music.play(screen, 'one', const ['main/battle-1']);

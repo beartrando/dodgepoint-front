@@ -34,6 +34,10 @@ class BattleMusic {
   bool _playing = false;
   bool _hidden = false;
 
+  /// Песня заиграла (TASK-309): бой и то, что играет на самом деле, — и запасная. О каждой — один раз.
+  void Function(String battleId, String track)? onSong;
+  (String, String)? _told;
+
   /// Команды проигрывателю — строго по очереди.
   Future<void> _queue = Future.value();
 
@@ -125,6 +129,11 @@ class BattleMusic {
     await _player.setReleaseMode(ReleaseMode.loop);
     await _player.play(source, volume: 1);
     _loaded = source;
+
+    final song = (_battleId ?? '', source is AssetSource ? source.path.split('/').last : _track ?? '');
+    if (song == _told) return;
+    _told = song;
+    onSong?.call(song.$1, song.$2);
   }
 
   Future<void> _run(Future<void> Function() command) => _queue = _queue.then((_) async {

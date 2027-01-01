@@ -30,28 +30,26 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "Lỗi: ${error}";
 
-  static String m5(count) => "Người chơi: ${count}";
+  static String m5(minutes, seconds) => "${minutes} phút ${seconds} giây";
 
-  static String m6(minutes, seconds) => "${minutes} phút ${seconds} giây";
+  static String m6(count) => "Người tham gia: ${count}";
 
-  static String m7(count) => "Người tham gia: ${count}";
+  static String m7(experience) => "Kinh nghiệm: ${experience}";
 
-  static String m8(experience) => "Kinh nghiệm: ${experience}";
+  static String m8(id) => "ID: ${id}";
 
-  static String m9(id) => "ID: ${id}";
+  static String m9(level) => "Cấp: ${level}";
 
-  static String m10(level) => "Cấp: ${level}";
+  static String m10(nickname) => "Biệt danh: ${nickname}";
 
-  static String m11(nickname) => "Biệt danh: ${nickname}";
+  static String m11(rating) => "Điểm hạng: ${rating}";
 
-  static String m12(rating) => "Điểm hạng: ${rating}";
+  static String m12(seconds) => "(${seconds} giây)";
 
-  static String m13(seconds) => "(${seconds} giây)";
-
-  static String m14(eliminations) =>
+  static String m13(eliminations) =>
       "Trận hay nhất: ${eliminations} lần hạ gục";
 
-  static String m15(button) => "Lấp đầy vài hàng, nút “${button}” sẽ hiện ra";
+  static String m14(button) => "Lấp đầy vài hàng, nút “${button}” sẽ hiện ra";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -172,6 +170,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Đã hủy"),
     "close": MessageLookupByLibrary.simpleMessage("Đóng"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("Đóng trò chơi"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Mất kết nối với máy chủ",
     ),
@@ -197,7 +196,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "gameBonusStepOn": MessageLookupByLibrary.simpleMessage("Bước lên để nhặt"),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Bạn đã bị loại"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Kết thúc"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Xếp hạng"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Chơi lại"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Nâng cấp"),
@@ -205,12 +203,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bước lên để đổi vũ khí",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Gây ra"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Đã loại"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "Chưa có trận đấu nào",
     ),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Nhận vào"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Lịch sử trận đấu"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Màn hình ngang"),
@@ -255,13 +253,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Chính sách quyền riêng tư",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Hồ sơ"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("Đã sao chép ID"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Sao chép ID"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Đã lưu hồ sơ"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Hạ gục"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Chưa có dữ liệu"),
@@ -272,7 +270,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reconnecting": MessageLookupByLibrary.simpleMessage("Đang kết nối lại…"),
     "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
     "save": MessageLookupByLibrary.simpleMessage("Lưu"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Máy chủ sẽ sớm khởi động lại",
     ),
@@ -294,7 +292,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Thắng bao, thua búa",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Trận đấu"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Số lần hạ gục"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Số lần đánh trúng"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Số lần bị trúng"),
@@ -315,7 +313,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Tay tím mạnh hơn: hãy chạy",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Ai gom đủ số kiếm trước sẽ thắng",
     ),
@@ -324,9 +322,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Rung"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "Camera tự động: người dẫn đầu và người chơi ngẫu nhiên",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("Màn hình sạch"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Người chơi tiếp theo"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Người chơi trước"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

@@ -8,7 +8,7 @@ import 'package:front/features/setting/application/setting_provider.dart';
 import 'package:front/features/setting/ui/music_modes.dart';
 import 'package:front/infrastructure/localization/generated/l10n.dart';
 
-/// За кем наблюдает зритель и кнопки «предыдущий» / «следующий» (TASK-99).
+/// За кем наблюдает зритель и кнопки «предыдущий» / «следующий» (TASK-99). На «чистом экране» (TASK-296) — только имя.
 class SpectatorBar extends StatelessWidget {
   final String name;
   final VoidCallback onPrevious;
@@ -17,7 +17,18 @@ class SpectatorBar extends StatelessWidget {
   /// Бой с конусом обзора: можно смотреть с тенями (TASK-288).
   final bool hasShadows;
 
-  const SpectatorBar({super.key, required this.name, required this.onPrevious, required this.onNext, this.hasShadows = false});
+  final VoidCallback onClean;
+  final bool clean;
+
+  const SpectatorBar({
+    super.key,
+    required this.name,
+    required this.onPrevious,
+    required this.onNext,
+    required this.onClean,
+    this.hasShadows = false,
+    this.clean = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +43,7 @@ class SpectatorBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              _Modes(hasShadows: hasShadows),
+              if (!clean) _Modes(hasShadows: hasShadows, onClean: onClean),
               _arrows(s),
             ],
           ),
@@ -46,13 +57,14 @@ class SpectatorBar extends StatelessWidget {
     // Стрелки не отражаются в языках с письмом справа налево
     textDirection: TextDirection.ltr,
     children: [
-      IconButton.filledTonal(
-        key: const ValueKey('watchPrevious'),
-        icon: const Icon(Icons.chevron_left),
-        iconSize: 36,
-        tooltip: s.watchPrevious,
-        onPressed: onPrevious,
-      ),
+      if (!clean)
+        IconButton.filledTonal(
+          key: const ValueKey('watchPrevious'),
+          icon: const Icon(Icons.chevron_left),
+          iconSize: 36,
+          tooltip: s.watchPrevious,
+          onPressed: onPrevious,
+        ),
       SizedBox(
         width: 160,
         child: Column(
@@ -73,16 +85,19 @@ class SpectatorBar extends StatelessWidget {
           ],
         ),
       ),
-      IconButton.filledTonal(key: const ValueKey('watchNext'), icon: const Icon(Icons.chevron_right), iconSize: 36, tooltip: s.watchNext, onPressed: onNext),
+      if (!clean)
+        IconButton.filledTonal(key: const ValueKey('watchNext'), icon: const Icon(Icons.chevron_right), iconSize: 36, tooltip: s.watchNext, onPressed: onNext),
     ],
   );
 }
 
-/// Режиссёр, тени и музыка (TASK-288).
+/// Тени, музыка (TASK-288) и «чистый экран» (TASK-296).
 class _Modes extends ConsumerWidget {
   final bool hasShadows;
 
-  const _Modes({required this.hasShadows});
+  final VoidCallback onClean;
+
+  const _Modes({required this.hasShadows, required this.onClean});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,14 +111,6 @@ class _Modes extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 12,
         children: [
-          IconButton.filledTonal(
-            key: const ValueKey('watchAuto'),
-            icon: const Icon(Icons.videocam_off_outlined),
-            selectedIcon: const Icon(Icons.videocam),
-            isSelected: mode.auto,
-            tooltip: s.watchAuto,
-            onPressed: () => mode.auto = !mode.auto,
-          ),
           if (hasShadows)
             IconButton.filledTonal(
               key: const ValueKey('watchShadows'),
@@ -131,6 +138,12 @@ class _Modes extends ConsumerWidget {
               tooltip: s.music,
               onPressed: () => menu.isOpen ? menu.close() : menu.open(),
             ),
+          ),
+          IconButton.filledTonal(
+            key: const ValueKey('watchClean'),
+            icon: const Icon(Icons.fullscreen),
+            tooltip: s.watchClean,
+            onPressed: onClean,
           ),
         ],
       ),

@@ -129,12 +129,18 @@ class BattleConverter {
       winnerTeam: battle.winnerTeam,
       viewAngle: arena.viewAngle,
       shieldGlow: arena.shieldGlow,
+      hasteGlow: arena.hasteGlow,
+      hasteStep: arena.hasteStep,
+      sight: arena.sight,
       meleeDamage: arena.meleeDamage,
       respawnDelay: arena.respawnDelay,
       remainingMs: battle.remainingMs,
       zones: [
         for (final z in battle.zones)
           BattleZone(kind: _bonus(z.kind), ownerId: z.ownerId, center: _vec(z.center), radius: z.radius, until: _timestamp.from(z.until)),
+      ],
+      kills: [
+        for (final k in battle.kills) BattleKill(id: k.id, killerId: k.killerId, victimId: k.victimId, weapon: _killWeapon(k.weapon)),
       ],
     );
   }
@@ -180,6 +186,9 @@ class BattleConverter {
     swordRows: List.unmodifiable(map.swordRows.map(KnownFighters.shapeFromProto)),
     viewAngle: map.viewAngle,
     shieldGlow: map.shieldGlow > 0 ? map.shieldGlow : 1,
+    hasteGlow: map.hasteGlow > 0 ? map.hasteGlow : 1,
+    hasteStep: map.hasteStep,
+    sight: map.sight,
     meleeDamage: map.meleeDamage,
     respawnDelay: map.respawnDelay,
     version: map.version,
@@ -211,6 +220,12 @@ class BattleConverter {
       ..pick = intent.pick
       ..upgrade = intent.upgrade;
   }
+
+  static KillWeapon _killWeapon(battle_proto.KillWeapon weapon) => switch (weapon) {
+    battle_proto.KillWeapon.KILL_WEAPON_SWORDS => KillWeapon.swords,
+    battle_proto.KillWeapon.KILL_WEAPON_KNIFE => KillWeapon.knife,
+    _ => KillWeapon.gun,
+  };
 
   static BattleWeapon _weapon(battle_proto.BattleWeapon w) =>
       BattleWeapon(_pattern(w.pattern), _rarity(w.rarity), _type(w.type));

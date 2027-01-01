@@ -30,27 +30,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "गड़बड़ी: ${error}";
 
-  static String m5(count) => "खिलाड़ी: ${count}";
+  static String m5(minutes, seconds) => "${minutes} मि॰ ${seconds} से॰";
 
-  static String m6(minutes, seconds) => "${minutes} मि॰ ${seconds} से॰";
+  static String m6(count) => "प्रतिभागी: ${count}";
 
-  static String m7(count) => "प्रतिभागी: ${count}";
+  static String m7(experience) => "अनुभव: ${experience}";
 
-  static String m8(experience) => "अनुभव: ${experience}";
+  static String m8(id) => "आईडी: ${id}";
 
-  static String m9(id) => "आईडी: ${id}";
+  static String m9(level) => "लेवल: ${level}";
 
-  static String m10(level) => "लेवल: ${level}";
+  static String m10(nickname) => "उपनाम: ${nickname}";
 
-  static String m11(nickname) => "उपनाम: ${nickname}";
+  static String m11(rating) => "रेटिंग: ${rating}";
 
-  static String m12(rating) => "रेटिंग: ${rating}";
+  static String m12(seconds) => "(${seconds} से॰)";
 
-  static String m13(seconds) => "(${seconds} से॰)";
+  static String m13(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
 
-  static String m14(eliminations) => "सबसे अच्छा मुकाबला: ${eliminations} किल";
-
-  static String m15(button) => "कई पंक्तियाँ भरें, “${button}” बटन दिखेगा";
+  static String m14(button) => "कई पंक्तियाँ भरें, “${button}” बटन दिखेगा";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -167,6 +165,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("रद्द"),
     "close": MessageLookupByLibrary.simpleMessage("बंद करें"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("गेम बंद करें"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "सर्वर से कनेक्शन टूट गया",
     ),
@@ -194,7 +193,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("आप बाहर हो गए"),
     "gameOver": MessageLookupByLibrary.simpleMessage("खेल खत्म"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("रैंकिंग"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("फिर से खेलें"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("अपग्रेड"),
@@ -202,12 +200,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "हथियार बदलने के लिए इस पर चढ़ें",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("किए"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("बाहर किए"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage(
       "अभी कोई मुकाबला नहीं",
     ),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("झेले"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("मुकाबलों का इतिहास"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("आड़ी स्क्रीन"),
@@ -248,13 +246,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "plusScissors": MessageLookupByLibrary.simpleMessage("+1 कैंची"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("निजता नीति"),
     "profile": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("आईडी कॉपी हो गई"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("आईडी कॉपी करें"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("प्रोफ़ाइल सेव हो गई"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("किल"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("अभी कोई डेटा नहीं"),
@@ -267,7 +265,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("फिर से कोशिश करें"),
     "save": MessageLookupByLibrary.simpleMessage("सेव करें"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "सर्वर जल्द ही रीस्टार्ट होगा",
     ),
@@ -291,7 +289,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "कागज़ को हराती है, पत्थर से हारती है",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("मुकाबले"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("किल"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("किए गए वार"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("झेले गए वार"),
@@ -310,7 +308,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "बैंगनी हाथ ज़्यादा ताकतवर हैं: भागें",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "जो पहले पर्याप्त तलवारें जुटाए, वही जीतता है",
     ),
@@ -319,9 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("कंपन"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "स्वचालित कैमरा: लीडर और यादृच्छिक खिलाड़ी",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("साफ़ स्क्रीन"),
     "watchNext": MessageLookupByLibrary.simpleMessage("अगला खिलाड़ी"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("पिछला खिलाड़ी"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

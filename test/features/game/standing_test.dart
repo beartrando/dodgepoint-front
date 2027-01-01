@@ -33,7 +33,6 @@ void main() {
         supportedLocales: S.delegate.supportedLocales,
         home: Scaffold(
           body: GameHud(
-            players: 20,
             lives: 100,
             onBack: () {},
             onRating: () {},

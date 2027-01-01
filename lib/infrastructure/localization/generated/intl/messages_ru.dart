@@ -30,27 +30,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "Ошибка: ${error}";
 
-  static String m5(count) => "Игроков: ${count}";
+  static String m5(minutes, seconds) => "${minutes} мин ${seconds} с";
 
-  static String m6(minutes, seconds) => "${minutes} мин ${seconds} с";
+  static String m6(count) => "Участников: ${count}";
 
-  static String m7(count) => "Участников: ${count}";
+  static String m7(experience) => "Опыт: ${experience}";
 
-  static String m8(experience) => "Опыт: ${experience}";
+  static String m8(id) => "ID: ${id}";
 
-  static String m9(id) => "ID: ${id}";
+  static String m9(level) => "Уровень: ${level}";
 
-  static String m10(level) => "Уровень: ${level}";
+  static String m10(nickname) => "Никнейм: ${nickname}";
 
-  static String m11(nickname) => "Никнейм: ${nickname}";
+  static String m11(rating) => "Рейтинг: ${rating}";
 
-  static String m12(rating) => "Рейтинг: ${rating}";
+  static String m12(seconds) => "(${seconds} с)";
 
-  static String m13(seconds) => "(${seconds} с)";
+  static String m13(eliminations) => "Лучший бой: ${eliminations} выбиваний";
 
-  static String m14(eliminations) => "Лучший бой: ${eliminations} выбиваний";
-
-  static String m15(button) =>
+  static String m14(button) =>
       "Набери несколько полных рядов — появится кнопка «${button}»";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -168,6 +166,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Отменено"),
     "close": MessageLookupByLibrary.simpleMessage("Закрыть"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("Закрыть игру"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Соединение с сервером потеряно",
     ),
@@ -201,7 +200,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Вы выбыли"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Игра окончена"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Заново"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Апгрейд"),
@@ -209,10 +207,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Наступи — оружие сменится",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Нанёс"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Боёв пока нет"),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Получил"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("История боёв"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage(
@@ -259,13 +257,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Политика конфиденциальности",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Профиль"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопирован"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопировать ID"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профиль сохранён"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Выбил"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Пока нет данных"),
@@ -278,7 +276,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Повторить"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Сервер будет скоро перезагружен",
     ),
@@ -302,7 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сильнее бумаги, слабее камня",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боёв"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Выбиваний"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Попаданий нанёс"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Попаданий получил"),
@@ -325,7 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Фиолетовые руки сильнее — убегай",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Побеждает тот, кто первым соберёт нужное число мечей",
     ),
@@ -334,9 +332,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("против"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вибрация"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "Автокамера: лидер и случайные игроки",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("Чистый экран"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Следующий игрок"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Предыдущий игрок"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

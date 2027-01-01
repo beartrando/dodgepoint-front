@@ -372,11 +372,10 @@ class _AppState extends State<_App> {
                           ),
                         ),
                         GameHud(
-                          players: battle.activeCount,
                           lives: 5,
                           onBack: () {},
                           onRating: () {},
-                          standing: const TeamsBoard(
+                          teams: const TeamsBoard(
                             bases: [
                               BattleBase(
                                 team: 1,

@@ -36,7 +36,7 @@ class LootArt {
   static Color glowColor(int count) => rankColor(count, 20);
 
   /// Серый, зелёный, синий, фиолетовый, белый: границы — 2, 3, 5 и 8 × [step].
-  static Color rankColor(int value, int step) => switch (value / step) {
+  static Color rankColor(int value, num step) => switch (value / step) {
     <= 2 => const Color(0xFF9AA3AD),
     <= 3 => const Color(0xFF2EE65C),
     <= 5 => const Color(0xFF2F8BFF),

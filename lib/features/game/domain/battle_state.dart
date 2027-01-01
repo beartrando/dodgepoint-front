@@ -304,6 +304,19 @@ class BattleProjectile {
   });
 }
 
+/// Чем убит (TASK-310).
+enum KillWeapon { gun, swords, knife }
+
+/// Строка «кто кого убил» (TASK-310).
+class BattleKill {
+  final int id;
+  final String killerId;
+  final String victimId;
+  final KillWeapon weapon;
+
+  const BattleKill({required this.id, required this.killerId, required this.victimId, required this.weapon});
+}
+
 /// Капкан (TASK-281) или ловушка-вспышка (TASK-290) на арене.
 class BattleZone {
   final BonusKind kind;
@@ -470,6 +483,9 @@ class BattleState {
   /// Ближний бой (TASK-262), см. BattleArena; [viewAngle] 0 — обычный бой.
   final double viewAngle;
   final double shieldGlow;
+  final double hasteGlow;
+  final double hasteStep;
+  final double sight;
 
   final int meleeDamage;
   final double respawnDelay;
@@ -479,6 +495,9 @@ class BattleState {
 
   /// Капканы (TASK-281).
   final List<BattleZone> zones;
+
+  /// Кто кого убил за последние секунды (TASK-310), старые первыми.
+  final List<BattleKill> kills;
 
   const BattleState({
     required this.id,
@@ -501,10 +520,14 @@ class BattleState {
     this.winnerTeam = 0,
     this.viewAngle = 0,
     this.shieldGlow = 1,
+    this.hasteGlow = 1,
+    this.hasteStep = 0,
+    this.sight = 0,
     this.meleeDamage = 0,
     this.respawnDelay = 0,
     this.remainingMs = 0,
     this.zones = const [],
+    this.kills = const [],
     this.beams = const [],
   });
 
@@ -532,14 +555,18 @@ class BattleState {
   /// Конус обзора бойца, градусы: с лутбоксом «угол обзора» шире (TASK-281).
   double viewAngleOf(BattleParticipant p) => math.max(viewAngle, p.effect(BonusKind.view)?.strength ?? 0);
 
-  /// Чует ли [viewer] бойца [p]: рядом виден каждый — за спиной, за колонной и невидимый; наступивший
-  /// на ловушку-вспышку (TASK-290) — всем и отовсюду.
-  static bool senses(BattleParticipant viewer, BattleParticipant p) =>
-      p.effect(BonusKind.reveal) != null || (p.position - viewer.position).length <= (viewer.effect(BonusKind.sense)?.strength ?? 0);
+  /// Радиус круга, в котором боец видит и за спиной (TASK-307), ед; «чутьё» (TASK-281) его расширяет.
+  double nearOf(BattleParticipant p) => math.max(sight * p.radius, p.effect(BonusKind.sense)?.strength ?? 0);
+
+  /// Сколько «скоростей» собрал боец (TASK-297).
+  int hastesOf(BattleParticipant p) => hasteStep > 0 ? math.max(0, ((p.haste - 1) / hasteStep).round()) : 0;
+
+  /// Наступил на ловушку-вспышку (TASK-290): виден всем и отовсюду.
+  static bool isRevealed(BattleParticipant p) => p.effect(BonusKind.reveal) != null;
 
   /// Невидим ли [p] для [viewer]; свои видят своих.
   static bool hides(BattleParticipant p, BattleParticipant viewer) =>
-      p.effect(BonusKind.invisibility) != null && !viewer.isFriend(p) && !senses(viewer, p);
+      p.effect(BonusKind.invisibility) != null && !viewer.isFriend(p) && !isRevealed(p);
 
   /// Выбыл в ближнем бою и ждёт возвращения.
   bool isDown(BattleParticipant p) => isMelee && p.isActive && p.lives <= 0;

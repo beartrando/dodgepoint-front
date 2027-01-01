@@ -30,27 +30,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "Помилка: ${error}";
 
-  static String m5(count) => "Гравців: ${count}";
+  static String m5(minutes, seconds) => "${minutes} хв ${seconds} с";
 
-  static String m6(minutes, seconds) => "${minutes} хв ${seconds} с";
+  static String m6(count) => "Учасників: ${count}";
 
-  static String m7(count) => "Учасників: ${count}";
+  static String m7(experience) => "Досвід: ${experience}";
 
-  static String m8(experience) => "Досвід: ${experience}";
+  static String m8(id) => "ID: ${id}";
 
-  static String m9(id) => "ID: ${id}";
+  static String m9(level) => "Рівень: ${level}";
 
-  static String m10(level) => "Рівень: ${level}";
+  static String m10(nickname) => "Нікнейм: ${nickname}";
 
-  static String m11(nickname) => "Нікнейм: ${nickname}";
+  static String m11(rating) => "Рейтинг: ${rating}";
 
-  static String m12(rating) => "Рейтинг: ${rating}";
+  static String m12(seconds) => "(${seconds} с)";
 
-  static String m13(seconds) => "(${seconds} с)";
+  static String m13(eliminations) => "Найкращий бій: ${eliminations} вибивань";
 
-  static String m14(eliminations) => "Найкращий бій: ${eliminations} вибивань";
-
-  static String m15(button) =>
+  static String m14(button) =>
       "Набери кілька повних рядів — з’явиться кнопка «${button}»";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -164,6 +162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("Скасовано"),
     "close": MessageLookupByLibrary.simpleMessage("Закрити"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("Закрити гру"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "З\'єднання із сервером втрачено",
     ),
@@ -195,7 +194,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Ви вибули"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Гру закінчено"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Рейтинг"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Знову"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Апгрейд"),
@@ -203,10 +201,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Наступи — зброя зміниться",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Завдав"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Боїв поки немає"),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Отримав"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Історія боїв"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage(
@@ -253,13 +251,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Політика конфіденційності",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Профіль"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage("ID скопійовано"),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Скопіювати ID"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Профіль збережено"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Вибив"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Поки немає даних"),
@@ -272,7 +270,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Повторити"),
     "save": MessageLookupByLibrary.simpleMessage("Зберегти"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Сервер буде скоро перезавантажено",
     ),
@@ -296,7 +294,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сильніші за папір, слабші за камінь",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Боїв"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Вибивань"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Влучань завдав"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Влучань отримав"),
@@ -319,7 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Фіолетові руки сильніші — тікай",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Перемагає той, хто першим збере потрібну кількість мечів",
     ),
@@ -328,9 +326,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("проти"),
     "vibration": MessageLookupByLibrary.simpleMessage("Вібрація"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "Автокамера: лідер і випадкові гравці",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("Чистий екран"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Наступний гравець"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Попередній гравець"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

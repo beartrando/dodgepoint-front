@@ -2,6 +2,56 @@
 
 Запись на каждую версию, 3–5 пунктов на игру. Тексты для Google Play — в `release-notes` и `brand/*/release-notes`, до 500 символов на язык.
 
+## 1.94.0
+
+### Shadow Commandos Zone
+
+RU
+- Вокруг бойца — круг видимости: кто подошёл вплотную, виден и за спиной. «Чутьё» его расширяет, но сквозь колонны не смотрит.
+- Нож светится: цвет показывает, сколько собрано «скорости». У щитов те же цвета: серый, зелёный, синий, фиолетовый, белый.
+- Из убитого выпадает половина всего, что он собрал.
+- Звуки: удар, щит, убийство, капкан, вспышка, подобранный лутбокс.
+- Боты разные: смелые, обычные и трусливые.
+
+EN
+- Each fighter has a circle of sight: you see who comes close, even from behind. Sense widens it, but not through columns.
+- The knife glows: the color shows how much speed is collected. Shields use the same colors: grey, green, blue, purple, white.
+- A killed fighter drops half of everything collected.
+- Sounds: hit, shield, kill, trap, flash, loot box.
+- Bots differ: bold, regular and timid.
+
+### Dodgepoint
+
+RU
+- Из убитого выпадает половина всего, что он собрал.
+- Видно, кто кого убил и чем.
+- Экран боя просторнее: таймер, жизни и сила — по центру.
+- Наблюдатель: камера не бросает живого бойца, есть «Чистый экран».
+- Боты разные: смелые, обычные и трусливые.
+
+EN
+- A killed fighter drops half of everything collected.
+- See who killed whom and with what.
+- A cleaner battle screen: timer, lives and power in the center.
+- Spectators: the camera stays with a living fighter, and there is a Clean screen button.
+- Bots differ: bold, regular and timid.
+
+### Spin Sword Arena
+
+RU
+- Видно, кто кого убил и чем.
+- Экран боя просторнее: таймер, жизни и сила — по центру.
+- Наблюдатель: камера не бросает живого бойца, есть «Чистый экран».
+- Боты разные: смелые, обычные и трусливые.
+- Игру можно закрыть из меню на главном экране.
+
+EN
+- See who killed whom and with what.
+- A cleaner battle screen: timer, lives and power in the center.
+- Spectators: the camera stays with a living fighter, and there is a Clean screen button.
+- Bots differ: bold, regular and timid.
+- You can close the game from the main menu.
+
 ## 1.93.0
 
 ### Shadow Commandos Zone

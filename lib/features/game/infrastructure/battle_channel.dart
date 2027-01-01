@@ -229,6 +229,13 @@ class BattleChannel extends WebsocketConnection<BattleState> {
     return seq;
   }
 
+  /// Какая песня заиграла в бою (TASK-309): сервер пишет её в лог.
+  void music(String battleId, String track) {
+    _send(streaming_proto.BattleRequest()..music = (streaming_proto.BattleMusic()
+      ..battleId = battleId
+      ..track = track));
+  }
+
   void leave(String battleId) {
     _send(streaming_proto.BattleRequest()..leave = (streaming_proto.BattleLeave()..battleId = battleId));
   }

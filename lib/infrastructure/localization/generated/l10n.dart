@@ -74,6 +74,16 @@ class S {
     return Intl.message('Settings', name: 'settings', desc: '', args: []);
   }
 
+  /// `Close the game`
+  String get closeGame {
+    return Intl.message(
+      'Close the game',
+      name: 'closeGame',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Music`
   String get music {
     return Intl.message('Music', name: 'music', desc: '', args: []);
@@ -361,16 +371,6 @@ class S {
       name: 'localeLoadingError',
       desc: '',
       args: [],
-    );
-  }
-
-  /// `Players: {count}`
-  String gamePlayers(Object count) {
-    return Intl.message(
-      'Players: $count',
-      name: 'gamePlayers',
-      desc: '',
-      args: [count],
     );
   }
 
@@ -1304,14 +1304,9 @@ class S {
     return Intl.message('Next player', name: 'watchNext', desc: '', args: []);
   }
 
-  /// `Auto camera: the leader and random players`
-  String get watchAuto {
-    return Intl.message(
-      'Auto camera: the leader and random players',
-      name: 'watchAuto',
-      desc: '',
-      args: [],
-    );
+  /// `Clean screen`
+  String get watchClean {
+    return Intl.message('Clean screen', name: 'watchClean', desc: '', args: []);
   }
 
   /// `See through the player's eyes`

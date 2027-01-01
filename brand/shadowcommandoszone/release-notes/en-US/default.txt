@@ -1,5 +1,5 @@
-- Fighters now block the view: hide behind others.
-- The bigger knife strikes first.
-- Traps in the arena: step on one and everyone sees you for half a second.
-- A shield from a loot box saves you from a strike. Shields stack, and the glow shows how many. A backstab breaks two.
-- No more smoke, and spectators can watch through a fighter's eyes.
+- Each fighter has a circle of sight: you see who comes close, even from behind. Sense widens it, but not through columns.
+- The knife glows: the color shows how much speed is collected. Shields use the same colors: grey, green, blue, purple, white.
+- A killed fighter drops half of everything collected.
+- Sounds: hit, shield, kill, trap, flash, loot box.
+- Bots differ: bold, regular and timid.

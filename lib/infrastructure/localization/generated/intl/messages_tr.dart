@@ -30,27 +30,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(error) => "Hata: ${error}";
 
-  static String m5(count) => "Oyuncular: ${count}";
+  static String m5(minutes, seconds) => "${minutes} dk ${seconds} sn";
 
-  static String m6(minutes, seconds) => "${minutes} dk ${seconds} sn";
+  static String m6(count) => "Katılımcılar: ${count}";
 
-  static String m7(count) => "Katılımcılar: ${count}";
+  static String m7(experience) => "Deneyim: ${experience}";
 
-  static String m8(experience) => "Deneyim: ${experience}";
+  static String m8(id) => "Kimlik: ${id}";
 
-  static String m9(id) => "Kimlik: ${id}";
+  static String m9(level) => "Seviye: ${level}";
 
-  static String m10(level) => "Seviye: ${level}";
+  static String m10(nickname) => "Takma ad: ${nickname}";
 
-  static String m11(nickname) => "Takma ad: ${nickname}";
+  static String m11(rating) => "Puan: ${rating}";
 
-  static String m12(rating) => "Puan: ${rating}";
+  static String m12(seconds) => "(${seconds} sn)";
 
-  static String m13(seconds) => "(${seconds} sn)";
+  static String m13(eliminations) => "En iyi savaş: ${eliminations} eleme";
 
-  static String m14(eliminations) => "En iyi savaş: ${eliminations} eleme";
-
-  static String m15(button) =>
+  static String m14(button) =>
       "Birkaç sırayı doldur, “${button}” düğmesi çıkar";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -168,6 +166,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bonusWeaponBoostInfo": m3,
     "cancelled": MessageLookupByLibrary.simpleMessage("İptal edildi"),
     "close": MessageLookupByLibrary.simpleMessage("Kapat"),
+    "closeGame": MessageLookupByLibrary.simpleMessage("Oyunu kapat"),
     "connectionLost": MessageLookupByLibrary.simpleMessage(
       "Sunucu bağlantısı koptu",
     ),
@@ -201,7 +200,6 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "gameEliminated": MessageLookupByLibrary.simpleMessage("Elendin"),
     "gameOver": MessageLookupByLibrary.simpleMessage("Oyun bitti"),
-    "gamePlayers": m5,
     "gameRating": MessageLookupByLibrary.simpleMessage("Sıralama"),
     "gameRestart": MessageLookupByLibrary.simpleMessage("Tekrar oyna"),
     "gameUpgrade": MessageLookupByLibrary.simpleMessage("Yükselt"),
@@ -209,10 +207,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Silah değiştirmek için üstüne bas",
     ),
     "historyDealt": MessageLookupByLibrary.simpleMessage("Verilen"),
-    "historyDuration": m6,
+    "historyDuration": m5,
     "historyEliminations": MessageLookupByLibrary.simpleMessage("Elenen"),
     "historyEmpty": MessageLookupByLibrary.simpleMessage("Henüz savaş yok"),
-    "historyParticipants": m7,
+    "historyParticipants": m6,
     "historyTaken": MessageLookupByLibrary.simpleMessage("Alınan"),
     "historyTitle": MessageLookupByLibrary.simpleMessage("Savaş geçmişi"),
     "landscapeScreen": MessageLookupByLibrary.simpleMessage("Yatay ekran"),
@@ -257,15 +255,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gizlilik politikası",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
-    "profileExperience": m8,
-    "profileId": m9,
+    "profileExperience": m7,
+    "profileId": m8,
     "profileIdCopied": MessageLookupByLibrary.simpleMessage(
       "Kimlik kopyalandı",
     ),
     "profileIdCopy": MessageLookupByLibrary.simpleMessage("Kimliği kopyala"),
-    "profileLevel": m10,
-    "profileNickname": m11,
-    "profileRating": m12,
+    "profileLevel": m9,
+    "profileNickname": m10,
+    "profileRating": m11,
     "profileSaved": MessageLookupByLibrary.simpleMessage("Profil kaydedildi"),
     "ratingEliminations": MessageLookupByLibrary.simpleMessage("Eleme"),
     "ratingEmpty": MessageLookupByLibrary.simpleMessage("Henüz veri yok"),
@@ -278,7 +276,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "retry": MessageLookupByLibrary.simpleMessage("Tekrar dene"),
     "save": MessageLookupByLibrary.simpleMessage("Kaydet"),
-    "secondsRemaining": m13,
+    "secondsRemaining": m12,
     "serverRestartSoon": MessageLookupByLibrary.simpleMessage(
       "Sunucu birazdan yeniden başlatılacak",
     ),
@@ -302,7 +300,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kâğıdı yener, taşa yenilir",
     ),
     "statsBattles": MessageLookupByLibrary.simpleMessage("Savaşlar"),
-    "statsBest": m14,
+    "statsBest": m13,
     "statsEliminations": MessageLookupByLibrary.simpleMessage("Elemeler"),
     "statsHitsDealt": MessageLookupByLibrary.simpleMessage("Verilen isabet"),
     "statsHitsTaken": MessageLookupByLibrary.simpleMessage("Alınan isabet"),
@@ -323,7 +321,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tutorialStronger": MessageLookupByLibrary.simpleMessage(
       "Mor eller daha güçlü: kaç",
     ),
-    "tutorialUpgrade": m15,
+    "tutorialUpgrade": m14,
     "tutorialVictory": MessageLookupByLibrary.simpleMessage(
       "Yeterli kılıcı ilk toplayan kazanır",
     ),
@@ -332,9 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "versus": MessageLookupByLibrary.simpleMessage("vs"),
     "vibration": MessageLookupByLibrary.simpleMessage("Titreşim"),
-    "watchAuto": MessageLookupByLibrary.simpleMessage(
-      "Otomatik kamera: lider ve rastgele oyuncular",
-    ),
+    "watchClean": MessageLookupByLibrary.simpleMessage("Temiz ekran"),
     "watchNext": MessageLookupByLibrary.simpleMessage("Sonraki oyuncu"),
     "watchPrevious": MessageLookupByLibrary.simpleMessage("Önceki oyuncu"),
     "watchShadows": MessageLookupByLibrary.simpleMessage(

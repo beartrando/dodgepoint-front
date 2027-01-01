@@ -1,1 +1,5 @@
-Loot boxes on the arena now appear in one pile right away.
+- See who killed whom and with what.
+- A cleaner battle screen: timer, lives and power in the center.
+- Spectators: the camera stays with a living fighter, and there is a Clean screen button.
+- Bots differ: bold, regular and timid.
+- You can close the game from the main menu.

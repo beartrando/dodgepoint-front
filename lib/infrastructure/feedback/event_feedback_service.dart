@@ -17,6 +17,11 @@ class EventFeedbackService {
     required this.getSetting,
   });
 
+  /// Только вибрация события, без звука.
+  Future<void> vibrate(FeedbackEvent event) async {
+    if (event.haptic != null && getSetting().vibrationEnabled.value) await hapticFeedback.execute(event.haptic!);
+  }
+
   Future<void> execute(FeedbackEvent event) async {
     final setting = getSetting();
 

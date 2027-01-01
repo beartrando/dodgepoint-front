@@ -160,12 +160,12 @@ class EntitiesComponent extends Component {
 
     _renderPickups(canvas, state, screen, now);
 
-    // Чутьё (TASK-281) показывает рядом всех, и вне конуса; невидимого — только оно и свои.
+    // Наступивший на вспышку (TASK-290) виден и вне конуса; невидимый — только своим.
     final viewer = cone == null ? null : view.me;
-    final sensed = <BattleParticipant>{
+    final revealed = <BattleParticipant>{
       if (viewer != null)
         for (final p in state.participants)
-          if (BattleState.senses(viewer, p)) p,
+          if (BattleState.isRevealed(p)) p,
     };
     if (cone == null) _renderFighters(canvas, state, screen, now, state.participants);
 
@@ -188,9 +188,9 @@ class EntitiesComponent extends Component {
       canvas.restore();
       _renderFighters(canvas, state, screen, now, [
         for (final p in state.participants)
-          if (!sensed.contains(p) && (viewer == null || !BattleState.hides(p, viewer))) p,
+          if (!revealed.contains(p) && (viewer == null || !BattleState.hides(p, viewer))) p,
       ], cone: cone);
-      _renderFighters(canvas, state, screen, now, sensed);
+      _renderFighters(canvas, state, screen, now, revealed);
       // Лежащий не видит ничего, кроме себя (TASK-273).
       _renderEliminations(canvas, screen, now, mine: true);
     }
@@ -245,7 +245,7 @@ class EntitiesComponent extends Component {
       Path? seen;
       if (cone != null) {
         final at = Vec2(center.dx, center.dy);
-        final own = cone.without(at);
+        final own = cone.without(at, p.radius);
         // Запас — на нож и имя: они бывают видны и у того, чей кружок закрыт.
         if (!own.touches(at, p.radius) && !own.touches(at, p.radius * 2.5)) continue;
         seen = Path()..addPolygon([for (final v in own.outline) _o(v)], true);
@@ -267,7 +267,7 @@ class EntitiesComponent extends Component {
     }
     // Руки с ножами (TASK-273) — поверх всех: выпад не прячется под тем, кого бьют.
     for (final (p, center, seen) in armed) {
-      _seen(canvas, seen, () => _ghosted(canvas, p, center, () => _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p))));
+      _seen(canvas, seen, () => _ghosted(canvas, p, center, () => _bladeArt.paint(canvas, p, center, _gazeOf(p), _time, _paintOf(p), glow: _hasteGlow(p))));
     }
   }
 
@@ -277,7 +277,7 @@ class EntitiesComponent extends Component {
       if (!p.isActive || state.isDown(p)) continue;
       final at = view.extrapolate(p.position, p.velocity, now, key: p.profileId);
       if (!screen.inflate(_gazeLength).contains(_o(at))) continue;
-      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, angle: gazes?.angleOf(p), place: (o) => view.extrapolate(o.position, o.velocity, now, key: o.profileId));
+      final cone = SightCone.of(state, p, at, _gazeOf(p), _gazeLength, angle: gazes?.angleOf(p), near: 0, place: (o) => view.extrapolate(o.position, o.velocity, now, key: o.profileId));
       canvas.drawPath(Path()..addPolygon([for (final v in cone.outline) _o(v)], true), _gaze..color = _paintOf(p).color.withValues(alpha: 0.14));
     }
   }
@@ -287,6 +287,13 @@ class EntitiesComponent extends Component {
   final _bladeArt = BladeArt();
   final _zoneArt = ZoneArt();
   final _shieldArt = ShieldArt();
+
+  /// Свечение клинка по числу «скоростей» (TASK-297): цвета — как у щита.
+  Color? _hasteGlow(BattleParticipant p) {
+    final state = view.value;
+    final count = state == null ? 0 : state.hastesOf(p);
+    return count > 0 ? LootArt.rankColor(count, state!.hasteGlow) : null;
+  }
 
   double _gazeOf(BattleParticipant p) => gazes?.of(p) ?? p.armorAngle;
 
@@ -329,7 +336,8 @@ class EntitiesComponent extends Component {
       if (sight() case final cone? when p.profileId != view.myId) {
         final me = view.me;
         if (me != null && BattleState.hides(p, me)) continue;
-        if (!cone.contains(Vec2(center.dx, center.dy)) && (me == null || !BattleState.senses(me, p))) continue;
+        final at = Vec2(center.dx, center.dy);
+        if (!BattleState.isRevealed(p) && !cone.without(at, p.radius).touches(at, p.radius)) continue;
       }
       final radius = p.radius * 1.15;
       if (!screen.inflate(radius).contains(center)) continue;
@@ -398,7 +406,7 @@ class EntitiesComponent extends Component {
       ..rotate(p.armorAngle + rest.angle)
       ..translate(reach, 0)
       ..rotate(-rest.angle + 2.6 * t);
-    _bladeArt.paintKnife(canvas, p.radius, _paintOf(p), grow: BladeArt.growth(p.power));
+    _bladeArt.paintKnife(canvas, p.radius, _paintOf(p), grow: BladeArt.growth(p.power), glow: _hasteGlow(p));
     canvas.restore();
   }
 
@@ -617,7 +625,7 @@ class EntitiesComponent extends Component {
     );
 
     if (view.value!.isMelee) {
-      _bladeArt.paint(canvas, me, p, _gazeOf(me), _time, _paintOf(me));
+      _bladeArt.paint(canvas, me, p, _gazeOf(me), _time, _paintOf(me), glow: _hasteGlow(me));
       return;
     }
 
@@ -643,7 +651,7 @@ class EntitiesComponent extends Component {
     // Щиты в ближнем бою (TASK-291): сколько их — видно по свечению.
     final state = view.value;
     if (shielded && state != null && state.isMelee) {
-      _shieldArt.paint(canvas, center, ringOuter(participant), ShieldArt.level(shield.charges, state.shieldGlow), _time);
+      _shieldArt.paint(canvas, center, ringOuter(participant), shield.charges, state.shieldGlow, _time);
     } else if (shielded && participant.isSwordsman) {
       // Щит мечника — неуязвимость (TASK-236): белое свечение вокруг кружка.
       final reach = participant.radius * (1.75 + 0.1 * math.sin(_time * 6));

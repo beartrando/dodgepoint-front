@@ -33,7 +33,7 @@ void main() {
       supportedLocales: S.delegate.supportedLocales,
       home: Scaffold(
         backgroundColor: Colors.black,
-        body: GameHud(players: 20, lives: me.lives, remainingMs: melee ? 899000 : 0, onBack: () {}, onRating: () {}, strength: StrengthBadge(battle: battle, fighter: me)),
+        body: GameHud(lives: me.lives, remainingMs: melee ? 899000 : 0, onBack: () {}, onRating: () {}, strength: StrengthBadge(battle: battle, fighter: me)),
       ),
     ));
     await tester.pumpAndSettle();
